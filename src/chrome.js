@@ -4,7 +4,7 @@
 // at Autograding and say so in their labels, so no one signs in to the wrong product.
 export const AG_APP = 'https://autograding.inphox.net';
 export const AG_DOCS = AG_APP + '/api/docs';
-export const AG_PRICING = AG_DOCS + '#pricing';
+export const AG_PRICING = AG_APP + '/pricing';   // the public AutoGrade pricing page (server-rendered)
 // A real graded device: the app's permanent public demo report (/demo), one device an admin pins in Admin > Launch
 // settings (DEMO_INSPECTION_ID). Never a share link: those expire after 30 days at most (2026-11-27).
 export const AG_SAMPLE = AG_APP + '/demo';

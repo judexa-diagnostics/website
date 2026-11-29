@@ -320,7 +320,7 @@ describe('rendered', () => {
     const html = r.render({ page: 'autograding', menu: true });
     const head = html.slice(0, html.indexOf('<main'));
     assert.match(head, />Autograding pricing</);
-    assert.match(head, /href="https:\/\/autograding\.inphox\.net\/api\/docs#pricing"/);
+    assert.match(head, /href="https:\/\/autograding\.inphox\.net\/pricing"/);
     assert.match(head, /href="https:\/\/autograding\.inphox\.net\/"[^>]*>Sign in to Autograding</);
     assert.ok(!/>Sign in<\/a>/.test(head) && !/>Pricing<\/a>/.test(head), 'no bare Sign in or Pricing in the Autograding header or menu');
     assert.match(head, /aria-current="page"[^>]*>Autograding</, 'the product switch shows Autograding as current');
