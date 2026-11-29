@@ -103,7 +103,7 @@ export function renderHero(v) {
 <use href="#hf-person" x="190" y="262" width="64" height="210" fill="#1d1a16"/>
 <use href="#hf-person" x="286" y="276" width="58" height="196" fill="#1d1a16"/>
 <rect x="890" y="404" width="96" height="58" fill="#1a1713" stroke="#5a5248" stroke-width="1.5"/><rect x="930" y="462" width="16" height="4" fill="#3a342c"/>
-<text x="938" y="438" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#e0a273">IMEI ✓</text>
+<text x="938" y="438" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#e0a273">SIDES 6/6</text>
 <rect x="140" y="462" width="1160" height="10" fill="#3a342c"/>
 <rect x="160" y="472" width="1120" height="168" fill="#1a1713" stroke="#2e2924"/>
 <path d="M160 520 H1280" stroke="#2e2924" stroke-width="1.5"/>
