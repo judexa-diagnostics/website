@@ -29,7 +29,8 @@ export function keepVisitorTags(search = '') {
 // or Global Privacy Control, never on the server render.
 const SID_KEY = 'inphox_sid';
 
-/** True when this browser asked not to be tracked (or there is no browser). Then nothing is ever sent. */
+/** True when this browser asked not to be tracked (or there is no browser). Then no statistics are sent and no visit id
+ *  is made; links into the app still carry the visitor's tags, the button (via) and the language (agQuery). */
 export const optedOut = (nav = typeof navigator === 'undefined' ? null : navigator) =>
   !nav || nav.doNotTrack === '1' || nav.globalPrivacyControl === true || (typeof window !== 'undefined' && window.doNotTrack === '1');
 
