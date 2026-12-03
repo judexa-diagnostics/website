@@ -18,6 +18,7 @@
 .pl-price b{font-size:2.125rem;font-weight:700;letter-spacing:-.02em;line-height:1.1}
 .pl-price span{font-size:.875rem;color:var(--pmm-text-3)}
 .pl-checks{font-size:.9375rem;font-weight:700;margin:0;min-height:2.75rem;display:flex;align-items:flex-start}
+.pl-tax{margin:.375rem 0 0;font-size:.8125rem;line-height:1.4;color:var(--pmm-text-2)}
 .pl-over{margin:0;font-size:.875rem;line-height:1.5;color:var(--pmm-text);background:var(--pmm-brand-soft);border-radius:var(--pmm-radius-field);padding:.5rem .625rem;min-height:3rem;display:flex;align-items:center}
 .pl-card-btn-wrap{width:100%}
 .pl-note{margin:0;font-size:.8125rem;line-height:1.5;color:var(--pmm-text-2)}
