@@ -88,6 +88,8 @@ export const CARD_PROMISE = 'A credit or debit card is required. We will NEVER c
 
 /** Enterprise's price line: a contract, not a list price (redesign brief 2026-11-09 §5). */
 export const CONTRACT_PRICE = 'Custom contract';
+/** Shown with every price (tax handling 2026-12-03): taxes are calculated at checkout from the billing address and added on top. */
+export const TAX_NOTE = 'Prices exclude applicable taxes.';
 
 export const pricing = {
   plans: [
@@ -175,6 +177,7 @@ export function planCard(plan) {
     per: plan.price == null ? '' : '/ month',
     checks: plan.checksIncluded == null ? 'Checks included are set in your contract' : `${count(plan.checksIncluded)} device checks included a month`,
     overage: overageLine(plan),
+    tax: TAX_NOTE,
     limits: plan.talkToSales ? ['Unlimited staff and locations'] : [
       plan.staff === 0 ? 'Owner only, no staff accounts' : `${plan.staff == null ? 'Unlimited' : 'Up to ' + count(plan.staff)} staff`,
       plan.locations == null ? 'Unlimited locations' : plan.locations === 1 ? '1 location' : `Up to ${count(plan.locations)} locations`
@@ -232,6 +235,6 @@ export function compareRows() {
 export function plainPlans() {
   return pricing.plans.map(p => {
     const c = planCard(p);
-    return { name: c.name, price: c.priceStr + (c.per ? ' ' + c.per : ''), checks: c.checks, overage: c.overage, note: c.cardNote };
+    return { name: c.name, price: c.priceStr + (c.per ? ' ' + c.per : ''), checks: c.checks, overage: c.overage, tax: c.tax, note: c.cardNote };
   });
 }

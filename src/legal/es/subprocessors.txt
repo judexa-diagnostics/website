@@ -1,4 +1,4 @@
-Version: 2026-11-14
+Version: 2026-12-03
 Title: Subencargados
 
 Esta es una traducción al español para tu comodidad. La versión en inglés es la que rige; si hay alguna diferencia entre ambas, prevalece la versión en inglés.
@@ -7,7 +7,7 @@ inphox usa un pequeño número de proveedores de servicios ("subencargados") par
 
 1. Alojamiento y bases de datos. Proveedores de alojamiento en la nube y de bases de datos en los Estados Unidos que guardan y sirven el Servicio y sus respaldos.
 
-2. Pagos. Un procesador de pagos con tarjeta que maneja los cargos de suscripción, las verificaciones de tarjeta y los pagos del Marketplace. Nunca vemos ni guardamos el número completo de tu tarjeta.
+2. Pagos e impuestos. Stripe, nuestro procesador de pagos con tarjeta, que maneja los cargos de suscripción, las verificaciones de tarjeta y los pagos del Marketplace y calcula los impuestos sobre las ventas y otros impuestos similares de nuestros cargos (Stripe Tax). Recibe tu nombre y dirección de facturación, el nombre de tu negocio y cualquier número de identificación fiscal o dato de exención necesario para ello. Nunca vemos ni guardamos el número completo de tu tarjeta.
 
 3. Correos y mensajes de texto. Proveedores que entregan enlaces de inicio de sesión, códigos de un solo uso, recibos y mensajes del servicio.
 

@@ -220,6 +220,17 @@ describe('rendered', () => {
     assert.ok(!html.includes('/ year') && !html.includes('Annual'), 'no annual billing');
   });
 
+  // Tax handling 2026-12-03: every price shows that taxes are added on top (Terms 7A), on the Plans page and the
+  // home page's plan cards alike (one PlanCard), and no price changed.
+  test('every plan card says prices exclude applicable taxes', () => {
+    for (const page of ['pricing', 'home']) {
+      const html = text(r.render({ page }));
+      const cards = html.match(/<article.*?<\/article>/gs);
+      assert.ok(cards.length >= 3, page);
+      for (const card of cards) assert.match(card, /class="pl-tax">Prices exclude applicable taxes\.</, page);
+    }
+  });
+
   test('pricing: Free, Basics, Growth and Max buttons are links to the hub with their code; Enterprise goes to sales', () => {
     const html = r.render({ page: 'pricing' });
     const cards = html.match(/<article.*?<\/article>/gs);

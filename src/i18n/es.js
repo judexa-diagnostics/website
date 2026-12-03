@@ -470,6 +470,7 @@ export const ES = {
 "Price lots quickly, and pay only for what arrived.": "Pon precio a los lotes rápido y paga solo por lo que llegó.",
 "Price recommendations": "Precios recomendados",
 "Price-list import": "Importación de listas de precios",
+"Prices exclude applicable taxes.": "Los precios no incluyen los impuestos aplicables.",
 "Pricing": "Precios",
 "Pricing & Market": "Precios y mercado",
 "Privacy": "Privacidad",
