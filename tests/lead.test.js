@@ -92,3 +92,35 @@ test('the trap starts empty and is emptied with the rest of the form', () => {
   assert.equal(empties.length, 2, 'the first state and "Send another request"');
   assert.match(logic, /trap: setC\('trap'\)/);
 });
+
+// Review b17 (lead) #1 #4: a box named or labelled "website" is what Safari contact AutoFill and password-manager
+// identities fill, which would drop a real person's lead without a trace. The trap's name and words mean nothing to
+// autofill; the request still carries it as `website` (LEAD_TRAP_KEY). And the trap must really be in the form.
+const AUTOFILL_WORDS = /^(website|url|homepage|home-?page|web|site|name|fname|lname|first|last|email|e-mail|tel|phone|fax|company|organization|org|address|street|city|zip|postal|country|nickname|username|user)$/i;
+
+test('the trap\'s name and words mean nothing to autofill (a real person\'s lead is never dropped by it)', () => {
+  const page = read('src/pages/Contact.jsx');
+  const trap = (page.match(/<div aria-hidden="true"[^>]*>\s*<label[^>]*>([^<]*)<input [^>]*\/>/) || []);
+  assert.ok(trap[0], 'the trap');
+  const name = (trap[0].match(/ name="([^"]*)"/) || [])[1];
+  assert.ok(name && !AUTOFILL_WORDS.test(name), `trap name ${name}`);
+  assert.doesNotMatch(trap[1], /web|site|url|name|mail|phone|company/i, 'the trap\'s label');
+  assert.match(trap[1], /Leave this box empty/);
+});
+
+test('the trap is inside the form, always rendered, never display:none (bots skip hidden boxes)', () => {
+  const page = read('src/pages/Contact.jsx');
+  const form = page.slice(page.indexOf('<form '), page.indexOf('</form>'));
+  const at = form.indexOf('<div aria-hidden="true"');
+  assert.ok(at > 0, 'inside <form>...</form>');
+  const before = form.slice(Math.max(0, at - 200), at);
+  assert.doesNotMatch(before, /&&\s*\(?\s*$|\?\s*\(?\s*$/, 'not behind a condition');
+  assert.doesNotMatch(form.slice(at, form.indexOf('</div>', at)), /display:\s*"none"|visibility:\s*"hidden"/);
+});
+
+test('the real boxes carry their own autofill names, so the trap is not the only named box', () => {
+  const page = read('src/pages/Contact.jsx');
+  for (const [box, autofill] of [['name', 'name'], ['email', 'email'], ['company', 'organization'], ['site', 'url']]) {
+    assert.match(page, new RegExp(`value=\\{ct\\.v\\.${box}\\}[^>]*autoComplete="${autofill}"|autoComplete="${autofill}"[^>]*value=\\{ct\\.v\\.${box}\\}`), box);
+  }
+});
