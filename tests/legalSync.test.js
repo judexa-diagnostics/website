@@ -37,3 +37,16 @@ test('the internal Status line of the synced texts never reaches the page', asyn
     assert.ok(!d.paragraphs.some(p => /^Status:|Chris/.test(p)), `${doc}: nothing internal is shown`);
   }
 });
+
+// LG-1: the Spanish texts are translations of the synced English ones and drifted the same way (es/privacy.txt stayed
+// at 2026-11-15). A translation cannot be hash-pinned, but it must say it translates the English version in force and
+// have the same paragraphs (Spanish has its "the English version governs" note where the English has its Status line).
+for (const doc of ['terms', 'privacy']) {
+  test(`the Spanish ${doc} translates the current English version, paragraph for paragraph`, () => {
+    const english = parseLegal(read(join('src/legal', `${doc}.txt`)));
+    const spanish = parseLegal(read(join('src/legal/es', `${doc}.txt`)));
+    assert.equal(spanish.version, english.version, `src/legal/es/${doc}.txt is ${spanish.version}; translate the English ${english.version}`);
+    assert.match(spanish.paragraphs[0], /versión en inglés/, `es/${doc}: opens with the note that the English version governs`);
+    assert.equal(spanish.paragraphs.length - 1, english.paragraphs.length, `es/${doc}: one Spanish paragraph per English paragraph`);
+  });
+}
