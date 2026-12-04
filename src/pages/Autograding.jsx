@@ -31,6 +31,9 @@ export default function Autograding({ v }) {
   }, [html]);
 
   // data-no-tr: this page has its own Spanish copy; the site-wide translation layer (src/i18n) leaves it alone.
+  // dangerouslySetInnerHTML is safe here only because the markup is build-time copy in which every printed value is
+  // escaped and the one visitor value (?ref=) is cleaned twice (chrome.js, then the escaper): tests/agTemplateSafe.test.js
+  // pins that, and the site's Content-Security-Policy (no inline script) stops anything that slips through from running.
   return (
     <>
       <div ref={root} className="ag" lang={lang} data-no-tr="" dangerouslySetInnerHTML={{ __html: html }} />
