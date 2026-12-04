@@ -82,3 +82,65 @@ test('text boxes show a focus ring (not only a border colour), in the brand outl
   assert.match(ruleOf(heroCss(), '.hc-in:focus-visible'), ring, 'the hero console search box');
   assert.doesNotMatch(heroCss(), /:focus-visible\{[^}]*outline:none/, 'no focus style takes the outline away');
 });
+
+// Review b17 (contrast): the home walkthrough (src/redesign/story) was missed: the device record's field labels sat in
+// the old grey on the record's paper, and four kinds of walkthrough button use all:unset (no browser ring) with no
+// focus style of their own. Also the checks above read only the first matching rule: these read every rule.
+const storyCss = () => read('src/redesign/story/story.css');
+const rulesWith = (css, selector) => [...css.matchAll(/(^|\n)([^{}\n@]+)\{([^}]*)\}/g)]
+  .filter(m => m[2].split(',').some(s => s.trim() === selector || s.trim().startsWith(selector + ' ') || s.trim().startsWith(selector + ':')))
+  .map(m => ({ selector: m[2].trim(), body: m[3] }));
+const hexOf = (body, property) => (body.match(new RegExp(`(?:^|;)${property}:(#[0-9A-Fa-f]{6})`)) || [])[1];
+
+test('the walkthrough\'s record labels are at least 4.5:1 on the record\'s paper', () => {
+  const css = storyCss();
+  const paper = hexOf(rulesWith(css, '.sx-record .paper')[0].body, 'background-color');
+  for (const rule of rulesWith(css, '.sx-record .row .k')) {
+    const colour = hexOf(rule.body, 'color');
+    if (colour) assert.ok(contrastRatio(colour, paper) >= TEXT_MIN, `${rule.selector} ${colour} on ${paper}`);
+  }
+});
+
+test('every walkthrough button that drops the browser\'s ring (all:unset) draws its own, at least 3:1 where it sits', () => {
+  const css = storyCss();
+  const dark = hexOf(rulesWith(css, '.sx-root')[0].body, 'background');
+  const surfaces = { '.sx-rail button': dark, '.sx-foot button': dark, '.sx-locs button': dark, '.sx-phone .cta': '#F6F2EA' };
+  for (const [selector, surface] of Object.entries(surfaces)) {
+    const ring = rulesWith(css, selector).find(r => r.selector.split(',').some(s => s.trim() === `${selector}:focus-visible`));
+    assert.ok(ring, `${selector}:focus-visible`);
+    const colour = (ring.body.match(/outline:2px solid (#[0-9A-Fa-f]{6})/) || [])[1];
+    assert.ok(colour && contrastRatio(colour, surface) >= RING_MIN, `${selector} ring ${colour} on ${surface}`);
+  }
+});
+
+test('no focus style anywhere in the site\'s CSS takes the outline away (none, 0, transparent, zero width)', () => {
+  const files = ['src/interactions.css', 'src/redesign/heroConsole.css', 'src/redesign/story/story.css', 'src/redesign/fx/fx.css',
+    'src/tokens.css', 'src/home.css', 'src/plans.css', 'src/index.css'];
+  for (const file of files) {
+    for (const [, selector, body] of read(file).matchAll(/([^{}\n]*:focus(?:-visible)?[^{}\n]*)\{([^}]*)\}/g)) {
+      assert.doesNotMatch(body, /outline(-style)?:\s*(none|0)(\s*!important)?\s*(;|$)|outline-width:\s*0|outline-color:\s*transparent/, `${file} ${selector}`);
+    }
+  }
+});
+
+test('the hero console\'s grey words stay readable in every rule that styles them (no m3 grey, no fading, also on the parent)', () => {
+  const css = heroCss();
+  for (const selector of ['.hc-move', '.hc-steps', '.hc-psst', '.hc-caption']) {
+    for (const rule of rulesWith(css, selector).concat(rulesWith(css, '.hc-btn' + selector))) {
+      assert.doesNotMatch(rule.body, /color:var\(--hc-m3\)|#8E857A|opacity:\s*0?\.\d/i, rule.selector);
+    }
+  }
+});
+
+test('the old grey stays only where it is not text on a light surface', () => {
+  const logic = read('src/SiteLogic.js');
+  const uses = logic.split('\n').filter(line => /8E857A/i.test(line));
+  assert.equal(uses.length, 2, uses.join('\n'));
+  assert.ok(uses.some(l => /bodies = \[/.test(l)) && uses.some(l => /bFill:/.test(l)), 'phone body colours and an unrendered fill');
+  assert.doesNotMatch(read('src/pages/Platform.jsx'), /8E857A/i);
+});
+
+test('the Sign in box\'s ring is drawn inside it, so it does not cut the https:// prefix or the wrapper\'s border', () => {
+  assert.match(read('src/pages/Signin.jsx'), /<span className="fc-wrap" style=/);
+  assert.match(ruleOf(read('src/interactions.css'), '.fc-wrap .fc-9:focus-visible'), /outline-offset:-2px !important/);
+});
