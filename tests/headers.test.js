@@ -19,6 +19,52 @@ test('vercel.json sends the security headers on every path', () => {
   assert.match(h['permissions-policy'], /geolocation=\(\)/);
 });
 
+// The Content-Security-Policy (SMALL-REV website (10), 2026-12-04). Every source below was found by a headless crawl of the
+// built site in Chromium, WebKit and Firefox with this policy enforced (58 pages + plan button, Contact, Sign in, visit
+// statistics: zero violations; ops logs b17_web c03-c05):
+// - script-src 'wasm-unsafe-eval': three.js's meshopt decoder compiles WebAssembly (the 3D hand and people models);
+// - style-src 'unsafe-inline': the prerendered pages and the Autograding markup use style="..." attributes;
+// - connect-src blob: / img-src blob:: GLTFLoader reads a model's textures through blob: addresses, with fetch in current
+//   engines and as <img> in Safari < 17 and Firefox < 98 (three's GLTFLoader.js:2590; the crawl's engines are all newer,
+//   so img-src blob: is kept for older iPhones that stay on iOS 16); img-src data: for the small inline images;
+// - connect-src hosts: the ones the code calls at run time, listed in RUNTIME_ORIGINS and checked against the code below.
+const policyOf = () => {
+  const all = JSON.parse(read('vercel.json')).headers.find(r => r.source === '/(.*)');
+  const header = all.headers.find(x => x.key.toLowerCase() === 'content-security-policy');
+  return Object.fromEntries(header.value.split(';').map(d => d.trim()).filter(Boolean)
+    .map(d => { const [name, ...sources] = d.split(/\s+/); return [name, sources]; }));
+};
+const RUNTIME_ORIGINS = async () => {
+  const { AG_APP } = await import('../src/chrome.js');
+  const config = await import('../src/config.js');
+  const productionEnv = Object.fromEntries(read('.env.production').split('\n').filter(l => /^VITE_[A-Z_]+_URL=/.test(l))
+    .map(l => l.split('=')));
+  return [AG_APP, config.hubUrl, config.DEFAULT_PLATFORM_URL, ...Object.values(productionEnv)].map(u => new URL(u.trim()).origin);
+};
+
+test('the Content-Security-Policy is enforced (not report-only) and lets only the site\'s own scripts run', () => {
+  const policy = policyOf();
+  assert.deepEqual(policy['default-src'], ["'self'"]);
+  assert.deepEqual(policy['script-src'], ["'self'", "'wasm-unsafe-eval'"], "no 'unsafe-inline', no 'unsafe-eval', no other host");
+  assert.deepEqual(policy['object-src'], ["'none'"]);
+  assert.deepEqual(policy['base-uri'], ["'self'"]);
+  assert.deepEqual(policy['form-action'], ["'self'"]);
+  assert.deepEqual(policy['frame-ancestors'], ["'none'"]);
+  assert.deepEqual(policy['font-src'], ["'self'"]);
+  assert.deepEqual(policy['img-src'], ["'self'", 'data:', 'blob:']);
+  assert.deepEqual(policy['style-src'], ["'self'", "'unsafe-inline'"]);
+});
+
+test('the policy lets the page call exactly the hosts the code calls (statistics, hub check, leads, platform)', async () => {
+  const allowed = policyOf()['connect-src'];
+  const needed = await RUNTIME_ORIGINS();
+  for (const origin of needed) assert.ok(allowed.includes(origin), `${origin} is called by the site but not in connect-src`);
+  for (const source of allowed.filter(s => s.startsWith('https://'))) {
+    assert.ok(needed.includes(source), `${source} is in connect-src but no code calls it`);
+  }
+  assert.deepEqual(allowed.filter(s => !s.startsWith('https://')).sort(), ["'self'", 'blob:']);
+});
+
 test('the build does not ship source maps', () => {
   assert.doesNotMatch(read('vite.config.js'), /sourcemap\s*:\s*(true|'inline'|'hidden'|"inline"|"hidden")/);
 });
