@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { parseLegal } from '../src/legalDoc.js';
-import { pinProblems, readCopies, readPin } from '../scripts/legal-source.mjs';
+import { pinProblems, readCopies, readPin, sha256Hex } from '../scripts/legal-source.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf8');
@@ -49,3 +49,16 @@ for (const doc of ['terms', 'privacy']) {
     assert.equal(spanish.paragraphs.length - 1, english.paragraphs.length, `es/${doc}: one Spanish paragraph per English paragraph`);
   });
 }
+
+// Review b19 #2: the Version and paragraph count above pass for an old translation with a new Version line. Each
+// Spanish text therefore names the exact English text it translates (src/legal/es/translated-from.json: the
+// English copy's sha256); a person updates it only after translating, so a re-sync of the English always fails here
+// until the Spanish follows.
+test('each Spanish legal text names the exact English text it translates (sha256)', () => {
+  const translatedFrom = JSON.parse(read('src/legal/es/translated-from.json'));
+  const english = readCopies(root);
+  for (const doc of ['terms', 'privacy']) {
+    assert.equal(translatedFrom[doc], sha256Hex(english[doc]),
+      `src/legal/es/${doc}.txt translates an older English text: translate the change, then set translated-from.json ${doc} to the English sha256`);
+  }
+});
