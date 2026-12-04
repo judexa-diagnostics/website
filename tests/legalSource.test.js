@@ -4,6 +4,9 @@
 // its own step (scripts/check-legal-source.mjs). Run with `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync, execFileSync } from 'node:child_process';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import {
@@ -94,3 +97,53 @@ test('the website Terms and Privacy are the sign-in service\'s current texts',
     const { commit, texts } = await readSource(source);
     assert.deepEqual(pinProblems(pinFor(commit, texts), readCopies(root), 'the website copy'), [], `source ${SOURCE_REPO} ${commit}`);
   });
+
+// The CI gate end to end, offline: a throwaway git repo plays inphox-id (read at HEAD instead of origin/master).
+
+const CHECK = join(root, 'scripts/check-legal-source.mjs');
+const runCheck = (env) => spawnSync(process.execPath, [CHECK], { env: { PATH: process.env.PATH, ...env }, encoding: 'utf8' });
+
+function fakeSource(texts) {
+  const dir = mkdtempSync(join(tmpdir(), 'legal-source-'));
+  const git = (...args) => execFileSync('git', ['-C', dir, ...args], { stdio: 'ignore' });
+  git('init', '-q');
+  mkdirSync(join(dir, 'app/data/legal'), { recursive: true });
+  for (const [name, path] of Object.entries(LEGAL_FILES)) writeFileSync(join(dir, path), texts[name]);
+  git('add', '.');
+  git('-c', 'user.name=t', '-c', 'user.email=t@example.invalid', 'commit', '-q', '-m', 'legal');
+  return dir;
+}
+
+test('the CI check fails (exit 2) when it has no source, never passes silently', () => {
+  const run = runCheck({});
+  assert.equal(run.status, 2);
+  assert.match(run.stderr, /no source/);
+});
+
+test('the CI check fails (exit 2) when its source cannot be read', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'legal-nogit-'));
+  try {
+    const run = runCheck({ LEGAL_SOURCE_DIR: dir, LEGAL_SOURCE_REF: 'HEAD' });
+    assert.equal(run.status, 2);
+    assert.match(run.stderr, /reading judexa-diagnostics\/inphox-id failed/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('the CI check fails (exit 1) when inphox-id has a newer privacy text than the pinned one', () => {
+  const copies = readCopies(root);
+  const dir = fakeSource({ ...copies, privacy: copies.privacy.replace(/^Version: .*$/m, 'Version: 2099-01-01') });
+  try {
+    const run = runCheck({ LEGAL_SOURCE_DIR: dir, LEGAL_SOURCE_REF: 'HEAD' });
+    assert.equal(run.status, 1);
+    assert.match(run.stderr, /privacy: judexa-diagnostics\/inphox-id [0-9a-f]{12} \(Version 2099-01-01\) is not the pinned text/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('the CI check passes (exit 0) when inphox-id has exactly the pinned texts', () => {
+  const dir = fakeSource(readCopies(root));
+  try {
+    const run = runCheck({ LEGAL_SOURCE_DIR: dir, LEGAL_SOURCE_REF: 'HEAD' });
+    assert.equal(run.status, 0, run.stderr);
+    assert.match(run.stdout, /the website copies are judexa-diagnostics\/inphox-id [0-9a-f]{12}/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
