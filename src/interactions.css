@@ -11,5 +11,7 @@
 .fc-9:focus{border-color:#16130F !important;box-shadow:0 0 0 0.1875rem #FBE7CC !important}
 /* The pale halo above is 1.2:1 on white: the ring people can see is the brand outline (SMALL-REV website (12)). */
 .fc-9:focus-visible{outline:2px solid var(--pmm-focus-outline) !important;outline-offset:2px}
+/* Sign in: the box sits flush inside a bordered wrapper with the https:// prefix; its ring goes inside the box. */
+.fc-wrap .fc-9:focus-visible{outline-offset:-2px !important}
 .hv-10:hover{background:#16130F !important;color:#F6F2EA !important;border-color:#16130F !important}
 .hv-11:hover{color:#FFFFFF !important}
