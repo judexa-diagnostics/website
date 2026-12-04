@@ -1,22 +1,31 @@
-// website#18: copy the current Terms and Privacy from the sign-in service (inphox-id) into src/legal, so the website
-// never drifts from what people actually agree to. Run at build-prep time (and in CI) with a token that can read the
-// inphox-id repo:  node scripts/sync-legal.mjs
-// It writes src/legal/terms.txt and src/legal/privacy.txt and prints the versions. The drift test (tests/legalSync
-// .test.js) then fails if someone edits the website copy to an older version by hand.
+// website#18 / LG-1: copy the current Terms and Privacy from the sign-in service (inphox-id app/data/legal on master)
+// into src/legal, so the website never drifts from what people actually agree to, and write the pin
+// (src/legal/source.json: the inphox-id commit and each file's sha256) that the tests and the CI check compare with.
+//   LEGAL_SOURCE_DIR=../inphox-id node scripts/sync-legal.mjs   (a checkout, read at origin/master: fetch it first)
+//   GH_TOKEN=<token that can read inphox-id> node scripts/sync-legal.mjs
+// The copies and the pin are written together or not at all; a failed read leaves the committed copies in place.
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { COPY_DIR, LEGAL_FILES, PIN_FILE, chooseSource, pinFor, readSource } from './legal-source.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const REPO = 'judexa-diagnostics/inphox-id';
-const FILES = { terms: 'app/data/legal/terms.txt', privacy: 'app/data/legal/privacy.txt' };
-const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
-
-for (const [name, path] of Object.entries(FILES)) {
-  const url = `https://api.github.com/repos/${REPO}/contents/${path}`;
-  const res = await fetch(url, { headers: { Accept: 'application/vnd.github.raw', ...(token ? { Authorization: `Bearer ${token}` } : {}) } });
-  if (!res.ok) { console.error(`sync-legal: ${name} fetch failed (${res.status}); leaving the committed copy in place`); process.exit(1); }
-  const text = await res.text();
-  writeFileSync(join(root, 'src/legal', `${name}.txt`), text);
-  console.log(`sync-legal: ${name} = ${(text.split('\n')[0] || '').replace('Version:', '').trim()}`);
+const source = chooseSource(process.env);
+if (!source) {
+  console.error('sync-legal: no source. Set LEGAL_SOURCE_DIR to an inphox-id checkout, or GH_TOKEN to a token that can read inphox-id.');
+  process.exit(1);
 }
+
+let read;
+try {
+  read = await readSource(source);
+} catch (error) {
+  console.error(`sync-legal: reading inphox-id failed (${error.message}); leaving the committed copies in place`);
+  process.exit(1);
+}
+
+const pin = pinFor(read.commit, read.texts);
+for (const name of Object.keys(LEGAL_FILES)) writeFileSync(join(root, COPY_DIR, `${name}.txt`), read.texts[name]);
+writeFileSync(join(root, PIN_FILE), `${JSON.stringify(pin, null, 2)}\n`);
+for (const [name, entry] of Object.entries(pin.files)) console.log(`sync-legal: ${name} = ${entry.version} (sha256 ${entry.sha256.slice(0, 12)})`);
+console.log(`sync-legal: from ${pin.repo} ${pin.branch} ${pin.commit}`);
