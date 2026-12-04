@@ -12,9 +12,10 @@ async function withBrowser(nav, fn) {
   const store = {}, sent = [];
   setNav({ ...nav, sendBeacon: (url, blob) => { sent.push({ url, blob }); return true; } });
   globalThis.sessionStorage = { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; } };
+  globalThis.window = {};   // a browser tab: only there is a visit id made (b17-19)
   globalThis.location = { href: 'https://www.inphox.net/autograding/buyback', pathname: '/autograding/buyback', search: '?utm_source=outreach&ref=w3-acme' };
   try { return await fn(sent, store); } finally {
-    setNav(realNav); delete globalThis.sessionStorage; delete globalThis.location;
+    setNav(realNav); delete globalThis.sessionStorage; delete globalThis.window; delete globalThis.location;
   }
 }
 const link = href => ({ getAttribute: () => href });
