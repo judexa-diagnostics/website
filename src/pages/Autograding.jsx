@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import '../autograding/ag.css';
-import { renderHero, renderMain } from '../autograding/template.js';
-import { heroVals, mainVals } from '../autograding/vals.js';
+import { autogradingHtml } from './autogradingHtml.js';
 import { visitorRef } from '../chrome.js';
 import IndustryIndex from '../autograding/IndustryIndex.jsx';
 
@@ -10,13 +9,6 @@ import IndustryIndex from '../autograding/IndustryIndex.jsx';
 // is rendered to a string so the build prerender gives crawlers the same page a visitor sees.
 // An incoming ?ref= is kept for the visit (chrome.js, from whichever page the visitor landed on), so every button on
 // the page passes it on to the sign-up.
-
-// On the Spanish page, links into the site open its Spanish pages (/es/contact, /es/pricing).
-const esLinks = html => html.replace(/href="\/(contact|pricing)([?"])/g, 'href="/es/$1$2');
-export const autogradingHtml = (lang, ref = '') => {
-  const html = renderMain(mainVals(lang, ref), renderHero(heroVals(lang, ref)));
-  return lang === 'es' ? esLinks(html) : html;
-};
 
 export default function Autograding({ v }) {
   const lang = v && v.langCode === 'ES' ? 'es' : 'en';
