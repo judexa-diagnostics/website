@@ -40,3 +40,17 @@ test('a browser tab that has not opted out still gets one visit id for the visit
     assert.equal(tags(agQuery('hero', 'en', '', null)).sid, id);
   });
 });
+
+test('a window without a navigator (an odd embedded runtime) counts as no browser and does not throw', async () => {
+  const { optedOut } = await import('../src/chrome.js');
+  const saved = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  delete globalThis.navigator;   // no such global at all: a bare `navigator` would throw a ReferenceError
+  globalThis.window = {};
+  try {
+    assert.equal(optedOut(), true);
+    assert.equal(visitId(), '');
+  } finally {
+    delete globalThis.window;
+    if (saved) Object.defineProperty(globalThis, 'navigator', saved); else delete globalThis.navigator;
+  }
+});
