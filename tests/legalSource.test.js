@@ -77,7 +77,7 @@ test('sha256Hex is the standard SHA-256 of the UTF-8 text', () => {
 test('a checkout is the source when LEGAL_SOURCE_DIR is set, read at origin/master unless another ref is given', () => {
   assert.deepEqual(chooseSource({ LEGAL_SOURCE_DIR: '/x', GH_TOKEN: 't' }), { kind: 'git', dir: '/x', ref: SOURCE_GIT_REF });
   assert.deepEqual(chooseSource({ LEGAL_SOURCE_DIR: '/x', LEGAL_SOURCE_REF: 'abc123' }), { kind: 'git', dir: '/x', ref: 'abc123' });
-  assert.equal(SOURCE_GIT_REF, 'origin/master');
+  assert.equal(SOURCE_GIT_REF, 'refs/remotes/origin/master', 'fully qualified: a local branch named origin/master never wins');
 });
 
 test('without a checkout a GitHub token is the source, GH_TOKEN before GITHUB_TOKEN', () => {
@@ -90,9 +90,12 @@ test('with neither there is no source (empty values count as unset)', () => {
   assert.equal(chooseSource({ LEGAL_SOURCE_DIR: '', GH_TOKEN: '', GITHUB_TOKEN: '' }), null);
 });
 
-const source = chooseSource(process.env);
+// Only on request: a checkout (LEGAL_SOURCE_DIR), or the network with LEGAL_SOURCE_LIVE=1 and a token. A GH_TOKEN that
+// is merely present in a developer's shell must not make `npm test` depend on the network.
+const liveSource = chooseSource(process.env);
+const source = liveSource && (liveSource.kind === 'git' || process.env.LEGAL_SOURCE_LIVE === '1') ? liveSource : null;
 test('the website Terms and Privacy are the sign-in service\'s current texts',
-  { skip: source ? false : 'no legal source: set LEGAL_SOURCE_DIR=<inphox-id checkout> or GH_TOKEN (CI checks it in its own step)' },
+  { skip: source ? false : 'no legal source: set LEGAL_SOURCE_DIR=<inphox-id checkout>, or LEGAL_SOURCE_LIVE=1 with GH_TOKEN (CI checks it in its own step)' },
   async () => {
     const { commit, texts } = await readSource(source);
     assert.deepEqual(pinProblems(pinFor(commit, texts), readCopies(root), 'the website copy'), [], `source ${SOURCE_REPO} ${commit}`);
@@ -131,7 +134,7 @@ test('the CI check fails (exit 2) when its source cannot be read', () => {
 
 test('the CI check fails (exit 1) when inphox-id has a newer privacy text than the pinned one', () => {
   const copies = readCopies(root);
-  const dir = fakeSource({ ...copies, privacy: copies.privacy.replace(/^Version: .*$/m, 'Version: 2099-01-01') });
+  const dir = fakeSource({ ...copies, privacy: String(copies.privacy).replace(/^Version: .*$/m, 'Version: 2099-01-01') });
   try {
     const run = runCheck({ LEGAL_SOURCE_DIR: dir, LEGAL_SOURCE_REF: 'HEAD' });
     assert.equal(run.status, 1);
@@ -145,5 +148,46 @@ test('the CI check passes (exit 0) when inphox-id has exactly the pinned texts',
     const run = runCheck({ LEGAL_SOURCE_DIR: dir, LEGAL_SOURCE_REF: 'HEAD' });
     assert.equal(run.status, 0, run.stderr);
     assert.match(run.stdout, /the website copies are judexa-diagnostics\/inphox-id [0-9a-f]{12}/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+const commitAll = (dir, message) => {
+  execFileSync('git', ['-C', dir, 'add', '.'], { stdio: 'ignore' });
+  execFileSync('git', ['-C', dir, '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', 'commit', '-q', '-m', message], { stdio: 'ignore' });
+  return execFileSync('git', ['-C', dir, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+};
+
+test('the CI check reads the remote-tracking origin/master even when a local branch has that name', () => {
+  const copies = readCopies(root);
+  const dir = fakeSource(copies);   // commit 1: exactly the pinned texts
+  try {
+    const pinned = execFileSync('git', ['-C', dir, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+    writeFileSync(join(dir, LEGAL_FILES.privacy), String(copies.privacy).replace(/^Version: .*$/m, 'Version: 2099-01-01'));
+    const newer = commitAll(dir, 'newer privacy');
+    execFileSync('git', ['-C', dir, 'update-ref', 'refs/remotes/origin/master', newer]);
+    execFileSync('git', ['-C', dir, 'branch', 'origin/master', pinned], { stdio: 'ignore' });   // the decoy
+    const run = runCheck({ LEGAL_SOURCE_DIR: dir });
+    assert.equal(run.status, 1, run.stdout);
+    assert.match(run.stderr, /Version 2099-01-01/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('the CI check reads the committed text, never the checkout\'s working tree', () => {
+  const copies = readCopies(root);
+  const dir = fakeSource(copies);
+  try {
+    writeFileSync(join(dir, LEGAL_FILES.privacy), 'Version: 2099-01-01\nTitle: uncommitted\n\nx\n');
+    const run = runCheck({ LEGAL_SOURCE_DIR: dir, LEGAL_SOURCE_REF: 'HEAD' });
+    assert.equal(run.status, 0, run.stderr);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('the CI check compares bytes: a source that differs only by a leading BOM is a difference', () => {
+  const copies = readCopies(root);
+  const dir = fakeSource({ ...copies, privacy: Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), copies.privacy]) });
+  try {
+    const run = runCheck({ LEGAL_SOURCE_DIR: dir, LEGAL_SOURCE_REF: 'HEAD' });
+    assert.equal(run.status, 1, run.stdout);
+    assert.match(run.stderr, /^check-legal-source: privacy: /m);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

@@ -18,15 +18,22 @@ export const SOURCE_REPO = 'judexa-diagnostics/inphox-id';
 export const SOURCE_BRANCH = 'master';
 // A local inphox-id checkout is read at its remote-tracking default branch, never its working tree: whatever branch
 // happens to be checked out there is not what people agree to.
-export const SOURCE_GIT_REF = `origin/${SOURCE_BRANCH}`;
+// Fully qualified: a local branch or tag that happens to be named origin/master must never win (git prefers it).
+export const SOURCE_GIT_REF = `refs/remotes/origin/${SOURCE_BRANCH}`;
 export const LEGAL_FILES = Object.freeze({ terms: 'app/data/legal/terms.txt', privacy: 'app/data/legal/privacy.txt' });
 export const COPY_DIR = 'src/legal';
 export const PIN_FILE = 'src/legal/source.json';
+// A hung GitHub request must fail the check, not hold the CI job until its 15-minute limit.
+const FETCH_TIMEOUT_MS = 30_000;
 const SYNC_HINT = 'Run `LEGAL_SOURCE_DIR=<inphox-id checkout> node scripts/sync-legal.mjs` (or with GH_TOKEN) to copy the current texts.';
 
-export function sha256Hex(text) {
-  return createHash('sha256').update(text, 'utf8').digest('hex');
+// Hashes the exact bytes (a Buffer), or a string as UTF-8. The copies are read and written as Buffers so a BOM or
+// any byte the text decoder would rewrite still counts as a difference.
+export function sha256Hex(content) {
+  return createHash('sha256').update(content).digest('hex');
 }
+
+const isContent = (content) => typeof content === 'string' || Buffer.isBuffer(content);
 
 // Where the source texts can be read from, decided from the environment only (no I/O), so the choice is testable.
 // A checkout comes first: it is exact and needs no network. inphox-id is a private repo, so the GitHub API needs a
@@ -44,7 +51,7 @@ export function chooseSource(env) {
 export function pinFor(commit, texts) {
   const files = {};
   for (const [name, path] of Object.entries(LEGAL_FILES)) {
-    files[name] = { path, version: parseLegal(texts[name]).version, sha256: sha256Hex(texts[name]) };
+    files[name] = { path, version: parseLegal(String(texts[name])).version, sha256: sha256Hex(texts[name]) };
   }
   return { repo: SOURCE_REPO, branch: SOURCE_BRANCH, commit, files };
 }
@@ -52,8 +59,8 @@ export function pinFor(commit, texts) {
 function entryProblem(name, entry, text, whose) {
   if (!entry) return `${name}: the pin has no entry for it`;
   if (entry.path !== LEGAL_FILES[name]) return `${name}: the pin points at ${entry.path}, not ${LEGAL_FILES[name]}`;
-  if (typeof text !== 'string') return `${name}: ${whose} has no text`;
-  const version = parseLegal(text).version || '(no Version line)';
+  if (!isContent(text)) return `${name}: ${whose} has no text`;
+  const version = parseLegal(String(text)).version || '(no Version line)';
   if (sha256Hex(text) !== entry.sha256) {
     return `${name}: ${whose} (Version ${version}) is not the pinned text (Version ${entry.version}). ${SYNC_HINT}`;
   }
@@ -77,7 +84,7 @@ export function pinProblems(pin, texts, whose) {
 
 export function readCopies(root) {
   const texts = {};
-  for (const name of Object.keys(LEGAL_FILES)) texts[name] = readFileSync(join(root, COPY_DIR, `${name}.txt`), 'utf8');
+  for (const name of Object.keys(LEGAL_FILES)) texts[name] = readFileSync(join(root, COPY_DIR, `${name}.txt`));
   return texts;
 }
 
@@ -86,23 +93,25 @@ export function readPin(root) {
 }
 
 function readFromGit({ dir, ref }) {
-  const git = (...args) => execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
-  // Resolve the ref once and read every file at that commit, so the commit in the pin and the texts always agree.
-  const commit = git('rev-parse', '--verify', `${ref}^{commit}`).trim();
+  // No encoding: `git show` returns the blob's exact bytes as a Buffer.
+  const git = (...args) => execFileSync('git', ['-C', dir, ...args], { stdio: ['ignore', 'pipe', 'pipe'] });
+  // Resolve the ref once and read every file at that commit (never the working tree), so the commit in the pin and
+  // the texts always agree.
+  const commit = git('rev-parse', '--verify', `${ref}^{commit}`).toString('utf8').trim();
   const texts = {};
   for (const [name, path] of Object.entries(LEGAL_FILES)) texts[name] = git('show', `${commit}:${path}`);
   return { commit, texts };
 }
 
 async function fetchOk(url, token, accept, what) {
-  const res = await fetch(url, { headers: { Accept: accept, Authorization: `Bearer ${token}` } });
+  const res = await fetch(url, { headers: { Accept: accept, Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
   if (!res.ok) throw new Error(`${what}: GitHub answered ${res.status} (does the token read ${SOURCE_REPO}?)`);
-  return res.text();
+  return Buffer.from(await res.arrayBuffer());
 }
 
 async function readFromGitHub({ token }) {
   const api = `https://api.github.com/repos/${SOURCE_REPO}`;
-  const commit = (await fetchOk(`${api}/commits/${SOURCE_BRANCH}`, token, 'application/vnd.github.sha', 'the branch commit')).trim();
+  const commit = (await fetchOk(`${api}/commits/${SOURCE_BRANCH}`, token, 'application/vnd.github.sha', 'the branch commit')).toString('utf8').trim();
   const texts = {};
   for (const [name, path] of Object.entries(LEGAL_FILES)) {
     texts[name] = await fetchOk(`${api}/contents/${path}?ref=${commit}`, token, 'application/vnd.github.raw', name);

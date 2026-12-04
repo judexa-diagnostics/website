@@ -14,11 +14,18 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 const source = chooseSource(process.env);
 if (!source) {
-  console.error(`check-legal-source: no source. Set LEGAL_SOURCE_DIR to an inphox-id checkout, or GH_TOKEN to a token that can read ${SOURCE_REPO} (CI: the LEGAL_SOURCE_TOKEN secret).`);
+  console.error('check-legal-source: no source. Set LEGAL_SOURCE_DIR to an inphox-id checkout,'
+    + ` or GH_TOKEN to a token that can read ${SOURCE_REPO} (CI: the LEGAL_SOURCE_TOKEN secret).`);
   process.exit(EXIT_NO_SOURCE);
 }
 
-const pin = readPin(root);
+let pin;
+try {
+  pin = readPin(root);
+} catch (error) {
+  console.error(`check-legal-source: src/legal/source.json is missing or broken (${error.message}). Run sync-legal.mjs.`);
+  process.exit(EXIT_DIFFERENT);
+}
 let read;
 try {
   read = await readSource(source);

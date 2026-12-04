@@ -3,17 +3,25 @@
 // (src/legal/source.json: the inphox-id commit and each file's sha256) that the tests and the CI check compare with.
 //   LEGAL_SOURCE_DIR=../inphox-id node scripts/sync-legal.mjs   (a checkout, read at origin/master: fetch it first)
 //   GH_TOKEN=<token that can read inphox-id> node scripts/sync-legal.mjs
-// The copies and the pin are written together or not at all; a failed read leaves the committed copies in place.
+// A failed read writes nothing. The three files are then written one after another; if a write fails half-way,
+// `npm test` fails (a copy no longer hashes to its pin) until the sync is re-run.
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { COPY_DIR, LEGAL_FILES, PIN_FILE, chooseSource, pinFor, readSource } from './legal-source.mjs';
+import { COPY_DIR, LEGAL_FILES, PIN_FILE, SOURCE_GIT_REF, chooseSource, pinFor, readSource } from './legal-source.mjs';
+
+const EXIT_FAILED = 1;
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const source = chooseSource(process.env);
 if (!source) {
   console.error('sync-legal: no source. Set LEGAL_SOURCE_DIR to an inphox-id checkout, or GH_TOKEN to a token that can read inphox-id.');
-  process.exit(1);
+  process.exit(EXIT_FAILED);
+}
+// The pin says the texts are the default branch's; LEGAL_SOURCE_REF exists for the checker's tests, never for a sync.
+if (source.kind === 'git' && source.ref !== SOURCE_GIT_REF) {
+  console.error(`sync-legal: refusing to copy from ${source.ref}; the website copies only ${SOURCE_GIT_REF}. Unset LEGAL_SOURCE_REF.`);
+  process.exit(EXIT_FAILED);
 }
 
 let read;
@@ -21,7 +29,7 @@ try {
   read = await readSource(source);
 } catch (error) {
   console.error(`sync-legal: reading inphox-id failed (${error.message}); leaving the committed copies in place`);
-  process.exit(1);
+  process.exit(EXIT_FAILED);
 }
 
 const pin = pinFor(read.commit, read.texts);

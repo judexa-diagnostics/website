@@ -31,7 +31,6 @@ test('the Terms include the Marketplace section (the old website copy did not)',
 });
 
 test('the internal Status line of the synced texts never reaches the page', async () => {
-  const { parseLegal } = await import('../src/legalDoc.js');
   for (const doc of ['terms', 'privacy']) {
     const d = parseLegal(read(`src/legal/${doc}.txt`));
     assert.ok(!d.paragraphs.some(p => /^Status:|Chris/.test(p)), `${doc}: nothing internal is shown`);
