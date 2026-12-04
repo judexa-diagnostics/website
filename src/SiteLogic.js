@@ -6,6 +6,7 @@ import { sendLead } from './lead.js';
 import { LOGIN_HREF, shopDomain, leadAction, hubUrl, signupOpen } from './config.js';
 import { shopFromInput, shopLoginUrl, createThrottle, savedShop } from './shop.js';
 import { textProblem, isEmail, isWebsite } from './formCheck.js';
+import { MUTED_TEXT } from './palette.js';
 
 import { PAGES, pathFor, pageFromPath, pageFromHash, routeFor, canonicalFor, langFromPath, hasSpanish, productOf } from './routes.js';
 import { CHROME, agStartUrl, visitorRef } from './chrome.js';
@@ -311,7 +312,7 @@ export default class SiteLogic extends DCLogic {
       clear: () => this.setState({ hQ:'', hStatus:'All statuses', hLoc:'All locations', hPage:0 }),
       lookup: () => this.setState({ hQ:'0331', hPage:0 }),
       moveLabel: selCount ? `Move selected (${selCount})` : 'Move selected',
-      moveBg: selCount ? '#EB5E12' : '#F1E4D6', moveFg: selCount ? '#16130F' : '#8E857A',
+      moveBg: selCount ? '#EB5E12' : '#F1E4D6', moveFg: selCount ? '#16130F' : MUTED_TEXT,
       move: () => { if (!selCount) { this.setState({ hNote:'Select rows to move them' }); return; } this.setState(st => ({ hSel:{}, carts: st.carts + 1, hNote:`${selCount} device${selCount>1?'s':''} added to move cart MC-02${13+st.carts}` })); },
       allBg: allSel ? '#F6F2EA' : 'transparent', allMark: allSel ? '✓' : '',
       selAll: e => { e.stopPropagation(); const n = {...s.hSel}; shown.forEach(r => n[r.i] = !allSel); this.setState({ hSel:n, hNote:'' }); },
@@ -368,7 +369,7 @@ export default class SiteLogic extends DCLogic {
         .map(([name,n,w,c,dest]) => ({ name, n: p4 >= 3 ? n : '0', w: p4 >= 3 ? w : '0%', c, dest, o: p4 >= 4 ? 1 : 0 }))
     };
     const s5 = {
-      stages: [['Issues found',1],['Repaired',3],['Packed',6],['Shipped',7],['Shelved',9]].map(([t,k]) => { const on = p5 >= k; return { t, bar: on ? '#16130F' : '#D9D0C2', fg: on ? '#16130F' : '#8E857A' }; }),
+      stages: [['Issues found',1],['Repaired',3],['Packed',6],['Shipped',7],['Shelved',9]].map(([t,k]) => { const on = p5 >= k; return { t, bar: on ? '#16130F' : '#D9D0C2', fg: on ? '#16130F' : MUTED_TEXT }; }),
       listO: p5 >= 1 ? 1 : 0, hd: p5 >= 3 ? 'Fixed · retest 42/42' : '2 issues found', hdFg: p5 >= 3 ? '#1E7A4A' : '#B3261E',
       issues: [['Rear camera · no image','Rear camera · replaced',2],['Battery 71% · degraded','Battery · replaced',3]].map(([a1,a2,k]) => ({ t: p5 >= k ? a2 : a1, fg: p5 >= k ? '#1E7A4A' : '#B3261E' })),
       phoneL: p5 >= 4 ? '50%' : '18%', phoneT: p5 >= 5 ? 'translateY(1.5rem) scale(.32)' : 'none', phoneO: p5 >= 5 || (anim && p5 < 1) ? 0 : 1,
@@ -574,7 +575,7 @@ export default class SiteLogic extends DCLogic {
     const cats = ['All', ...Array.from(new Set(this.integrations.map(i => i[1])))];
     const plat = {
       cats: cats.map(c => { const sel = c === s.platCat; return { t:c, bg: sel ? '#16130F' : '#FFFFFF', fg: sel ? '#F6F2EA' : '#16130F', bd: sel ? '#16130F' : '#D9D0C2', pick: () => this.setState({ platCat:c }) }; }),
-      items: this.integrations.map(([n,c,st]) => { const hit = s.platCat === 'All' || s.platCat === c; return { n, s: st, fg: hit ? '#16130F' : '#D9D0C2', sc: !hit ? '#D9D0C2' : st === 'BUILT IN' ? '#1E7A4A' : '#8E857A' }; }),
+      items: this.integrations.map(([n,c,st]) => { const hit = s.platCat === 'All' || s.platCat === c; return { n, s: st, fg: hit ? '#16130F' : '#D9D0C2', sc: !hit ? '#D9D0C2' : st === 'BUILT IN' ? '#1E7A4A' : MUTED_TEXT }; }),
       more: s.platMore, moreLabel: s.platMore ? 'Read less ▴' : 'Read more ▾', toggle: () => this.setState({ platMore: !s.platMore })
     };
     const rec = this.record.map(([t,e,src,u,l]) => ({ t, e, s:src, u, l }));
