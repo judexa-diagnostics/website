@@ -4,7 +4,7 @@
 // shared it. Only a real browser (a `window`) may make one. Run with `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { agQuery, visitId } from '../src/chrome.js';
+import { agQuery, optedOut, visitId } from '../src/chrome.js';
 
 const tags = q => Object.fromEntries(new URLSearchParams(q));
 
@@ -41,8 +41,7 @@ test('a browser tab that has not opted out still gets one visit id for the visit
   });
 });
 
-test('a window without a navigator (an odd embedded runtime) counts as no browser and does not throw', async () => {
-  const { optedOut } = await import('../src/chrome.js');
+test('a window without a navigator (an odd embedded runtime) counts as no browser and does not throw', () => {
   const saved = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
   delete globalThis.navigator;   // no such global at all: a bare `navigator` would throw a ReferenceError
   globalThis.window = {};
@@ -53,4 +52,14 @@ test('a window without a navigator (an odd embedded runtime) counts as no browse
     delete globalThis.window;
     if (saved) Object.defineProperty(globalThis, 'navigator', saved); else delete globalThis.navigator;
   }
+});
+
+test('a browser that signals Do Not Track only on window gets no visit id and nothing stored', async () => {
+  await withRuntime({ hasWindow: true }, async (store) => {
+    globalThis.window.doNotTrack = '1';
+    assert.equal(optedOut(), true);
+    assert.equal(visitId(), '');
+    assert.equal(tags(agQuery('hero', 'en', '', null)).sid, undefined);
+    assert.deepEqual(store, {});
+  });
 });

@@ -31,6 +31,8 @@ const SID_KEY = 'inphox_sid';
 
 // A browser tab, not just a runtime with browser-like globals: Node 21+ has `navigator` and Node 25+ has
 // `sessionStorage`, so on its own neither tells the build's prerender from a visitor's tab (b17-19).
+// Never define a global `window` in scripts/prerender.mjs (a common shim for three.js or matchMedia): the prerender
+// would then make one visit id and bake it into every page again.
 const inBrowserTab = () => typeof window !== 'undefined' && typeof navigator !== 'undefined';
 
 /** True when this browser asked not to be tracked (or there is no browser). Then no statistics are sent and no visit id
