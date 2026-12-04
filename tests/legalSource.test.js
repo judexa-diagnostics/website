@@ -1,0 +1,96 @@
+// LG-1 (2026-12-04): the website's Terms and Privacy must be the sign-in service's current texts (inphox-id
+// app/data/legal on master). The last test compares the copies with the real source when one is configured
+// (LEGAL_SOURCE_DIR = an inphox-id checkout, or GH_TOKEN that can read inphox-id); CI runs the same comparison as
+// its own step (scripts/check-legal-source.mjs). Run with `npm test`.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import {
+  LEGAL_FILES, SOURCE_BRANCH, SOURCE_GIT_REF, SOURCE_REPO,
+  chooseSource, pinFor, pinProblems, readCopies, readSource, sha256Hex,
+} from '../scripts/legal-source.mjs';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SOURCE_TEXTS = { terms: 'Version: 2026-11-21\nTitle: Terms\n\nOne.\n', privacy: 'Version: 2026-12-02\nTitle: Privacy\n\nTwo.\n' };
+const pinOfSource = () => pinFor('c0ffee', SOURCE_TEXTS);
+
+test('an older privacy copy is refused even though it is a well-formed legal text', () => {
+  const stale = { ...SOURCE_TEXTS, privacy: 'Version: 2026-11-15\nTitle: Privacy\n\nOld.\n' };
+  const problems = pinProblems(pinOfSource(), stale, 'the website copy');
+  assert.equal(problems.length, 1);
+  assert.match(problems[0], /^privacy: the website copy \(Version 2026-11-15\) is not the pinned text \(Version 2026-12-02\)/);
+});
+
+test('a copy edited by hand under the same Version line is refused (the hash decides, not the version)', () => {
+  const edited = { ...SOURCE_TEXTS, terms: SOURCE_TEXTS.terms.replace('One.', 'One, edited.') };
+  assert.deepEqual(pinProblems(pinOfSource(), edited, 'the website copy').map(p => p.split(':')[0]), ['terms']);
+});
+
+test('a missing copy is refused', () => {
+  assert.deepEqual(pinProblems(pinOfSource(), { terms: SOURCE_TEXTS.terms }, 'the website copy'), ['privacy: the website copy has no text']);
+});
+
+test('a pin with no entry for a document is refused', () => {
+  const pin = pinOfSource();
+  delete pin.files.terms;
+  assert.deepEqual(pinProblems(pin, SOURCE_TEXTS, 'x'), ['terms: the pin has no entry for it']);
+});
+
+test('a pin that points at another file, repo or branch is refused', () => {
+  const pin = { ...pinOfSource(), repo: 'someone/else', branch: 'draft' };
+  pin.files = { ...pin.files, privacy: { ...pin.files.privacy, path: 'app/data/legal/privacy_draft.txt' } };
+  assert.deepEqual(pinProblems(pin, SOURCE_TEXTS, 'x'), [
+    `the pin names someone/else, not ${SOURCE_REPO}`,
+    `the pin names branch draft, not ${SOURCE_BRANCH}`,
+    `privacy: the pin points at app/data/legal/privacy_draft.txt, not ${LEGAL_FILES.privacy}`,
+  ]);
+});
+
+test('a pin whose version field disagrees with its own text is refused', () => {
+  const pin = pinOfSource();
+  pin.files.privacy.version = '2026-12-31';
+  assert.deepEqual(pinProblems(pin, SOURCE_TEXTS, 'x'), ['privacy: the pin says Version 2026-12-31 but its text says 2026-12-02']);
+});
+
+test('the exact source texts match their own pin', () => {
+  assert.deepEqual(pinProblems(pinOfSource(), SOURCE_TEXTS, 'the website copy'), []);
+});
+
+test('the pin records the source repo, branch, commit, and each file path, version and sha256', () => {
+  assert.deepEqual(pinOfSource(), {
+    repo: SOURCE_REPO, branch: SOURCE_BRANCH, commit: 'c0ffee',
+    files: {
+      terms: { path: LEGAL_FILES.terms, version: '2026-11-21', sha256: sha256Hex(SOURCE_TEXTS.terms) },
+      privacy: { path: LEGAL_FILES.privacy, version: '2026-12-02', sha256: sha256Hex(SOURCE_TEXTS.privacy) },
+    },
+  });
+});
+
+test('sha256Hex is the standard SHA-256 of the UTF-8 text', () => {
+  assert.equal(sha256Hex('abc'), 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
+});
+
+test('a checkout is the source when LEGAL_SOURCE_DIR is set, read at origin/master unless another ref is given', () => {
+  assert.deepEqual(chooseSource({ LEGAL_SOURCE_DIR: '/x', GH_TOKEN: 't' }), { kind: 'git', dir: '/x', ref: SOURCE_GIT_REF });
+  assert.deepEqual(chooseSource({ LEGAL_SOURCE_DIR: '/x', LEGAL_SOURCE_REF: 'abc123' }), { kind: 'git', dir: '/x', ref: 'abc123' });
+  assert.equal(SOURCE_GIT_REF, 'origin/master');
+});
+
+test('without a checkout a GitHub token is the source, GH_TOKEN before GITHUB_TOKEN', () => {
+  assert.deepEqual(chooseSource({ GH_TOKEN: 'a', GITHUB_TOKEN: 'b' }), { kind: 'github', token: 'a' });
+  assert.deepEqual(chooseSource({ GITHUB_TOKEN: 'b' }), { kind: 'github', token: 'b' });
+});
+
+test('with neither there is no source (empty values count as unset)', () => {
+  assert.equal(chooseSource({}), null);
+  assert.equal(chooseSource({ LEGAL_SOURCE_DIR: '', GH_TOKEN: '', GITHUB_TOKEN: '' }), null);
+});
+
+const source = chooseSource(process.env);
+test('the website Terms and Privacy are the sign-in service\'s current texts',
+  { skip: source ? false : 'no legal source: set LEGAL_SOURCE_DIR=<inphox-id checkout> or GH_TOKEN (CI checks it in its own step)' },
+  async () => {
+    const { commit, texts } = await readSource(source);
+    assert.deepEqual(pinProblems(pinFor(commit, texts), readCopies(root), 'the website copy'), [], `source ${SOURCE_REPO} ${commit}`);
+  });
