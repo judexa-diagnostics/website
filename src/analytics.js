@@ -12,7 +12,7 @@ const clean = (v, n = 80) => (typeof v === 'string' && /^[A-Za-z0-9_.:/#?=&%-]{1
 /** The body the app accepts: a visit id and up to 10 events, only the names and keys it knows. */
 export function payload(sid, events) {
   return JSON.stringify({ sid, events: events.slice(0, 10).map(e => ({ name: e.name, props: Object.fromEntries(
-    Object.entries(e.props || {}).map(([k, v]) => [k, clean(String(v))]).filter(([, v]) => v !== undefined)) })) });
+    Object.entries(e.props || {}).filter(([, v]) => v != null).map(([k, v]) => [k, clean(String(v))]).filter(([, v]) => v !== undefined)) })) });
 }
 
 function send(events) {
