@@ -59,6 +59,36 @@ test('every box a person fills in on Contact is sent (2026-11-16: the Message bo
   if (/body\.set\(LEAD_SITE_KEY, c\.site/.test(logic)) sentKeys.add('site');
   if (/body\.set\(LEAD_MESSAGE_KEY, c\.msg/.test(logic)) sentKeys.add('msg');
   if (/body\.set\(LEAD_LOCATIONS_KEY, c\.locs/.test(logic)) sentKeys.add('locs');
+  if (/body\.set\(LEAD_TRAP_KEY, c\.trap/.test(logic)) sentKeys.add('trap');
   const lost = boxes.filter(b => !sentKeys.has(b));
   assert.deepEqual(lost, [], 'boxes on the page that are never sent: ' + lost.join(', '));
+});
+
+// SMALL-REV website (11), 2026-12-04: the lead service (phone-intake POST /billing/lead) drops any lead whose `website`
+// field is filled in (its hidden spam trap), but the form never had that field, so a bot filling every box was never
+// caught. The trap is a real input a person never sees, reaches or has filled in for them.
+test('the Contact form carries the hidden spam trap: named website, off screen, out of the tab order, hidden from screen readers, never autofilled', () => {
+  const page = read('src/pages/Contact.jsx');
+  const trap = (page.match(/<div aria-hidden="true"[^>]*>\s*<label[^>]*>[^<]*<input [^>]*name="website"[^>]*\/>/) || [])[0];
+  assert.ok(trap, 'a name="website" input inside an aria-hidden wrapper');
+  assert.match(trap, /tabIndex=\{-1\}/);
+  assert.match(trap, /autoComplete="off"/);
+  assert.match(trap, /value=\{ct\.v\.trap\}/);
+  assert.match(trap, /onChange=\{ct\.set\.trap\}/);
+  assert.match(trap, /clipPath: "inset\(50%\)"/, 'visually hidden without moving the layout');
+  assert.match(trap, /position: "absolute"/);
+});
+
+test('a filled-in trap goes to the lead service as `website` (it drops that lead); a person\'s own website still goes as company_website', () => {
+  const logic = read('src/SiteLogic.js');
+  assert.match(logic, /export const LEAD_TRAP_KEY = 'website';/);
+  assert.match(logic, /if \(\(c\.trap \|\| ''\)\.trim\(\)\) body\.set\(LEAD_TRAP_KEY, c\.trap\.trim\(\)\);/);
+  assert.match(logic, /export const LEAD_SITE_KEY = 'company_website';/);
+});
+
+test('the trap starts empty and is emptied with the rest of the form', () => {
+  const logic = read('src/SiteLogic.js');
+  const empties = logic.match(/c:\{name:'',email:'',company:'',site:'',locs:'',segment:'',volume:'',msg:'',trap:''\}/g) || [];
+  assert.equal(empties.length, 2, 'the first state and "Send another request"');
+  assert.match(logic, /trap: setC\('trap'\)/);
 });
