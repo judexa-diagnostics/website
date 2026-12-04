@@ -25,6 +25,13 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Tests
         run: npm test
+      - name: Terms and Privacy are the sign-in service's current texts
+        # inphox-id is private, so this needs the repository secret LEGAL_SOURCE_TOKEN (read-only access to inphox-id's
+        # contents). Without it the step fails on purpose (exit 2): a check that skips without its source is how the
+        # website kept serving Privacy 2026-11-15 after inphox-id moved on (LG-1).
+        env:
+          GH_TOKEN: ${{ secrets.LEGAL_SOURCE_TOKEN }}
+        run: node scripts/check-legal-source.mjs
       - name: The production build, and no source map in it
         run: |
           npm run build
