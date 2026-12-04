@@ -114,6 +114,10 @@ export default function Contact({ v }) {
             <span style={{ fontWeight: "400", color: "#6B6257" }}>Optional</span>
             <textarea className="fc-9" value={ct.v.msg} onChange={ct.set.msg} rows="4" placeholder="e.g. We grade 300 iPhones a week and track parts in a spreadsheet." style={{ padding: "0.625rem 0.75rem", border: "1px solid #D9D0C2", borderRadius: "2px", fontSize: "0.9375rem", fontWeight: "400", color: "#16130F", outline: "none", resize: "vertical", background: "#FFFFFF" }} />
           </label>
+          {/* Spam trap (SiteLogic LEAD_TRAP_KEY): people never see, reach or autofill it; a bot filling every box fills it too. */}
+          <div aria-hidden="true" style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap" }}>
+            <label>Website <input name="website" type="text" tabIndex={-1} autoComplete="off" value={ct.v.trap} onChange={ct.set.trap} /></label>
+          </div>
           <div style={{ gridColumn: "1 / -1", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.75rem", flexWrap: "wrap", paddingTop: "0.25rem" }}>
             <span aria-live="polite" style={{ fontSize: "0.75rem", color: ct.noteFg }}><span key={ct.note} className="fx-err">{ct.note}</span></span>
             <button className="hv-2 fx-press" type="submit" disabled={ct.sending} style={{ height: "3rem", padding: "0 1.375rem", background: "#EB5E12", color: "#16130F", border: "0", borderRadius: "2px", fontSize: "0.9375rem", fontWeight: "600", cursor: "pointer" }}><span>{ct.submitLabel}</span></button>

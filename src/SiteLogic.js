@@ -23,6 +23,9 @@ const LEAD_MESSAGE_KEY = 'message', LEAD_MESSAGE_MAX = 2000, LEAD_LOCATIONS_KEY 
 // The visitor's own website (optional) posts as `company_website`: both lead doors treat a filled-in `website` key as
 // their hidden spam trap and drop the lead, so the field must never be sent under that name.
 export const LEAD_SITE_KEY = 'company_website';
+// The spam trap (SMALL-REV website (11)): a hidden `website` box people never see. A bot that fills every box fills it
+// too; it is sent as `website`, and the lead service answers as usual (204) but drops the lead, so the bot learns nothing.
+export const LEAD_TRAP_KEY = 'website';
 // Layout is sized in rem; converts a design-pixel value (at a 16px root) to
 // actual screen pixels at the current root font size.
 const sc = px => px * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) / 16;
@@ -36,7 +39,7 @@ export default class SiteLogic extends DCLogic {
     hSel:{}, hPage:0, tenStage:[0,0,0,0,0,0,0,0,0,0], hQ:'', hStatus:'All statuses', hLoc:'All locations', hNote:'', carts:0,
     xfOn:false, ind:0, platMore:false, platCat:'All',
     fMod:'All', fQ:'',
-    c:{name:'',email:'',company:'',site:'',locs:'',segment:'',volume:'',msg:''}, cRep:{}, cErr:{}, cSent:false, cSending:false, cSendErr:'',
+    c:{name:'',email:'',company:'',site:'',locs:'',segment:'',volume:'',msg:'',trap:''}, cRep:{}, cErr:{}, cSent:false, cSending:false, cSendErr:'',
     siShop:'', siErr:'', siLast: readLastShop()
   };
   wrapRef = React.createRef(); stageRef = React.createRef(); trackRef = React.createRef();
@@ -543,14 +546,14 @@ export default class SiteLogic extends DCLogic {
     const ct = {
       sent: s.cSent, form: !s.cSent, v: s.c, e: { name: ce.name || '', email: ce.email || '', company: ce.company || '', site: ce.site || '', volume: ce.volume || '' },
       bd: { name: ce.name ? '#B3261E' : '#D9D0C2', email: ce.email ? '#B3261E' : '#D9D0C2', company: ce.company ? '#B3261E' : '#D9D0C2', site: ce.site ? '#B3261E' : '#D9D0C2' },
-      set: { name: setC('name'), email: setC('email'), company: setC('company'), site: setC('site'), locs: setC('locs'), msg: setC('msg') },
+      set: { name: setC('name'), email: setC('email'), company: setC('company'), site: setC('site'), locs: setC('locs'), msg: setC('msg'), trap: setC('trap') },
       segments: this.pickChips(segs, s.c.segment, t => this.setState(st => ({ c: { ...st.c, segment:t } }))),
       volumes: this.pickChips(vols, s.c.volume, t => this.setState(st => ({ c: { ...st.c, volume:t }, cErr: { ...st.cErr, volume:'' } }))),
       reps: this.pickChips(reps, s.cRep, t => this.setState(st => ({ cRep: { ...st.cRep, [t]: !st.cRep[t] } })), true),
       first: (s.c.name.trim().split(' ')[0] || 'there'), email: s.c.email,
       sending: s.cSending, submitLabel: s.cSending ? 'Sending…' : 'Request a walkthrough',
       note: s.cSendErr || "We'll only use this to follow up on your request.", noteFg: s.cSendErr ? '#B3261E' : '#6B6257',
-      reset: () => this.setState({ cSent:false, cSendErr:'', c:{name:'',email:'',company:'',site:'',locs:'',segment:'',volume:'',msg:''}, cRep:{} }),
+      reset: () => this.setState({ cSent:false, cSendErr:'', c:{name:'',email:'',company:'',site:'',locs:'',segment:'',volume:'',msg:'',trap:''}, cRep:{} }),
       submit: e => { e.preventDefault(); if (s.cSending) return; const c = s.c, er = {};
         const cn = textProblem(c.name, 'Your name', true, 'Enter your name.'), cc = textProblem(c.company, 'Company name', true, 'Enter your company name.');
         if (cn) er.name = cn;
@@ -567,6 +570,7 @@ export default class SiteLogic extends DCLogic {
         if ((c.site || '').trim()) body.set(LEAD_SITE_KEY, c.site.trim());
         if ((c.msg || '').trim()) body.set(LEAD_MESSAGE_KEY, c.msg.trim().slice(0, LEAD_MESSAGE_MAX));
         if ((c.locs || '').trim()) body.set(LEAD_LOCATIONS_KEY, c.locs.trim());
+        if ((c.trap || '').trim()) body.set(LEAD_TRAP_KEY, c.trap.trim());
         sendLead(leadAction, body).then(r => r === 'sent' ? sent()
           : this.setState({ cSending:false, cSendErr:"That didn't go through. Please try again in a moment." })); }
     };
