@@ -67,10 +67,10 @@ test('every box a person fills in on Contact is sent (2026-11-16: the Message bo
 // SMALL-REV website (11), 2026-12-04: the lead service (phone-intake POST /billing/lead) drops any lead whose `website`
 // field is filled in (its hidden spam trap), but the form never had that field, so a bot filling every box was never
 // caught. The trap is a real input a person never sees, reaches or has filled in for them.
-test('the Contact form carries the hidden spam trap: named website, off screen, out of the tab order, hidden from screen readers, never autofilled', () => {
+test('the Contact form carries the hidden spam trap: off screen, out of the tab order, hidden from screen readers, never autofilled', () => {
   const page = read('src/pages/Contact.jsx');
-  const trap = (page.match(/<div aria-hidden="true"[^>]*>\s*<label[^>]*>[^<]*<input [^>]*name="website"[^>]*\/>/) || [])[0];
-  assert.ok(trap, 'a name="website" input inside an aria-hidden wrapper');
+  const trap = (page.match(/<div aria-hidden="true"[^>]*>\s*<label[^>]*>[^<]*<input [^>]*\/>/) || [])[0];
+  assert.ok(trap, 'an input inside an aria-hidden wrapper');
   assert.match(trap, /tabIndex=\{-1\}/);
   assert.match(trap, /autoComplete="off"/);
   assert.match(trap, /value=\{ct\.v\.trap\}/);

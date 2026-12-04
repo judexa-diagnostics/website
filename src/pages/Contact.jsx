@@ -52,22 +52,22 @@ export default function Contact({ v }) {
         <form className="fx-form" data-fx="" data-fx-delay="160" onSubmit={ct.submit} style={{ background: "#FFFFFF", border: "1px solid #D9D0C2", borderRadius: "0.25rem", padding: "clamp(1.125rem,2.5vw,1.75rem)", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(13.75rem,1fr))", gap: "1rem" }}>
           <label style={{ display: "flex", flexDirection: "column", gap: "0.375rem", fontSize: "0.8125rem", fontWeight: "600" }}>
             {"Full name "}
-            <input className="fc-9" value={ct.v.name} onChange={ct.set.name} style={{ height: "2.75rem", padding: "0 0.75rem", border: `1px solid ${ct.bd.name}`, borderRadius: "2px", fontSize: "0.9375rem", fontWeight: "400", color: "#16130F", outline: "none", background: "#FFFFFF" }} />
+            <input className="fc-9" name="name" autoComplete="name" value={ct.v.name} onChange={ct.set.name} style={{ height: "2.75rem", padding: "0 0.75rem", border: `1px solid ${ct.bd.name}`, borderRadius: "2px", fontSize: "0.9375rem", fontWeight: "400", color: "#16130F", outline: "none", background: "#FFFFFF" }} />
             <span style={{ fontSize: "0.75rem", fontWeight: "400", color: "#B3261E" }}><span key={ct.e.name} className="fx-err">{ct.e.name}</span></span>
           </label>
           <label style={{ display: "flex", flexDirection: "column", gap: "0.375rem", fontSize: "0.8125rem", fontWeight: "600" }}>
             {"Work email "}
-            <input className="fc-9" value={ct.v.email} onChange={ct.set.email} type="email" style={{ height: "2.75rem", padding: "0 0.75rem", border: `1px solid ${ct.bd.email}`, borderRadius: "2px", fontSize: "0.9375rem", fontWeight: "400", color: "#16130F", outline: "none", background: "#FFFFFF" }} />
+            <input className="fc-9" name="email" autoComplete="email" value={ct.v.email} onChange={ct.set.email} type="email" style={{ height: "2.75rem", padding: "0 0.75rem", border: `1px solid ${ct.bd.email}`, borderRadius: "2px", fontSize: "0.9375rem", fontWeight: "400", color: "#16130F", outline: "none", background: "#FFFFFF" }} />
             <span style={{ fontSize: "0.75rem", fontWeight: "400", color: "#B3261E" }}><span key={ct.e.email} className="fx-err">{ct.e.email}</span></span>
           </label>
           <label style={{ display: "flex", flexDirection: "column", gap: "0.375rem", fontSize: "0.8125rem", fontWeight: "600" }}>
             {"Company "}
-            <input className="fc-9" value={ct.v.company} onChange={ct.set.company} style={{ height: "2.75rem", padding: "0 0.75rem", border: `1px solid ${ct.bd.company}`, borderRadius: "2px", fontSize: "0.9375rem", fontWeight: "400", color: "#16130F", outline: "none", background: "#FFFFFF" }} />
+            <input className="fc-9" name="company" autoComplete="organization" value={ct.v.company} onChange={ct.set.company} style={{ height: "2.75rem", padding: "0 0.75rem", border: `1px solid ${ct.bd.company}`, borderRadius: "2px", fontSize: "0.9375rem", fontWeight: "400", color: "#16130F", outline: "none", background: "#FFFFFF" }} />
             <span style={{ fontSize: "0.75rem", fontWeight: "400", color: "#B3261E" }}><span key={ct.e.company} className="fx-err">{ct.e.company}</span></span>
           </label>
           <label style={{ display: "flex", flexDirection: "column", gap: "0.375rem", fontSize: "0.8125rem", fontWeight: "600" }}>
             <span>{"Company website "}<span style={{ fontWeight: "400", color: "#6B6257" }}>Optional</span></span>
-            <input className="fc-9" value={ct.v.site} onChange={ct.set.site} type="text" inputMode="url" autoComplete="url" placeholder="yourshop.com" style={{ height: "2.75rem", padding: "0 0.75rem", border: `1px solid ${ct.bd.site}`, borderRadius: "2px", fontSize: "1rem", fontWeight: "400", color: "#16130F", outline: "none", background: "#FFFFFF" }} />
+            <input className="fc-9" name="company_website" value={ct.v.site} onChange={ct.set.site} type="text" inputMode="url" autoComplete="url" placeholder="yourshop.com" style={{ height: "2.75rem", padding: "0 0.75rem", border: `1px solid ${ct.bd.site}`, borderRadius: "2px", fontSize: "1rem", fontWeight: "400", color: "#16130F", outline: "none", background: "#FFFFFF" }} />
             <span style={{ fontSize: "0.75rem", fontWeight: "400", color: "#B3261E" }}><span key={ct.e.site} className="fx-err">{ct.e.site}</span></span>
           </label>
           <label style={{ display: "flex", flexDirection: "column", gap: "0.375rem", fontSize: "0.8125rem", fontWeight: "600" }}>
@@ -114,9 +114,10 @@ export default function Contact({ v }) {
             <span style={{ fontWeight: "400", color: "#6B6257" }}>Optional</span>
             <textarea className="fc-9" value={ct.v.msg} onChange={ct.set.msg} rows="4" placeholder="e.g. We grade 300 iPhones a week and track parts in a spreadsheet." style={{ padding: "0.625rem 0.75rem", border: "1px solid #D9D0C2", borderRadius: "2px", fontSize: "0.9375rem", fontWeight: "400", color: "#16130F", outline: "none", resize: "vertical", background: "#FFFFFF" }} />
           </label>
-          {/* Spam trap (SiteLogic LEAD_TRAP_KEY): people never see, reach or autofill it; a bot filling every box fills it too. */}
+          {/* Spam trap (SiteLogic LEAD_TRAP_KEY): people never see, reach or autofill it (its name and words mean nothing to
+              autofill: a box called "website" gets filled from a contact card); a bot filling every box fills it too. */}
           <div aria-hidden="true" style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap" }}>
-            <label>Website <input name="website" type="text" tabIndex={-1} autoComplete="off" value={ct.v.trap} onChange={ct.set.trap} /></label>
+            <label>Leave this box empty <input name="lq7" type="text" tabIndex={-1} autoComplete="off" value={ct.v.trap} onChange={ct.set.trap} /></label>
           </div>
           <div style={{ gridColumn: "1 / -1", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.75rem", flexWrap: "wrap", paddingTop: "0.25rem" }}>
             <span aria-live="polite" style={{ fontSize: "0.75rem", color: ct.noteFg }}><span key={ct.note} className="fx-err">{ct.note}</span></span>

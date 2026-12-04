@@ -23,8 +23,8 @@ const LEAD_MESSAGE_KEY = 'message', LEAD_MESSAGE_MAX = 2000, LEAD_LOCATIONS_KEY 
 // The visitor's own website (optional) posts as `company_website`: both lead doors treat a filled-in `website` key as
 // their hidden spam trap and drop the lead, so the field must never be sent under that name.
 export const LEAD_SITE_KEY = 'company_website';
-// The spam trap (SMALL-REV website (11)): a hidden `website` box people never see. A bot that fills every box fills it
-// too; it is sent as `website`, and the lead service answers as usual (204) but drops the lead, so the bot learns nothing.
+// The spam trap (SMALL-REV website (11)): a hidden box people never see (Contact.jsx). A bot that fills every box fills
+// it too; it is sent as `website`, which the lead service drops while still answering success.
 export const LEAD_TRAP_KEY = 'website';
 // Layout is sized in rem; converts a design-pixel value (at a 16px root) to
 // actual screen pixels at the current root font size.
