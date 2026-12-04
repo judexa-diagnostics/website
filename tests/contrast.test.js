@@ -42,10 +42,10 @@ test('the muted grey text is at least 4.5:1 on every light surface it sits on', 
   }
 });
 
-test('the page values never colour text with the old 3.6:1 grey (Move selected, story stages, ON REQUEST)', () => {
+test('the page values never colour text with the old 3.6:1 grey (ON REQUEST; Move selected and the story stages were removed as dead)', () => {
   const logic = read('src/SiteLogic.js');
   assert.doesNotMatch(logic, new RegExp(`(moveFg|fg|sc):[^,}]*'${OLD_GREY}'`, 'i'));
-  assert.match(logic, /moveFg: selCount \? '#16130F' : MUTED_TEXT/);
+  // the Move selected / story-stage values were removed from SiteLogic as dead (main, web-dead-scroll-machinery-1207)
   assert.match(logic, /st === 'BUILT IN' \? '#1E7A4A' : MUTED_TEXT/);
 });
 
