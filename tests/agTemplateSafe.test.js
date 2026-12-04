@@ -44,6 +44,21 @@ for (const lang of ['en', 'es']) {
   });
 }
 
+// Review b17 #1: the shape check reads only tags whose attributes are all double-quoted; a tag it cannot read would drop out
+// of both shapes and compare equal. So every tag must be readable, and a single quote in a value is escaped too.
+test('every tag on the Autograding page is one the shape check can read (attributes double-quoted)', () => {
+  for (const lang of ['en', 'es']) {
+    for (const html of [autogradingHtml(lang, 'w2-acme'), render(lang, HOSTILE)]) {
+      assert.equal(markupShape(html).length, (html.match(/<\/?[a-zA-Z]/g) || []).length);
+    }
+  }
+});
+
+test('a single quote in a value is escaped, so a single-quoted attribute in a regenerated template stays closed', () => {
+  const html = render('en', HOSTILE);
+  assert.match(html, /&quot;&#39;&gt;&lt;img src=x/);
+});
+
 test('a hostile ?ref= reaches the page only escaped (the visit keeps a cleaned ref; this is the second wall)', () => {
   for (const lang of ['en', 'es']) {
     const html = autogradingHtml(lang, HOSTILE);
