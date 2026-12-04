@@ -3,16 +3,22 @@ name: Website tests
 # The website had no CI: merging to main deployed the public site with nothing run (odm#1422 audit, 2026-11-15).
 # This runs the tests and the production build on every pull request and on main. It cannot block a merge by itself:
 # a required check needs a GitHub plan that offers branch protection on this repo (Chris).
+# The legal job also runs every day and by hand: inphox-id can change the Terms or Privacy while nobody touches this
+# repo, and a check that runs only on website changes is how the site kept Privacy 2026-11-15 for weeks (LG-1).
 on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   test-and-build:
+    if: github.event_name != 'schedule'
     # GitHub's own runners: this repo is public, and our self-hosted runners (Latitude) refuse public repos on purpose
     # (a pull request from anyone would run on our box). Hosted runners are free for public repos.
     runs-on: ubuntu-latest
@@ -25,14 +31,27 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Tests
         run: npm test
-      - name: Terms and Privacy are the sign-in service's current texts
-        # inphox-id is private, so this needs the repository secret LEGAL_SOURCE_TOKEN (read-only access to inphox-id's
-        # contents). Without it the step fails on purpose (exit 2): a check that skips without its source is how the
-        # website kept serving Privacy 2026-11-15 after inphox-id moved on (LG-1).
-        env:
-          GH_TOKEN: ${{ secrets.LEGAL_SOURCE_TOKEN }}
-        run: node scripts/check-legal-source.mjs
       - name: The production build, and no source map in it
         run: |
           npm run build
           if find dist -name '*.map' | grep -q .; then echo "a source map was built"; exit 1; fi
+
+  legal-texts-current:
+    # inphox-id is private, so this needs the repository secret LEGAL_SOURCE_TOKEN (a fine-grained token with Contents:
+    # read on inphox-id only: authors of same-repo pull requests can read it). Without it the job fails on purpose
+    # (exit 2): a check that skips without its source is how the website kept an old Privacy (LG-1). Pull requests
+    # from forks and Dependabot get no secrets, so the job does not run for them instead of being red for no reason.
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Terms and Privacy are the sign-in service's current texts
+        env:
+          GH_TOKEN: ${{ secrets.LEGAL_SOURCE_TOKEN }}
+        run: node scripts/check-legal-source.mjs
