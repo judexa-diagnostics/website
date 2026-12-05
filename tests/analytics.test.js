@@ -10,12 +10,18 @@ const realNav = globalThis.navigator;
 
 async function withBrowser(nav, fn) {
   const store = {}, sent = [];
-  setNav({ ...nav, sendBeacon: (url, blob) => { sent.push({ url, blob }); return true; } });
+  const beacons = [], realFetch = globalThis.fetch;
+  setNav({ ...nav, sendBeacon: (url) => { beacons.push(url); return true; } });
+  globalThis.fetch = (url, options) => { sent.push({ url, options }); return Promise.resolve({}); };
   globalThis.sessionStorage = { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; } };
   globalThis.window = {};   // a browser tab: only there is a visit id made (b17-19)
   globalThis.location = { href: 'https://www.inphox.net/autograding/buyback', pathname: '/autograding/buyback', search: '?utm_source=outreach&ref=w3-acme' };
-  try { return await fn(sent, store); } finally {
-    setNav(realNav); delete globalThis.sessionStorage; delete globalThis.window; delete globalThis.location;
+  try {
+    const result = await fn(sent, store);
+    assert.deepEqual(beacons, [], 'never sendBeacon: it always sends cookies');
+    return result;
+  } finally {
+    globalThis.fetch = realFetch; setNav(realNav); delete globalThis.sessionStorage; delete globalThis.window; delete globalThis.location;
   }
 }
 const link = href => ({ getAttribute: () => href });
@@ -44,13 +50,18 @@ test('a page view and a click go to inphox\'s own app only, with the page, the b
     linkClicked(link('https://www.linkedin.com/company/inphox/'), 'about');   // not ours: not counted
     assert.equal(sent.length, 2);
     for (const s of sent) assert.equal(s.url, 'https://autograding.inphox.net/api/site-events');
-    const bodies = await Promise.all(sent.map(s => s.blob.text()));
-    const [a, b] = bodies.map(x => JSON.parse(x));
+    const [a, b] = sent.map(s => JSON.parse(s.options.body));
     assert.match(a.sid, /^[a-f0-9-]{36}$/);
     assert.equal(a.sid, store.inphox_sid, 'one visit id for the visit');
     assert.deepEqual(a.events, [{ name: 'site_cta_clicked', props: { page: 'ag-buyback', dest: 'app', via: 'buyback-hero' } }]);
     assert.deepEqual(b.events[0].props, { page: 'ag-itad', dest: 'contact', via: 'itad-close' });
-    assert.equal(sent[0].blob.type, 'text/plain', 'a simple request: no preflight, no cookies');
+    for (const { options } of sent) {
+      assert.equal(options.method, 'POST');
+      assert.equal(options.credentials, 'omit', 'no cookie of any inphox.net app rides on a visit count');
+      assert.equal(options.keepalive, true, 'a click that leaves the page is still counted');
+      assert.equal(options.mode, 'no-cors');
+      assert.deepEqual(options.headers, { 'Content-Type': 'text/plain' }, 'a simple request: no preflight');
+    }
   });
 });
 
@@ -100,4 +111,15 @@ test('the Spanish privacy policy is the same version as the English one and has 
     assert.ok(es.includes(fact), fact);
   const paras = f => readFileSync(new URL(f, import.meta.url), 'utf8').split('\n\n').length;
   assert.equal(paras('../src/legal/es/privacy.txt'), paras('../src/legal/privacy.txt') + 1, 'one paragraph each, plus the translation note');
+});
+
+test('statistics never get in the way: a browser without fetch, or one whose fetch fails, does not throw', async () => {
+  const { linkClicked } = await import('../src/analytics.js');
+  await withBrowser({}, async () => {
+    for (const broken of [undefined, () => { throw new TypeError('blocked'); }, () => Promise.reject(new Error('offline'))]) {
+      globalThis.fetch = broken;
+      linkClicked(link('/contact?via=itad-close'), 'ag-itad');
+    }
+    await new Promise(done => setImmediate(done));
+  });
 });

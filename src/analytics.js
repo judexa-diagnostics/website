@@ -21,9 +21,10 @@ function send(events) {
   const sid = visitId();
   if (!sid) return;
   const body = payload(sid, events);
-  // text/plain: a "simple" request, so no CORS preflight and the beacon survives the page unloading
+  // Never navigator.sendBeacon: it always sends cookies, and autograding.inphox.net is the same site as this one, so the
+  // app's cookies would ride on every count (the cookie policy says counts are stored without cookies). keepalive lets
+  // the request outlive the page; text/plain keeps it a "simple" request with no CORS preflight.
   try {
-    if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, new Blob([body], { type: 'text/plain' }))) return;
     fetch(ENDPOINT, { method: 'POST', body, keepalive: true, credentials: 'omit', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
   } catch (e) { /* statistics never get in the way */ }
 }
