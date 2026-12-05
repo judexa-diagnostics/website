@@ -12,9 +12,13 @@ export const DEFAULT_SHOP_DOMAIN = 'inphox.net';
 /** The central inphox app sign-ups go through. */
 export const DEFAULT_PLATFORM_URL = 'https://platform.inphox.net';
 
+/** A setting as the site reads it: the string with spaces around it removed; anything else (unset) is ''. */
+const settingText = value => (typeof value === 'string' ? value.trim() : '');
+const withoutTrailingSlash = url => url.replace(/\/+$/, '');
+
 /** phone-intake's billing service, without a trailing slash: the sign-up path until the platform is
  *  live. Used only when VITE_PLATFORM_URL is not set (.env.production sets it today). */
-export const billingBaseUrl = read('VITE_BILLING_BASE_URL').replace(/\/+$/, '');
+export const billingBaseUrl = withoutTrailingSlash(read('VITE_BILLING_BASE_URL'));
 
 /** The VITE_PLATFORM_URL value that turns the platform off (any case, spaces around it ignored). One rule for the site
  *  and for vite.config.js, which refuses it in a build (ledger b28-4). */
@@ -23,13 +27,27 @@ export function platformTurnedOff(setting) {
   return typeof setting === 'string' && setting.trim().toLowerCase() === PLATFORM_OFF_SETTING;
 }
 
-/** Base URL of the inphox platform, without a trailing slash, or '' while sign-ups go to phone-intake.
- *  VITE_PLATFORM_URL wins; else VITE_BILLING_BASE_URL (phone-intake); else the default platform.
+/** Base URL of the inphox platform for these two settings, without a trailing slash, or '' while sign-ups go to
+ *  phone-intake. VITE_PLATFORM_URL wins; else VITE_BILLING_BASE_URL (phone-intake); else the default platform.
  *  VITE_PLATFORM_URL=off keeps both forms client-side (a local preview that must not create sign-ups). */
-const platformSetting = read('VITE_PLATFORM_URL');
-export const platformUrl = platformTurnedOff(platformSetting) || (!platformSetting && billingBaseUrl)
-  ? '' : (platformSetting || DEFAULT_PLATFORM_URL).replace(/\/+$/, '');
-const viaPhoneIntake = !platformUrl && !platformTurnedOff(platformSetting) && billingBaseUrl;
+export function platformUrlFor(platformValue, billingValue) {
+  const platformSetting = settingText(platformValue);
+  if (platformTurnedOff(platformSetting)) return '';
+  if (!platformSetting && withoutTrailingSlash(settingText(billingValue))) return '';
+  return withoutTrailingSlash(platformSetting || DEFAULT_PLATFORM_URL);
+}
+
+/** Endpoint the Contact form posts to for these two settings, or null: the form then stays client-side only (it
+ *  shows "Request received" and sends nothing). vite.config.js refuses a build for which this is null (b28-4). */
+export function leadActionFor(platformValue, billingValue) {
+  const platform = platformUrlFor(platformValue, billingValue);
+  if (platform) return `${platform}/inphox/lead`;
+  const billing = withoutTrailingSlash(settingText(billingValue));
+  if (platformTurnedOff(settingText(platformValue)) || !billing) return null;
+  return `${billing}/billing/lead`;
+}
+
+export const platformUrl = platformUrlFor(env.VITE_PLATFORM_URL, env.VITE_BILLING_BASE_URL);
 
 /** The domain shops live under: Sign in sends people to https://<shop>.<shopDomain>/web/login. */
 export const shopDomain = (read('VITE_SHOP_DOMAIN') || DEFAULT_SHOP_DOMAIN).replace(/^\.+|\.+$/g, '').toLowerCase();
@@ -38,7 +56,7 @@ export const shopDomain = (read('VITE_SHOP_DOMAIN') || DEFAULT_SHOP_DOMAIN).repl
 export const SIGNIN_HREF = '/signin';
 
 /** Endpoint the Contact form posts to, or null (platform turned off): the form stays client-side only. */
-export const leadAction = platformUrl ? `${platformUrl}/inphox/lead` : viaPhoneIntake ? `${billingBaseUrl}/billing/lead` : null;
+export const leadAction = leadActionFor(env.VITE_PLATFORM_URL, env.VITE_BILLING_BASE_URL);
 
 /** Sign-up on the hub is open to the public. Until it is (VITE_SIGNUP_OPEN=1, or flip the default), every plan button goes
  *  to Contact: the hub is still behind a password, and a browser password box is a dead end for a visitor. */
