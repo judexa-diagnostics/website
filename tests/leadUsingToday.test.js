@@ -99,4 +99,18 @@ describe('the Contact form sends "What are you using today?"', () => {
     const body = await sendAndCapture(logic);
     assert.equal(body.has('using_today'), false);
   });
+
+  test('usingTodayValue: the picked labels in the form\'s order, each once, joined by ", "', () => {
+    const { usingTodayValue } = siteLogicModule;
+    assert.equal(usingTodayValue({ 'Nothing yet': true, Spreadsheets: true }), 'Spreadsheets, Nothing yet');
+    assert.equal(usingTodayValue(Object.fromEntries(CHOICES.map(label => [label, true]))), CHOICES.join(', '));
+  });
+
+  test('usingTodayValue: nothing picked, un-picked chips, or labels the form does not offer give ""', () => {
+    const { usingTodayValue } = siteLogicModule;
+    assert.equal(usingTodayValue({}), '');
+    assert.equal(usingTodayValue(undefined), '', 'no state yet');
+    assert.equal(usingTodayValue({ Spreadsheets: false, 'Paper / whiteboard': false }), '', 'picked, then un-picked');
+    assert.equal(usingTodayValue({ 'Hojas de cálculo': true, 'A tool we never offered': true }), '', 'only the form\'s own English labels');
+  });
 });
