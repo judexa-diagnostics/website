@@ -16,13 +16,20 @@ export const DEFAULT_PLATFORM_URL = 'https://platform.inphox.net';
  *  live. Used only when VITE_PLATFORM_URL is not set (.env.production sets it today). */
 export const billingBaseUrl = read('VITE_BILLING_BASE_URL').replace(/\/+$/, '');
 
+/** The VITE_PLATFORM_URL value that turns the platform off (any case, spaces around it ignored). One rule for the site
+ *  and for vite.config.js, which refuses it in a build (ledger b28-4). */
+export const PLATFORM_OFF_SETTING = 'off';
+export function platformTurnedOff(setting) {
+  return typeof setting === 'string' && setting.trim().toLowerCase() === PLATFORM_OFF_SETTING;
+}
+
 /** Base URL of the inphox platform, without a trailing slash, or '' while sign-ups go to phone-intake.
  *  VITE_PLATFORM_URL wins; else VITE_BILLING_BASE_URL (phone-intake); else the default platform.
  *  VITE_PLATFORM_URL=off keeps both forms client-side (a local preview that must not create sign-ups). */
 const platformSetting = read('VITE_PLATFORM_URL');
-export const platformUrl = platformSetting.toLowerCase() === 'off' || (!platformSetting && billingBaseUrl)
+export const platformUrl = platformTurnedOff(platformSetting) || (!platformSetting && billingBaseUrl)
   ? '' : (platformSetting || DEFAULT_PLATFORM_URL).replace(/\/+$/, '');
-const viaPhoneIntake = !platformUrl && platformSetting.toLowerCase() !== 'off' && billingBaseUrl;
+const viaPhoneIntake = !platformUrl && !platformTurnedOff(platformSetting) && billingBaseUrl;
 
 /** The domain shops live under: Sign in sends people to https://<shop>.<shopDomain>/web/login. */
 export const shopDomain = (read('VITE_SHOP_DOMAIN') || DEFAULT_SHOP_DOMAIN).replace(/^\.+|\.+$/g, '').toLowerCase();
