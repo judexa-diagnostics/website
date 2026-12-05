@@ -32,6 +32,13 @@ export const LEAD_TRAP_KEY = 'website';
 export const LEAD_USING_TODAY_KEY = 'using_today';
 const LEAD_USING_TODAY_JOIN = ', ';
 const USING_TODAY_CHOICES = ['Spreadsheets','Separate diagnostics app','Another inventory system','Paper / whiteboard','Nothing yet'];
+/** The `using_today` value for the chips picked ({label: true|false}, the form's cRep): the picked labels in the order
+ *  the form shows them, joined by ", "; '' when none is picked (the caller then sends no key). Labels the form does
+ *  not offer are ignored. */
+export function usingTodayValue(pickedChips) {
+  const picked = pickedChips || {};
+  return USING_TODAY_CHOICES.filter(label => picked[label] === true).join(LEAD_USING_TODAY_JOIN);
+}
 // Layout is sized in rem; converts a design-pixel value (at a 16px root) to
 // actual screen pixels at the current root font size.
 const sc = px => px * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) / 16;
@@ -579,7 +586,7 @@ export default class SiteLogic extends DCLogic {
         if ((c.msg || '').trim()) body.set(LEAD_MESSAGE_KEY, c.msg.trim().slice(0, LEAD_MESSAGE_MAX));
         if ((c.locs || '').trim()) body.set(LEAD_LOCATIONS_KEY, c.locs.trim());
         if ((c.trap || '').trim()) body.set(LEAD_TRAP_KEY, c.trap.trim());
-        const usingToday = USING_TODAY_CHOICES.filter(t => s.cRep[t]).join(LEAD_USING_TODAY_JOIN);
+        const usingToday = usingTodayValue(s.cRep);
         if (usingToday) body.set(LEAD_USING_TODAY_KEY, usingToday);
         sendLead(leadAction, body).then(r => r === 'sent' ? sent()
           : this.setState({ cSending:false, cSendErr:"That didn't go through. Please try again in a moment." })); }
