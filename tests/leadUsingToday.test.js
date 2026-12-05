@@ -112,5 +112,6 @@ describe('the Contact form sends "What are you using today?"', () => {
     assert.equal(usingTodayValue(undefined), '', 'no state yet');
     assert.equal(usingTodayValue({ Spreadsheets: false, 'Paper / whiteboard': false }), '', 'picked, then un-picked');
     assert.equal(usingTodayValue({ 'Hojas de cálculo': true, 'A tool we never offered': true }), '', 'only the form\'s own English labels');
+    assert.equal(usingTodayValue({ Spreadsheets: 'yes', 'Nothing yet': 1 }), '', 'only true is a pick (the state holds booleans)');
   });
 });
