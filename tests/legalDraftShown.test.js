@@ -5,7 +5,7 @@
 // line too: a draft shows the banner and "(Draft)" after its Version date, in English and in Spanish.
 import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { readFileSync, readdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,6 +24,30 @@ const versionLine = (version, draft) => {
   assert.equal(typeof legalDoc.versionLine, 'function', 'legalDoc.js exports versionLine(version, draft)');
   return legalDoc.versionLine(version, draft);
 };
+const STATUS_LINE = /^Status: \S/;
+const STATUS_ANY_CASE = /^\s*status\s*:/i;
+// What is wrong with a legal text's shape: line 1 "Version: <v>", line 2 "Title: <t>", line 3 empty or "Status: <words>",
+// and no other line that looks like a Status line.
+const legalShapeProblems = text => {
+  const lines = text.replace(/\r\n/g, '\n').split('\n');
+  const problems = [];
+  if (!/^Version: \S/.test(lines[0] || '')) problems.push('line 1 is not "Version: <v>"');
+  if (!/^Title: \S/.test(lines[1] || '')) problems.push('line 2 is not "Title: <t>"');
+  if ((lines[2] || '') !== '' && !STATUS_LINE.test(lines[2])) problems.push('line 3 is neither empty nor "Status: <words>"');
+  lines.forEach((line, index) => {
+    if (index !== 2 && STATUS_ANY_CASE.test(line)) problems.push(`line ${index + 1} looks like a Status line`);
+  });
+  return problems;
+};
+
+test('the shape check itself: it names a lower-case status, an empty Status, a Status off line 3 and a missing Title', () => {
+  assert.deepEqual(legalShapeProblems('Version: 1\nTitle: T\nStatus: Draft\n\nOne.\n'), []);
+  assert.deepEqual(legalShapeProblems('Version: 1\nTitle: T\n\nOne.\n'), []);
+  assert.deepEqual(legalShapeProblems('Version: 1\nTitle: T\nstatus: Draft\n\nOne.\n'), ['line 3 is neither empty nor "Status: <words>"']);
+  assert.deepEqual(legalShapeProblems('Version: 1\nTitle: T\nStatus:   \n\nOne.\n'), ['line 3 is neither empty nor "Status: <words>"']);
+  assert.deepEqual(legalShapeProblems('Version: 1\nTitle: T\n\nStatus: Draft\n\nOne.\n'), ['line 4 looks like a Status line']);
+  assert.deepEqual(legalShapeProblems('Version: 1\n\nOne.\n'), ['line 2 is not "Title: <t>"', 'line 3 is neither empty nor "Status: <words>"']);
+});
 
 // The sign-in service's Status line is "an internal mark" (inphox-id app/consent.py) with no fixed words; the answer to
 // FLAGS b28 was to keep the texts marked until the lawyer signs, when the Status line is removed at the source. So any
@@ -81,6 +105,17 @@ describe('the legal pages as rendered', () => {
   // Each page against its own English text (review b48 #2: once the lawyer signs and the Status line goes, the synced
   // text must pass here unchanged). Today the Terms and Privacy are the drafts.
   const LEGAL_DOCS = ['terms', 'privacy', 'refunds', 'copyright', 'law-enforcement', 'subprocessors', 'erasure', 'cookies', 'accessibility'];
+  test('every legal text, English and Spanish, has the shape both sites parse (review b48-2 #1)', () => {
+    // The hub (inphox-id app/consent.py) and legalDoc.js both read line 1 Version, line 2 Title and an optional line-3
+    // "Status: <words>" with exact case; a synced text with a lower-case "status:", a blank or extra line before it, or
+    // an empty Status would be read differently (a draft shown as in force, or "Status:" shown as a paragraph).
+    for (const dir of ['src/legal', 'src/legal/es']) {
+      for (const file of readdirSync(join(root, dir)).filter(name => name.endsWith('.txt'))) {
+        assert.deepEqual(legalShapeProblems(read(`${dir}/${file}`)), [], `${dir}/${file}`);
+      }
+    }
+  });
+
   for (const doc of LEGAL_DOCS) {
     test(`/${doc} shows the draft banner and "(Draft)" after its Version date exactly when its text is a draft`, () => {
       const text = read(`src/legal/${doc}.txt`);
@@ -99,6 +134,7 @@ describe('the legal pages as rendered', () => {
       const html = translateHtml(renderLegal(doc, 'es'));
       assert.equal(html.includes(BANNER_ES), draft, draft ? 'the Spanish draft banner' : 'no draft banner');
       assert.equal(html.includes(`Versión ${version} (borrador)<`), draft, `Versión ${version} (borrador)`);
+      assert.equal(html.includes(`Versión ${version}<`), !draft, `Versión ${version} with nothing after it`);
       assert.ok(!html.includes(BANNER_EN), 'no English banner on the Spanish page');
     });
   }
