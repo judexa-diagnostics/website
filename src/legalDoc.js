@@ -2,9 +2,8 @@
 // paragraphs split by blank lines). Copy changes from the hub's app/data/legal/ so both sites say the same thing.
 const textLines = text => String(text || '').replace(/\r\n/g, '\n').split('\n');
 const field = (line, key) => (line || '').startsWith(key + ':') ? line.slice(key.length + 1).trim() : '';
-// "Draft" as a word in the Version line (website#20 / odm#1333), or a Status line that starts with it.
+// "Draft" as a word in the Version line (website#20 / odm#1333).
 const DRAFT_IN_VERSION = /\bDraft\b/i;
-const DRAFT_STATUS = /^Draft\b/i;
 const DRAFT_SUFFIX = ' (Draft)';
 
 export function parseLegal(text) {
@@ -17,12 +16,14 @@ export function parseLegal(text) {
   return { version, title, paragraphs };
 }
 
-/** True while a legal text is a draft: its Version line says Draft, or its line-3 Status starts with Draft.
+/** True while a legal text is a draft: its Version line says Draft, or it has a line-3 Status line at all.
  *  Ledger b28-9: the Terms and Privacy copies carry "Status: Draft, needs ..." until the lawyer signs, and the website
- *  may not edit them (they are byte copies of inphox-id's texts), so the Status line is what marks them. */
+ *  may not edit them (they are byte copies of inphox-id's texts), so the Status line is what marks them. Its words are
+ *  free text (inphox-id app/consent.py: "an internal mark"), so any Status counts (review b48 #4): the answer to FLAGS
+ *  b28 is that the Status line is removed at the source when the lawyer has signed. */
 export function isDraftLegal(text) {
   const lines = textLines(text);
-  return isDraftVersion(field(lines[0], 'Version')) || DRAFT_STATUS.test(field(lines[2], 'Status'));
+  return isDraftVersion(field(lines[0], 'Version')) || field(lines[2], 'Status') !== '';
 }
 
 /** True when a Version line itself says Draft (the page's first draft rule, website#20 / odm#1333). */

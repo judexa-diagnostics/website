@@ -25,23 +25,25 @@ const versionLine = (version, draft) => {
   return legalDoc.versionLine(version, draft);
 };
 
-test('a text whose Status line says Draft is a draft (the Terms and Privacy today)', () => {
+// The sign-in service's Status line is "an internal mark" (inphox-id app/consent.py) with no fixed words; the answer to
+// FLAGS b28 was to keep the texts marked until the lawyer signs, when the Status line is removed at the source. So any
+// Status line marks a draft (review b48 #4: "Status: In legal review" must not read as in force).
+test('a text with a Status line on line 3 is a draft, whatever the Status says (the Terms and Privacy today)', () => {
   assert.equal(isDraftLegal('Version: 2026-11-21\nTitle: T\nStatus: Draft, needs a lawyer\n\nOne.\n'), true);
   assert.equal(isDraftLegal('Version: 2026-11-21\r\nTitle: T\r\nStatus: draft\r\n\r\nOne.\r\n'), true, 'CRLF and lower case');
-  assert.equal(isDraftLegal(read('src/legal/terms.txt')), true, 'terms.txt');
-  assert.equal(isDraftLegal(read('src/legal/privacy.txt')), true, 'privacy.txt');
+  assert.equal(isDraftLegal('Version: 2026-11-21\nTitle: T\nStatus: In legal review\n\nOne.\n'), true, 'other words');
+  assert.equal(isDraftLegal('Version: 2026-11-21\nTitle: T\nStatus: Not a draft\n\nOne.\n'), true, 'removing the line is the only way out');
 });
 
 test('a text whose Version line says Draft is still a draft (the rule the page already had)', () => {
   assert.equal(isDraftLegal('Version: 2026-11-14 Draft\nTitle: T\n\nOne.\n'), true);
 });
 
-test('a published text is not a draft: no Status line, a Status that is not Draft, or Draft only in the title or body', () => {
+test('a published text is not a draft: no Status line, or Draft only in the title or body', () => {
   assert.equal(isDraftLegal('Version: 2026-11-14\nTitle: T\n\nOne.\n'), false, 'no Status line');
-  assert.equal(isDraftLegal('Version: 2026-11-14\nTitle: T\nStatus: Final\n\nOne.\n'), false, 'Status: Final');
-  assert.equal(isDraftLegal('Version: 2026-11-14\nTitle: T\nStatus: Not a draft\n\nOne.\n'), false, 'Status must start with Draft');
   assert.equal(isDraftLegal('Version: 2026-11-14\nTitle: Drafting rules\n\nDraft your listing first.\n'), false, 'title and body');
   assert.equal(isDraftLegal('Version: 2026-11-14\nTitle: T\n\nStatus: Draft, a body paragraph\n'), false, 'a Status line below line 3 is body text');
+  assert.equal(isDraftLegal('Version: 2026-11-14\nTitle: T\nStatus:\n\nOne.\n'), false, 'an empty Status line marks nothing');
   assert.equal(isDraftLegal(''), false, 'empty');
 });
 
@@ -76,28 +78,28 @@ describe('the legal pages as rendered', () => {
   });
   after(async () => { await server.close(); rmSync(envDir, { recursive: true, force: true }); });
 
-  for (const doc of ['terms', 'privacy']) {
-    test(`/${doc} (a draft) shows the draft banner and "(Draft)" after its Version date`, () => {
-      const { version } = legalDoc.parseLegal(read(`src/legal/${doc}.txt`));
+  // Each page against its own English text (review b48 #2: once the lawyer signs and the Status line goes, the synced
+  // text must pass here unchanged). Today the Terms and Privacy are the drafts.
+  const LEGAL_DOCS = ['terms', 'privacy', 'refunds', 'copyright', 'law-enforcement', 'subprocessors', 'erasure', 'cookies', 'accessibility'];
+  for (const doc of LEGAL_DOCS) {
+    test(`/${doc} shows the draft banner and "(Draft)" after its Version date exactly when its text is a draft`, () => {
+      const text = read(`src/legal/${doc}.txt`);
+      const { version } = legalDoc.parseLegal(text);
+      const draft = isDraftLegal(text);
       const html = renderLegal(doc, 'en');
-      assert.ok(html.includes(BANNER_EN), 'the draft banner');
-      assert.ok(html.includes(`Version ${version} (Draft)`), `Version ${version} (Draft)`);
+      assert.equal(html.includes(BANNER_EN), draft, draft ? 'the draft banner' : 'no draft banner');
+      assert.equal(html.includes(`Version ${version} (Draft)<`), draft, `Version ${version} (Draft)`);
+      assert.equal(html.includes(`Version ${version}<`), !draft, `Version ${version} with nothing after it`);
     });
 
-    test(`/es/${doc} follows the English text it translates: a draft in Spanish too`, () => {
-      const { version } = legalDoc.parseLegal(read(`src/legal/${doc}.txt`));
+    test(`/es/${doc} follows the English text it translates (a draft in Spanish exactly when the English is one)`, () => {
+      const text = read(`src/legal/${doc}.txt`);
+      const { version } = legalDoc.parseLegal(text);
+      const draft = isDraftLegal(text);
       const html = translateHtml(renderLegal(doc, 'es'));
-      assert.ok(html.includes(BANNER_ES), 'the Spanish draft banner');
-      assert.ok(html.includes(`Versión ${version} (borrador)`), `Versión ${version} (borrador)`);
-      assert.ok(!html.includes(BANNER_EN), 'no English banner left on the Spanish page');
+      assert.equal(html.includes(BANNER_ES), draft, draft ? 'the Spanish draft banner' : 'no draft banner');
+      assert.equal(html.includes(`Versión ${version} (borrador)<`), draft, `Versión ${version} (borrador)`);
+      assert.ok(!html.includes(BANNER_EN), 'no English banner on the Spanish page');
     });
   }
-
-  test('/refunds (published: no Status line) shows no banner and a plain Version date', () => {
-    const { version } = legalDoc.parseLegal(read('src/legal/refunds.txt'));
-    const html = renderLegal('refunds', 'en');
-    assert.ok(!html.includes(BANNER_EN), 'no draft banner');
-    assert.ok(html.includes(`Version ${version}<`), `Version ${version} with nothing after it`);
-    assert.ok(!html.includes('(Draft)'));
-  });
 });
