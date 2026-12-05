@@ -38,6 +38,15 @@ describe('a build never ships a Contact form that sends nothing', () => {
     await assert.rejects(resolveWith('VITE_PLATFORM_URL=off\n', 'build', 'staging'), /VITE_PLATFORM_URL=off/);
   });
 
+  test('a setting that leaves no address at all (a bare slash) is refused too, with the stable error code', async () => {
+    await assert.rejects(resolveWith('VITE_PLATFORM_URL=/\n', 'build', 'production'), /^Error: LEAD_ENDPOINT_MISSING:/);
+  });
+
+  test('the refusal tells how to fix it: remove off, since off wins over VITE_BILLING_BASE_URL', async () => {
+    await assert.rejects(resolveWith('VITE_PLATFORM_URL=off\nVITE_BILLING_BASE_URL=https://intake.example.test\n', 'build',
+      'production'), /LEAD_ENDPOINT_MISSING: .*remove VITE_PLATFORM_URL=off/);
+  });
+
   test('a production build with a lead endpoint goes ahead', async () => {
     const config = await resolveWith('VITE_BILLING_BASE_URL=https://intake.example.test\n', 'build', 'production');
     assert.equal(config.command, 'build');
