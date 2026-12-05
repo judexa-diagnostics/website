@@ -39,7 +39,7 @@ export default class SiteLogic extends DCLogic {
     tenStage:[0,0,0,0,0,0,0,0,0,0],
     xfOn:false, ind:0, platMore:false, platCat:'All',
     fMod:'All', fQ:'',
-    c:{name:'',email:'',company:'',site:'',locs:'',segment:'',volume:'',msg:'',trap:''}, cRep:{}, cErr:{}, cSent:false, cSending:false, cSendErr:'',
+    c:{name:'',email:'',company:'',site:'',locs:'',segment:'',volume:'',msg:'',trap:''}, cRep:{}, cErr:{}, cSent:false, cSending:false, cSendErr:'', live:false,
     siShop:'', siErr:'', siLast: readLastShop()
   };
   moreRef = React.createRef(); xfRef = React.createRef(); walkRef = React.createRef();
@@ -98,7 +98,7 @@ export default class SiteLogic extends DCLogic {
     // The walkthrough plays unless the visitor turned it off here or asks for reduced motion.
     let walkPref = null; try { walkPref = localStorage.getItem('inphox-walk'); } catch(e) {}
     const walk = walkPref ? walkPref === 'on' : !rm;
-    this.setState({ page: this.readPage(), lang: this.readLang() === 'es' ? 'ES' : 'EN', w: window.innerWidth, walk }, () => { setTimeout(this.onScroll, 60); });
+    this.setState({ live: true, page: this.readPage(), lang: this.readLang() === 'es' ? 'ES' : 'EN', w: window.innerWidth, walk }, () => { setTimeout(this.onScroll, 60); });
   }
   componentWillUnmount() {
     window.removeEventListener('hashchange', this.onHash);
@@ -347,7 +347,9 @@ export default class SiteLogic extends DCLogic {
       volumes: this.pickChips(vols, s.c.volume, t => this.setState(st => ({ c: { ...st.c, volume:t }, cErr: { ...st.cErr, volume:'' } }))),
       reps: this.pickChips(reps, s.cRep, t => this.setState(st => ({ cRep: { ...st.cRep, [t]: !st.cRep[t] } })), true),
       first: (s.c.name.trim().split(' ')[0] || 'there'), email: s.c.email,
-      sending: s.cSending, submitLabel: s.cSending ? 'Sending…' : 'Request a walkthrough',
+      // Not before the page's code runs (`live`): until then a press of Send, or Enter in a box, is the browser's own
+      // GET to /contact?name=..&email=.. (the lead goes nowhere and the person's details land in the address).
+      blocked: !s.live || s.cSending, submitLabel: s.cSending ? 'Sending…' : 'Request a walkthrough',
       note: s.cSendErr || "We'll only use this to follow up on your request.", noteFg: s.cSendErr ? '#B3261E' : '#6B6257',
       reset: () => this.setState({ cSent:false, cSendErr:'', c:{name:'',email:'',company:'',site:'',locs:'',segment:'',volume:'',msg:'',trap:''}, cRep:{} }),
       submit: e => { e.preventDefault(); if (s.cSending) return; const c = s.c, er = {};
