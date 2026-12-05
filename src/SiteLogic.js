@@ -32,12 +32,13 @@ export const LEAD_TRAP_KEY = 'website';
 export const LEAD_USING_TODAY_KEY = 'using_today';
 const LEAD_USING_TODAY_JOIN = ', ';
 const USING_TODAY_CHOICES = ['Spreadsheets','Separate diagnostics app','Another inventory system','Paper / whiteboard','Nothing yet'];
+/** Whether a pick-any chip is picked in its state ({label: true|false}); the one rule the chips and the lead share. */
+const isChipPicked = (pickedChips, label) => (pickedChips || {})[label] === true;
 /** The `using_today` value for the chips picked ({label: true|false}, the form's cRep): the picked labels in the order
  *  the form shows them, joined by ", "; '' when none is picked (the caller then sends no key). Labels the form does
  *  not offer are ignored. */
 export function usingTodayValue(pickedChips) {
-  const picked = pickedChips || {};
-  return USING_TODAY_CHOICES.filter(label => picked[label] === true).join(LEAD_USING_TODAY_JOIN);
+  return USING_TODAY_CHOICES.filter(label => isChipPicked(pickedChips, label)).join(LEAD_USING_TODAY_JOIN);
 }
 // Layout is sized in rem; converts a design-pixel value (at a 16px root) to
 // actual screen pixels at the current root font size.
@@ -313,7 +314,7 @@ export default class SiteLogic extends DCLogic {
     return { ...planCard(p), hi: !!p.highlight, act: planAction(p) };
   }
   pickChips(list, cur, on, multi) {
-    return list.map(t => { const sel = multi ? !!cur[t] : cur === t; return { t, bg: sel ? '#16130F' : '#FFFFFF', fg: sel ? '#F6F2EA' : '#16130F', bd: sel ? '#16130F' : '#D9D0C2', pick: () => on(t) }; });
+    return list.map(t => { const sel = multi ? isChipPicked(cur, t) : cur === t; return { t, bg: sel ? '#16130F' : '#FFFFFF', fg: sel ? '#F6F2EA' : '#16130F', bd: sel ? '#16130F' : '#D9D0C2', pick: () => on(t) }; });
   }
   pageVals(s) {
     const ind = {
