@@ -57,7 +57,7 @@ test('a sync from a checkout whose origin/master is older than the pin is refuse
     const before = siteFiles(site);
     const run = runSync(site, source.dir);
     assert.equal(run.status, 1, run.stdout);
-    assert.match(run.stderr, /older than the pinned commit/);
+    assert.match(run.stderr, /is not the pinned commit or newer/);
     assert.deepEqual(siteFiles(site), before);
   } finally { rmSync(source.dir, { recursive: true, force: true }); rmSync(site, { recursive: true, force: true }); }
 });
@@ -70,7 +70,7 @@ test('a sync from a checkout that does not have the pinned commit at all (never 
     const before = siteFiles(site);
     const run = runSync(site, source.dir);
     assert.equal(run.status, 1, run.stdout);
-    assert.match(run.stderr, /older than the pinned commit/);
+    assert.match(run.stderr, /is not the pinned commit or newer/);
     assert.deepEqual(siteFiles(site), before);
   } finally {
     for (const dir of [pinnedElsewhere.dir, source.dir, site]) rmSync(dir, { recursive: true, force: true });
@@ -106,6 +106,41 @@ test('a pin whose commit is not a full commit id is refused (only a full id from
   try {
     const run = runSync(site, source.dir);
     assert.equal(run.status, 1, run.stdout);
-    assert.match(run.stderr, /older than the pinned commit/);
+    assert.match(run.stderr, /is not the pinned commit or newer/);
+  } finally { rmSync(source.dir, { recursive: true, force: true }); rmSync(site, { recursive: true, force: true }); }
+});
+
+test('a pin whose commit was blanked by hand is refused, not treated as a first sync', () => {
+  const source = fakeInphoxId([OLDER, NEWER], 0);
+  const site = siteCopy(NEWER, null);
+  try {
+    const before = siteFiles(site);
+    const run = runSync(site, source.dir);
+    assert.equal(run.status, 1, run.stdout);
+    assert.deepEqual(siteFiles(site), before);
+  } finally { rmSync(source.dir, { recursive: true, force: true }); rmSync(site, { recursive: true, force: true }); }
+});
+
+test('a pinned commit on another line of history than origin/master is refused (not a newer text)', () => {
+  const source = fakeInphoxId([OLDER, NEWER], 1);
+  git(source.dir, 'checkout', '-q', '-b', 'side', source.commits[0]);
+  writeFileSync(join(source.dir, LEGAL_FILES.terms), 'Version: 2026-11-22\nTitle: Terms\n\nSide.\n');
+  git(source.dir, '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', 'commit', '-q', '-am', 'side');
+  const site = siteCopy(NEWER, git(source.dir, 'rev-parse', 'HEAD'));
+  try {
+    const run = runSync(site, source.dir);
+    assert.equal(run.status, 1, run.stdout);
+    assert.match(run.stderr, /is not the pinned commit or newer/);
+  } finally { rmSync(source.dir, { recursive: true, force: true }); rmSync(site, { recursive: true, force: true }); }
+});
+
+test('the first sync (no pin file yet) copies the texts and writes the pin', () => {
+  const source = fakeInphoxId([NEWER], 0);
+  const site = siteCopy(OLDER, source.commits[0]);
+  rmSync(join(site, PIN_FILE));
+  try {
+    const run = runSync(site, source.dir);
+    assert.equal(run.status, 0, run.stderr);
+    assert.equal(JSON.parse(readFileSync(join(site, PIN_FILE), 'utf8')).commit, source.commits[0]);
   } finally { rmSync(source.dir, { recursive: true, force: true }); rmSync(site, { recursive: true, force: true }); }
 });
