@@ -3,6 +3,8 @@
 const PLAN = '(Always Free|Basics|Growth|Max|Enterprise)';
 const planEs = p => (p === 'Always Free' ? 'Siempre gratis' : p);
 export const ES_PATTERNS = [
+  // A draft legal page's Version line (ledger b28-9: Legal.jsx adds " (Draft)"); before the plain Version line.
+  [/^Version (.+) \(Draft\)$/, 'Versión $1 (borrador)'],
   [/^Version (.+)$/, 'Versión $1'],
   [/^\$([\d,]+) \/ month$/, (m, n) => `$${n} / mes`],
   [/^([\d,]+) device checks included a month$/, '$1 revisiones de dispositivos incluidas al mes'],
