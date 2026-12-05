@@ -9,7 +9,7 @@
 // the inphox-id commit and each file's sha256; a copy must hash to its pin (offline, every test run) and the pin must
 // hash-match the source's current text (CI, with read access to inphox-id).
 import { createHash } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseLegal } from '../src/legalDoc.js';
@@ -90,6 +90,20 @@ export function readCopies(root) {
 
 export function readPin(root) {
   return JSON.parse(readFileSync(join(root, PIN_FILE), 'utf8'));
+}
+
+// A full git object name (SHA-1, or SHA-256 in a SHA-256 repository). Anything else in the pin is not passed to git.
+const COMMIT_ID = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/;
+const GIT_IS_ANCESTOR = 0;
+
+// Whether the checkout at `dir` knows `pinnedCommit` and `readCommit` is that commit or a descendant of it. Ledger
+// b31-4: a checkout not fetched since the last sync is older than the pin, and the sync used to overwrite the newer
+// copies and the pin with its older texts and exit 0. A malformed pinned commit, or one the checkout does not have
+// (git exits 128), counts as "not newer": the caller refuses rather than guesses.
+export function checkoutIsAtOrAfter(dir, pinnedCommit, readCommit) {
+  if (typeof pinnedCommit !== 'string' || !COMMIT_ID.test(pinnedCommit)) return false;
+  const run = spawnSync('git', ['-C', dir, 'merge-base', '--is-ancestor', pinnedCommit, readCommit], { stdio: 'ignore' });
+  return run.status === GIT_IS_ANCESTOR;
 }
 
 function readFromGit({ dir, ref }) {

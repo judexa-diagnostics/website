@@ -3,12 +3,15 @@
 // (src/legal/source.json: the inphox-id commit and each file's sha256) that the tests and the CI check compare with.
 //   LEGAL_SOURCE_DIR=../inphox-id node scripts/sync-legal.mjs   (a checkout, read at origin/master: fetch it first)
 //   GH_TOKEN=<token that can read inphox-id> node scripts/sync-legal.mjs
-// A failed read writes nothing. The three files are then written one after another; if a write fails half-way,
+// A failed read writes nothing, and so does a checkout older than the pin (fetch it first; a GitHub read is always
+// the live default branch). The three files are then written one after another; if a write fails half-way,
 // `npm test` fails (a copy no longer hashes to its pin) until the sync is re-run.
-import { writeFileSync } from 'node:fs';
+import { existsSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { COPY_DIR, LEGAL_FILES, PIN_FILE, SOURCE_GIT_REF, chooseSource, pinFor, readSource } from './legal-source.mjs';
+import {
+  COPY_DIR, LEGAL_FILES, PIN_FILE, SOURCE_GIT_REF, checkoutIsAtOrAfter, chooseSource, pinFor, readPin, readSource,
+} from './legal-source.mjs';
 
 const EXIT_FAILED = 1;
 
@@ -29,6 +32,15 @@ try {
   read = await readSource(source);
 } catch (error) {
   console.error(`sync-legal: reading inphox-id failed (${error.message}); leaving the committed copies in place`);
+  process.exit(EXIT_FAILED);
+}
+
+// The first sync has no pin to protect; every later one must not move the pin back (b31-4).
+const pinnedCommit = existsSync(join(root, PIN_FILE)) ? readPin(root).commit : null;
+if (source.kind === 'git' && pinnedCommit !== null && !checkoutIsAtOrAfter(source.dir, pinnedCommit, read.commit)) {
+  console.error(`sync-legal: ${source.dir} at ${source.ref} (${read.commit.slice(0, 12)}) is older than the pinned commit `
+    + `${String(pinnedCommit).slice(0, 12)}, or does not have it. Run \`git -C ${source.dir} fetch origin\` and sync again; `
+    + 'nothing was written.');
   process.exit(EXIT_FAILED);
 }
 

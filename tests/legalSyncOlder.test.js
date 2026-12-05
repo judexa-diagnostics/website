@@ -99,3 +99,13 @@ test('a sync from a checkout at exactly the pinned commit goes ahead (nothing ch
     assert.deepEqual(siteFiles(site), before);
   } finally { rmSync(source.dir, { recursive: true, force: true }); rmSync(site, { recursive: true, force: true }); }
 });
+
+test('a pin whose commit is not a full commit id is refused (only a full id from the pin is passed to git)', () => {
+  const source = fakeInphoxId([OLDER, NEWER], 1);
+  const site = siteCopy(NEWER, source.commits[1].slice(0, 12));
+  try {
+    const run = runSync(site, source.dir);
+    assert.equal(run.status, 1, run.stdout);
+    assert.match(run.stderr, /older than the pinned commit/);
+  } finally { rmSync(source.dir, { recursive: true, force: true }); rmSync(site, { recursive: true, force: true }); }
+});
