@@ -35,12 +35,15 @@ try {
   process.exit(EXIT_FAILED);
 }
 
-// The first sync has no pin to protect; every later one must not move the pin back (b31-4).
-const pinnedCommit = existsSync(join(root, PIN_FILE)) ? readPin(root).commit : null;
-if (source.kind === 'git' && pinnedCommit !== null && !checkoutIsAtOrAfter(source.dir, pinnedCommit, read.commit)) {
-  console.error(`sync-legal: ${source.dir} at ${source.ref} (${read.commit.slice(0, 12)}) is older than the pinned commit `
-    + `${String(pinnedCommit).slice(0, 12)}, or does not have it. Run \`git -C ${source.dir} fetch origin\` and sync again; `
-    + 'nothing was written.');
+// The first sync has no pin to protect; every later one must not move the pin back (b31-4). A pin file whose commit
+// was blanked is not a first sync: checkoutIsAtOrAfter refuses it.
+const hasPin = existsSync(join(root, PIN_FILE));
+const pinnedCommit = hasPin ? readPin(root).commit : null;
+if (source.kind === 'git' && hasPin && !checkoutIsAtOrAfter(source.dir, pinnedCommit, read.commit)) {
+  console.error(`sync-legal: ${source.dir} at ${source.ref} (${read.commit.slice(0, 12)}) is not the pinned commit or newer `
+    + `(pin: ${String(pinnedCommit).slice(0, 12)}). It is older, on another line of history, or a clone without the pinned `
+    + `commit: run \`git -C ${source.dir} fetch origin\` (with --unshallow for a shallow clone) and sync again. `
+    + 'Nothing was written.');
   process.exit(EXIT_FAILED);
 }
 
