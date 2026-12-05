@@ -26,6 +26,12 @@ export const LEAD_SITE_KEY = 'company_website';
 // The spam trap (SMALL-REV website (11)): a hidden box people never see (Contact.jsx). A bot that fills every box fills
 // it too; it is sent as `website`, which the lead service drops while still answering success.
 export const LEAD_TRAP_KEY = 'website';
+// Ledger b28-2 (Chris 2026-12-04: send the chips): "What are you using today?" posts as `using_today`, the picked
+// answers in the order the form shows them, joined by ", " (no label has a comma). The English labels are the state
+// keys, so the shop reads the same words for a visitor on the Spanish page. Left out when nothing is picked.
+export const LEAD_USING_TODAY_KEY = 'using_today';
+const LEAD_USING_TODAY_JOIN = ', ';
+const USING_TODAY_CHOICES = ['Spreadsheets','Separate diagnostics app','Another inventory system','Paper / whiteboard','Nothing yet'];
 // Layout is sized in rem; converts a design-pixel value (at a 16px root) to
 // actual screen pixels at the current root font size.
 const sc = px => px * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) / 16;
@@ -335,7 +341,7 @@ export default class SiteLogic extends DCLogic {
 
     const vols = ['Under 100','100–500','500–2,500','2,500–10,000','10,000+'];
     const segs = [...this.industries.map(r => r[0]), 'Other'];
-    const reps = ['Spreadsheets','Separate diagnostics app','Another inventory system','Paper / whiteboard','Nothing yet'];
+    const reps = USING_TODAY_CHOICES;
     const setC = k => e => this.setState(st => ({ c: { ...st.c, [k]: e.target.value }, cErr: { ...st.cErr, [k]: '' } }));
     const ce = s.cErr;
     const sent = () => { this.setState({ cSending:false, cSent:true }); window.scrollTo(0,0); };
@@ -369,6 +375,8 @@ export default class SiteLogic extends DCLogic {
         if ((c.msg || '').trim()) body.set(LEAD_MESSAGE_KEY, c.msg.trim().slice(0, LEAD_MESSAGE_MAX));
         if ((c.locs || '').trim()) body.set(LEAD_LOCATIONS_KEY, c.locs.trim());
         if ((c.trap || '').trim()) body.set(LEAD_TRAP_KEY, c.trap.trim());
+        const usingToday = USING_TODAY_CHOICES.filter(t => s.cRep[t]).join(LEAD_USING_TODAY_JOIN);
+        if (usingToday) body.set(LEAD_USING_TODAY_KEY, usingToday);
         sendLead(leadAction, body).then(r => r === 'sent' ? sent()
           : this.setState({ cSending:false, cSendErr:"That didn't go through. Please try again in a moment." })); }
     };
