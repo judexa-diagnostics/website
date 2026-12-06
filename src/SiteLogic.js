@@ -314,7 +314,7 @@ export default class SiteLogic extends DCLogic {
     return { ...planCard(p), hi: !!p.highlight, act: planAction(p) };
   }
   pickChips(list, cur, on, multi) {
-    return list.map(t => { const sel = multi ? isChipPicked(cur, t) : cur === t; return { t, bg: sel ? '#16130F' : '#FFFFFF', fg: sel ? '#F6F2EA' : '#16130F', bd: sel ? '#16130F' : '#D9D0C2', pick: () => on(t) }; });
+    return list.map(t => { const sel = multi ? isChipPicked(cur, t) : cur === t; return { t, sel, bg: sel ? '#16130F' : '#FFFFFF', fg: sel ? '#F6F2EA' : '#16130F', bd: sel ? '#16130F' : '#D9D0C2', pick: () => on(t) }; });
   }
   pageVals(s) {
     const ind = {
