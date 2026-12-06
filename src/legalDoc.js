@@ -4,6 +4,8 @@ const textLines = text => String(text || '').replace(/\r\n/g, '\n').split('\n');
 const field = (line, key) => (line || '').startsWith(key + ':') ? line.slice(key.length + 1).trim() : '';
 // Line 3 of a text: null when it is not a Status line, else the words after "Status:" ('' for spaces only). Like the hub
 // (inphox-id app/consent.py _STATUS = ^Status:\s*(.{1,80})$), a line that ends right at "Status:" is not a Status line.
+// The hub's 80-character limit is not copied: a longer line still marks a draft here (the safe side), and the shape
+// test in tests/legalDraftShown.test.js keeps a synced text from carrying one.
 const statusWords = lines => /^Status:./.test(lines[2] || '') ? field(lines[2], 'Status') : null;
 // "Draft" as a word in the Version line (website#20 / odm#1333).
 const DRAFT_IN_VERSION = /\bDraft\b/i;

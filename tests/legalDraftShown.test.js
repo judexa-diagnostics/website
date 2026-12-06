@@ -24,7 +24,7 @@ const versionLine = (version, draft) => {
   assert.equal(typeof legalDoc.versionLine, 'function', 'legalDoc.js exports versionLine(version, draft)');
   return legalDoc.versionLine(version, draft);
 };
-const STATUS_LINE = /^Status: \S/;
+const STATUS_LINE = /^Status: \S.{0,79}$/;
 const STATUS_ANY_CASE = /^\s*status\s*:/i;
 // What is wrong with a legal text's shape: line 1 "Version: <v>", line 2 "Title: <t>", line 3 empty or "Status: <words>",
 // and no other line that looks like a Status line.
@@ -47,6 +47,13 @@ test('the shape check itself: it names a lower-case status, an empty Status, a S
   assert.deepEqual(legalShapeProblems('Version: 1\nTitle: T\nStatus:   \n\nOne.\n'), ['line 3 is neither empty nor "Status: <words>"']);
   assert.deepEqual(legalShapeProblems('Version: 1\nTitle: T\n\nStatus: Draft\n\nOne.\n'), ['line 4 looks like a Status line']);
   assert.deepEqual(legalShapeProblems('Version: 1\n\nOne.\n'), ['line 2 is not "Title: <t>"', 'line 3 is neither empty nor "Status: <words>"']);
+});
+
+// The hub reads only a Status line whose words fit in 80 characters (app/consent.py _STATUS); a longer one is body text
+// there but a draft mark here, so a synced text may not carry one (review b78 Haiku #2).
+test('the shape check names a Status line whose words are longer than the hub reads (80)', () => {
+  assert.deepEqual(legalShapeProblems(`Version: 1\nTitle: T\nStatus: ${'x'.repeat(80)}\n\nOne.\n`), []);
+  assert.deepEqual(legalShapeProblems(`Version: 1\nTitle: T\nStatus: ${'x'.repeat(81)}\n\nOne.\n`), ['line 3 is neither empty nor "Status: <words>"']);
 });
 
 // The sign-in service's Status line is "an internal mark" (inphox-id app/consent.py) with no fixed words; the answer to
