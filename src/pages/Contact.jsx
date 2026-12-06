@@ -88,7 +88,7 @@ export default function Contact({ v }) {
             {"What kind of business? "}
             <div style={{ display: "flex", gap: "0.375rem", flexWrap: "wrap" }}>
               {ct.segments.map((o, j) => (
-                <button key={j} type="button" className="fx-press" onClick={o.pick} style={{ transition: "background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 160ms ease", height: "2.25rem", padding: "0 0.75rem", borderRadius: "2px", border: `1px solid ${o.bd}`, background: o.bg, color: o.fg, fontSize: "0.8125rem", fontWeight: "500", cursor: "pointer" }}><span>{o.t}</span></button>
+                <button key={j} type="button" className="fx-press" aria-pressed={o.sel} onClick={o.pick} style={{ transition: "background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 160ms ease", height: "2.25rem", padding: "0 0.75rem", borderRadius: "2px", border: `1px solid ${o.bd}`, background: o.bg, color: o.fg, fontSize: "0.8125rem", fontWeight: "500", cursor: "pointer" }}><span>{o.t}</span></button>
               ))}
             </div>
           </div>
@@ -96,7 +96,7 @@ export default function Contact({ v }) {
             {"Devices processed per month "}
             <div style={{ display: "flex", gap: "0.375rem", flexWrap: "wrap" }}>
               {ct.volumes.map((o, j) => (
-                <button key={j} type="button" className="fx-press" onClick={o.pick} style={{ transition: "background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 160ms ease", height: "2.5rem", padding: "0 0.875rem", borderRadius: "2px", border: `1px solid ${o.bd}`, background: o.bg, color: o.fg, fontFamily: "'JetBrains Mono',monospace", fontSize: "0.78125rem", cursor: "pointer" }}><span>{o.t}</span></button>
+                <button key={j} type="button" className="fx-press" aria-pressed={o.sel} onClick={o.pick} style={{ transition: "background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 160ms ease", height: "2.5rem", padding: "0 0.875rem", borderRadius: "2px", border: `1px solid ${o.bd}`, background: o.bg, color: o.fg, fontFamily: "'JetBrains Mono',monospace", fontSize: "0.78125rem", cursor: "pointer" }}><span>{o.t}</span></button>
               ))}
             </div>
             <span style={{ fontSize: "0.75rem", fontWeight: "400", color: "#B3261E" }}><span key={ct.e.volume} className="fx-err">{ct.e.volume}</span></span>
@@ -105,7 +105,7 @@ export default function Contact({ v }) {
             {"What are you using today? "}
             <div style={{ display: "flex", gap: "0.375rem", flexWrap: "wrap" }}>
               {ct.reps.map((o, j) => (
-                <button key={j} type="button" className="fx-press" onClick={o.pick} style={{ transition: "background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 160ms ease", height: "2.25rem", padding: "0 0.75rem", borderRadius: "2px", border: `1px solid ${o.bd}`, background: o.bg, color: o.fg, fontSize: "0.8125rem", fontWeight: "500", cursor: "pointer" }}><span>{o.t}</span></button>
+                <button key={j} type="button" className="fx-press" aria-pressed={o.sel} onClick={o.pick} style={{ transition: "background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 160ms ease", height: "2.25rem", padding: "0 0.75rem", borderRadius: "2px", border: `1px solid ${o.bd}`, background: o.bg, color: o.fg, fontSize: "0.8125rem", fontWeight: "500", cursor: "pointer" }}><span>{o.t}</span></button>
               ))}
             </div>
           </div>
