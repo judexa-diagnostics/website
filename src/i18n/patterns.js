@@ -3,7 +3,7 @@
 const PLAN = '(Always Free|Basics|Growth|Max|Enterprise)';
 const planEs = p => (p === 'Always Free' ? 'Siempre gratis' : p);
 export const ES_PATTERNS = [
-  // A draft legal page's Version line (ledger b28-9: Legal.jsx adds "(Draft)"; b48-2: or the text's own Version says
+  // A draft legal page's Version line (ledger b28-9: versionLine in legalDoc.js adds "(Draft)"; b48-2: or the text's own Version says
   // Draft; the date may be missing); before the plain Version line.
   [/^Version (?:(.+) )?\(Draft\)$/, (m, date) => (date ? `Versión ${date} (borrador)` : 'Versión (borrador)')],
   [/^Version (?:(.+) )?Draft$/i, (m, date) => (date ? `Versión ${date} (borrador)` : 'Versión (borrador)')],

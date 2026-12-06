@@ -56,7 +56,7 @@ test('a text with a Status line on line 3 is a draft, whatever the Status says (
   assert.equal(isDraftLegal('Version: 2026-11-21\nTitle: T\nStatus: Draft, needs a lawyer\n\nOne.\n'), true);
   assert.equal(isDraftLegal('Version: 2026-11-21\r\nTitle: T\r\nStatus: draft\r\n\r\nOne.\r\n'), true, 'CRLF and lower case');
   assert.equal(isDraftLegal('Version: 2026-11-21\nTitle: T\nStatus: In legal review\n\nOne.\n'), true, 'other words');
-  assert.equal(isDraftLegal('Version: 2026-11-21\nTitle: T\nStatus: Not a draft\n\nOne.\n'), true, 'removing the line is the only way out');
+  assert.equal(isDraftLegal('Version: 2026-11-21\nTitle: T\nStatus: Not a draft\n\nOne.\n'), true, 'only removing the words (or the line) at the source ends the draft');
 });
 
 test('a text whose Version line says Draft is still a draft (the rule the page already had)', () => {
@@ -103,14 +103,20 @@ test('Spanish: a Version that already says Draft, and a draft with no Version da
   assert.equal(tr('Version 2026-11-14 Drafting'), 'Versión 2026-11-14 Drafting', 'only the word Draft at the end');
 });
 
-test('a Status line with nothing after it is hidden like any other Status line, and marks nothing', () => {
-  for (const status of ['Status:', 'Status:   ', 'Status:\t']) {
+test('a Status line with only spaces after the colon is hidden like any other Status line, and marks nothing', () => {
+  for (const status of ['Status: ', 'Status:   ', 'Status:\t']) {
     const text = `Version: 2026-11-14\nTitle: T\n${status}\n\nOne.\n`;
     assert.deepEqual(legalDoc.parseLegal(text).paragraphs, ['One.'], JSON.stringify(status));
     assert.equal(isDraftLegal(text), false, JSON.stringify(status));
   }
-  assert.deepEqual(legalDoc.parseLegal('Version: 1\nTitle: T\nStatus words\n\nOne.\n').paragraphs, ['Status words', 'One.'],
-    'a line that only starts with the letters Status is text');
+});
+
+// The hub (inphox-id app/consent.py _STATUS = ^Status:\s*(.{1,80})$) needs a character after the colon: a line that
+// ends at "Status:" is body text there, so it is here (the two sites must show the same page).
+test('a line that is only "Status:", or only starts with the letters Status, is text, as on the hub', () => {
+  assert.deepEqual(legalDoc.parseLegal('Version: 1\nTitle: T\nStatus:\n\nOne.\n').paragraphs, ['Status:', 'One.']);
+  assert.equal(isDraftLegal('Version: 1\nTitle: T\nStatus:\n\nOne.\n'), false);
+  assert.deepEqual(legalDoc.parseLegal('Version: 1\nTitle: T\nStatus words\n\nOne.\n').paragraphs, ['Status words', 'One.']);
 });
 
 describe('the legal pages as rendered', () => {
