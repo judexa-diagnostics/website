@@ -89,6 +89,30 @@ test('Spanish: the draft Version line and the banner have a translation', () => 
   assert.equal(tr(BANNER_EN), BANNER_ES);
 });
 
+// Ledger b48-2: three odd shapes no synced text has today, so none of them may read wrongly the day one has.
+test('an empty Version line still gets one space between the words, never two', () => {
+  assert.equal(versionLine('', true), 'Version (Draft)');
+  assert.equal(versionLine('', false), 'Version');
+});
+
+test('Spanish: a Version that already says Draft, and a draft with no Version date, are translated too', () => {
+  assert.equal(tr('Version 2026-11-14 Draft'), 'Versión 2026-11-14 (borrador)');
+  assert.equal(tr('Version 2026-11-14 draft'), 'Versión 2026-11-14 (borrador)');
+  assert.equal(tr('Version (Draft)'), 'Versión (borrador)');
+  assert.equal(tr('Version Draft'), 'Versión (borrador)');
+  assert.equal(tr('Version 2026-11-14 Drafting'), 'Versión 2026-11-14 Drafting', 'only the word Draft at the end');
+});
+
+test('a Status line with nothing after it is hidden like any other Status line, and marks nothing', () => {
+  for (const status of ['Status:', 'Status:   ', 'Status:\t']) {
+    const text = `Version: 2026-11-14\nTitle: T\n${status}\n\nOne.\n`;
+    assert.deepEqual(legalDoc.parseLegal(text).paragraphs, ['One.'], JSON.stringify(status));
+    assert.equal(isDraftLegal(text), false, JSON.stringify(status));
+  }
+  assert.deepEqual(legalDoc.parseLegal('Version: 1\nTitle: T\nStatus words\n\nOne.\n').paragraphs, ['Status words', 'One.'],
+    'a line that only starts with the letters Status is text');
+});
+
 describe('the legal pages as rendered', () => {
   let server, envDir, renderLegal;
   before(async () => {

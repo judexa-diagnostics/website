@@ -2,16 +2,19 @@
 // paragraphs split by blank lines). Copy changes from the hub's app/data/legal/ so both sites say the same thing.
 const textLines = text => String(text || '').replace(/\r\n/g, '\n').split('\n');
 const field = (line, key) => (line || '').startsWith(key + ':') ? line.slice(key.length + 1).trim() : '';
+// Line 3 of a text: null when it is not a Status line, else the words after "Status:" ('' when there are none).
+const statusWords = lines => (lines[2] || '').startsWith('Status:') ? field(lines[2], 'Status') : null;
 // "Draft" as a word in the Version line (website#20 / odm#1333).
 const DRAFT_IN_VERSION = /\bDraft\b/i;
-const DRAFT_SUFFIX = ' (Draft)';
+const DRAFT_WORD = '(Draft)';
 
 export function parseLegal(text) {
   const lines = textLines(text);
   const version = field(lines[0], 'Version');
   const title = field(lines[1], 'Title');
-  // Optional line 3 "Status: ..." is the sign-in service's internal mark; its words are never shown (inphox-id app/consent.py).
-  const body = field(lines[2], 'Status') ? lines.slice(3) : lines.slice(2);
+  // Optional line 3 "Status: ..." is the sign-in service's internal mark; the line is never shown, even with no words
+  // after it (inphox-id app/consent.py).
+  const body = statusWords(lines) === null ? lines.slice(2) : lines.slice(3);
   const paragraphs = body.join('\n').split(/\n\s*\n/).map(p => p.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean);
   return { version, title, paragraphs };
 }
@@ -23,7 +26,7 @@ export function parseLegal(text) {
  *  b28 is that the Status line is removed at the source when the lawyer has signed. */
 export function isDraftLegal(text) {
   const lines = textLines(text);
-  return isDraftVersion(field(lines[0], 'Version')) || field(lines[2], 'Status') !== '';
+  return isDraftVersion(field(lines[0], 'Version')) || (statusWords(lines) || '') !== '';
 }
 
 /** True when a Version line itself says Draft (the page's first draft rule, website#20 / odm#1333). */
@@ -31,9 +34,12 @@ export function isDraftVersion(version) {
   return DRAFT_IN_VERSION.test(version || '');
 }
 
-/** The page's Version line: "Version <date>", plus " (Draft)" for a draft whose Version does not already say Draft
- *  (Chris 2026-12-04: Draft in the Version line until the lawyer signs). */
+/** The page's Version line: "Version <date>", plus "(Draft)" for a draft whose Version does not already say Draft
+ *  (Chris 2026-12-04: Draft in the Version line until the lawyer signs). Words are joined by one space, so a text with
+ *  no Version date gives "Version (Draft)", not two spaces. */
 export function versionLine(version, draft) {
-  const plain = 'Version ' + version;
-  return draft && !isDraftVersion(version) ? plain + DRAFT_SUFFIX : plain;
+  const words = ['Version'];
+  if (version) words.push(version);
+  if (draft && !isDraftVersion(version)) words.push(DRAFT_WORD);
+  return words.join(' ');
 }
