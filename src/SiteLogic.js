@@ -32,16 +32,14 @@ export default class SiteLogic extends DCLogic {
     page: (this.props && this.props.initialPage) || (typeof location !== 'undefined' ? (pageFromHash(location.hash) || pageFromPath(location.pathname) || 'notfound') : 'home'),
     lang: ((this.props && this.props.initialLang) || (typeof location !== 'undefined' ? langFromPath(location.pathname) : 'en')) === 'es' ? 'ES' : 'EN',
     menu:false, langOpen:false, w: typeof window !== 'undefined' ? window.innerWidth : 1440, swipe:'',
-    scene:0, phase:10, mode:'anim', walk:false,
+    walk:false,
     tenStage:[0,0,0,0,0,0,0,0,0,0],
     xfOn:false, ind:0, platMore:false, platCat:'All',
     fMod:'All', fQ:'',
     c:{name:'',email:'',company:'',site:'',locs:'',segment:'',volume:'',msg:''}, cRep:{}, cErr:{}, cSent:false, cSending:false, cSendErr:'',
     siShop:'', siErr:'', siLast: readLastShop()
   };
-  wrapRef = React.createRef(); stageRef = React.createRef(); trackRef = React.createRef();
   moreRef = React.createRef(); xfRef = React.createRef(); walkRef = React.createRef();
-  timers = [];
 
   caps = [
     ['Custom workflows','Intake, grading and routing steps that match how your floor actually runs.'],
@@ -93,14 +91,11 @@ export default class SiteLogic extends DCLogic {
     window.addEventListener('hashchange', this.onHash);
     window.addEventListener('resize', this.onResize);
     window.addEventListener('scroll', this.onScroll, { passive:true });
-    let saved = null; try { saved = localStorage.getItem('inphox-motion'); } catch(e) {}
     const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const pref = this.props.startMode === 'Slideshow' ? 'slides' : null;
-    const mode = saved || pref || (rm || window.innerWidth < 980 ? 'slides' : 'anim');
     // The walkthrough plays unless the visitor turned it off here or asks for reduced motion.
     let walkPref = null; try { walkPref = localStorage.getItem('inphox-walk'); } catch(e) {}
     const walk = walkPref ? walkPref === 'on' : !rm;
-    this.setState({ page: this.readPage(), lang: this.readLang() === 'es' ? 'ES' : 'EN', w: window.innerWidth, mode, walk }, () => { if (mode === 'anim') this.playScene(0); setTimeout(this.onScroll, 60); });
+    this.setState({ page: this.readPage(), lang: this.readLang() === 'es' ? 'ES' : 'EN', w: window.innerWidth, walk }, () => { setTimeout(this.onScroll, 60); });
   }
   componentWillUnmount() {
     window.removeEventListener('hashchange', this.onHash);
@@ -108,7 +103,6 @@ export default class SiteLogic extends DCLogic {
     document.removeEventListener('click', this.onLink);
     window.removeEventListener('resize', this.onResize);
     window.removeEventListener('scroll', this.onScroll);
-    this.timers.forEach(clearTimeout);
     this.stopTen();
   }
   readPage() { return pageFromHash(location.hash) || pageFromPath(location.pathname) || 'notfound'; }
@@ -164,45 +158,10 @@ export default class SiteLogic extends DCLogic {
     this.tenTimers.push(setTimeout(() => this.tenCycle(), 500 + 9 * 650 + 2400 + 3000));
   }
   stopTen() { this.tenRun = false; this.tenTimers.forEach(clearTimeout); this.tenTimers = []; }
-  carryCfg = {
-    2: { kind:'phone', start:null, end:[22,40], fade:true, life:950 },
-    3: { kind:'phone', start:[20,36], end:[34,62], fade:true, life:950 },
-    4: { kind:'phone', start:[34,62], end:null, fade:false, life:1450 },
-    5: { kind:'box', start:[54,36], end:[22,15], fade:true, life:950 },
-    6: { kind:'plane', start:[26,26], end:[64,64], fade:true, life:950 }
-  };
-  startCarry(from, to) {
-    const cfg = this.carryCfg[to], st = this.stageRef.current; if (!cfg || !st) return false;
-    const src = st.querySelector('[data-carry-src="' + from + '"]'), dst = st.querySelector('[data-carry-dst="' + to + '"]');
-    if (!src || !dst) return false;
-    const sr = st.getBoundingClientRect(), a = src.getBoundingClientRect(), b = dst.getBoundingClientRect(), W = window.innerWidth * (to - from);
-    const box = (r, size, shift) => { const cx = r.left + r.width / 2 - sr.left - shift, cy = r.top + r.height / 2 - sr.top, w = size ? sc(size[0]) : r.width, hh = size ? sc(size[1]) : r.height; return { x: cx - w / 2, y: cy - hh / 2, w, h: hh }; };
-    const A = box(a, cfg.start, 0), B = box(b, cfg.end, W);
-    const ang = Math.atan2((B.y + B.h / 2) - (A.y + A.h / 2), (B.x + B.w / 2) - (A.x + A.w / 2)) * 180 / Math.PI + 90;
-    clearTimeout(this.carryT);
-    this.setState({ carry: { ...cfg, A, B, ang, go:false } });
-    requestAnimationFrame(() => requestAnimationFrame(() => this.setState(s => s.carry ? { carry: { ...s.carry, go:true } } : null)));
-    this.carryT = setTimeout(() => this.setState({ carry:null }), cfg.life);
-    return true;
-  }
-  playScene(i) {
-    const prev = this.state.scene;
-    const delay = this.state.mode === 'anim' && i === prev + 1 && this.startCarry(prev, i) ? 650 : 0;
-    this.timers.forEach(clearTimeout); this.timers = [];
-    this.setState({ scene:i, phase:0 });
-    [200, 650, 1100, 1550, 2000, 2450, 2900, 3350, 4000].forEach((t,k) => this.timers.push(setTimeout(() => this.setState({ phase:k+1 }), t + delay)));
-  }
   handleScroll() {
     const s = this.state, vh = window.innerHeight;
     if (s.page === 'home') {
       const mr = this.moreRef.current;
-      const w = this.wrapRef.current;
-      if (w && s.mode === 'anim') {
-        const r = w.getBoundingClientRect(), total = r.height - (vh - sc(64));
-        const prog = Math.min(.9999, Math.max(0, (sc(64) - r.top) / total));
-        const idx = Math.floor(prog * 7);
-        if (idx !== s.scene) this.playScene(idx);
-      }
       if (mr) { const r = mr.getBoundingClientRect(), vis = r.top < vh && r.bottom > 0; if (vis && !this.tenRun) this.startTen(); else if (!vis && this.tenRun) this.stopTen(); }
       const x = this.xfRef.current;
       if (x && !s.xfOn && x.getBoundingClientRect().top < vh * .7) this.setState({ xfOn:true });
@@ -213,25 +172,7 @@ export default class SiteLogic extends DCLogic {
       if (a !== s.ind) this.setState({ ind:a });
     }
   }
-  jumpScene(i) {
-    const s = this.state;
-    if (s.mode === 'anim') {
-      const w = this.wrapRef.current; if (!w) return;
-      const r = w.getBoundingClientRect(), total = r.height - (window.innerHeight - sc(64));
-      window.scrollTo({ top: window.scrollY + r.top - sc(64) + ((i + .5) / 7) * total, behavior:'smooth' });
-    } else {
-      const t = this.trackRef.current; if (!t) return;
-      const inner = t.firstElementChild, slide = inner && inner.children[i];
-      if (slide) t.scrollTo({ left: slide.offsetLeft - inner.offsetLeft, behavior:'smooth' });
-      this.setState({ scene:i });
-    }
-  }
   saveWalk(v) { try { localStorage.setItem('inphox-walk', v); } catch(e) {} }
-  setMode(m) {
-    try { localStorage.setItem('inphox-motion', m); } catch(e) {}
-    this.timers.forEach(clearTimeout);
-    this.setState({ mode:m, phase:10, carry:null }, () => { if (m === 'anim') this.jumpScene(this.state.scene); else this.jumpScene(this.state.scene); });
-  }
 
   renderVals() {
     const s = this.state, wide = s.w >= 980;
