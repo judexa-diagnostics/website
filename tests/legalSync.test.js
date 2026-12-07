@@ -62,3 +62,17 @@ test('each Spanish legal text names the exact English text it translates (sha256
       `src/legal/es/${doc}.txt translates an older English text: translate the change, then set translated-from.json ${doc} to the English sha256`);
   }
 });
+
+// Ledger b31-5: the test above pins the English a Spanish text translates, but a person could still edit a sentence
+// inside the Spanish text itself with every gate green. The Spanish Terms and Privacy therefore also hash to their own
+// pin (src/legal/es/spanish-sha256.json). A Spanish legal text is changed on purpose: edit it, have the wording
+// checked, then set the pin to the new hash (printed in the failure).
+test('each Spanish legal text hashes to its own pin, so an edit inside it is never silent', () => {
+  const pinned = JSON.parse(read('src/legal/es/spanish-sha256.json'));
+  assert.deepEqual(Object.keys(pinned).sort(), ['privacy', 'terms']);
+  for (const doc of ['terms', 'privacy']) {
+    const actual = sha256Hex(read(join('src/legal/es', `${doc}.txt`)));
+    assert.equal(pinned[doc], actual,
+      `src/legal/es/${doc}.txt was edited: once the wording is checked, set spanish-sha256.json ${doc} to ${actual}`);
+  }
+});
