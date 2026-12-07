@@ -120,7 +120,8 @@ export default function Contact({ v }) {
           <label style={{ display: "flex", flexDirection: "column", gap: "0.375rem", fontSize: "0.8125rem", fontWeight: "600", gridColumn: "1 / -1" }}>
             {"Anything we should know? "}
             <span style={{ fontWeight: "400", color: "#6B6257" }}>Optional</span>
-            <textarea className="fc-9" value={ct.v.msg} onChange={ct.set.msg} onFocus={showWholeBox} rows="4" placeholder="e.g. We grade 300 iPhones a week and track parts in a spreadsheet." style={{ padding: "0.625rem 0.75rem", border: "1px solid #D9D0C2", borderRadius: "2px", fontSize: "0.9375rem", fontWeight: "400", color: "#16130F", outline: "none", resize: "vertical", background: "#FFFFFF" }} />
+            <textarea className="fc-9" aria-invalid={ct.e.msg ? "true" : "false"} aria-describedby={ct.e.msg ? "contact-err-msg" : undefined} value={ct.v.msg} onChange={ct.set.msg} onFocus={showWholeBox} rows="4" placeholder="e.g. We grade 300 iPhones a week and track parts in a spreadsheet." style={{ padding: "0.625rem 0.75rem", border: `1px solid ${ct.bd.msg}`, borderRadius: "2px", fontSize: "0.9375rem", fontWeight: "400", color: "#16130F", outline: "none", resize: "vertical", background: "#FFFFFF" }} />
+            <span id="contact-err-msg" style={{ fontSize: "0.75rem", fontWeight: "400", color: "#B3261E" }}><span key={ct.e.msg} className="fx-err">{ct.e.msg}</span></span>
           </label>
           {/* Spam trap (SiteLogic LEAD_TRAP_KEY): people never see, reach or autofill it (its name and words mean nothing to
               autofill: a box called "website" gets filled from a contact card); a bot filling every box fills it too. */}
