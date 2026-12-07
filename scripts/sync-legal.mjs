@@ -3,14 +3,16 @@
 // (src/legal/source.json: the inphox-id commit and each file's sha256) that the tests and the CI check compare with.
 //   LEGAL_SOURCE_DIR=../inphox-id node scripts/sync-legal.mjs   (a checkout, read at origin/master: fetch it first)
 //   GH_TOKEN=<token that can read inphox-id> node scripts/sync-legal.mjs
-// A failed read writes nothing, and so does a checkout older than the pin (fetch it first; a GitHub read is always
-// the live default branch). The three files are then written one after another; if a write fails half-way,
+// A failed read writes nothing, and so does a source that is older than the pin or not inphox-id's: a checkout that is
+// behind (fetch it first) or whose origin is another repository, or a GitHub master that moved back or sideways. The
+// first sync (no pin file) skips only the older-than-pin test. The three files are then written one after another; if
+// a write fails half-way,
 // `npm test` fails (a copy no longer hashes to its pin) until the sync is re-run.
 import { existsSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import {
-  COPY_DIR, LEGAL_FILES, PIN_FILE, SOURCE_GIT_REF, checkoutIsAtOrAfter, chooseSource, pinFor, readPin, readSource,
+  COPY_DIR, LEGAL_FILES, PIN_FILE, SOURCE_GIT_REF, chooseSource, pinFor, readPin, readSource, sourceProblem,
 } from './legal-source.mjs';
 
 const EXIT_FAILED = 1;
@@ -35,15 +37,13 @@ try {
   process.exit(EXIT_FAILED);
 }
 
-// The first sync has no pin to protect; every later one must not move the pin back (b31-4). A pin file whose commit
-// was blanked is not a first sync: checkoutIsAtOrAfter refuses it.
+// The first sync has no pin to protect; every later one must not move the pin back (b31-4), whether the source is a
+// checkout or GitHub (b33-3). A pin file whose commit was blanked is not a first sync: sourceProblem refuses it.
 const hasPin = existsSync(join(root, PIN_FILE));
 const pinnedCommit = hasPin ? readPin(root).commit : null;
-if (source.kind === 'git' && hasPin && !checkoutIsAtOrAfter(source.dir, pinnedCommit, read.commit)) {
-  console.error(`sync-legal: ${source.dir} at ${source.ref} (${read.commit.slice(0, 12)}) is not the pinned commit or newer `
-    + `(pin: ${String(pinnedCommit).slice(0, 12)}). It is older, on another line of history, or a clone without the pinned `
-    + `commit: run \`git -C ${source.dir} fetch origin\` (with --unshallow for a shallow clone) and sync again. `
-    + 'Nothing was written.');
+const problem = await sourceProblem(source, read, pinnedCommit, { firstSync: !hasPin });
+if (problem) {
+  console.error(`sync-legal: ${problem}`);
   process.exit(EXIT_FAILED);
 }
 

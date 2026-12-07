@@ -94,7 +94,7 @@ export function readPin(root) {
 
 // A full git object name (SHA-1, or SHA-256 in a SHA-256 repository). Anything else in the pin is not passed to git.
 const COMMIT_ID = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/;
-const GIT_IS_ANCESTOR = 0;
+const GIT_SUCCEEDED = 0;
 
 // Whether the checkout at `dir` knows `pinnedCommit` and `readCommit` is that commit or a descendant of it. Ledger
 // b31-4: a checkout not fetched since the last sync is older than the pin, and the sync used to overwrite the newer
@@ -103,7 +103,25 @@ const GIT_IS_ANCESTOR = 0;
 export function checkoutIsAtOrAfter(dir, pinnedCommit, readCommit) {
   if (typeof pinnedCommit !== 'string' || !COMMIT_ID.test(pinnedCommit)) return false;
   const run = spawnSync('git', ['-C', dir, 'merge-base', '--is-ancestor', pinnedCommit, readCommit], { stdio: 'ignore' });
-  return run.status === GIT_IS_ANCESTOR;
+  return run.status === GIT_SUCCEEDED;
+}
+
+// Whether a git remote address names SOURCE_REPO exactly: https://github.com/<repo>(.git) or git@github.com:<repo>(.git).
+// A longer owner name ("xjudexa-diagnostics") or a path under the repo does not count.
+const SOURCE_REPO_ADDRESSES = [`https://github.com/${SOURCE_REPO}`, `git@github.com:${SOURCE_REPO}`];
+function isSourceRepoAddress(address) {
+  const withoutDotGit = address.endsWith('.git') ? address.slice(0, -'.git'.length) : address;
+  return SOURCE_REPO_ADDRESSES.includes(withoutDotGit);
+}
+
+// Why a checkout may not be copied from, or null. The commit check alone accepts a fork that contains the pinned commit
+// (ledger b33-3), so the checkout's own origin must also be the inphox-id repository. This reads the remote's address
+// from git config, so it stops a fork by accident, not a person who sets the address by hand.
+function checkoutProblem(dir) {
+  const run = spawnSync('git', ['-C', dir, 'remote', 'get-url', 'origin'], { encoding: 'utf8' });
+  const address = run.status === GIT_SUCCEEDED ? run.stdout.trim() : '';
+  if (isSourceRepoAddress(address)) return null;
+  return `${dir} has origin ${address || '(none)'}, not ${SOURCE_REPO}; copy only from a checkout of that repository.`;
 }
 
 function readFromGit({ dir, ref }) {
@@ -126,6 +144,8 @@ async function fetchOk(url, token, accept, what) {
 async function readFromGitHub({ token }) {
   const api = `https://api.github.com/repos/${SOURCE_REPO}`;
   const commit = (await fetchOk(`${api}/commits/${SOURCE_BRANCH}`, token, 'application/vnd.github.sha', 'the branch commit')).toString('utf8').trim();
+  // Only a full commit id is put into the later URLs.
+  if (!COMMIT_ID.test(commit)) throw new Error(`GitHub's answer for the ${SOURCE_BRANCH} commit is not a full commit id`);
   const texts = {};
   for (const [name, path] of Object.entries(LEGAL_FILES)) {
     texts[name] = await fetchOk(`${api}/contents/${path}?ref=${commit}`, token, 'application/vnd.github.raw', name);
@@ -138,4 +158,41 @@ export async function readSource(source) {
   if (source.kind === 'git') return readFromGit(source);
   if (source.kind === 'github') return readFromGitHub(source);
   throw new Error(`unknown legal source kind ${source.kind}`);
+}
+
+const notNewerThanPin = (where, readCommit, pinnedCommit) => `${where} (${readCommit.slice(0, 12)}) is not the pinned commit or newer `
+  + `(pin: ${String(pinnedCommit).slice(0, 12)}). It is older, on another line of history, or the pin is not a full commit id. `
+  + 'For a checkout: `git -C <dir> fetch origin` (with --unshallow for a shallow clone), then sync again. '
+  + 'For GitHub: inphox-id master moved back or sideways, which needs a person to decide. Nothing was written.';
+
+const GITHUB_COMPARE_OK = new Set(['identical', 'ahead']);
+
+// Whether GitHub says `readCommit` is the pinned commit or a descendant of it: true or false; null when GitHub gave no
+// usable answer (an error status, a body that is not JSON, no network). A status this code does not know is false.
+// The caller refuses on false and on null, with a different message for each.
+async function githubIsAtOrAfter(token, pinnedCommit, readCommit) {
+  if (typeof pinnedCommit !== 'string' || !COMMIT_ID.test(pinnedCommit)) return false;
+  const url = `https://api.github.com/repos/${SOURCE_REPO}/compare/${pinnedCommit}...${readCommit}?per_page=1`;
+  try {
+    const res = await fetch(url, { headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+    if (!res.ok) return null;
+    return GITHUB_COMPARE_OK.has((await res.json()).status);
+  } catch {
+    return null;
+  }
+}
+
+// May the sync copy from `source` (already read as `read`)? Null means yes; otherwise the reason, worded for the person
+// running the sync. The first sync has no pin to be older than, but still has to come from the right repository.
+export async function sourceProblem(source, read, pinnedCommit, { firstSync = false } = {}) {
+  if (source.kind === 'git') {
+    const problem = checkoutProblem(source.dir);
+    if (problem) return problem;
+    if (!firstSync && !checkoutIsAtOrAfter(source.dir, pinnedCommit, read.commit)) return notNewerThanPin(`${source.dir} at ${source.ref}`, read.commit, pinnedCommit);
+    return null;
+  }
+  if (firstSync) return null;
+  const newer = await githubIsAtOrAfter(source.token, pinnedCommit, read.commit);
+  if (newer === null) return `could not compare ${SOURCE_REPO} ${read.commit.slice(0, 12)} with the pin on GitHub; check the token and the network; a 404 on a good token means GitHub no longer has the pinned commit (a force-push), which needs a person to decide.`;
+  return newer ? null : notNewerThanPin(`${SOURCE_REPO} on GitHub`, read.commit, pinnedCommit);
 }

@@ -23,6 +23,7 @@ const git = (dir, ...args) => execFileSync('git', ['-C', dir, ...args], { encodi
 function fakeInphoxId(textSets, remoteAt) {
   const dir = mkdtempSync(join(tmpdir(), 'legal-source-'));
   git(dir, 'init', '-q');
+  git(dir, 'remote', 'add', 'origin', 'https://github.com/judexa-diagnostics/inphox-id.git');
   mkdirSync(join(dir, 'app/data/legal'), { recursive: true });
   const commits = textSets.map((texts, index) => {
     for (const [name, path] of Object.entries(LEGAL_FILES)) writeFileSync(join(dir, path), texts[name]);
@@ -142,5 +143,18 @@ test('the first sync (no pin file yet) copies the texts and writes the pin', () 
     const run = runSync(site, source.dir);
     assert.equal(run.status, 0, run.stderr);
     assert.equal(JSON.parse(readFileSync(join(site, PIN_FILE), 'utf8')).commit, source.commits[0]);
+  } finally { rmSync(source.dir, { recursive: true, force: true }); rmSync(site, { recursive: true, force: true }); }
+});
+
+test('a sync from a checkout of another repository (a fork that has the pinned commit) is refused and writes nothing', () => {
+  const source = fakeInphoxId([OLDER, NEWER], 1);
+  git(source.dir, 'remote', 'set-url', 'origin', 'https://github.com/someone-else/inphox-id.git');
+  const site = siteCopy(OLDER, source.commits[0]);
+  try {
+    const before = siteFiles(site);
+    const run = runSync(site, source.dir);
+    assert.equal(run.status, 1, run.stdout);
+    assert.match(run.stderr, /not judexa-diagnostics\/inphox-id/);
+    assert.deepEqual(siteFiles(site), before);
   } finally { rmSync(source.dir, { recursive: true, force: true }); rmSync(site, { recursive: true, force: true }); }
 });
