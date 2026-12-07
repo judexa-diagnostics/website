@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { replaceFirst } from './splice.mjs';
 
 const dist = path.resolve('dist');
 const ssrEntry = ['entry-server.js', 'entry-server.mjs'].map(f => path.resolve('dist-ssr', f)).find(f => fs.existsSync(f));
@@ -95,7 +96,7 @@ const graphFor = r => {
 };
 
 function page(html, { title, description, canonical, noindex, graph, lang = 'en', alternates = null }) {
-  const set = (re, val) => { if (!re.test(html)) throw new Error('prerender: template lost ' + re); html = html.replace(re, val); };
+  const set = (re, val) => { if (!re.test(html)) throw new Error('prerender: template lost ' + re); html = replaceFirst(html, re, val); };
   set(/<html lang="[^"]*">/, `<html lang="${lang}">`);
   set(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
   set(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(description)}">`);
@@ -116,7 +117,7 @@ function page(html, { title, description, canonical, noindex, graph, lang = 'en'
     ] : []),
     graph ? `<script type="application/ld+json">${json(graph)}</script>` : ''
   ].filter(Boolean).join('\n');
-  return html.replace('</head>', extra + '\n</head>');
+  return replaceFirst(html, '</head>', extra + '\n</head>');
 }
 
 const written = [];
@@ -125,7 +126,7 @@ for (const r of ROUTES) {
   const lang = r.lang || 'en', twin = twinOf(r);
   // Spanish pages: the same render, with every string swapped for its translation (src/i18n).
   const app = lang === 'es' ? ssr.translateHtml(ssr.render(r.page, lang)) : ssr.render(r.page, lang);
-  const body = template.replace('<div id="root"></div>', `<div id="root">${app}</div>`);
+  const body = replaceFirst(template, '<div id="root"></div>', `<div id="root">${app}</div>`);
   const en = lang === 'en' ? r : twin;
   const alternates = twin ? [['en', canonicalFor(r.page, 'en')], ['es', canonicalFor(r.page, 'es')], ['x-default', canonicalFor(en.page, 'en')]] : null;
   const html = page(body, { title: r.title, description: r.description, canonical: canonicalFor(r.page, lang), noindex: r.index === false, graph: graphFor(r), lang, alternates });
@@ -135,7 +136,7 @@ for (const r of ROUTES) {
   written.push(file);
 }
 // Unknown paths: Vercel serves 404.html with status 404.
-const notFound = page(template.replace('<div id="root"></div>', `<div id="root">${ssr.render('notfound')}</div>`),
+const notFound = page(replaceFirst(template, '<div id="root"></div>', `<div id="root">${ssr.render('notfound')}</div>`),
   { title: 'Page not found | inphox', description: 'This page does not exist.', canonical: null, noindex: true, graph: null });
 fs.writeFileSync(path.join(dist, '404.html'), notFound);
 written.push('404.html');
