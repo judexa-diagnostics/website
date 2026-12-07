@@ -5,7 +5,7 @@ export const LEAD_WAIT_MS = 15000;
 // A 4xx answer other than these two says "this request is wrong or not allowed": sending it again cannot work.
 const RETRY_MAY_WORK_STATUSES = [408, 429];
 
-/** 'sent' only for a 2xx answer. 'refused' for a 4xx answer that sending the same thing again cannot fix;
+/** 'sent' only for a 2xx answer that did not come through a redirect. 'refused' for a 4xx answer that sending the same thing again cannot fix;
  *  'failed' for any other status, a network failure or silence past `waitMs`. */
 export async function sendLead(url, body, { fetchImpl = globalThis.fetch, waitMs = LEAD_WAIT_MS } = {}) {
   if (typeof fetchImpl !== 'function') return 'failed';
@@ -13,7 +13,8 @@ export async function sendLead(url, body, { fetchImpl = globalThis.fetch, waitMs
   const timer = ctl ? setTimeout(() => ctl.abort(), waitMs) : null;
   try {
     const res = await fetchImpl(url, { method: 'POST', headers: { Accept: 'application/json' }, body, credentials: 'omit', signal: ctl && ctl.signal });
-    if (res && res.ok) return 'sent';
+    // A 2xx that arrived after a redirect was answered by some other page (a sign-in or portal page), not by our intake.
+    if (res && res.ok && !res.redirected) return 'sent';
     const status = Number(res && res.status);
     const isRefusal = status >= 400 && status < 500 && !RETRY_MAY_WORK_STATUSES.includes(status);
     return isRefusal ? 'refused' : 'failed';
