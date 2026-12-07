@@ -2,6 +2,14 @@ import { FxScope } from '../redesign/fx/index.jsx';
 import ObfuscatedEmail from '../components/ObfuscatedEmail.jsx';
 import { FOUNDER_NAME, FOUNDER_TITLE, FOUNDER_EMAIL, COMPANY_POSTAL_ADDRESS, COMPANY_PHONE } from '../config.js';
 
+// T3-10 (iPhone): the Locations list and the two answer-button rows sit between the person and this box, and the phone's
+// next/previous arrows skip buttons, so the box could stay under the keyboard. On focus, bring the whole box to the middle.
+function showWholeBox(event) {
+  if (event.currentTarget && typeof event.currentTarget.scrollIntoView === "function") {
+    event.currentTarget.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+}
+
 export default function Contact({ v }) {
   const { ct, goTrial, startLabel, ui } = v;
   return (
@@ -112,7 +120,7 @@ export default function Contact({ v }) {
           <label style={{ display: "flex", flexDirection: "column", gap: "0.375rem", fontSize: "0.8125rem", fontWeight: "600", gridColumn: "1 / -1" }}>
             {"Anything we should know? "}
             <span style={{ fontWeight: "400", color: "#6B6257" }}>Optional</span>
-            <textarea className="fc-9" value={ct.v.msg} onChange={ct.set.msg} rows="4" placeholder="e.g. We grade 300 iPhones a week and track parts in a spreadsheet." style={{ padding: "0.625rem 0.75rem", border: "1px solid #D9D0C2", borderRadius: "2px", fontSize: "0.9375rem", fontWeight: "400", color: "#16130F", outline: "none", resize: "vertical", background: "#FFFFFF" }} />
+            <textarea className="fc-9" value={ct.v.msg} onChange={ct.set.msg} onFocus={showWholeBox} rows="4" placeholder="e.g. We grade 300 iPhones a week and track parts in a spreadsheet." style={{ padding: "0.625rem 0.75rem", border: "1px solid #D9D0C2", borderRadius: "2px", fontSize: "0.9375rem", fontWeight: "400", color: "#16130F", outline: "none", resize: "vertical", background: "#FFFFFF" }} />
           </label>
           {/* Spam trap (SiteLogic LEAD_TRAP_KEY): people never see, reach or autofill it (its name and words mean nothing to
               autofill: a box called "website" gets filled from a contact card); a bot filling every box fills it too. */}
