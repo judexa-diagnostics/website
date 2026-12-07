@@ -33,8 +33,8 @@ export function leadFailureNote(outcome, { email, phone }) {
   return `That didn't go through. Please try again in a moment, or ${otherWays}.`;
 }
 
-/** What the form says while its Send button is still off because the page's code has not run: the prerendered page, or a
- *  bundle that never loaded. Always another way to reach us. */
+/** What the form says while its Send button is off because the page's code has not run (the prerendered page, a browser
+ *  with scripts off, or a bundle that never loaded). True in each of those cases; always another way to reach us. */
 export function pageNotReadyNote({ email, phone }) {
-  return `The request button turns on once this page has finished loading. If it stays off, email ${email} or call ${phone}.`;
+  return `Sending needs this page's script. If the request button stays greyed out, email ${email} or call ${phone}.`;
 }

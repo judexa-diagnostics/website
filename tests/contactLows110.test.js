@@ -1,13 +1,13 @@
 // Ledger lb2-1 (the three lows an Opus review of the Contact form left): the Contact form.
 //  (a) a box's error text is not inside its <label>, so a screen reader does not read it twice (once in the box's name,
 //      once as its description);
-//  (b) a failed check does not jump to the top of the page (the cursor goes to the first box with a problem, and the
-//      browser scrolls there);
+//  (b) a failed check does not jump to the top of the page (the script's own scroll is gone; moving the cursor to the
+//      first box with a problem is tested in contactFailureAndNoScript.test.js and scrolls there);
 //  (c) before the page's code runs (the prerendered page, or a bundle that never loaded) Send is off and the page says
-//      why, with the email and phone.
+//      why, with the email and phone, and the button looks off (not just is off).
 import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,16 +17,16 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CONTACT = { email: 'help@shop.test', phone: '555-0100' };
 
 describe('pageNotReadyNote', () => {
-  test('says Send turns on once the page has loaded, and gives the email and the phone', () => {
+  test('says the button may stay greyed out, and gives the email and the phone', () => {
     const note = pageNotReadyNote(CONTACT);
-    assert.match(note, /finished loading/);
+    assert.match(note, /greyed out/);
     assert.ok(note.includes(CONTACT.email) && note.includes(CONTACT.phone), note);
   });
   test('has a Spanish wording with the real email and phone', async () => {
     const { tr } = await import('../src/i18n/translate.js');
     const spanish = tr(pageNotReadyNote(CONTACT));
     assert.ok(spanish && spanish.includes(CONTACT.email) && spanish.includes(CONTACT.phone), spanish);
-    assert.doesNotMatch(spanish, /finished loading/);
+    assert.doesNotMatch(spanish, /greyed out/);
   });
 });
 
@@ -81,13 +81,28 @@ describe('the Contact page (lb2-1)', () => {
     assert.deepEqual(scrolls, []);
   });
 
-  test('(c) before the page code runs the note says Send is off and gives the email and phone; once it runs the usual note shows', () => {
+  test('(c) before the page code runs the note says why Send is off and gives the email and phone; once it runs the usual note shows', () => {
     const waiting = render({ live: false });
-    assert.ok(waiting.includes('finished loading'), 'the not-yet-loaded note');
+    assert.ok(waiting.includes('greyed out'), 'the not-yet-loaded note');
     assert.ok(waiting.includes(config.FOUNDER_EMAIL) && waiting.includes(config.COMPANY_PHONE));
     const running = render({ live: true });
-    assert.ok(!running.includes('finished loading'));
+    assert.ok(!running.includes('greyed out'));
     assert.ok(running.includes('only use this to follow up'));
+  });
+
+  test('(c) a note that says the button may "stay off" is true only when it looks off: a disabled Send is dimmed, not-allowed and does not change on hover', () => {
+    const css = readFileSync(join(root, 'src/interactions.css'), 'utf8');
+    const rule = /\.hv-2:disabled\s*\{([^}]*)\}/.exec(css);
+    assert.ok(rule, 'a .hv-2:disabled rule');
+    assert.match(rule[1], /opacity:\s*\.?\d/);
+    assert.match(rule[1], /cursor:\s*not-allowed\s*!important/);
+    assert.match(rule[1], /background:\s*#EB5E12\s*!important/);
+  });
+
+  test('(c) the note is true with the script off too: it does not promise the button will turn on', () => {
+    const note = pageNotReadyNote(CONTACT);
+    assert.doesNotMatch(note, /turns on/);
+    assert.match(note, /greyed out/);
   });
 
   test('(c) a failed send keeps its own note while the page runs', () => {

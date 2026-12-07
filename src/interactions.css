@@ -2,6 +2,8 @@
 .hv-0:hover{background:#EDE6DA !important}
 .hv-1:hover{background:#FDF4E7 !important}
 .hv-2:hover{background:#C2470A !important;color:#FFFFFF !important}
+/* A disabled button of this kind (Contact's Send before the page's code runs) looks off and does not react to the pointer. */
+.hv-2:disabled{opacity:.55;cursor:not-allowed !important;background:#EB5E12 !important;color:#16130F !important}
 .hv-3:hover{background:#16130F !important;color:#F6F2EA !important}
 .hv-4:hover{border-color:#16130F !important}
 .fc-5:focus{border-color:#16130F !important}
