@@ -38,7 +38,7 @@ test('the internal Status line of the synced texts never reaches the page', asyn
 });
 
 // LG-1: the Spanish texts are translations of the synced English ones and drifted the same way (es/privacy.txt stayed
-// at 2026-11-15). A translation cannot be hash-pinned, but it must say it translates the English version in force and
+// at 2026-11-15). The Spanish text is pinned further down (its own hash); this test is about meaning: it must say it translates the English version in force and
 // have the same paragraphs (Spanish has its "the English version governs" note where the English has its Status line).
 for (const doc of ['terms', 'privacy']) {
   test(`the Spanish ${doc} translates the current English version, paragraph for paragraph`, () => {
@@ -67,7 +67,7 @@ test('each Spanish legal text names the exact English text it translates (sha256
 // inside the Spanish text itself with every gate green. The Spanish Terms and Privacy therefore also hash to their own
 // pin (src/legal/es/spanish-sha256.json). A Spanish legal text is changed on purpose: edit it, have the wording
 // checked, then set the pin to the new hash (printed in the failure).
-test('each Spanish legal text hashes to its own pin, so an edit inside it is never silent', () => {
+test('the Spanish Terms and Privacy hash to their own pin, so an edit inside it is never silent', () => {
   const pinned = JSON.parse(read('src/legal/es/spanish-sha256.json'));
   assert.deepEqual(Object.keys(pinned).sort(), ['privacy', 'terms']);
   for (const doc of ['terms', 'privacy']) {
