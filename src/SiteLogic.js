@@ -26,16 +26,16 @@ export const LEAD_SITE_KEY = 'company_website';
 // The spam trap (SMALL-REV website (11)): a hidden box people never see (Contact.jsx). A bot that fills every box fills
 // it too; it is sent as `website`, which the lead service drops while still answering success.
 export const LEAD_TRAP_KEY = 'website';
-// Ledger b28-2 (Chris 2026-12-04: send the chips): "What are you using today?" posts as `using_today`, the picked
-// answers in the order the form shows them, joined by ", " (no label has a comma). The English labels are the state
-// keys, so the shop reads the same words for a visitor on the Spanish page. Left out when nothing is picked.
 // After a failed check, put the cursor in the first box (or the first chip of a group) that has a problem, so a screen reader
 // reads its message. Outside a browser (the tests, the prerender) there is no page to touch.
 const focusFirstProblem = () => {
   if (typeof document === 'undefined') return;
-  const first = document.querySelector('[aria-invalid="true"], [role="group"][aria-describedby] button');
+  const first = document.querySelector('.fx-form [aria-invalid="true"], .fx-form [role="group"][aria-describedby] button');
   if (first && typeof first.focus === 'function') first.focus();
 };
+// Ledger b28-2 (Chris 2026-12-04: send the chips): "What are you using today?" posts as `using_today`, the picked
+// answers in the order the form shows them, joined by ", " (no label has a comma). The English labels are the state
+// keys, so the shop reads the same words for a visitor on the Spanish page. Left out when nothing is picked.
 export const LEAD_USING_TODAY_KEY = 'using_today';
 const LEAD_USING_TODAY_JOIN = ', ';
 const USING_TODAY_CHOICES = ['Spreadsheets','Separate diagnostics app','Another inventory system','Paper / whiteboard','Nothing yet'];

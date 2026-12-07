@@ -96,7 +96,7 @@ export default function Contact({ v }) {
             <span id="contact-volume-label">{"Devices processed per month "}</span>
             <div style={{ display: "flex", gap: "0.375rem", flexWrap: "wrap" }}>
               {ct.volumes.map((o, j) => (
-                <button key={j} type="button" className="fx-press" aria-pressed={o.sel} onClick={o.pick} style={{ transition: "background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 160ms ease", height: "2.5rem", padding: "0 0.875rem", borderRadius: "2px", border: `1px solid ${o.bd}`, background: o.bg, color: o.fg, fontFamily: "'JetBrains Mono',monospace", fontSize: "0.78125rem", cursor: "pointer" }}><span>{o.t}</span></button>
+                <button key={j} type="button" className="fx-press" aria-pressed={o.sel} aria-describedby={ct.e.volume ? "contact-err-volume" : undefined} onClick={o.pick} style={{ transition: "background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 160ms ease", height: "2.5rem", padding: "0 0.875rem", borderRadius: "2px", border: `1px solid ${o.bd}`, background: o.bg, color: o.fg, fontFamily: "'JetBrains Mono',monospace", fontSize: "0.78125rem", cursor: "pointer" }}><span>{o.t}</span></button>
               ))}
             </div>
             <span id="contact-err-volume" style={{ fontSize: "0.75rem", fontWeight: "400", color: "#B3261E" }}><span key={ct.e.volume} className="fx-err">{ct.e.volume}</span></span>
@@ -121,8 +121,8 @@ export default function Contact({ v }) {
           </div>
           {/* Visitors whose browser runs no script: the Send button stays off until the page's code runs (SiteLogic `blocked`), so
               say so and give the other ways in. */}
-          <noscript>
-            <p style={{ gridColumn: "1 / -1", margin: "0", fontSize: "0.875rem", lineHeight: 1.5, color: "#B3261E" }}>
+          <noscript style={{ gridColumn: "1 / -1" }}>
+            <p style={{ margin: "0", fontSize: "0.875rem", lineHeight: 1.5, color: "#B3261E" }}>
               This form needs JavaScript to send. Email <a href={`mailto:${FOUNDER_EMAIL}`} style={{ color: "#B3261E", textDecoration: "underline" }}>{FOUNDER_EMAIL}</a> or call {COMPANY_PHONE}.
             </p>
           </noscript>

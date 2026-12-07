@@ -8,6 +8,9 @@ export const ES_PATTERNS = [
   [/^Version (?:(.+) )?\(Draft\)$/, (m, date) => (date ? `Versión ${date} (borrador)` : 'Versión (borrador)')],
   [/^Version (?:(.+) )?Draft$/i, (m, date) => (date ? `Versión ${date} (borrador)` : 'Versión (borrador)')],
   [/^Version (.+)$/, 'Versión $1'],
+  // The Contact form's note after a send that did not work (src/lead.js leadFailureNote): the email and phone are filled in.
+  [/^That didn't go through\. Please try again in a moment, or email (\S+) or call (.+)\.$/, 'No se pudo enviar. Inténtalo de nuevo en un momento, o escribe a $1 o llama al $2.'],
+  [/^We could not accept this request\. Please email (\S+) or call (.+)\.$/, 'No pudimos aceptar esta solicitud. Escribe a $1 o llama al $2.'],
   [/^\$([\d,]+) \/ month$/, (m, n) => `$${n} / mes`],
   [/^([\d,]+) device checks included a month$/, '$1 revisiones de dispositivos incluidas al mes'],
   [/^([\d,]+) device checks a month$/, '$1 revisiones de dispositivos al mes'],
