@@ -29,9 +29,13 @@ export function keepVisitorTags(search = '') {
 // or Global Privacy Control, never on the server render.
 const SID_KEY = 'inphox_sid';
 
+// Browsers spell "do not track me" as '1' (current) or 'yes' (older Firefox); anything else is not a request.
+const saysDoNotTrack = v => v === '1' || v === 'yes';
+
 /** True when this browser asked not to be tracked (or there is no browser). Then nothing is ever sent. */
 export const optedOut = (nav = typeof navigator === 'undefined' ? null : navigator) =>
-  !nav || nav.doNotTrack === '1' || nav.globalPrivacyControl === true || (typeof window !== 'undefined' && window.doNotTrack === '1');
+  !nav || saysDoNotTrack(nav.doNotTrack) || saysDoNotTrack(nav.msDoNotTrack) || nav.globalPrivacyControl === true
+  || (typeof window !== 'undefined' && saysDoNotTrack(window.doNotTrack));
 
 /** This visit's random id, or '' when opted out or storage is unavailable. */
 export function visitId() {
