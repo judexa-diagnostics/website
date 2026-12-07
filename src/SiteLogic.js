@@ -565,8 +565,8 @@ export default class SiteLogic extends DCLogic {
     const ce = s.cErr;
     const sent = () => { this.setState({ cSending:false, cSent:true }); window.scrollTo(0,0); };
     const ct = {
-      sent: s.cSent, form: !s.cSent, v: s.c, e: { name: ce.name || '', email: ce.email || '', company: ce.company || '', site: ce.site || '', volume: ce.volume || '' },
-      bd: { name: ce.name ? '#B3261E' : '#D9D0C2', email: ce.email ? '#B3261E' : '#D9D0C2', company: ce.company ? '#B3261E' : '#D9D0C2', site: ce.site ? '#B3261E' : '#D9D0C2' },
+      sent: s.cSent, form: !s.cSent, v: s.c, e: { name: ce.name || '', email: ce.email || '', company: ce.company || '', site: ce.site || '', msg: ce.msg || '', volume: ce.volume || '' },
+      bd: { name: ce.name ? '#B3261E' : '#D9D0C2', email: ce.email ? '#B3261E' : '#D9D0C2', company: ce.company ? '#B3261E' : '#D9D0C2', site: ce.site ? '#B3261E' : '#D9D0C2', msg: ce.msg ? '#B3261E' : '#D9D0C2' },
       set: { name: setC('name'), email: setC('email'), company: setC('company'), site: setC('site'), locs: setC('locs'), msg: setC('msg'), trap: setC('trap') },
       segments: this.pickChips(segs, s.c.segment, t => this.setState(st => ({ c: { ...st.c, segment:t } }))),
       volumes: this.pickChips(vols, s.c.volume, t => this.setState(st => ({ c: { ...st.c, volume:t }, cErr: { ...st.cErr, volume:'' } }))),
@@ -582,6 +582,9 @@ export default class SiteLogic extends DCLogic {
         if (cn) er.name = cn;
         if (!isEmail(c.email)) er.email = 'Enter a valid work email.';
         if (cc) er.company = cc;
+        // The optional message gets the same character check as the name; the server checks again.
+        const cm = textProblem(c.msg, 'Your message', false, 'Write a few words, or leave this box empty.');
+        if (cm) er.msg = cm;
         if ((c.site || '').trim() && !isWebsite(c.site)) er.site = 'Enter a website like yourshop.com, or leave it empty.';
         if (!c.volume) er.volume = 'Pick your monthly volume.';
         if (Object.keys(er).length) { this.setState({ cErr: er, cSent:false }, focusFirstProblem); window.scrollTo(0,0); return; }
