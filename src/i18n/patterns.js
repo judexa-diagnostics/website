@@ -10,6 +10,8 @@ export const ES_PATTERNS = [
   [/^Version (.+)$/, 'Versión $1'],
   // The Contact form's note after a send that did not work (src/lead.js leadFailureNote): the email and phone are filled in.
   [/^That didn't go through\. Please try again in a moment, or email (\S+) or call (.+)\.$/, 'No se pudo enviar. Inténtalo de nuevo en un momento, o escribe a $1 o llama al $2.'],
+  // The note under the Contact form while Send is still off (src/lead.js pageNotReadyNote).
+  [/^The request button turns on once this page has finished loading\. If it stays off, email (\S+) or call (.+)\.$/, 'El botón de solicitud se activa cuando la página termina de cargar. Si sigue apagado, escribe a $1 o llama al $2.'],
   [/^We could not accept this request\. Please email (\S+) or call (.+)\.$/, 'No pudimos aceptar esta solicitud. Escribe a $1 o llama al $2.'],
   [/^\$([\d,]+) \/ month$/, (m, n) => `$${n} / mes`],
   [/^([\d,]+) device checks included a month$/, '$1 revisiones de dispositivos incluidas al mes'],

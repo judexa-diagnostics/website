@@ -58,26 +58,34 @@ export default function Contact({ v }) {
       ) : null}
       {ct.form ? (
         <form className="fx-form" data-fx="" data-fx-delay="160" onSubmit={ct.submit} style={{ background: "#FFFFFF", border: "1px solid #D9D0C2", borderRadius: "0.25rem", padding: "clamp(1.125rem,2.5vw,1.75rem)", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(13.75rem,1fr))", gap: "1rem" }}>
-          <label style={{ display: "flex", flexDirection: "column", gap: "0.375rem", fontSize: "0.8125rem", fontWeight: "600" }}>
-            {"Full name "}
-            <input className="fc-9" name="name" aria-invalid={ct.e.name ? "true" : "false"} aria-describedby={ct.e.name ? "contact-err-name" : undefined} autoComplete="name" value={ct.v.name} onChange={ct.set.name} style={{ height: "2.75rem", padding: "0 0.75rem", border: `1px solid ${ct.bd.name}`, borderRadius: "2px", fontSize: "0.9375rem", fontWeight: "400", color: "#16130F", outline: "none", background: "#FFFFFF" }} />
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.375rem" }}>
+            <label style={{ display: "flex", flexDirection: "column", gap: "0.375rem", fontSize: "0.8125rem", fontWeight: "600" }}>
+              {"Full name "}
+              <input className="fc-9" name="name" aria-invalid={ct.e.name ? "true" : "false"} aria-describedby={ct.e.name ? "contact-err-name" : undefined} autoComplete="name" value={ct.v.name} onChange={ct.set.name} style={{ height: "2.75rem", padding: "0 0.75rem", border: `1px solid ${ct.bd.name}`, borderRadius: "2px", fontSize: "0.9375rem", fontWeight: "400", color: "#16130F", outline: "none", background: "#FFFFFF" }} />
+            </label>
             <span id="contact-err-name" style={{ fontSize: "0.75rem", fontWeight: "400", color: "#B3261E" }}><span key={ct.e.name} className="fx-err">{ct.e.name}</span></span>
-          </label>
-          <label style={{ display: "flex", flexDirection: "column", gap: "0.375rem", fontSize: "0.8125rem", fontWeight: "600" }}>
-            {"Work email "}
-            <input className="fc-9" name="email" aria-invalid={ct.e.email ? "true" : "false"} aria-describedby={ct.e.email ? "contact-err-email" : undefined} autoComplete="email" value={ct.v.email} onChange={ct.set.email} type="email" style={{ height: "2.75rem", padding: "0 0.75rem", border: `1px solid ${ct.bd.email}`, borderRadius: "2px", fontSize: "0.9375rem", fontWeight: "400", color: "#16130F", outline: "none", background: "#FFFFFF" }} />
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.375rem" }}>
+            <label style={{ display: "flex", flexDirection: "column", gap: "0.375rem", fontSize: "0.8125rem", fontWeight: "600" }}>
+              {"Work email "}
+              <input className="fc-9" name="email" aria-invalid={ct.e.email ? "true" : "false"} aria-describedby={ct.e.email ? "contact-err-email" : undefined} autoComplete="email" value={ct.v.email} onChange={ct.set.email} type="email" style={{ height: "2.75rem", padding: "0 0.75rem", border: `1px solid ${ct.bd.email}`, borderRadius: "2px", fontSize: "0.9375rem", fontWeight: "400", color: "#16130F", outline: "none", background: "#FFFFFF" }} />
+            </label>
             <span id="contact-err-email" style={{ fontSize: "0.75rem", fontWeight: "400", color: "#B3261E" }}><span key={ct.e.email} className="fx-err">{ct.e.email}</span></span>
-          </label>
-          <label style={{ display: "flex", flexDirection: "column", gap: "0.375rem", fontSize: "0.8125rem", fontWeight: "600" }}>
-            {"Company "}
-            <input className="fc-9" name="company" aria-invalid={ct.e.company ? "true" : "false"} aria-describedby={ct.e.company ? "contact-err-company" : undefined} autoComplete="organization" value={ct.v.company} onChange={ct.set.company} style={{ height: "2.75rem", padding: "0 0.75rem", border: `1px solid ${ct.bd.company}`, borderRadius: "2px", fontSize: "0.9375rem", fontWeight: "400", color: "#16130F", outline: "none", background: "#FFFFFF" }} />
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.375rem" }}>
+            <label style={{ display: "flex", flexDirection: "column", gap: "0.375rem", fontSize: "0.8125rem", fontWeight: "600" }}>
+              {"Company "}
+              <input className="fc-9" name="company" aria-invalid={ct.e.company ? "true" : "false"} aria-describedby={ct.e.company ? "contact-err-company" : undefined} autoComplete="organization" value={ct.v.company} onChange={ct.set.company} style={{ height: "2.75rem", padding: "0 0.75rem", border: `1px solid ${ct.bd.company}`, borderRadius: "2px", fontSize: "0.9375rem", fontWeight: "400", color: "#16130F", outline: "none", background: "#FFFFFF" }} />
+            </label>
             <span id="contact-err-company" style={{ fontSize: "0.75rem", fontWeight: "400", color: "#B3261E" }}><span key={ct.e.company} className="fx-err">{ct.e.company}</span></span>
-          </label>
-          <label style={{ display: "flex", flexDirection: "column", gap: "0.375rem", fontSize: "0.8125rem", fontWeight: "600" }}>
-            <span>{"Company website "}<span style={{ fontWeight: "400", color: "#6B6257" }}>Optional</span></span>
-            <input className="fc-9" name="company_website" aria-invalid={ct.e.site ? "true" : "false"} aria-describedby={ct.e.site ? "contact-err-site" : undefined} value={ct.v.site} onChange={ct.set.site} type="text" inputMode="url" autoComplete="url" placeholder="yourshop.com" style={{ height: "2.75rem", padding: "0 0.75rem", border: `1px solid ${ct.bd.site}`, borderRadius: "2px", fontSize: "1rem", fontWeight: "400", color: "#16130F", outline: "none", background: "#FFFFFF" }} />
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.375rem" }}>
+            <label style={{ display: "flex", flexDirection: "column", gap: "0.375rem", fontSize: "0.8125rem", fontWeight: "600" }}>
+              <span>{"Company website "}<span style={{ fontWeight: "400", color: "#6B6257" }}>Optional</span></span>
+              <input className="fc-9" name="company_website" aria-invalid={ct.e.site ? "true" : "false"} aria-describedby={ct.e.site ? "contact-err-site" : undefined} value={ct.v.site} onChange={ct.set.site} type="text" inputMode="url" autoComplete="url" placeholder="yourshop.com" style={{ height: "2.75rem", padding: "0 0.75rem", border: `1px solid ${ct.bd.site}`, borderRadius: "2px", fontSize: "1rem", fontWeight: "400", color: "#16130F", outline: "none", background: "#FFFFFF" }} />
+            </label>
             <span id="contact-err-site" style={{ fontSize: "0.75rem", fontWeight: "400", color: "#B3261E" }}><span key={ct.e.site} className="fx-err">{ct.e.site}</span></span>
-          </label>
+          </div>
           <label style={{ display: "flex", flexDirection: "column", gap: "0.375rem", fontSize: "0.8125rem", fontWeight: "600" }}>
             {"Locations "}
             <select value={ct.v.locs} onChange={ct.set.locs} style={{ height: "2.75rem", padding: "0 0.625rem", border: "1px solid #D9D0C2", borderRadius: "2px", fontSize: "0.9375rem", fontWeight: "400", color: "#16130F", background: "#FFFFFF" }}>
@@ -117,12 +125,14 @@ export default function Contact({ v }) {
               ))}
             </div>
           </div>
-          <label style={{ display: "flex", flexDirection: "column", gap: "0.375rem", fontSize: "0.8125rem", fontWeight: "600", gridColumn: "1 / -1" }}>
-            {"Anything we should know? "}
-            <span style={{ fontWeight: "400", color: "#6B6257" }}>Optional</span>
-            <textarea className="fc-9" aria-invalid={ct.e.msg ? "true" : "false"} aria-describedby={ct.e.msg ? "contact-err-msg" : undefined} value={ct.v.msg} onChange={ct.set.msg} onFocus={showWholeBox} rows="4" placeholder="e.g. We grade 300 iPhones a week and track parts in a spreadsheet." style={{ padding: "0.625rem 0.75rem", border: `1px solid ${ct.bd.msg}`, borderRadius: "2px", fontSize: "0.9375rem", fontWeight: "400", color: "#16130F", outline: "none", resize: "vertical", background: "#FFFFFF" }} />
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.375rem", gridColumn: "1 / -1" }}>
+            <label style={{ display: "flex", flexDirection: "column", gap: "0.375rem", fontSize: "0.8125rem", fontWeight: "600" }}>
+              {"Anything we should know? "}
+              <span style={{ fontWeight: "400", color: "#6B6257" }}>Optional</span>
+              <textarea className="fc-9" aria-invalid={ct.e.msg ? "true" : "false"} aria-describedby={ct.e.msg ? "contact-err-msg" : undefined} value={ct.v.msg} onChange={ct.set.msg} onFocus={showWholeBox} rows="4" placeholder="e.g. We grade 300 iPhones a week and track parts in a spreadsheet." style={{ padding: "0.625rem 0.75rem", border: `1px solid ${ct.bd.msg}`, borderRadius: "2px", fontSize: "0.9375rem", fontWeight: "400", color: "#16130F", outline: "none", resize: "vertical", background: "#FFFFFF" }} />
+            </label>
             <span id="contact-err-msg" style={{ fontSize: "0.75rem", fontWeight: "400", color: "#B3261E" }}><span key={ct.e.msg} className="fx-err">{ct.e.msg}</span></span>
-          </label>
+          </div>
           {/* Spam trap (SiteLogic LEAD_TRAP_KEY): people never see, reach or autofill it (its name and words mean nothing to
               autofill: a box called "website" gets filled from a contact card); a bot filling every box fills it too. */}
           <div aria-hidden="true" style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap" }}>

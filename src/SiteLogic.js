@@ -2,7 +2,7 @@ import React from 'react';
 import { DCLogic } from './lib/dcLogic.jsx';
 import { pricing, findPlan, planCard, compareRows, signupUrl, overageLine, trustLine, teaserPlans, SALES_HREF, START_FREE, CARD_PROMISE } from './pricing.js';
 import { openSignup } from './hub.js';
-import { sendLead, leadFailureNote } from './lead.js';
+import { sendLead, leadFailureNote, pageNotReadyNote } from './lead.js';
 import { LOGIN_HREF, shopDomain, leadAction, hubUrl, signupOpen, FOUNDER_EMAIL, COMPANY_PHONE } from './config.js';
 import { shopFromInput, shopLoginUrl, createThrottle, savedShop } from './shop.js';
 import { textProblem, isEmail, isWebsite } from './formCheck.js';
@@ -371,7 +371,7 @@ export default class SiteLogic extends DCLogic {
       // Not before the page's code runs (`live`): until then a press of Send, or Enter in a box, is the browser's own
       // GET to /contact?name=..&email=.. (the lead goes nowhere and the person's details land in the address).
       blocked: !s.live || s.cSending, submitLabel: s.cSending ? 'Sending…' : 'Request a walkthrough',
-      note: s.cSendErr || "We'll only use this to follow up on your request.", noteFg: s.cSendErr ? '#B3261E' : '#6B6257',
+      note: s.cSendErr || (s.live ? "We'll only use this to follow up on your request." : pageNotReadyNote({ email: FOUNDER_EMAIL, phone: COMPANY_PHONE })), noteFg: s.cSendErr ? '#B3261E' : '#6B6257',
       reset: () => this.setState({ cSent:false, cSendErr:'', c:{name:'',email:'',company:'',site:'',locs:'',segment:'',volume:'',msg:'',trap:''}, cRep:{} }),
       submit: e => { e.preventDefault(); if (s.cSending) return; const c = s.c, er = {};
         const cn = textProblem(c.name, 'Your name', true, 'Enter your name.'), cc = textProblem(c.company, 'Company name', true, 'Enter your company name.');
@@ -383,7 +383,7 @@ export default class SiteLogic extends DCLogic {
         if (cm) er.msg = cm;
         if ((c.site || '').trim() && !isWebsite(c.site)) er.site = 'Enter a website like yourshop.com, or leave it empty.';
         if (!c.volume) er.volume = 'Pick your monthly volume.';
-        if (Object.keys(er).length) { this.setState({ cErr: er, cSent:false }, focusFirstProblem); window.scrollTo(0,0); return; }
+        if (Object.keys(er).length) { this.setState({ cErr: er, cSent:false }, focusFirstProblem); return; }
         // Platform turned off (VITE_PLATFORM_URL=off): client-side only, no network request.
         if (!leadAction) { this.setState({ cErr:{} }); sent(); return; }
         // Send the lead form-encoded to the platform; show the success card only on a 2xx.
