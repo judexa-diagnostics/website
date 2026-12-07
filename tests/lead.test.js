@@ -19,9 +19,12 @@ test('a 2xx answer is the only success; the request carries the form, no cookies
   assert.ok(seen[1].signal && typeof seen[1].signal.aborted === 'boolean');
 });
 
-test('a 4xx or a 5xx answer is a failure (the form stays, the person may try again)', async () => {
-  for (const status of [400, 403, 429, 500, 503]) {
+test('429, 500 and 503 answers are a failure (the form stays, the person may try again); 400 and 403 are a refusal (tests/contactFailureAndNoScript.test.js)', async () => {
+  for (const status of [429, 500, 503]) {
     assert.equal(await sendLead(URL_, body, { fetchImpl: async () => ({ ok: false, status }) }), 'failed', String(status));
+  }
+  for (const status of [400, 403]) {
+    assert.equal(await sendLead(URL_, body, { fetchImpl: async () => ({ ok: false, status }) }), 'refused', String(status));
   }
 });
 

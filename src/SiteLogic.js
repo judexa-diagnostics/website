@@ -2,8 +2,8 @@ import React from 'react';
 import { DCLogic } from './lib/dcLogic.jsx';
 import { pricing, findPlan, planCard, compareRows, signupUrl, overageLine, trustLine, teaserPlans, SALES_HREF, START_FREE, CARD_PROMISE } from './pricing.js';
 import { openSignup } from './hub.js';
-import { sendLead } from './lead.js';
-import { LOGIN_HREF, shopDomain, leadAction, hubUrl, signupOpen } from './config.js';
+import { sendLead, leadFailureNote } from './lead.js';
+import { LOGIN_HREF, shopDomain, leadAction, hubUrl, signupOpen, FOUNDER_EMAIL, COMPANY_PHONE } from './config.js';
 import { shopFromInput, shopLoginUrl, createThrottle, savedShop } from './shop.js';
 import { textProblem, isEmail, isWebsite } from './formCheck.js';
 
@@ -29,6 +29,13 @@ export const LEAD_TRAP_KEY = 'website';
 // Ledger b28-2 (Chris 2026-12-04: send the chips): "What are you using today?" posts as `using_today`, the picked
 // answers in the order the form shows them, joined by ", " (no label has a comma). The English labels are the state
 // keys, so the shop reads the same words for a visitor on the Spanish page. Left out when nothing is picked.
+// After a failed check, put the cursor in the first box (or the first chip of a group) that has a problem, so a screen reader
+// reads its message. Outside a browser (the tests, the prerender) there is no page to touch.
+const focusFirstProblem = () => {
+  if (typeof document === 'undefined') return;
+  const first = document.querySelector('[aria-invalid="true"], [role="group"][aria-describedby] button');
+  if (first && typeof first.focus === 'function') first.focus();
+};
 export const LEAD_USING_TODAY_KEY = 'using_today';
 const LEAD_USING_TODAY_JOIN = ', ';
 const USING_TODAY_CHOICES = ['Spreadsheets','Separate diagnostics app','Another inventory system','Paper / whiteboard','Nothing yet'];
@@ -577,7 +584,7 @@ export default class SiteLogic extends DCLogic {
         if (cc) er.company = cc;
         if ((c.site || '').trim() && !isWebsite(c.site)) er.site = 'Enter a website like yourshop.com, or leave it empty.';
         if (!c.volume) er.volume = 'Pick your monthly volume.';
-        if (Object.keys(er).length) { this.setState({ cErr: er, cSent:false }); window.scrollTo(0,0); return; }
+        if (Object.keys(er).length) { this.setState({ cErr: er, cSent:false }, focusFirstProblem); window.scrollTo(0,0); return; }
         // Platform turned off (VITE_PLATFORM_URL=off): client-side only, no network request.
         if (!leadAction) { this.setState({ cErr:{} }); sent(); return; }
         // Send the lead form-encoded to the platform; show the success card only on a 2xx.
@@ -590,7 +597,7 @@ export default class SiteLogic extends DCLogic {
         const usingToday = usingTodayValue(s.cRep);
         if (usingToday) body.set(LEAD_USING_TODAY_KEY, usingToday);
         sendLead(leadAction, body).then(r => r === 'sent' ? sent()
-          : this.setState({ cSending:false, cSendErr:"That didn't go through. Please try again in a moment." })); }
+          : this.setState({ cSending:false, cSendErr: leadFailureNote(r, { email: FOUNDER_EMAIL, phone: COMPANY_PHONE }) })); }
     };
 
     const cats = ['All', ...Array.from(new Set(this.integrations.map(i => i[1])))];

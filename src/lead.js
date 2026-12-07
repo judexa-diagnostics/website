@@ -2,17 +2,32 @@
 // The request is cut off after LEAD_WAIT_MS: a server that never answers must not leave the button on "Sending…" for good.
 export const LEAD_WAIT_MS = 15000;
 
-/** 'sent' only for a 2xx answer; 'failed' for any other status, a network failure or silence past `waitMs`. */
+// A 4xx answer other than these two says "this request is wrong or not allowed": sending it again cannot work.
+const RETRY_MAY_WORK_STATUSES = [408, 429];
+
+/** 'sent' only for a 2xx answer. 'refused' for a 4xx answer that sending the same thing again cannot fix;
+ *  'failed' for any other status, a network failure or silence past `waitMs`. */
 export async function sendLead(url, body, { fetchImpl = globalThis.fetch, waitMs = LEAD_WAIT_MS } = {}) {
   if (typeof fetchImpl !== 'function') return 'failed';
   const ctl = typeof AbortController === 'function' ? new AbortController() : null;
   const timer = ctl ? setTimeout(() => ctl.abort(), waitMs) : null;
   try {
     const res = await fetchImpl(url, { method: 'POST', headers: { Accept: 'application/json' }, body, credentials: 'omit', signal: ctl && ctl.signal });
-    return res && res.ok ? 'sent' : 'failed';
+    if (res && res.ok) return 'sent';
+    const status = res && res.status;
+    const isRefusal = status >= 400 && status < 500 && !RETRY_MAY_WORK_STATUSES.includes(status);
+    return isRefusal ? 'refused' : 'failed';
   } catch (e) {
     return 'failed';
   } finally {
     if (timer) clearTimeout(timer);
   }
+}
+
+/** What the form says when the send did not work: always another way to reach us; "try again" only when it may help.
+ *  Any outcome but 'refused' is worded as a failure: doubt never reads as sent. */
+export function leadFailureNote(outcome, { email, phone }) {
+  const otherWays = `email ${email} or call ${phone}`;
+  if (outcome === 'refused') return `We could not accept this request. Please ${otherWays}.`;
+  return `That didn't go through. Please try again in a moment, or ${otherWays}.`;
 }
