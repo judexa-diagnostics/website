@@ -21,8 +21,8 @@ describe('sendLead tells a refusal from a failure', () => {
   test('400, 403, 404, 413 and 422 are refusals: sending the same thing again cannot work', async () => {
     for (const status of [400, 403, 404, 413, 422]) assert.equal(await sendLead(URL_, body, answerWith(status)), 'refused', String(status));
   });
-  test('408 (too slow), 429 (too many), 500 and 503 are failures: trying again later may work', async () => {
-    for (const status of [408, 429, 500, 502, 503]) assert.equal(await sendLead(URL_, body, answerWith(status)), 'failed', String(status));
+  test('408 (too slow), 429 (too many), 5xx, a status written as text, and no status at all are failures: trying again later may work', async () => {
+    for (const status of [408, 429, 500, 502, 503, '408', '429', undefined, NaN, 0, 'abc']) assert.equal(await sendLead(URL_, body, answerWith(status)), 'failed', String(status));
   });
   test('a network failure and silence stay failures; a 2xx stays the only success', async () => {
     assert.equal(await sendLead(URL_, body, { fetchImpl: async () => { throw new TypeError('Failed to fetch'); } }), 'failed');
@@ -43,6 +43,16 @@ describe('leadFailureNote', () => {
   });
   test('any other outcome is worded as a failure (doubt never reads as sent)', () => {
     assert.equal(leadFailureNote('whatever', CONTACT), leadFailureNote('failed', CONTACT));
+  });
+});
+
+describe('the Spanish page words the same notes (a note that matches no entry shows in English on /es)', () => {
+  test('both failure notes, with the real email and phone, and the no-script pieces', async () => {
+    const { tr } = await import('../src/i18n/translate.js');
+    assert.match(tr(leadFailureNote('failed', CONTACT)), /^No se pudo enviar\. Inténtalo de nuevo en un momento, o escribe a help@shop\.test o llama al 555-0100\.$/);
+    assert.match(tr(leadFailureNote('refused', CONTACT)), /^No pudimos aceptar esta solicitud\. Escribe a help@shop\.test o llama al 555-0100\.$/);
+    assert.match(tr('This form needs JavaScript to send. Email '), /^Este formulario necesita JavaScript/);
+    assert.equal(tr(' or call '), ' o llama al ', 'the spaces round the words are kept');
   });
 });
 
@@ -94,6 +104,14 @@ describe('the Contact page', () => {
     assert.match(html, new RegExp(`id="${group[2]}"[^>]*>(<span[^>]*>)?Pick your monthly volume`));
   });
 
+  test('the volume chips point at the message too, and the no-script note spans the whole form row', () => {
+    const html = render(BAD_PERSON);
+    const volumeChips = [...html.matchAll(/<button type="button" class="fx-press"([^>]*)><span>(Under 100|100–500|500–2,500|2,500–10,000|10,000\+)</g)];
+    assert.equal(volumeChips.length, 5);
+    for (const chip of volumeChips) assert.match(chip[1], /aria-describedby="contact-err-volume"/);
+    assert.match(render({ live: false }), /<noscript style="grid-column:1 \/ -1">/);
+  });
+
   test('every id on the form is used once', () => {
     const ids = [...render(BAD_PERSON).matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
     assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), []);
@@ -101,7 +119,7 @@ describe('the Contact page', () => {
 
   test('without script: a note with the email and phone inside <noscript>, and Send stays off', () => {
     const html = render({ live: false });
-    const note = /<noscript>(.*?)<\/noscript>/s.exec(html);
+    const note = /<noscript[^>]*>(.*?)<\/noscript>/s.exec(html);
     assert.ok(note, 'a noscript note on the Contact page');
     assert.ok(note[1].includes(`mailto:${config.FOUNDER_EMAIL}`) && note[1].includes(config.COMPANY_PHONE), note[1]);
     assert.match(note[1], /needs JavaScript/i);

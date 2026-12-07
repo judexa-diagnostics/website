@@ -14,7 +14,7 @@ export async function sendLead(url, body, { fetchImpl = globalThis.fetch, waitMs
   try {
     const res = await fetchImpl(url, { method: 'POST', headers: { Accept: 'application/json' }, body, credentials: 'omit', signal: ctl && ctl.signal });
     if (res && res.ok) return 'sent';
-    const status = res && res.status;
+    const status = Number(res && res.status);
     const isRefusal = status >= 400 && status < 500 && !RETRY_MAY_WORK_STATUSES.includes(status);
     return isRefusal ? 'refused' : 'failed';
   } catch (e) {
