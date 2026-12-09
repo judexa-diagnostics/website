@@ -221,7 +221,8 @@ function HowStills() {
     <ol className="hm-how">
       {HOW_STEPS.map(s => (
         <li key={s.n} className="hm-card hm-step">
-          <img src={s.img} alt={s.alt} loading="lazy" width="960" height="600" />
+          {/* WebP first (about 40% of the JPEG's bytes); the JPEG stays for anything that cannot show it. */}
+          <picture><source srcSet={s.img.replace(/\.jpg$/, '.webp')} type="image/webp" /><img src={s.img} alt={s.alt} loading="lazy" decoding="async" width="960" height="600" /></picture>
           <div className="hm-step-body">
             <span className="hm-num">{s.n}</span>
             <h3>{s.t}</h3>

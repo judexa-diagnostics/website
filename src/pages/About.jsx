@@ -62,6 +62,7 @@ function HeroCluster() {
           <img
             src={TEAM[0]?.image}
             alt={TEAM[0] ? personAlt(TEAM[0]) : ''}
+            width="400" height="400" decoding="async"
             style={{
               width: '8.5rem',
               height: '8.5rem',
@@ -88,6 +89,7 @@ function HeroCluster() {
           <img
             src={TEAM[1]?.image}
             alt={TEAM[1] ? personAlt(TEAM[1]) : ''}
+            width="200" height="200" decoding="async"
             style={{
               width: '6.75rem',
               height: '6.75rem',
@@ -114,6 +116,7 @@ function HeroCluster() {
           <img
             src={TEAM[2]?.image}
             alt={TEAM[2] ? personAlt(TEAM[2]) : ''}
+            width="200" height="200" decoding="async"
             style={{
               width: '6.75rem',
               height: '6.75rem',
@@ -163,6 +166,7 @@ function Person({ p }) {
           <img
             src={p.image}
             alt={personAlt(p)}
+            width="200" height="200" loading="lazy" decoding="async"
             style={{
               width: '4.75rem',
               height: '4.75rem',

@@ -65,6 +65,55 @@ test('search.json lists every page with its sections', () => {
   assert.ok(idx.every((p) => p.sections.length > 0));
 });
 
+// What search engines read (guide/build.mjs): one title, summary, canonical address and h1 per page, structured data
+// naming inphox (www.inphox.net) as the publisher, sized pictures with alt text, and the search and 404 pages kept out.
+test('every page has its own title, summary, canonical, one h1 and structured data', () => {
+  const meta = (html, re) => (html.match(re) || [])[1];
+  const titles = new Set();
+  const summaries = new Set();
+  for (const s of ['', ...slugs]) {
+    const html = fs.readFileSync(path.join(out, s, 'index.html'), 'utf8');
+    const url = `https://guide.inphox.net/${s ? `${s}/` : ''}`;
+    const title = meta(html, /<title>([^<]+)<\/title>/);
+    const summary = meta(html, /<meta name="description" content="([^"]+)">/);
+    assert.ok(title.length <= 60, `${s}: title ${title.length}`);
+    assert.ok(summary.length >= 70 && summary.length <= 160, `${s}: summary ${summary.length}`);
+    assert.ok(!titles.has(title) && !summaries.has(summary), `${s}: a title or summary another page has`);
+    titles.add(title);
+    summaries.add(summary);
+    assert.ok(html.startsWith('<!doctype html>\n<html lang="en">'), s);
+    assert.equal(meta(html, /<link rel="canonical" href="([^"]+)">/), url, s);
+    assert.equal(meta(html, /property="og:url" content="([^"]+)"/), url, s);
+    assert.match(html, /<meta name="robots" content="index,follow/, s);
+    assert.match(html, /name="twitter:title" content="[^"]+"/, s);
+    assert.equal(html.match(/<h1[\s>]/g).length, 1, s);
+    for (const img of html.match(/<img\s[^>]*>/g)) {
+      assert.match(img, /\swidth="\d+" height="\d+"/, `${s}: ${img}`);
+      if (!img.includes('inphox-logo.png')) assert.match(img, /\salt="[^"]+"/, `${s}: ${img}`);
+    }
+    const graph = JSON.parse(meta(html, /<script type="application\/ld\+json">(.*?)<\/script>/))['@graph'];
+    const ids = new Set(graph.map((n) => n['@id']));
+    assert.ok(ids.has('https://www.inphox.net/#organization') && ids.has('https://guide.inphox.net/#website'), s);
+    JSON.stringify(graph, (k, v) => { if (v && typeof v === 'object' && Object.keys(v).length === 1 && v['@id']) assert.ok(ids.has(v['@id']), `${s}: ${v['@id']}`); return v; });
+    const types = graph.map((n) => n['@type']);
+    assert.deepEqual(types, s ? ['TechArticle', 'BreadcrumbList', 'WebSite', 'Organization'] : ['WebPage', 'WebSite', 'Organization'], s);
+    assert.equal(graph[0].url, url, s);
+    for (const p of ['/', '/features', '/pricing', '/contact']) assert.ok(html.includes(`href="https://www.inphox.net${p}"`), `${s}: ${p}`);
+  }
+});
+
+test('search and 404 are kept out of search engines; the sitemap lists every page and nothing else', () => {
+  for (const f of ['search/index.html', '404.html']) {
+    const html = fs.readFileSync(path.join(out, f), 'utf8');
+    assert.match(html, /<meta name="robots" content="noindex,follow">/, f);
+    assert.ok(!html.includes('application/ld+json'), f);
+    assert.ok(!html.includes('<link rel="canonical" href="https://guide.inphox.net/">'), f);
+  }
+  const locs = [...fs.readFileSync(path.join(out, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.deepEqual(locs, ['https://guide.inphox.net/', ...slugs.map((s) => `https://guide.inphox.net/${s}/`)]);
+  assert.match(fs.readFileSync(path.join(out, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/guide\.inphox\.net\/sitemap\.xml/);
+});
+
 test('a vendor name in a page fails the build', () => {
   const page = 'guide/pages/biometrics.html';
   const before = fs.readFileSync(page, 'utf8');
