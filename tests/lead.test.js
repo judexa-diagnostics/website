@@ -62,3 +62,7 @@ test('every box a person fills in on Contact is sent (2026-11-16: the Message bo
   const lost = boxes.filter(b => !sentKeys.has(b));
   assert.deepEqual(lost, [], 'boxes on the page that are never sent: ' + lost.join(', '));
 });
+
+test('a 2xx that arrived after a followed redirect is NOT a sent lead (the form may have landed on another page)', async () => {
+  assert.equal(await sendLead(URL_, body, { fetchImpl: async () => ({ ok: true, status: 200, redirected: true }) }), 'failed');
+});
