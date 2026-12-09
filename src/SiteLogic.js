@@ -32,44 +32,15 @@ export default class SiteLogic extends DCLogic {
     page: (this.props && this.props.initialPage) || (typeof location !== 'undefined' ? (pageFromHash(location.hash) || pageFromPath(location.pathname) || 'notfound') : 'home'),
     lang: ((this.props && this.props.initialLang) || (typeof location !== 'undefined' ? langFromPath(location.pathname) : 'en')) === 'es' ? 'ES' : 'EN',
     menu:false, langOpen:false, w: typeof window !== 'undefined' ? window.innerWidth : 1440, swipe:'',
-    scene:0, phase:10, mode:'anim', walk:false,
-    hSel:{}, hPage:0, tenStage:[0,0,0,0,0,0,0,0,0,0], hQ:'', hStatus:'All statuses', hLoc:'All locations', hNote:'', carts:0,
+    walk:false,
+    tenStage:[0,0,0,0,0,0,0,0,0,0],
     xfOn:false, ind:0, platMore:false, platCat:'All',
     fMod:'All', fQ:'',
     c:{name:'',email:'',company:'',site:'',locs:'',segment:'',volume:'',msg:''}, cRep:{}, cErr:{}, cSent:false, cSending:false, cSendErr:'',
     siShop:'', siErr:'', siLast: readLastShop()
   };
-  wrapRef = React.createRef(); stageRef = React.createRef(); trackRef = React.createRef();
   moreRef = React.createRef(); xfRef = React.createRef(); walkRef = React.createRef();
-  timers = [];
 
-  inv = [
-    ['Galaxy S23',['Grade A','128GB','Phantom Black','Verizon'],'350917266013448','WH-A / 03-B2','Warehouse A','Reserved','1d',649],
-    ['Galaxy S23',['Grade A','128GB','Cream','Unlocked'],'350917266013455','WH-A / 03-B2','Warehouse A','Available','1d',649],
-    ['Galaxy S23',['Grade B','256GB','Lavender','Unlocked'],'350917266029017','WH-A / 03-B3','Warehouse A','Available','4d',612],
-    ['iPhone 14 Pro',['Grade A','128GB','Space Black','Unlocked'],'356798114520331','WH-A / 01-A1','Warehouse A','Reserved','2d',799],
-    ['iPhone 14 Pro',['Grade A','256GB','Deep Purple','Verizon'],'356798114520349','Northgate Kiosk','Northgate Kiosk','Available','6d',869],
-    ['iPhone 14 Pro',['Grade B','128GB','Silver','AT&T'],'356798114598774','Bench R-2','Repair bench','In repair','1d',719],
-    ['iPhone 13',['Grade B','128GB','Midnight','Unlocked'],'353012119874205','WH-A / 02-C4','Warehouse A','Available','9d',429],
-    ['iPhone 13',['Grade C','128GB','Blue','T-Mobile'],'353012119802911','WH-A / 02-C4','Warehouse A','On hold','12d',355],
-    ['Pixel 7',['Grade A','128GB','Obsidian','Unlocked'],'358240501177962','Elm St. Store','Elm St. Store','Available','3d',389],
-    ['Pixel 8 Pro',['Grade A','256GB','Bay','Unlocked'],'358240512230048','Carrier · 1Z84…','In transit','In transit','0d',749],
-    ['iPhone 12',['Grade B','64GB','Blue','Unlocked'],'356702108836129','WH-A / 04-A1','Warehouse A','Available','21d',279],
-    ['Galaxy S22 Ultra',['Grade B','256GB','Burgundy','Verizon'],'350211337650182','WH-A / 03-A4','Warehouse A','Reserved','5d',529],
-    ['iPhone 11',['Grade B','64GB','White','Unlocked'],'353988103452017','Elm St. Store','Elm St. Store','Available','14d',219],
-    ['iPad Air (5th)',['Grade A','64GB','Space Gray','Wi-Fi'],'352211098331470','WH-A / 05-B1','Warehouse A','Available','2d',419]
-  ].map(([model,chips,imei,loc,locGroup,status,dwell,sell]) => ({model,chips,imei,loc,locGroup,status,dwell,sell}));
-  stCol = { 'Available':['#E3F1E8','#1E7A4A'], 'Reserved':['#FBE7CC','#8A4A12'], 'In repair':['#F6E1DE','#B3261E'], 'On hold':['#EDE6DA','#3A342D'], 'In transit':['#16130F','#F6F2EA'] };
-
-  scenes = ['Arrive','Connect','Diagnose','Route','Repair & track','Locations','Offers'];
-  diag = [
-    ['01','iPhone 14 Pro · 256 GB','356798114520331','PASS 42/42','pass','Certified'],
-    ['02','iPhone 13 · 128 GB','353012119874205','FAIL · FACE ID','fail','Certified'],
-    ['03','Galaxy S23 · 256 GB','350917266013448','PASS 42/42','pass','Certified'],
-    ['04','iPhone 12 · 64 GB','356702108836129','LOCKED · ICLOUD','lock','Blocked'],
-    ['05','Pixel 7 · 128 GB','358240501177962','PASS 42/42','pass','Certified'],
-    ['06','iPhone 11 · 64 GB','353988103452017','FAIL · SPEAKER','fail','Certified']
-  ];
   caps = [
     ['Custom workflows','Intake, grading and routing steps that match how your floor actually runs.'],
     ['CRM for customers and vendors','Accounts, purchase history, terms and price lists for buyers and suppliers.'],
@@ -120,14 +91,11 @@ export default class SiteLogic extends DCLogic {
     window.addEventListener('hashchange', this.onHash);
     window.addEventListener('resize', this.onResize);
     window.addEventListener('scroll', this.onScroll, { passive:true });
-    let saved = null; try { saved = localStorage.getItem('inphox-motion'); } catch(e) {}
     const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const pref = this.props.startMode === 'Slideshow' ? 'slides' : null;
-    const mode = saved || pref || (rm || window.innerWidth < 980 ? 'slides' : 'anim');
     // The walkthrough plays unless the visitor turned it off here or asks for reduced motion.
     let walkPref = null; try { walkPref = localStorage.getItem('inphox-walk'); } catch(e) {}
     const walk = walkPref ? walkPref === 'on' : !rm;
-    this.setState({ page: this.readPage(), lang: this.readLang() === 'es' ? 'ES' : 'EN', w: window.innerWidth, mode, walk }, () => { if (mode === 'anim') this.playScene(0); setTimeout(this.onScroll, 60); });
+    this.setState({ page: this.readPage(), lang: this.readLang() === 'es' ? 'ES' : 'EN', w: window.innerWidth, walk }, () => { setTimeout(this.onScroll, 60); });
   }
   componentWillUnmount() {
     window.removeEventListener('hashchange', this.onHash);
@@ -135,7 +103,6 @@ export default class SiteLogic extends DCLogic {
     document.removeEventListener('click', this.onLink);
     window.removeEventListener('resize', this.onResize);
     window.removeEventListener('scroll', this.onScroll);
-    this.timers.forEach(clearTimeout);
     this.stopTen();
   }
   readPage() { return pageFromHash(location.hash) || pageFromPath(location.pathname) || 'notfound'; }
@@ -191,45 +158,10 @@ export default class SiteLogic extends DCLogic {
     this.tenTimers.push(setTimeout(() => this.tenCycle(), 500 + 9 * 650 + 2400 + 3000));
   }
   stopTen() { this.tenRun = false; this.tenTimers.forEach(clearTimeout); this.tenTimers = []; }
-  carryCfg = {
-    2: { kind:'phone', start:null, end:[22,40], fade:true, life:950 },
-    3: { kind:'phone', start:[20,36], end:[34,62], fade:true, life:950 },
-    4: { kind:'phone', start:[34,62], end:null, fade:false, life:1450 },
-    5: { kind:'box', start:[54,36], end:[22,15], fade:true, life:950 },
-    6: { kind:'plane', start:[26,26], end:[64,64], fade:true, life:950 }
-  };
-  startCarry(from, to) {
-    const cfg = this.carryCfg[to], st = this.stageRef.current; if (!cfg || !st) return false;
-    const src = st.querySelector('[data-carry-src="' + from + '"]'), dst = st.querySelector('[data-carry-dst="' + to + '"]');
-    if (!src || !dst) return false;
-    const sr = st.getBoundingClientRect(), a = src.getBoundingClientRect(), b = dst.getBoundingClientRect(), W = window.innerWidth * (to - from);
-    const box = (r, size, shift) => { const cx = r.left + r.width / 2 - sr.left - shift, cy = r.top + r.height / 2 - sr.top, w = size ? sc(size[0]) : r.width, hh = size ? sc(size[1]) : r.height; return { x: cx - w / 2, y: cy - hh / 2, w, h: hh }; };
-    const A = box(a, cfg.start, 0), B = box(b, cfg.end, W);
-    const ang = Math.atan2((B.y + B.h / 2) - (A.y + A.h / 2), (B.x + B.w / 2) - (A.x + A.w / 2)) * 180 / Math.PI + 90;
-    clearTimeout(this.carryT);
-    this.setState({ carry: { ...cfg, A, B, ang, go:false } });
-    requestAnimationFrame(() => requestAnimationFrame(() => this.setState(s => s.carry ? { carry: { ...s.carry, go:true } } : null)));
-    this.carryT = setTimeout(() => this.setState({ carry:null }), cfg.life);
-    return true;
-  }
-  playScene(i) {
-    const prev = this.state.scene;
-    const delay = this.state.mode === 'anim' && i === prev + 1 && this.startCarry(prev, i) ? 650 : 0;
-    this.timers.forEach(clearTimeout); this.timers = [];
-    this.setState({ scene:i, phase:0 });
-    [200, 650, 1100, 1550, 2000, 2450, 2900, 3350, 4000].forEach((t,k) => this.timers.push(setTimeout(() => this.setState({ phase:k+1 }), t + delay)));
-  }
   handleScroll() {
     const s = this.state, vh = window.innerHeight;
     if (s.page === 'home') {
       const mr = this.moreRef.current;
-      const w = this.wrapRef.current;
-      if (w && s.mode === 'anim') {
-        const r = w.getBoundingClientRect(), total = r.height - (vh - sc(64));
-        const prog = Math.min(.9999, Math.max(0, (sc(64) - r.top) / total));
-        const idx = Math.floor(prog * 7);
-        if (idx !== s.scene) this.playScene(idx);
-      }
       if (mr) { const r = mr.getBoundingClientRect(), vis = r.top < vh && r.bottom > 0; if (vis && !this.tenRun) this.startTen(); else if (!vis && this.tenRun) this.stopTen(); }
       const x = this.xfRef.current;
       if (x && !s.xfOn && x.getBoundingClientRect().top < vh * .7) this.setState({ xfOn:true });
@@ -240,25 +172,7 @@ export default class SiteLogic extends DCLogic {
       if (a !== s.ind) this.setState({ ind:a });
     }
   }
-  jumpScene(i) {
-    const s = this.state;
-    if (s.mode === 'anim') {
-      const w = this.wrapRef.current; if (!w) return;
-      const r = w.getBoundingClientRect(), total = r.height - (window.innerHeight - sc(64));
-      window.scrollTo({ top: window.scrollY + r.top - sc(64) + ((i + .5) / 7) * total, behavior:'smooth' });
-    } else {
-      const t = this.trackRef.current; if (!t) return;
-      const inner = t.firstElementChild, slide = inner && inner.children[i];
-      if (slide) t.scrollTo({ left: slide.offsetLeft - inner.offsetLeft, behavior:'smooth' });
-      this.setState({ scene:i });
-    }
-  }
   saveWalk(v) { try { localStorage.setItem('inphox-walk', v); } catch(e) {} }
-  setMode(m) {
-    try { localStorage.setItem('inphox-motion', m); } catch(e) {}
-    this.timers.forEach(clearTimeout);
-    this.setState({ mode:m, phase:10, carry:null }, () => { if (m === 'anim') this.jumpScene(this.state.scene); else this.jumpScene(this.state.scene); });
-  }
 
   renderVals() {
     const s = this.state, wide = s.w >= 980;
@@ -293,122 +207,6 @@ export default class SiteLogic extends DCLogic {
       agStart: agStartUrl(spot('header'), lc, agRef), agStartMenu: agStartUrl(spot('menu'), lc, agRef), agStartFooter: agStartUrl(spot('footer'), lc, agRef)
     };
 
-    // hero product
-    const q = s.hQ.trim().toLowerCase();
-    const vis = this.inv.map((r,i) => ({...r, i})).filter(r =>
-      (s.hStatus === 'All statuses' || r.status === s.hStatus) &&
-      (s.hLoc === 'All locations' || r.locGroup === s.hLoc) &&
-      (!q || (r.model + ' ' + r.chips.join(' ') + ' ' + r.imei + ' ' + r.loc + ' ' + r.status).toLowerCase().includes(q)));
-    const pages = Math.max(1, Math.ceil(vis.length / 8)), pg = Math.min(s.hPage, pages - 1), shown = vis.slice(pg * 8, pg * 8 + 8);
-    const selCount = Object.values(s.hSel).filter(Boolean).length;
-    const allSel = shown.length > 0 && shown.every(r => s.hSel[r.i]);
-    const hero = {
-      q: s.hQ, status: s.hStatus, loc: s.hLoc, range: vis.length ? `${pg * 8 + 1}–${pg * 8 + shown.length} of ${vis.length}` : '0 of 0', empty: vis.length === 0, pageStr: `${pg + 1} / ${pages}`,
-      prev: () => this.setState({ hPage: Math.max(0, pg - 1) }), next: () => this.setState({ hPage: Math.min(pages - 1, pg + 1) }), note: s.hNote, carts: s.carts,
-      setQ: e => this.setState({ hQ: e.target.value, hPage:0 }),
-      setStatus: e => this.setState({ hStatus: e.target.value, hPage:0 }),
-      setLoc: e => this.setState({ hLoc: e.target.value, hPage:0 }),
-      clear: () => this.setState({ hQ:'', hStatus:'All statuses', hLoc:'All locations', hPage:0 }),
-      lookup: () => this.setState({ hQ:'0331', hPage:0 }),
-      moveLabel: selCount ? `Move selected (${selCount})` : 'Move selected',
-      moveBg: selCount ? '#EB5E12' : '#F1E4D6', moveFg: selCount ? '#16130F' : '#8E857A',
-      move: () => { if (!selCount) { this.setState({ hNote:'Select rows to move them' }); return; } this.setState(st => ({ hSel:{}, carts: st.carts + 1, hNote:`${selCount} device${selCount>1?'s':''} added to move cart MC-02${13+st.carts}` })); },
-      allBg: allSel ? '#F6F2EA' : 'transparent', allMark: allSel ? '✓' : '',
-      selAll: e => { e.stopPropagation(); const n = {...s.hSel}; shown.forEach(r => n[r.i] = !allSel); this.setState({ hSel:n, hNote:'' }); },
-      rows: shown.map(r => { const sel = !!s.hSel[r.i], c = this.stCol[r.status]; return {
-        ...r, chips: r.chips.map(t => ({t})), sell: money(r.sell), bg: sel ? '#FBE7CC' : '#FFFFFF',
-        cbBg: sel ? '#16130F' : '#FFFFFF', cbMark: sel ? '✓' : '', sBg: c[0], sFg: c[1],
-        toggle: () => this.setState(st => ({ hSel: {...st.hSel, [r.i]: !st.hSel[r.i]}, hNote:'' })) }; })
-    };
-
-    // storyboard
-    const anim = s.mode === 'anim';
-    const P = i => !anim ? 10 : i === s.scene ? s.phase : i < s.scene ? 10 : 0;
-    const p1 = P(0), p2 = P(1), p3 = P(2), p4 = P(3), p5 = P(4), p6 = P(5), p7 = P(6);
-    const sb = {
-      wrapH: anim ? '760vh' : 'auto', stagePos: anim ? 'sticky' : 'relative', stageH: anim ? 'calc(100vh - 4rem)' : 'auto',
-      gap: anim ? '0px' : '1rem', ovx: anim ? 'hidden' : 'auto', snap: anim ? 'none' : 'x mandatory',
-      pad: anim ? '0' : '1.25rem clamp(1rem,3vw,2.5rem) 1.25rem',
-      trackT: anim ? `translateX(-${s.scene * 100}vw)` : 'none',
-      innerW: anim ? '700vw' : 'max-content',
-      slideFlex: anim ? '0 0 100vw' : '0 0 min(70rem, 88vw)',
-      slidePad: anim ? '1.5rem clamp(1rem,3vw,2.5rem)' : 'clamp(1rem,2.5vw,2rem)',
-      slideBorder: anim ? '0' : '1px solid #D9D0C2', slideBg: anim ? 'transparent' : '#FFFFFF',
-      footPad: '0.625rem',
-      num: '0' + (s.scene + 1), isSlides: !anim,
-      foot: anim ? (s.scene < 6 ? 'Keep scrolling for the next step' : 'End of walkthrough · scroll on') : 'Slideshow · swipe or use the arrows',
-      hint: anim ? 'Each scroll plays one complete step.' : 'Swipe through the steps at your own pace.',
-      modeLabel: anim ? 'Skip animation → slideshow' : 'Turn scroll animation on',
-      onTrack: e => { if (anim) return; const t = e.currentTarget, inner = t.firstElementChild; if (!inner) return; const kids = inner.children; let best = 0, bd = 1e9; for (let k = 0; k < kids.length; k++) { const d = Math.abs(kids[k].offsetLeft - inner.offsetLeft - t.scrollLeft); if (d < bd) { bd = d; best = k; } } if (best !== this.state.scene) this.setState({ scene:best }); },
-      prev: () => this.jumpScene(Math.max(0, s.scene - 1)),
-      next: () => this.jumpScene(Math.min(6, s.scene + 1))
-    };
-    const rail = this.scenes.map((n,i) => ({ n:'0'+(i+1), name:n, bg: i === s.scene ? '#FFFFFF' : 'transparent', bar: i === s.scene ? '#EB5E12' : 'transparent', onClick: () => this.jumpScene(i) }));
-    const SEL = 12, bodies = ['#16130F','#3A342D','#6B6257','#B9AE9E','#8E857A','#3A342D'];
-    const carry = anim && s.scene >= 1, dropped = p1 >= 5;
-    const s1 = { stripT: `translateX(-${((p1 >= 1 ? SEL : 1) * 82 + 32) / 16}rem)`, tickO: p1 >= 1 && p1 < 5 ? 1 : 0, capO: p1 >= 6 ? 1 : 0,
-      phones: Array.from({length:16}, (_, k) => { const sel = k === SEL; return { body: bodies[k % 6], ol: sel && p1 >= 4 && p1 < 6 ? '#EB5E12' : 'transparent', o: sel ? (dropped ? 0 : 1) : (p1 >= 4 ? .4 : 1), t: 'none', z: sel ? 2 : 1 }; }),
-      bpO: carry ? 0 : dropped ? 1 : 0,
-      bpT: carry ? 'translate(91vw,4.375rem) rotate(0deg) scale(1.8)' : dropped ? 'translateY(9.375rem) rotate(90deg)' : 'none',
-      bpTr: carry ? 'transform 700ms cubic-bezier(.6,0,.2,1), opacity 650ms ease-in' : 'transform 650ms cubic-bezier(.3,.1,.2,1), opacity 0ms' };
-    const s2 = { phoneO: anim && s.scene >= 2 ? 0 : 1, cableT: p2 >= 1 ? 'translateY(0)' : 'translateY(13.75rem)', screenBg: p2 >= 2 ? '#F6F2EA' : '#0B0907', logoO: p2 >= 2 ? 1 : 0, logoS: p2 >= 2 ? 1 : .6, r1: p2 >= 3 ? 1 : 0, r2: p2 >= 4 ? 1 : 0,
-      status: p2 >= 4 ? 'IDENTIFIED · READY TO TEST' : p2 >= 2 ? 'READING DEVICE…' : 'WAITING FOR CONNECTION', statusFg: p2 >= 4 ? '#1E7A4A' : '#6B6257' };
-    let done = 0;
-    const s3rows = this.diag.map(([port,device,imei,func,k,erase], i) => {
-      const res = p3 >= Math.min(i + 1, 5); if (res) done++;
-      const c = { pass:['#1E7A4A','#1E7A4A'], fail:['#B3261E','#B3261E'], lock:['#16130F','#16130F'] }[k];
-      return { port, device, imei, func: res ? func : `RUNNING ${14 + i * 4}/42`, fg: res ? c[0] : '#8A5C00', dot: res ? c[1] : '#E39B0B',
-        erase: res ? erase : 'Queued', eFg: !res ? '#6B6257' : erase === 'Blocked' ? '#B3261E' : '#1E7A4A', bg: i === 0 && p3 >= 1 && p3 < 3 ? '#FBE7CC' : res && k !== 'pass' ? '#FDF4E7' : '#FFFFFF', src: i === 0 ? '2' : '', dst: i === 0 ? '2' : '' };
-    });
-    const s3 = { rows: s3rows, done, pct: Math.round(done / 6 * 100) + '%' };
-    const s4 = {
-      tiles: Array.from({length:12}, (_, i) => ({ o: p4 >= 1 ? 0 : 1, t: p4 >= 1 ? 'translateX(3.75rem) scale(.4)' : 'none', d: (i * 45) + 'ms' })),
-      count: p4 >= 2 ? 12 : p4 >= 1 ? 7 : 0, boxT: p4 >= 2 ? 'scale(1)' : 'scale(.94)',
-      lanes: [['Repair','3','25%','#B3261E','→ Bench R-2 · rear camera, battery'],['Sale / ship','6','50%','#EB5E12','→ SO-10422 · Ground · Fri'],['Storage','3','25%','#1E7A4A','→ WH-A · C-14-03, C-14-04']]
-        .map(([name,n,w,c,dest]) => ({ name, n: p4 >= 3 ? n : '0', w: p4 >= 3 ? w : '0%', c, dest, o: p4 >= 4 ? 1 : 0 }))
-    };
-    const s5 = {
-      stages: [['Issues found',1],['Repaired',3],['Packed',6],['Shipped',7],['Shelved',9]].map(([t,k]) => { const on = p5 >= k; return { t, bar: on ? '#16130F' : '#D9D0C2', fg: on ? '#16130F' : '#8E857A' }; }),
-      listO: p5 >= 1 ? 1 : 0, hd: p5 >= 3 ? 'Fixed · retest 42/42' : '2 issues found', hdFg: p5 >= 3 ? '#1E7A4A' : '#B3261E',
-      issues: [['Rear camera · no image','Rear camera · replaced',2],['Battery 71% · degraded','Battery · replaced',3]].map(([a1,a2,k]) => ({ t: p5 >= k ? a2 : a1, fg: p5 >= k ? '#1E7A4A' : '#B3261E' })),
-      phoneL: p5 >= 4 ? '50%' : '18%', phoneT: p5 >= 5 ? 'translateY(1.5rem) scale(.32)' : 'none', phoneO: p5 >= 5 || (anim && p5 < 1) ? 0 : 1,
-      boxO: p5 >= 4 && p5 < 9 ? 1 : 0, boxS: p5 >= 9 ? .4 : 1, boxL: p5 >= 7 ? '82%' : '50%', flapO: p5 >= 4 && p5 < 6 ? 1 : 0, tapeO: p5 >= 6 ? 1 : 0,
-      doorBg: p5 >= 9 ? '#1E7A4A' : '#EDE6DA', recvO: p5 >= 9 ? 1 : 0
-    };
-    const act = p6 >= 6 ? 2 : p6 >= 4 ? 1 : p6 >= 2 ? 0 : -1;
-    const s6 = { locs: [
-      ['Elm Street','Store · Denton, TX','212','188 available','Marcus T., Ana R., Lee W.','40%','22%','down','right',2],
-      ['Warehouse A','Refurb floor · Irving, TX','1,406','1,122 available','M. Ortiz, D. Chen, Sam P. + 4','18%','68%','up','right',4],
-      ['Northgate Mall','Kiosk · Dallas, TX','84','71 available','Priya S., Jordan K.','74%','60%','up','left',6]
-    ].map(([name,type,stock,avail,staffStr,x,y,v,hz,th], i) => { const full = i === act, seen = p6 >= th; return {
-      name, type, stock, avail, staffStr, x, y,
-      pinO: p6 >= 1 ? 1 : 0, pinT: p6 >= 1 ? 'translateY(0)' : 'translateY(-1.125rem)', pinD: (i * 120) + 'ms', pinBg: seen ? '#1E7A4A' : '#16130F',
-      cTop: v === 'down' ? '1.5rem' : 'auto', cBot: v === 'up' ? '1.5rem' : 'auto', cLeft: hz === 'right' ? '-0.75rem' : 'auto', cRight: hz === 'left' ? '-0.75rem' : 'auto',
-      origin: (v === 'down' ? 'top ' : 'bottom ') + (hz === 'right' ? 'left' : 'right'),
-      cardS: full ? 1 : .6, cardO: full ? 1 : 0, tagO: seen && !full ? 1 : 0, z: full ? 3 : 1, src: i === 2 ? '5' : '', dst: i === 0 ? '5' : '' }; }) };
-    const px = v => ((v - 300) / 80 * 100) + '%';
-    const bv = p7 >= 7 ? 346 : p7 >= 5 ? 340 : p7 >= 3 ? 330 : p7 >= 1 ? 310 : null;
-    const sv = p7 >= 6 ? 346 : p7 >= 4 ? 355 : p7 >= 2 ? 368 : null, settled = p7 >= 7, dealDone = p7 >= 8;
-    const rounds = [[1,310,2,368,'auto'],[3,330,4,355,'Sam P.'],[5,340,6,346,'auto']];
-    const s7 = {
-      roundStr: settled ? 'agreed' : 'round ' + (p7 >= 5 ? 3 : p7 >= 3 ? 2 : 1) + ' of 3',
-      bLab: bv ? '$' + bv : '—', sLab: sv ? '$' + sv : '—', who: settled ? '' : (p7 >= 6 || (p7 >= 2 && p7 < 4)) ? 'auto-counter' : p7 >= 4 ? 'Sam P.' : '',
-      numFg: settled ? '#1E7A4A' : '#16130F',
-      gap: settled ? 'agreed' : bv && sv ? 'gap $' + (sv - bv) : 'waiting',
-      gapBg: settled ? '#1E7A4A' : '#FFFFFF', gapFg: settled ? '#FFFFFF' : '#16130F', gapBd: settled ? '#1E7A4A' : '#D9D0C2',
-      bW: bv ? px(bv) : '0%', sW: sv ? ((380 - sv) / 80 * 100) + '%' : '0%', floorX: px(340),
-      bFill: settled ? '#1E7A4A' : '#8E857A', sFill: settled ? '#1E7A4A' : '#16130F',
-      rows: [...rounds.filter(r => p7 >= r[0]).map(([bp,b,sp,sval,by],i) => { const has = p7 >= sp; return { n:'R' + (i + 1), b:'$' + b, s: has ? '$' + sval : '…', by: has ? by : '', g: has ? '$' + (sval - b) : '', gFg:'#3A342D' }; }),
-        ...(settled ? [{ n:'Final', b:'Accepts', s:'$346', by:'', g:'$0', gFg:'#1E7A4A' }] : [])],
-      result: dealDone ? 'Settled at $346 / unit · $4,152 for 12 · invoice created' : settled ? 'Buyer accepted. Creating invoice…' : 'Negotiating · inphox counters only above your floor',
-      resBg: dealDone ? '#1E7A4A' : '#FFFFFF', resFg: dealDone ? '#FFFFFF' : '#3A342D'
-    };
-
-    const c = s.carry, CR = c ? (c.go ? c.B : c.A) : null, ease = 'cubic-bezier(.6,0,.2,1)';
-    const cr = c ? { on:true, x: CR.x + 'px', y: CR.y + 'px', w: CR.w + 'px', h: CR.h + 'px', o: c.go && c.fade ? 0 : 1,
-      tr: c.go ? `left 800ms ${ease}, top 800ms ${ease}, width 800ms ${ease}, height 800ms ${ease}, opacity 300ms ease 560ms` : 'none',
-      isPhone: c.kind === 'phone', isBox: c.kind === 'box', isPlane: c.kind === 'plane',
-      rad: Math.max(3, Math.round(CR.w * .17)) + 'px', pad: Math.max(2, Math.round(CR.w * .05)) + 'px', rad2: Math.max(2, Math.round(CR.w * .12)) + 'px', rot: 'rotate(' + c.ang + 'deg)' } : { on:false };
     const xf = this.xfRows.map(([b,a], i) => ({ b, a, on: s.xfOn, d: (i * 180) + 'ms', d2: (i * 180 + 250) + 'ms' }));
 
     return {
@@ -424,9 +222,7 @@ export default class SiteLogic extends DCLogic {
       goTrial: e => { if (e && e.preventDefault) e.preventDefault(); if (!signupOpen) { this.goto('contact', { menu:false }); return; } this.setState({ menu:false }); openSignup(signupUrl('free', hubUrl)); },
       startLabel: START_FREE, // the one label of every goTrial button
       loginUrl: LOGIN_HREF, // the hub's sign-in once it is public, else "Sign in to your shop"
-      hero, moreRef: this.moreRef, wrapRef: this.wrapRef, trackRef: this.trackRef, xfRef: this.xfRef, walkRef: this.walkRef,
-      sb, rail, s1, s2, s3, s4, s5, s6, s7, stageRef: this.stageRef, cr,
-      toggleMode: () => this.setMode(anim ? 'slides' : 'anim'),
+      moreRef: this.moreRef, xfRef: this.xfRef, walkRef: this.walkRef,
       caps: this.caps, xf,
       // Home page: the trust line and the plan cards come from pricing.js, like the Plans page.
       home: {
