@@ -29,9 +29,15 @@ export function keepVisitorTags(search = '') {
 // or Global Privacy Control, never on the server render.
 const SID_KEY = 'inphox_sid';
 
+// A browser tab, not just a runtime with browser-like globals: Node 21+ has `navigator` and Node 25+ has
+// `sessionStorage`, so on its own neither tells the build's prerender from a visitor's tab (b17-19).
+// Never define a global `window` in scripts/prerender.mjs (a common shim for three.js or matchMedia): the prerender
+// would then make one visit id and bake it into every page again.
+const inBrowserTab = () => typeof window !== 'undefined' && typeof navigator !== 'undefined';
+
 /** True when this browser asked not to be tracked (or there is no browser). Then no statistics are sent and no visit id
  *  is made; links into the app still carry the visitor's tags, the button (via) and the language (agQuery). */
-export const optedOut = (nav = typeof navigator === 'undefined' ? null : navigator) =>
+export const optedOut = (nav = inBrowserTab() ? navigator : null) =>
   !nav || nav.doNotTrack === '1' || nav.globalPrivacyControl === true || (typeof window !== 'undefined' && window.doNotTrack === '1');
 
 /** This visit's random id, or '' when opted out or storage is unavailable. */
