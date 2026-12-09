@@ -14,16 +14,17 @@ const clean = (v, n = 80) => (typeof v === 'string' && /^[A-Za-z0-9_.:/#?=&%-]{1
 /** The body the app accepts: a visit id and up to 10 events, only the names and keys it knows. */
 export function payload(sid, events) {
   return JSON.stringify({ sid, events: events.slice(0, 10).map(e => ({ name: e.name, props: Object.fromEntries(
-    Object.entries(e.props || {}).map(([k, v]) => [k, clean(String(v))]).filter(([, v]) => v !== undefined)) })) });
+    Object.entries(e.props || {}).filter(([, v]) => v != null).map(([k, v]) => [k, clean(String(v))]).filter(([, v]) => v !== undefined)) })) });
 }
 
 function send(events) {
   const sid = visitId();
   if (!sid) return;
   const body = payload(sid, events);
-  // text/plain: a "simple" request, so no CORS preflight and the beacon survives the page unloading
+  // Never navigator.sendBeacon: it always sends cookies, and autograding.inphox.net is the same site as this one, so the
+  // app's cookies would ride on every count (the cookie policy says counts are stored without cookies). keepalive lets
+  // the request outlive the page; text/plain keeps it a "simple" request with no CORS preflight.
   try {
-    if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, new Blob([body], { type: 'text/plain' }))) return;
     fetch(ENDPOINT, { method: 'POST', body, keepalive: true, credentials: 'omit', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
   } catch (e) { /* statistics never get in the way */ }
 }
