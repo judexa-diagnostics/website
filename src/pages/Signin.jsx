@@ -35,7 +35,7 @@ export default function Signin({ v }) {
         <form className="fx-form" data-fx="" data-fx-delay="120" onSubmit={si.submit} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
           <label style={{ display: "flex", flexDirection: "column", gap: "0.375rem", fontSize: "0.8125rem", fontWeight: "600" }}>
             {"Your shop's address "}
-            <span style={{ display: "flex", alignItems: "stretch", border: `1px solid ${si.bd}`, borderRadius: "2px", background: "#FFFFFF", transition: "border-color 220ms ease, box-shadow 220ms ease" }}>
+            <span className="fc-wrap" style={{ display: "flex", alignItems: "stretch", border: `1px solid ${si.bd}`, borderRadius: "2px", background: "#FFFFFF", transition: "border-color 220ms ease, box-shadow 220ms ease" }}>
               <span style={{ display: "flex", alignItems: "center", padding: "0 0 0 0.75rem", fontFamily: mono, fontSize: "0.875rem", color: "#6B6257" }}>https://</span>
               <input className="fc-9" value={si.value} onChange={si.set} placeholder="yourshop" autoCapitalize="none" autoCorrect="off" spellCheck="false" autoComplete="off" aria-describedby="si-suffix"
                 style={{ flex: "1", minWidth: "0", height: "2.75rem", padding: "0 0.25rem", border: "0", fontFamily: mono, fontSize: "0.9375rem", fontWeight: "400", color: "#16130F", outline: "none", background: "transparent" }} />
