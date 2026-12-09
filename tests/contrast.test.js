@@ -132,11 +132,10 @@ test('the hero console\'s grey words stay readable in every rule that styles the
   }
 });
 
-test('the old grey stays only where it is not text on a light surface', () => {
+test('the old grey is not in SiteLogic any more (the story-board values that held it were removed as dead)', () => {
   const logic = read('src/SiteLogic.js');
   const uses = logic.split('\n').filter(line => /8E857A/i.test(line));
-  assert.equal(uses.length, 2, uses.join('\n'));
-  assert.ok(uses.some(l => /bodies = \[/.test(l)) && uses.some(l => /bFill:/.test(l)), 'phone body colours and an unrendered fill');
+  assert.equal(uses.length, 0, uses.join('\n'));
   assert.doesNotMatch(read('src/pages/Platform.jsx'), /8E857A/i);
 });
 
