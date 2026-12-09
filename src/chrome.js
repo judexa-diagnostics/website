@@ -35,10 +35,14 @@ const SID_KEY = 'inphox_sid';
 // would then make one visit id and bake it into every page again.
 const inBrowserTab = () => typeof window !== 'undefined' && typeof navigator !== 'undefined';
 
+// Browsers spell "do not track me" as '1' (current) or 'yes' (older Firefox); anything else is not a request.
+const saysDoNotTrack = v => v === '1' || v === 'yes';
+
 /** True when this browser asked not to be tracked (or there is no browser). Then no statistics are sent and no visit id
  *  is made; links into the app still carry the visitor's tags, the button (via) and the language (agQuery). */
 export const optedOut = (nav = inBrowserTab() ? navigator : null) =>
-  !nav || nav.doNotTrack === '1' || nav.globalPrivacyControl === true || (typeof window !== 'undefined' && window.doNotTrack === '1');
+  !nav || saysDoNotTrack(nav.doNotTrack) || saysDoNotTrack(nav.msDoNotTrack) || nav.globalPrivacyControl === true
+  || (typeof window !== 'undefined' && saysDoNotTrack(window.doNotTrack));
 
 /** This visit's random id, or '' when opted out or storage is unavailable. */
 export function visitId() {

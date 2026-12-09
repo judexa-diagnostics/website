@@ -65,15 +65,14 @@ test('search.json lists every page with its sections', () => {
   assert.ok(idx.every((p) => p.sections.length > 0));
 });
 
-test('a vendor name in a page fails the build', () => {
-  const page = 'guide/pages/biometrics.html';
-  const before = fs.readFileSync(page, 'utf8');
-  try {
-    fs.writeFileSync(page, before + '\n<p>Paid with Stripe.</p>\n');
-    assert.throws(() => build());
-  } finally {
-    fs.writeFileSync(page, before);
-  }
+test('a vendor name in a page fails the build, and the tracked pages are never touched', () => {
+  const copy = fs.mkdtempSync(path.join(os.tmpdir(), 'guide-pages-'));
+  fs.cpSync('guide/pages', copy, { recursive: true });
+  const page = path.join(copy, 'biometrics.html');
+  fs.writeFileSync(page, fs.readFileSync(page, 'utf8') + '\n<p>Paid with Stripe.</p>\n');
+  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'guide-'));
+  assert.throws(() => execFileSync(process.execPath, ['guide/build.mjs', outDir, copy], { stdio: 'pipe' }));
+  assert.ok(!fs.readFileSync('guide/pages/biometrics.html', 'utf8').includes('Paid with Stripe'));
 });
 
 test('the build never empties a folder that is not an earlier guide build', () => {

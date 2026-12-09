@@ -35,6 +35,11 @@ for (const r of ROUTES) {
   else if (indexable === /noindex/.test(robots[0])) fail(where, `robots "${robots[0]}" but routes.js index is ${indexable}`);
   const canon = one(h, /<link rel="canonical" href="([^"]*)">/g);
   if (canon.length !== 1 || canon[0] !== canonicalFor(r.page, r.lang || 'en')) fail(where, `canonical ${JSON.stringify(canon)} is not ${canonicalFor(r.page, r.lang || 'en')}`);
+  // A page with a Spanish twin names both languages and x-default (same addresses as the sitemap); a page without a twin names none.
+  const alternates = [...h.matchAll(/<link rel="alternate" hreflang="([^"]*)" href="([^"]*)">/g)].map(m => `${m[1]} ${unesc(m[2])}`).sort();
+  const twin = ROUTES.find(x => x.page === r.page && x !== r);
+  const wantAlternates = twin ? [`en ${canonicalFor(r.page, 'en')}`, `es ${canonicalFor(r.page, 'es')}`, `x-default ${canonicalFor(r.page, 'en')}`].sort() : [];
+  if (JSON.stringify(alternates) !== JSON.stringify(wantAlternates)) fail(where, `hreflang links ${JSON.stringify(alternates)} are not ${JSON.stringify(wantAlternates)}`);
   const lang = one(html, /<html lang="([^"]*)">/g)[0];
   if (lang !== (r.lang || 'en')) fail(where, `<html lang="${lang}">`);
   for (const block of one(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {

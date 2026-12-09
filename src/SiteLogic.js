@@ -2,8 +2,8 @@ import React from 'react';
 import { DCLogic } from './lib/dcLogic.jsx';
 import { pricing, findPlan, planCard, compareRows, signupUrl, overageLine, trustLine, teaserPlans, SALES_HREF, START_FREE, CARD_PROMISE } from './pricing.js';
 import { openSignup } from './hub.js';
-import { sendLead } from './lead.js';
-import { LOGIN_HREF, shopDomain, leadAction, hubUrl, signupOpen } from './config.js';
+import { sendLead, leadFailureNote, pageNotReadyNote } from './lead.js';
+import { LOGIN_HREF, shopDomain, leadAction, hubUrl, signupOpen, FOUNDER_EMAIL, COMPANY_PHONE } from './config.js';
 import { shopFromInput, shopLoginUrl, createThrottle, savedShop } from './shop.js';
 import { textProblem, isEmail, isWebsite } from './formCheck.js';
 import { MUTED_TEXT } from './palette.js';
@@ -24,6 +24,30 @@ const LEAD_MESSAGE_KEY = 'message', LEAD_MESSAGE_MAX = 2000, LEAD_LOCATIONS_KEY 
 // The visitor's own website (optional) posts as `company_website`: both lead doors treat a filled-in `website` key as
 // their hidden spam trap and drop the lead, so the field must never be sent under that name.
 export const LEAD_SITE_KEY = 'company_website';
+// The spam trap (SMALL-REV website (11)): a hidden box people never see (Contact.jsx). A bot that fills every box fills
+// it too; it is sent as `website`, which the lead service drops while still answering success.
+export const LEAD_TRAP_KEY = 'website';
+// After a failed check, put the cursor in the first box (or the first chip of a group) that has a problem, so a screen reader
+// reads its message. Outside a browser (the tests, the prerender) there is no page to touch.
+const focusFirstProblem = () => {
+  if (typeof document === 'undefined') return;
+  const first = document.querySelector('.fx-form [aria-invalid="true"], .fx-form [role="group"][aria-describedby] button');
+  if (first && typeof first.focus === 'function') first.focus();
+};
+// Ledger b28-2 (Chris 2026-12-04: send the chips): "What are you using today?" posts as `using_today`, the picked
+// answers in the order the form shows them, joined by ", " (no label has a comma). The English labels are the state
+// keys, so the shop reads the same words for a visitor on the Spanish page. Left out when nothing is picked.
+export const LEAD_USING_TODAY_KEY = 'using_today';
+const LEAD_USING_TODAY_JOIN = ', ';
+const USING_TODAY_CHOICES = ['Spreadsheets','Separate diagnostics app','Another inventory system','Paper / whiteboard','Nothing yet'];
+/** Whether a pick-any chip is picked in its state ({label: true|false}); the one rule the chips and the lead share. */
+const isChipPicked = (pickedChips, label) => (pickedChips || {})[label] === true;
+/** The `using_today` value for the chips picked ({label: true|false}, the form's cRep): the picked labels in the order
+ *  the form shows them, joined by ", "; '' when none is picked (the caller then sends no key). Labels the form does
+ *  not offer are ignored. */
+export function usingTodayValue(pickedChips) {
+  return USING_TODAY_CHOICES.filter(label => isChipPicked(pickedChips, label)).join(LEAD_USING_TODAY_JOIN);
+}
 // Layout is sized in rem; converts a design-pixel value (at a 16px root) to
 // actual screen pixels at the current root font size.
 const sc = px => px * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) / 16;
@@ -37,7 +61,7 @@ export default class SiteLogic extends DCLogic {
     tenStage:[0,0,0,0,0,0,0,0,0,0],
     xfOn:false, ind:0, platMore:false, platCat:'All',
     fMod:'All', fQ:'',
-    c:{name:'',email:'',company:'',site:'',locs:'',segment:'',volume:'',msg:''}, cRep:{}, cErr:{}, cSent:false, cSending:false, cSendErr:'',
+    c:{name:'',email:'',company:'',site:'',locs:'',segment:'',volume:'',msg:'',trap:''}, cRep:{}, cErr:{}, cSent:false, cSending:false, cSendErr:'', live:false,
     siShop:'', siErr:'', siLast: readLastShop()
   };
   moreRef = React.createRef(); xfRef = React.createRef(); walkRef = React.createRef();
@@ -96,7 +120,7 @@ export default class SiteLogic extends DCLogic {
     // The walkthrough plays unless the visitor turned it off here or asks for reduced motion.
     let walkPref = null; try { walkPref = localStorage.getItem('inphox-walk'); } catch(e) {}
     const walk = walkPref ? walkPref === 'on' : !rm;
-    this.setState({ page: this.readPage(), lang: this.readLang() === 'es' ? 'ES' : 'EN', w: window.innerWidth, walk }, () => { setTimeout(this.onScroll, 60); });
+    this.setState({ live: true, page: this.readPage(), lang: this.readLang() === 'es' ? 'ES' : 'EN', w: window.innerWidth, walk }, () => { setTimeout(this.onScroll, 60); });
   }
   componentWillUnmount() {
     window.removeEventListener('hashchange', this.onHash);
@@ -298,7 +322,7 @@ export default class SiteLogic extends DCLogic {
     return { ...planCard(p), hi: !!p.highlight, act: planAction(p) };
   }
   pickChips(list, cur, on, multi) {
-    return list.map(t => { const sel = multi ? !!cur[t] : cur === t; return { t, bg: sel ? '#16130F' : '#FFFFFF', fg: sel ? '#F6F2EA' : '#16130F', bd: sel ? '#16130F' : '#D9D0C2', pick: () => on(t) }; });
+    return list.map(t => { const sel = multi ? isChipPicked(cur, t) : cur === t; return { t, sel, bg: sel ? '#16130F' : '#FFFFFF', fg: sel ? '#F6F2EA' : '#16130F', bd: sel ? '#16130F' : '#D9D0C2', pick: () => on(t) }; });
   }
   pageVals(s) {
     const ind = {
@@ -333,29 +357,34 @@ export default class SiteLogic extends DCLogic {
 
     const vols = ['Under 100','100–500','500–2,500','2,500–10,000','10,000+'];
     const segs = [...this.industries.map(r => r[0]), 'Other'];
-    const reps = ['Spreadsheets','Separate diagnostics app','Another inventory system','Paper / whiteboard','Nothing yet'];
+    const reps = USING_TODAY_CHOICES;
     const setC = k => e => this.setState(st => ({ c: { ...st.c, [k]: e.target.value }, cErr: { ...st.cErr, [k]: '' } }));
     const ce = s.cErr;
     const sent = () => { this.setState({ cSending:false, cSent:true }); window.scrollTo(0,0); };
     const ct = {
-      sent: s.cSent, form: !s.cSent, v: s.c, e: { name: ce.name || '', email: ce.email || '', company: ce.company || '', site: ce.site || '', volume: ce.volume || '' },
-      bd: { name: ce.name ? '#B3261E' : '#D9D0C2', email: ce.email ? '#B3261E' : '#D9D0C2', company: ce.company ? '#B3261E' : '#D9D0C2', site: ce.site ? '#B3261E' : '#D9D0C2' },
-      set: { name: setC('name'), email: setC('email'), company: setC('company'), site: setC('site'), locs: setC('locs'), msg: setC('msg') },
+      sent: s.cSent, form: !s.cSent, v: s.c, e: { name: ce.name || '', email: ce.email || '', company: ce.company || '', site: ce.site || '', msg: ce.msg || '', volume: ce.volume || '' },
+      bd: { name: ce.name ? '#B3261E' : '#D9D0C2', email: ce.email ? '#B3261E' : '#D9D0C2', company: ce.company ? '#B3261E' : '#D9D0C2', site: ce.site ? '#B3261E' : '#D9D0C2', msg: ce.msg ? '#B3261E' : '#D9D0C2' },
+      set: { name: setC('name'), email: setC('email'), company: setC('company'), site: setC('site'), locs: setC('locs'), msg: setC('msg'), trap: setC('trap') },
       segments: this.pickChips(segs, s.c.segment, t => this.setState(st => ({ c: { ...st.c, segment:t } }))),
       volumes: this.pickChips(vols, s.c.volume, t => this.setState(st => ({ c: { ...st.c, volume:t }, cErr: { ...st.cErr, volume:'' } }))),
       reps: this.pickChips(reps, s.cRep, t => this.setState(st => ({ cRep: { ...st.cRep, [t]: !st.cRep[t] } })), true),
       first: (s.c.name.trim().split(' ')[0] || 'there'), email: s.c.email,
-      sending: s.cSending, submitLabel: s.cSending ? 'Sending…' : 'Request a walkthrough',
-      note: s.cSendErr || "We'll only use this to follow up on your request.", noteFg: s.cSendErr ? '#B3261E' : '#6B6257',
-      reset: () => this.setState({ cSent:false, cSendErr:'', c:{name:'',email:'',company:'',site:'',locs:'',segment:'',volume:'',msg:''}, cRep:{} }),
+      // Not before the page's code runs (`live`): until then a press of Send, or Enter in a box, is the browser's own
+      // GET to /contact?name=..&email=.. (the lead goes nowhere and the person's details land in the address).
+      blocked: !s.live || s.cSending, submitLabel: s.cSending ? 'Sending…' : 'Request a walkthrough',
+      note: s.cSendErr || (s.live ? "We'll only use this to follow up on your request." : pageNotReadyNote({ email: FOUNDER_EMAIL, phone: COMPANY_PHONE })), noteFg: s.cSendErr ? '#B3261E' : '#6B6257',
+      reset: () => this.setState({ cSent:false, cSendErr:'', c:{name:'',email:'',company:'',site:'',locs:'',segment:'',volume:'',msg:'',trap:''}, cRep:{} }),
       submit: e => { e.preventDefault(); if (s.cSending) return; const c = s.c, er = {};
         const cn = textProblem(c.name, 'Your name', true, 'Enter your name.'), cc = textProblem(c.company, 'Company name', true, 'Enter your company name.');
         if (cn) er.name = cn;
         if (!isEmail(c.email)) er.email = 'Enter a valid work email.';
         if (cc) er.company = cc;
+        // The optional message gets the same character check as the name; the server checks again.
+        const cm = textProblem(c.msg, 'Your message', false, 'Write a few words, or leave this box empty.');
+        if (cm) er.msg = cm;
         if ((c.site || '').trim() && !isWebsite(c.site)) er.site = 'Enter a website like yourshop.com, or leave it empty.';
         if (!c.volume) er.volume = 'Pick your monthly volume.';
-        if (Object.keys(er).length) { this.setState({ cErr: er, cSent:false }); window.scrollTo(0,0); return; }
+        if (Object.keys(er).length) { this.setState({ cErr: er, cSent:false }, focusFirstProblem); return; }
         // Platform turned off (VITE_PLATFORM_URL=off): client-side only, no network request.
         if (!leadAction) { this.setState({ cErr:{} }); sent(); return; }
         // Send the lead form-encoded to the platform; show the success card only on a 2xx.
@@ -364,8 +393,11 @@ export default class SiteLogic extends DCLogic {
         if ((c.site || '').trim()) body.set(LEAD_SITE_KEY, c.site.trim());
         if ((c.msg || '').trim()) body.set(LEAD_MESSAGE_KEY, c.msg.trim().slice(0, LEAD_MESSAGE_MAX));
         if ((c.locs || '').trim()) body.set(LEAD_LOCATIONS_KEY, c.locs.trim());
+        if ((c.trap || '').trim()) body.set(LEAD_TRAP_KEY, c.trap.trim());
+        const usingToday = usingTodayValue(s.cRep);
+        if (usingToday) body.set(LEAD_USING_TODAY_KEY, usingToday);
         sendLead(leadAction, body).then(r => r === 'sent' ? sent()
-          : this.setState({ cSending:false, cSendErr:"That didn't go through. Please try again in a moment." })); }
+          : this.setState({ cSending:false, cSendErr: leadFailureNote(r, { email: FOUNDER_EMAIL, phone: COMPANY_PHONE }) })); }
     };
 
     const cats = ['All', ...Array.from(new Set(this.integrations.map(i => i[1])))];
@@ -380,7 +412,7 @@ export default class SiteLogic extends DCLogic {
     const st = {
       loginUrl: LOGIN_HREF,
       headline: 'Create your inphox account.',
-      sub: 'Pick a plan to continue to sign-up. Always Free starts with 25 device checks a month.',
+      sub: `Pick a plan to continue to sign-up. Always Free starts with ${FREE.checksIncluded} device checks a month.`,
       card: CARD_PROMISE,
       plans: pricing.plans.map(p => { const c = planCard(p); return { name: p.name, d: c.checks, o: c.overage, price: c.priceStr + (c.per ? ' ' + c.per : ''), cta: c.cta, act: this.planTile(p).act }; })
     };

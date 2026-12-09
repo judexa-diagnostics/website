@@ -24,14 +24,14 @@ npm test           # tests (Node's built-in runner, no extra dependencies)
 
 ## Configuration
 
-Three optional env vars, read at build time. Copy `.env.example` to `.env.local` (git-ignored), or set them in the deploy environment, then rebuild.
+Five optional env vars, read at build time (the table lists the three that change where forms go; `VITE_HUB_URL` and `VITE_SIGNUP_OPEN` are in `.env.example` and `src/config.js`). Copy `.env.example` to `.env.local` (git-ignored), or set them in the deploy environment, then rebuild.
 
 | Variable | Unset | Set |
 |---|---|---|
-| `VITE_PLATFORM_URL` | `https://platform.inphox.net`: the Contact form POSTs to `<platform>/inphox/lead`. | `off`: the form shows its success screen without sending anything (local previews). The site never takes payment. |
+| `VITE_PLATFORM_URL` | If `VITE_BILLING_BASE_URL` is set (production sets it to `https://intake.inphox.net`), the Contact form POSTs to `<that>/billing/lead`; otherwise to `https://platform.inphox.net/inphox/lead`. | `off`: the form shows its success screen without sending anything (local previews). The site never takes payment. |
 | `VITE_SHOP_DOMAIN` | Shops are at `<shop>.inphox.net`. | Shops are at `<shop>.<this domain>`. Every Sign in link opens `/signin` ("Sign in to your shop"), which asks for the shop's name and goes to `https://<shop>.<domain>/web/login`; the last shop is remembered in the browser. |
 
 What the billing service receives:
 
 - No checkout and no sign-up form on the website. Every plan button is a link to the hub, `https://home.inphox.net/signup?plan=<code>` (`free`, `basics`, `growth`, `max`); the hub checks the code, takes the card and shows "You picked <Plan>". Enterprise goes to the sales contact (`/contact`). A plain click first checks that the hub answers and otherwise opens `/signup-busy` ("Sign-up is busy, try again in a minute."). `VITE_HUB_URL` points the buttons at another hub (previews).
-- `POST /billing/lead`, sent with `fetch` as `application/x-www-form-urlencoded` with `name`, `email`, `company`, `segment` (the "What kind of business?" choice) and `volume` (devices processed per month). The Contact form's locations, current tools and message are not sent: the service stores only those five fields. The success card shows only on a 2xx response, so the service must allow the site's origin (`WEBSITE_ORIGIN` on the service). Anything else keeps the form and shows an inline "try again" line.
+- `POST /billing/lead`, sent with `fetch` as `application/x-www-form-urlencoded` with `name`, `email`, `company`, `segment` (the "What kind of business?" choice) and `volume` (devices processed per month). The form also sends, when filled in, `company_website` (the visitor's website), `message` (at most 2000 characters), `locations`, the hidden spam-trap field `website` (never filled by a person), and `using_today`: the "What are you using today?" chips the visitor picked, in the order the form shows them, joined by ", " (for example `Spreadsheets, Paper / whiteboard`; English labels on every page; left out when none is picked). What the service stores of these extra keys is decided in the service, not here (audit b28; ledger b28-2: both lead services ignore `using_today` until they store it). The success card shows only on a 2xx response, so the service must allow the site's origin (`WEBSITE_ORIGIN` on the service). Anything else keeps the form and shows an inline "try again" line.
