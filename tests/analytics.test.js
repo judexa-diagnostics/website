@@ -32,6 +32,10 @@ test('Do Not Track or Global Privacy Control: no visit id and nothing sent, ever
   assert.equal(optedOut({ doNotTrack: '1' }), true);
   assert.equal(optedOut({ globalPrivacyControl: true }), true);
   assert.equal(optedOut({}), false);
+  // older browsers spelled it differently: Firefox before 32 answered 'yes', Internet Explorer / old Edge had msDoNotTrack
+  assert.equal(optedOut({ doNotTrack: 'yes' }), true);
+  assert.equal(optedOut({ msDoNotTrack: '1' }), true);
+  assert.equal(optedOut({ doNotTrack: '0' }), false, 'an explicit 0 says tracking is fine');
   for (const nav of [{ doNotTrack: '1' }, { globalPrivacyControl: true }]) {
     await withBrowser(nav, async (sent, store) => {
       assert.equal(visitId(), '');
