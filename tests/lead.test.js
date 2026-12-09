@@ -126,4 +126,7 @@ test('the real boxes carry their own autofill names, so the trap is not the only
   for (const [box, autofill] of [['name', 'name'], ['email', 'email'], ['company', 'organization'], ['site', 'url']]) {
     assert.match(page, new RegExp(`value=\\{ct\\.v\\.${box}\\}[^>]*autoComplete="${autofill}"|autoComplete="${autofill}"[^>]*value=\\{ct\\.v\\.${box}\\}`), box);
   }
+
+test('a 2xx that arrived after a followed redirect is NOT a sent lead (the form may have landed on another page)', async () => {
+  assert.equal(await sendLead(URL_, body, { fetchImpl: async () => ({ ok: true, status: 200, redirected: true }) }), 'failed');
 });
