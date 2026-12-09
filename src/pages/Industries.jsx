@@ -1,9 +1,14 @@
 import { Fragment } from 'react';
 import { Suspense, lazy } from 'react';
 const IndustriesStage = lazy(() => import('../redesign/industries/IndustriesStage.jsx'));
+import { topic } from '../topics.js';
+import { pathFor } from '../routes.js';
+
+// The page of its own that a segment has (src/topics.js), by the segment's place in SiteLogic.industries.
+const OWN_PAGE = [['phone-refurbishing-software', 'itad-software'], ['repair-shop-software'], ['trade-in-software']];
 
 export default function Industries({ v }) {
-  const { goTrial, startLabel, ind, ui } = v;
+  const { goTrial, startLabel, ind, ui } = v, lc = v.chrome.lc === 'es' ? 'es' : 'en';
   return (
     <>
       <section style={{ padding: "clamp(3rem,6vw,5rem) clamp(1rem,3vw,2.5rem) 2rem", display: "grid", gridTemplateColumns: ui.c48, gap: "clamp(1rem,4vw,3rem)", borderBottom: "2px solid #16130F" }}>
@@ -46,6 +51,7 @@ export default function Industries({ v }) {
                     <button type="button" className="ix-btn is-primary is-sm" onClick={goTrial}>{startLabel}</button>
                     <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: "0.75rem", color: "#3A342D" }}>{"Usually starts on "}<strong><span>{p.plan}</span></strong></span>
                   </div>
+                  {OWN_PAGE[j] ? <div data-no-tr="" style={{ display: "flex", gap: "0.375rem 1.25rem", flexWrap: "wrap", fontSize: "0.9375rem" }}>{OWN_PAGE[j].map(pg => <a key={pg} href={pathFor(pg, lc)} style={{ color: "#C2470A" }}>{topic(pg)[lc].crumb + " →"}</a>)}</div> : null}
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
                   <div>
