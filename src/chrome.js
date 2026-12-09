@@ -31,8 +31,10 @@ const SID_KEY = 'inphox_sid';
 
 /** True when this browser asked not to be tracked (or there is no browser). Then no statistics are sent and no visit id
  *  is made; links into the app still carry the visitor's tags, the button (via) and the language (agQuery). */
+const SAYS_DO_NOT_TRACK = value => value === '1' || value === 'yes';   // 'yes' is the old Firefox spelling
 export const optedOut = (nav = typeof navigator === 'undefined' ? null : navigator) =>
-  !nav || nav.doNotTrack === '1' || nav.globalPrivacyControl === true || (typeof window !== 'undefined' && window.doNotTrack === '1');
+  !nav || SAYS_DO_NOT_TRACK(nav.doNotTrack) || SAYS_DO_NOT_TRACK(nav.msDoNotTrack) || nav.globalPrivacyControl === true
+  || (typeof window !== 'undefined' && SAYS_DO_NOT_TRACK(window.doNotTrack));
 
 /** This visit's random id, or '' when opted out or storage is unavailable. */
 export function visitId() {
