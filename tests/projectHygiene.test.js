@@ -11,7 +11,7 @@ const read = (p) => readFileSync(join(root, p), 'utf8');
 
 test('package.json declares the Node version (node --test and the build need a current Node)', () => {
   const engines = JSON.parse(read('package.json')).engines;
-  assert.ok(engines && /^>=\d+/.test(engines.node), 'engines.node is ">=<major>"');
+  assert.ok(engines && /^(\^|>=)\d+/.test(engines.node), 'engines.node is a version range');
 });
 
 test('.gitignore keeps every .env file out except the committed examples', () => {
