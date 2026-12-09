@@ -53,7 +53,7 @@ const organization = {
   ...(COMPANY_LINKEDIN ? { sameAs: [COMPANY_LINKEDIN] } : {}),
   founder: founders.map(p => ({ '@id': p['@id'] }))
 };
-const website = { '@type': 'WebSite', '@id': SITE + '/#website', alternateName: 'inphox Inventory', url: SITE + '/', name: SITE_NAME, inLanguage: ['en', 'es'], publisher: { '@id': ORG_ID } };
+const website = { '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: SITE_NAME, inLanguage: ['en', 'es'], publisher: { '@id': ORG_ID } };
 const WEBSITE_ID = SITE + '/#website';
 // Spanish for a string the page shows (src/i18n), or the string itself: structured data must say what the page says.
 const say = (s, lang) => (lang === 'es' ? tr(s) || s : s);
@@ -93,6 +93,20 @@ const agApp = lang => ({
     : 'AI cosmetic grading for used phones, tablets, laptops and watches from photos, with an open API and zero data retention.',
   offers: { '@type': 'Offer', price: '0.10', priceCurrency: 'USD', description: lang === 'es' ? 'Máximo por dispositivo calificado, con créditos prepagados' : 'At most per graded device, from prepaid credits', url: 'https://autograding.inphox.net/api/docs#pricing' }
 });
+// A page's graph is read on its own: a reference to the site or the company that is defined only on the home page is
+// an empty node everywhere else. These short forms go into every graph that does not carry the full one.
+const websiteStub = { '@type': 'WebSite', '@id': WEBSITE_ID, url: SITE + '/', name: SITE_NAME, publisher: { '@id': ORG_ID } };
+const orgStub = { '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME, legalName: COMPANY_LEGAL_NAME, url: SITE + '/', logo: SITE + '/assets/inphox-logo.png' };
+const complete = (g, lang) => {
+  const has = id => g.some(n => n['@id'] === id);
+  if (!has(WEBSITE_ID)) g.push(websiteStub);
+  if (!has(ORG_ID)) g.push(orgStub);
+  const refs = JSON.stringify(g);
+  if (refs.includes(SITE + '/#inventory') && !has(SITE + '/#inventory')) g.push(inventoryApp(lang));
+  if (refs.includes(SITE + '/autograding#app') && !has(SITE + '/autograding#app')) g.push(agApp(lang));
+  for (const p of people) if (JSON.stringify(g).includes(`"${p['@id']}"`) && !has(p['@id'])) g.push(p);
+  return g;
+};
 const graphFor = r => {
   const page = r.page, g = [], lang = r.lang || 'en';
   if (page === 'home') g.push(webPage(r, 'WebPage', { about: { '@id': SITE + '/#inventory' } }), organization, website, inventoryApp(lang), faqPage(homeFaq(lang).items, lang));
@@ -110,14 +124,14 @@ const graphFor = r => {
         { '@type': 'ListItem', position: 2, name: 'Autograding', item: canonicalFor('autograding', lang) },
         { '@type': 'ListItem', position: 3, name: m.nav, item: canonicalFor(page, lang) }
       ] });
-    return { '@context': 'https://schema.org', '@graph': g };
+    return { '@context': 'https://schema.org', '@graph': complete(g, lang) };
   }
   // The questions as the page shows them: in Spanish on the Spanish page (structured data must match the visible text).
   else if (page === 'pricing') g.push(webPage(r), inventoryApp(lang), faqPage(pricing.faq.map(f => ({ q: say(f.q, lang), a: say(f.a, lang) })), lang));
   else if (topic(page)) g.push(webPage(r, 'WebPage', { about: { '@id': SITE + '/#inventory' } }));
   else if (r.index !== false) g.push(webPage(r));
   if (page !== 'home' && r.index !== false) g.push(crumbs(r));
-  return g.length ? { '@context': 'https://schema.org', '@graph': g } : null;
+  return g.length ? { '@context': 'https://schema.org', '@graph': complete(g, lang) } : null;
 };
 
 function page(html, { title, description, canonical, noindex, graph, lang = 'en', alternates = null }) {

@@ -22,7 +22,6 @@ const OPEN_SPRING = { type: 'spring', stiffness: 260, damping: 26, mass: 0.8 };
 
 export default function HeroPhone({ goTrial, startLabel = START_FREE }) {
   const reduce = useReducedMotion();
-  const [atRest] = useState(() => typeof window === 'undefined' || window.__inphoxPrerendered === true);
   const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && !!window.matchMedia?.(NARROW).matches);
   useEffect(() => {
     const mq = window.matchMedia?.(NARROW);
@@ -44,7 +43,9 @@ export default function HeroPhone({ goTrial, startLabel = START_FREE }) {
   const [gameOn, setGameOn] = useState(false);       // game layer mounted
   const [focusHome, setFocusHome] = useState(0);
   const [dragging, setDragging] = useState(false);
-  const [flown, setFlown] = useState(false);
+  const [atRest] = useState(() => typeof window === 'undefined' || window.__inphoxPrerendered === true);
+  // At rest from the start, there is no fly-in to wait for: later moves use the quick spring at once.
+  const [flown, setFlown] = useState(atRest);
   const modeRef = useRef(mode); modeRef.current = mode;
   const drag = useRef(null), screenRef = useRef(null), barRef = useRef(null), gameOrigin = useRef('50% 60%');
   const appP = useMotionValue(0), gameP = useMotionValue(1);
@@ -145,7 +146,7 @@ export default function HeroPhone({ goTrial, startLabel = START_FREE }) {
     <LazyMotion features={domMax} strict>
       <div className="hp-stage">
         <m.div
-          className="hp-fly"
+          className={'hp-fly' + (atRest ? ' hp-rest' : '')}
           // At rest in the prerendered HTML and on the first load of it: the h1 is the page's largest paint, and flown in from
           // off screen it waited for the whole bundle plus a slow spring (SEO audit 2026-12-08). Arriving from another
           // page of the site, the phone still flies in.

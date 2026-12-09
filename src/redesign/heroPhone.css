@@ -56,6 +56,8 @@
 .hp-glare{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;z-index:7}
 .hp-shadow{position:absolute;left:18%;right:12%;bottom:.2rem;height:1.4rem;border-radius:50%;background:radial-gradient(closest-side,rgba(22,19,15,.28),rgba(22,19,15,0));filter:blur(4px);z-index:-1}
 @media (max-width:979px){
+  /* The prerendered page carries the desktop tilt; a phone shows the phone flat, from the first paint. */
+  .hp-fly.hp-rest{transform:none!important}
   .hp-fly{width:min(20rem,86vw);margin-inline:auto}
   .hp-screen{min-height:0}
   .hp-h1{font-size:1.75rem}

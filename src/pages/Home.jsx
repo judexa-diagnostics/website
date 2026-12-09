@@ -59,7 +59,7 @@ export default function Home({ v }) {
       <section id="how" className="hm-wrap hm-sec" aria-labelledby="hm-how">
         <div className="hm-sec-head">
           <span className="hm-kicker">How it works</span>
-          <h2 id="hm-how">Used phone testing, erasure and grading, on one record per device.</h2>
+          <h2 id="hm-how">From the bench to the buyer, one record per device.</h2>
         </div>
         <div className="hm-row">
           {home.walk

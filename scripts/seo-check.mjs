@@ -63,8 +63,13 @@ for (const r of ROUTES) {
     }
     // Questions in structured data must be on the page, word for word.
     for (const n of nodes.filter(n => n['@type'] === 'FAQPage')) for (const q of n.mainEntity) {
-      if (!unesc(html.replace(/<script[\s\S]*?<\/script>/g, '')).includes(q.name)) fail(where, `FAQ structured data asks "${q.name}", which the page does not show`);
+      const shown = unesc(html.replace(/<script[\s\S]*?<\/script>/g, ''));
+      if (!shown.includes(q.name)) fail(where, `FAQ structured data asks "${q.name}", which the page does not show`);
+      if (!shown.includes(q.acceptedAnswer.text)) fail(where, `FAQ structured data answers "${q.name}" in words the page does not show`);
     }
+    // Every { "@id": ... } reference is to a node in this page's own graph (search engines do not follow ids to other pages).
+    const ids = new Set(nodes.map(n => n['@id']).filter(Boolean));
+    JSON.stringify(nodes, (k, val) => { if (val && typeof val === 'object' && !Array.isArray(val) && Object.keys(val).length === 1 && val['@id'] && !ids.has(val['@id'])) fail(where, `JSON-LD refers to ${val['@id']}, which this page does not define`); return val; });
   }
   // An outline: a content page has sections under its h1 (the Features page was one h1 over 33 unheaded rows).
   const h2 = (html.match(/<h2[\s>]/g) || []).length;

@@ -708,7 +708,6 @@ export const ES = {
 "Up to 40": "Hasta 40",
 "Up to 5 locations": "Hasta 5 ubicaciones",
 "Updated": "Actualizado",
-"Used phone testing, erasure and grading, on one record per device.": "Pruebas, borrado y calificación de celulares usados, en un registro por dispositivo.",
 "User": "Usuario",
 "Usually starts on": "Suele empezar con",
 "VARIANT": "VARIANTE",

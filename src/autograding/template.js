@@ -234,8 +234,8 @@ ${(chapters || []).map((c) => `
 
 <div class="hx-wrap">
 <div class="hx-card">
-<p style="margin: 0; display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 800; letter-spacing: -.01em"><span aria-hidden="true" style="width: 14px; height: 14px; background: #C67139"></span>${e(t.eyebrow)}</p>
-<h1 style="margin: 16px 0 0; font-size: clamp(40px, 5vw, 76px); line-height: .98; letter-spacing: -.05em; font-weight: 800">${e(t.h1a)} <span style="color: #b05a26">${e(t.h1b)}</span></h1>
+<h1 style="margin: 0; font-size: inherit; font-weight: inherit"><span style="display: flex; align-items: center; gap: 10px; font-size: 16px; line-height: 1.5; font-weight: 800; letter-spacing: -.01em"><span aria-hidden="true" style="flex: none; width: 14px; height: 14px; background: #C67139"></span>${e(t.eyebrow)}</span>
+<span style="display: block; margin: 16px 0 0; font-size: clamp(40px, 5vw, 76px); line-height: .98; letter-spacing: -.05em; font-weight: 800">${e(t.h1a)} <span style="color: #b05a26">${e(t.h1b)}</span></span></h1>
 <p style="margin: 18px 0 0; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.5; color: #4a443c">${e(t.lead)}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px">
 <a href="${e(links.start)}" style="display: inline-flex; align-items: center; height: 54px; padding: 0 26px; border-radius: 2px; background: #b05a26; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 17px">${e(t.start)}</a>

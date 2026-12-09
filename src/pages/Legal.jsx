@@ -36,8 +36,8 @@ const HEAD = /^(\d+\. [^.]+\.)\s+/;
 const P = { margin: '0 0 1rem', fontSize: '1rem', lineHeight: 1.65, color: '#3A342D', overflowWrap: 'anywhere' };
 const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // The Privacy Policy names its sections without numbers ("Notice at collection. When you sign up ..."): in a text with
-// no numbered section at all, a short opening sentence (no comma or colon, 60 characters at most) is the section's name.
-const LEAD = /^((?:[A-Z\u00c0-\u00dc\u00bf])[^.,:;]{2,58}\.)\s+(?=\S)/;
+// no numbered section at all, a short opening sentence (no colon, 60 characters at most) is the section's name.
+const LEAD = /^((?:[A-Z\u00c0-\u00dc\u00bf])[^.:;]{2,58}\.)\s+(?=\S)/;
 const headRule = d => (d.paragraphs.some(p => HEAD.test(p)) ? HEAD : LEAD);
 const Para = ({ p, rule, first }) => {
   const m = first && rule === LEAD ? null : p.match(rule);
