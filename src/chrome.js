@@ -30,8 +30,11 @@ export function keepVisitorTags(search = '') {
 const SID_KEY = 'inphox_sid';
 
 /** True when this browser asked not to be tracked (or there is no browser). Then nothing is ever sent. */
+// Older browsers say 'yes' (old Firefox) or use msDoNotTrack / window.doNotTrack (old IE, Edge, Safari): all count.
+const dntOn = (v) => v === '1' || v === 'yes';
 export const optedOut = (nav = typeof navigator === 'undefined' ? null : navigator) =>
-  !nav || nav.doNotTrack === '1' || nav.globalPrivacyControl === true || (typeof window !== 'undefined' && window.doNotTrack === '1');
+  !nav || dntOn(nav.doNotTrack) || dntOn(nav.msDoNotTrack) || nav.globalPrivacyControl === true
+  || (typeof window !== 'undefined' && dntOn(window.doNotTrack));
 
 /** This visit's random id, or '' when opted out or storage is unavailable. */
 export function visitId() {
