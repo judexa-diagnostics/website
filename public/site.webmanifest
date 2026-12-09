@@ -1,0 +1,13 @@
+{
+  "name": "inphox",
+  "short_name": "inphox",
+  "description": "Used phone inventory, testing and data erasure software.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fff9f5",
+  "theme_color": "#fff9f5",
+  "icons": [
+    { "src": "/assets/inphox-logo-144.png", "sizes": "144x144", "type": "image/png" },
+    { "src": "/assets/inphox-logo.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

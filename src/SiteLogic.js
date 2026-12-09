@@ -82,7 +82,9 @@ export default class SiteLogic extends DCLogic {
       if (!p || url.hash.length > 1) return;
       e.preventDefault();
       // Links keep the visitor's language: from a Spanish page, /pricing opens /es/pricing (the picker switches back).
-      this.goto(p, null, langFromPath(url.pathname) === 'es' || this.state.lang === 'ES' ? 'es' : 'en');
+      // A link that names its language (the footer's English / Español) goes to that language.
+      const named = a.getAttribute('hreflang');
+      this.goto(p, null, named ? (named === 'es' ? 'es' : 'en') : (langFromPath(url.pathname) === 'es' || this.state.lang === 'ES' ? 'es' : 'en'));
     };
     window.addEventListener('popstate', this.onPop);
     document.addEventListener('click', this.onLink);
@@ -109,6 +111,7 @@ export default class SiteLogic extends DCLogic {
   readLang() { return langFromPath(location.pathname); }
   show(p, lang = 'en') {
     this.stopTen();
+    window.__inphoxPrerendered = false;   // an in-site page change: entrances play again (main.jsx)
     // Moving between the two products slides the page in from the side it sits on (Inventory left, Autograding right).
     const from = productOf(this.state.page), to = productOf(p);
     const swipe = from === to ? '' : (to === 'ag' ? 'fx-swipe-l' : 'fx-swipe-r');
@@ -126,6 +129,8 @@ export default class SiteLogic extends DCLogic {
     document.documentElement.lang = l;
     const set = (sel, attr, val) => { const el = document.head.querySelector(sel); if (el) el.setAttribute(attr, val); };
     set('meta[name="description"]', 'content', r.description);
+    const was = document.head.querySelector('link[rel="canonical"]');
+    const moved = Boolean(was) && was.getAttribute('href') !== canonicalFor(p, l);
     set('link[rel="canonical"]', 'href', canonicalFor(p, l));
     set('meta[property="og:title"]', 'content', r.title);
     set('meta[property="og:description"]', 'content', r.description);
@@ -133,6 +138,18 @@ export default class SiteLogic extends DCLogic {
     set('meta[property="og:locale"]', 'content', l === 'es' ? 'es_LA' : 'en_US');
     set('meta[name="twitter:title"]', 'content', r.title);
     set('meta[name="twitter:description"]', 'content', r.description);
+    // The rest of what the prerender writes per page, so the head never describes the page before this one (a visit
+    // that started on /signin must not carry its noindex along; the language links must name this page's twins).
+    set('meta[name="robots"]', 'content', r.index === false ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+    document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach(el => el.remove());
+    if (hasSpanish(p)) for (const [code, href] of [['en', canonicalFor(p, 'en')], ['es', canonicalFor(p, 'es')], ['x-default', canonicalFor(p, 'en')]]) {
+      const el = document.createElement('link');
+      el.rel = 'alternate'; el.hreflang = code; el.href = href;
+      document.head.appendChild(el);
+    }
+    // Structured data describes one page: after a move to another page, the prerendered block is about the page that
+    // was loaded, so it goes (on the first load it is this page's own and stays).
+    if (moved) document.head.querySelectorAll('script[type="application/ld+json"]').forEach(el => el.remove());
   }
   goto(p, extra, lang = 'en') {
     if (extra) this.setState(extra);

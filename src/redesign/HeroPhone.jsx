@@ -22,6 +22,7 @@ const OPEN_SPRING = { type: 'spring', stiffness: 260, damping: 26, mass: 0.8 };
 
 export default function HeroPhone({ goTrial, startLabel = START_FREE }) {
   const reduce = useReducedMotion();
+  const [atRest] = useState(() => typeof window === 'undefined' || window.__inphoxPrerendered === true);
   const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && !!window.matchMedia?.(NARROW).matches);
   useEffect(() => {
     const mq = window.matchMedia?.(NARROW);
@@ -145,7 +146,10 @@ export default function HeroPhone({ goTrial, startLabel = START_FREE }) {
       <div className="hp-stage">
         <m.div
           className="hp-fly"
-          initial={reduce ? false : { x: '-115vw', rotateY: 62, rotateZ: -9, rotateX: 10 }}
+          // At rest in the prerendered HTML and on the first load of it: the h1 is the page's largest paint, and flown in from
+          // off screen it waited for the whole bundle plus a slow spring (SEO audit 2026-12-08). Arriving from another
+          // page of the site, the phone still flies in.
+          initial={reduce || atRest ? false : { x: '-115vw', rotateY: 62, rotateZ: -9, rotateX: 10 }}
           // while the game is open the phone turns to face you (truer drags)
           animate={mode === 'game' || narrow ? { x: 0, rotateY: 0, rotateZ: 0, rotateX: 0 } : { x: 0, rotateY: REST_Y, rotateZ: 0, rotateX: REST_X }}
           transition={flown ? { type: 'spring', stiffness: 140, damping: 20 } : { type: 'spring', stiffness: 46, damping: 13, mass: 1.1, delay: 0.15 }}

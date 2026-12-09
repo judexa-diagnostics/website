@@ -4,7 +4,8 @@ import HeroPhone from '../redesign/HeroPhone.jsx';
 import Station from '../redesign/Station.jsx';
 import PlanCard from '../components/PlanCard.jsx';
 import { FxScope } from '../redesign/fx/index.jsx';
-import { proofFacts, HOW_STEPS, VERIFIED_QUOTES, CAPS_ON_PHONE } from '../home.js';
+import { proofFacts, HOW_STEPS, VERIFIED_QUOTES, CAPS_ON_PHONE, homeFaq } from '../home.js';
+import { pathFor } from '../routes.js';
 import { TEAM, personAlt } from '../config.js';
 import '../home.css';
 const Story = lazy(() => import('../redesign/Story.jsx'));
@@ -32,6 +33,7 @@ function WhenNear({ children, fallback }) {
 export default function Home({ v }) {
   const { caps, goTrial, startLabel, home, ledger, moreRef, walkRef, xf, xfRef } = v;
   const proof = proofFacts();
+  const lc = v.chrome.lc === 'es' ? 'es' : 'en', faq = homeFaq(lc);
   return (
     <div className="hm">
       <section className="hm-hero" aria-label="inphox">
@@ -57,7 +59,7 @@ export default function Home({ v }) {
       <section id="how" className="hm-wrap hm-sec" aria-labelledby="hm-how">
         <div className="hm-sec-head">
           <span className="hm-kicker">How it works</span>
-          <h2 id="hm-how">From the bench to the buyer, one record per device.</h2>
+          <h2 id="hm-how">Used phone testing, erasure and grading, on one record per device.</h2>
         </div>
         <div className="hm-row">
           {home.walk
@@ -176,6 +178,23 @@ export default function Home({ v }) {
         </div>
         <div className="hm-plans">
           {home.plans.map(t => <PlanCard key={t.code} t={t} compact headingLevel={3} />)}
+        </div>
+      </section>
+
+      {/* Questions people search for, answered with what the other pages already say, each with a link to that page
+          (the home page's body linked only to Pricing, Features, Contact and About). Its own Spanish: data-no-tr. */}
+      <section className="hm-wrap hm-sec pl" aria-labelledby="hm-faq" data-no-tr="">
+        <div className="hm-sec-head">
+          <span className="hm-kicker">{faq.kicker}</span>
+          <h2 id="hm-faq">{faq.title}</h2>
+        </div>
+        <div className="pl-faq">
+          {faq.items.map(f => (
+            <div key={f.q}>
+              <h3>{f.q}</h3>
+              <p>{f.a}{f.to ? <>{' '}<a className="hm-link" href={pathFor(f.to[0].slice(1), lc)} style={{ whiteSpace: 'normal' }}>{f.to[1]} →</a></> : null}</p>
+            </div>
+          ))}
         </div>
       </section>
 

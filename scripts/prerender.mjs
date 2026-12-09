@@ -12,7 +12,7 @@ const dist = path.resolve('dist');
 const ssrEntry = ['entry-server.js', 'entry-server.mjs'].map(f => path.resolve('dist-ssr', f)).find(f => fs.existsSync(f));
 if (!ssrEntry) throw new Error('prerender: dist-ssr/entry-server.js missing; run vite build --ssr src/entry-server.jsx --outDir dist-ssr first');
 const ssr = await import(pathToFileURL(ssrEntry).href);
-const { ROUTES, SITE, SITE_NAME, canonicalFor, industryMeta, TEAM, personAlt, COMPANY_LEGAL_NAME, COMPANY_POSTAL_ADDRESS, COMPANY_PHONE, COMPANY_LINKEDIN, pricing } = ssr;
+const { ROUTES, SITE, SITE_NAME, canonicalFor, industryMeta, TEAM, personAlt, COMPANY_LEGAL_NAME, COMPANY_POSTAL_ADDRESS, COMPANY_PHONE, COMPANY_LINKEDIN, pricing, homeFaq, tr, INDUSTRY_META } = ssr;
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 if (!template.includes('<div id="root"></div>')) throw new Error('prerender: index.html has no empty #root');
@@ -53,18 +53,38 @@ const organization = {
   ...(COMPANY_LINKEDIN ? { sameAs: [COMPANY_LINKEDIN] } : {}),
   founder: founders.map(p => ({ '@id': p['@id'] }))
 };
-const website = { '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: SITE_NAME, inLanguage: ['en', 'es'], publisher: { '@id': ORG_ID } };
-const crumbs = r => ({ '@type': 'BreadcrumbList', itemListElement: [
-  { '@type': 'ListItem', position: 1, name: SITE_NAME, item: SITE + '/' },
-  { '@type': 'ListItem', position: 2, name: r.title.split(/ \| |: /)[0], item: canonicalFor(r.page, r.lang) }
-] });
-// The shop platform as software, with every self-serve plan as an offer (prices come from pricing.js, like the page).
-const inventoryApp = {
-  '@type': 'SoftwareApplication', '@id': SITE + '/#inventory', name: 'inphox Inventory', applicationCategory: 'BusinessApplication',
-  operatingSystem: 'Web, Windows, macOS, iOS, Android', url: SITE + '/', publisher: { '@id': ORG_ID },
-  description: 'Device testing, certified data erasure, cosmetic grading, inventory by location, repairs and sales for businesses that buy and resell used electronics.',
-  offers: pricing.plans.filter(p => p.price != null).map(p => ({ '@type': 'Offer', name: p.name, price: String(p.price), priceCurrency: 'USD', url: SITE + '/pricing', category: 'subscription' }))
+const website = { '@type': 'WebSite', '@id': SITE + '/#website', alternateName: 'inphox Inventory', url: SITE + '/', name: SITE_NAME, inLanguage: ['en', 'es'], publisher: { '@id': ORG_ID } };
+const WEBSITE_ID = SITE + '/#website';
+// Spanish for a string the page shows (src/i18n), or the string itself: structured data must say what the page says.
+const say = (s, lang) => (lang === 'es' ? tr(s) || s : s);
+// The short name of each page in a breadcrumb, [English, Spanish] (a page title is a sentence, not a label).
+const CRUMB = {
+  autograding: ['Autograding', 'Autograding'], about: ['About', 'Nosotros'], features: ['Features', 'Funciones'], pricing: ['Pricing', 'Precios'],
+  industries: ['Industries', 'Industrias'], platform: ['Platform', 'Plataforma'], security: ['Security', 'Seguridad'], careers: ['Careers', 'Empleo'],
+  contact: ['Contact', 'Contacto'], start: ['Start', 'Empezar'], terms: ['Terms of Service', 'Términos del servicio'], privacy: ['Privacy Policy', 'Política de privacidad'],
+  refunds: ['Refund policy', 'Política de reembolsos'], copyright: ['Copyright', 'Derechos de autor'], 'law-enforcement': ['Law enforcement requests', 'Solicitudes de las autoridades'],
+  subprocessors: ['Subprocessors', 'Subencargados'], erasure: ['Erasure certificates', 'Certificados de borrado'], cookies: ['Cookie policy', 'Política de cookies'], accessibility: ['Accessibility', 'Accesibilidad']
 };
+const crumbName = r => { const c = CRUMB[r.page]; if (!c) throw new Error('prerender: no breadcrumb name for ' + r.page); return c[r.lang === 'es' ? 1 : 0]; };
+const crumbs = r => ({ '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: SITE_NAME, item: canonicalFor('home', r.lang || 'en') },
+  { '@type': 'ListItem', position: 2, name: crumbName(r), item: canonicalFor(r.page, r.lang || 'en') }
+] });
+// Every page as a WebPage of the one WebSite, in its language (ContactPage and AboutPage are kinds of WebPage).
+const webPage = (r, type = 'WebPage', more = {}) => {
+  const lang = r.lang || 'en', url = canonicalFor(r.page, lang);
+  return { '@type': type, '@id': url + '#webpage', url, name: r.title, description: r.description, inLanguage: lang, isPartOf: { '@id': WEBSITE_ID }, publisher: { '@id': ORG_ID }, ...more };
+};
+const faqPage = (items, lang) => ({ '@type': 'FAQPage', inLanguage: lang, mainEntity: items.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+// The shop platform as software, with every self-serve plan as an offer (prices come from pricing.js, like the page).
+const inventoryApp = lang => ({
+  '@type': 'SoftwareApplication', '@id': SITE + '/#inventory', name: 'inphox Inventory', applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web, Windows, macOS, iOS, Android', url: canonicalFor('home', lang), inLanguage: lang, publisher: { '@id': ORG_ID },
+  description: lang === 'es'
+    ? 'Pruebas de dispositivos, borrado certificado de datos, calificación estética, inventario por ubicación, reparaciones y ventas para negocios que compran y revenden electrónicos usados.'
+    : 'Device testing, certified data erasure, cosmetic grading, inventory by location, repairs and sales for businesses that buy and resell used electronics.',
+  offers: pricing.plans.filter(p => p.price != null).map(p => ({ '@type': 'Offer', name: say(p.name, lang), price: String(p.price), priceCurrency: 'USD', url: canonicalFor('pricing', lang), category: 'subscription' }))
+});
 const agApp = lang => ({
   '@type': 'SoftwareApplication', '@id': SITE + '/autograding#app', name: 'inphox Autograding', applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web', url: 'https://autograding.inphox.net/', inLanguage: lang, publisher: { '@id': ORG_ID },
@@ -74,22 +94,27 @@ const agApp = lang => ({
   offers: { '@type': 'Offer', price: '0.10', priceCurrency: 'USD', description: lang === 'es' ? 'Máximo por dispositivo calificado, con créditos prepagados' : 'At most per graded device, from prepaid credits', url: 'https://autograding.inphox.net/api/docs#pricing' }
 });
 const graphFor = r => {
-  const page = r.page, g = [];
-  if (page === 'home') g.push(organization, website, inventoryApp);
-  else if (page === 'about') g.push({ '@type': 'AboutPage', '@id': SITE + '/about', url: SITE + '/about', name: 'About inphox', about: { '@id': ORG_ID } }, organization, ...people);
-  else if (page === 'autograding') g.push(agApp(r.lang || 'en'));
+  const page = r.page, g = [], lang = r.lang || 'en';
+  if (page === 'home') g.push(webPage(r, 'WebPage', { about: { '@id': SITE + '/#inventory' } }), organization, website, inventoryApp(lang), faqPage(homeFaq(lang).items, lang));
+  else if (page === 'about') g.push(webPage(r, 'AboutPage', { about: { '@id': ORG_ID } }), organization, ...people);
+  else if (page === 'contact') g.push(webPage(r, 'ContactPage', { about: { '@id': ORG_ID } }));
+  else if (page === 'autograding') g.push(webPage(r, 'WebPage', { about: { '@id': SITE + '/autograding#app' } }), agApp(lang),
+    // The industry pages, as the list this page links to.
+    { '@type': 'ItemList', name: lang === 'es' ? 'Autograding por industria' : 'Autograding by industry', itemListElement: INDUSTRY_META.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m[lang].nav, url: canonicalFor(m.page, lang) })) });
   else if (industryMeta(page)) {
     // An industry page: the page itself, about the Autograding product, under inphox > Autograding > <industry>.
-    const lang = r.lang || 'en', m = industryMeta(page)[lang];
-    g.push({ '@type': 'WebPage', '@id': canonicalFor(page, lang), url: canonicalFor(page, lang), name: r.title, description: r.description, inLanguage: lang, about: { '@id': SITE + '/autograding#app' }, publisher: { '@id': ORG_ID } },
+    const m = industryMeta(page)[lang];
+    g.push(webPage(r, 'WebPage', { about: { '@id': SITE + '/autograding#app' } }),
       { '@type': 'BreadcrumbList', itemListElement: [
-        { '@type': 'ListItem', position: 1, name: SITE_NAME, item: SITE + '/' },
+        { '@type': 'ListItem', position: 1, name: SITE_NAME, item: canonicalFor('home', lang) },
         { '@type': 'ListItem', position: 2, name: 'Autograding', item: canonicalFor('autograding', lang) },
         { '@type': 'ListItem', position: 3, name: m.nav, item: canonicalFor(page, lang) }
       ] });
     return { '@context': 'https://schema.org', '@graph': g };
   }
-  else if (page === 'pricing') g.push(inventoryApp, { '@type': 'FAQPage', mainEntity: pricing.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+  // The questions as the page shows them: in Spanish on the Spanish page (structured data must match the visible text).
+  else if (page === 'pricing') g.push(webPage(r), inventoryApp(lang), faqPage(pricing.faq.map(f => ({ q: say(f.q, lang), a: say(f.a, lang) })), lang));
+  else if (r.index !== false) g.push(webPage(r));
   if (page !== 'home' && r.index !== false) g.push(crumbs(r));
   return g.length ? { '@context': 'https://schema.org', '@graph': g } : null;
 };
@@ -105,7 +130,7 @@ function page(html, { title, description, canonical, noindex, graph, lang = 'en'
   set(/<meta property="og:locale" content="[^"]*">/, `<meta property="og:locale" content="${lang === 'es' ? 'es_LA' : 'en_US'}">`);
   set(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${esc(title)}">`);
   set(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${esc(description)}">`);
-  if (lang === 'es') set(/<meta name="keywords" content="[^"]*">/, '<meta name="keywords" content="software para probar teléfonos, borrado de datos, NIST 800-88, diagnóstico de dispositivos, revisión de IMEI, lista negra, calificación cosmética, inventario de teléfonos usados, software para reacondicionadores, software para talleres de reparación, canje de teléfonos">');
+  if (lang === 'es') for (const p of ['property="og:image:alt"', 'name="twitter:image:alt"']) set(new RegExp(`<meta ${p} content="[^"]*">`), `<meta ${p} content="inphox: compra, vende y revisa dispositivos">`);
   set(/<meta name="robots" content="[^"]*">/, `<meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}">`);
   const extra = [
     canonical ? `<link rel="canonical" href="${esc(canonical)}">` : '',
@@ -153,6 +178,26 @@ const urls = ROUTES.filter(r => r.index !== false).map(r => {
 });
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
 written.push('sitemap.xml');
+
+// /llms.txt: the site in plain text for AI assistants and AI search (llmstxt.org): what inphox is and every public English
+// page with its description, from the same route table as the sitemap, so it cannot list a page that does not exist.
+const enPages = ROUTES.filter(r => r.index !== false && (r.lang || 'en') === 'en');
+const line = r => `- [${r.title.replace(/ \| inphox.*$/, '')}](${canonicalFor(r.page, 'en')}): ${r.description}`;
+const isLegal = r => ['terms', 'privacy', 'refunds', 'copyright', 'law-enforcement', 'subprocessors', 'erasure', 'cookies', 'accessibility'].includes(r.page);
+const isAg = r => r.page === 'autograding' || Boolean(industryMeta(r.page));
+fs.writeFileSync(path.join(dist, 'llms.txt'), [
+  '# inphox',
+  '',
+  `> ${organization.description} Two products: inphox Inventory (device testing, certified data erasure, cosmetic grading, inventory by location, repairs and sales, on one record per device) and inphox Autograding (AI cosmetic grading of used phones, tablets, laptops and watches from photos, with an open API).`,
+  '',
+  `Every page is also published in Spanish under ${SITE}/es. Plans and prices are on ${SITE}/pricing.`,
+  '',
+  '## inphox Inventory', '', ...enPages.filter(r => !isLegal(r) && !isAg(r)).map(line), '',
+  '## inphox Autograding', '', ...enPages.filter(isAg).map(line), '- [Autograding API docs](https://autograding.inphox.net/api/docs): The REST API reference.', '',
+  '## Help', '', '- [inphox help guide](https://guide.inphox.net/): Step-by-step instructions for stations, intake, erasure, grading, selling and plans.', '',
+  '## Policies', '', ...enPages.filter(isLegal).map(line), ''
+].join('\n'));
+written.push('llms.txt');
 
 console.log(`prerender: wrote ${written.length} files: ${written.join(', ')}`);
 // Founder alt text must exist for every photo (step 8 of the crawlability brief).

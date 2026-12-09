@@ -21,6 +21,10 @@ document.addEventListener('click', e => {
   if (a) linkClicked(a, pageFromPath(location.pathname) || 'notfound');
 }, true);
 
+// The page arrived prerendered (the build writes every route's HTML): components that would replay an entrance over
+// content the visitor already sees read this once (HeroPhone). In-site page changes clear it.
+const rootEl = document.getElementById('root');
+window.__inphoxPrerendered = Boolean(rootEl && rootEl.firstElementChild);
 const mount = () => createRoot(document.getElementById('root')).render(
   <LogicHost logic={SiteLogic} view={Layout} />
 );

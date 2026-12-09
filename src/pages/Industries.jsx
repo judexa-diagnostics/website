@@ -36,8 +36,11 @@ export default function Industries({ v }) {
               {" "}
               <article data-ind={p.k} style={{ minHeight: "78vh", padding: "clamp(2rem,5vw,4rem) 0 clamp(2rem,5vw,4rem) clamp(0px,3vw,3rem)", borderBottom: "1px solid #D9D0C2", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,20rem),1fr))", gap: "clamp(1.5rem,4vw,3rem)", alignContent: "center" }}>
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.875rem" }}>
-                  <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: "0.6875rem", letterSpacing: ".02em", color: "#C2470A" }}><span>{p.k}</span>{" · "}<span>{p.name}</span></div>
-                  <h2 style={{ margin: "0", fontSize: "clamp(1.625rem,2.5vw,2.25rem)", lineHeight: "1.08", fontWeight: "600", fontStretch: "102%", letterSpacing: "-.01em", textWrap: "balance" }}><span>{p.h}</span></h2>
+                  {/* One heading: the segment's name (the small line) and its headline, so the outline names who each part is for. */}
+                  <h2 style={{ margin: "0", display: "flex", flexDirection: "column", gap: "0.875rem", fontSize: "clamp(1.625rem,2.5vw,2.25rem)", lineHeight: "1.08", fontWeight: "600", fontStretch: "102%", letterSpacing: "-.01em", textWrap: "balance" }}>
+                    <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: "0.6875rem", lineHeight: "normal", fontWeight: "400", fontStretch: "normal", letterSpacing: ".02em", color: "#C2470A" }}><span>{p.k}</span>{" · "}<span>{p.name}</span><span className="sr-only" style={{ position: "absolute", left: "-9999px" }}>: </span></span>
+                    <span>{p.h}</span>
+                  </h2>
                   <p style={{ margin: "0", fontSize: "1rem", lineHeight: "1.6", color: "#3A342D", textWrap: "pretty" }}><span>{p.b}</span></p>
                   <div style={{ display: "flex", gap: "1rem", alignItems: "center", flexWrap: "wrap", marginTop: "0.375rem" }}>
                     <button type="button" className="ix-btn is-primary is-sm" onClick={goTrial}>{startLabel}</button>

@@ -2,6 +2,10 @@ import { useRef } from 'react';
 import { useReveal } from '../redesign/fx/index.jsx';
 import { COMPANY_POSTAL_ADDRESS, COMPANY_PHONE, COMPANY_LINKEDIN } from '../config.js';
 import { AG_APP, AG_DOCS, AG_PRICING } from '../chrome.js';
+import { INDUSTRY_META } from '../autograding/industryMeta.js';
+import { canonicalFor, hasSpanish } from '../routes.js';
+
+const GUIDE = 'https://guide.inphox.net/';
 
 export default function Footer({ v }) {
   const { goTrial, startLabel, langName, loginUrl, chrome } = v;
@@ -10,6 +14,7 @@ export default function Footer({ v }) {
   const H = { fontFamily: "var(--pmm-font-mono)", fontSize: "1rem", letterSpacing: ".02em", color: "var(--pmm-text-3)", marginBottom: "0.25rem" };
   const ref = useRef(null);
   useReveal(ref);
+  const page = Object.keys(v.is).find(k => v.is[k]) || 'home', lc = chrome.lc === 'es' ? 'es' : 'en';
   return (
     <footer ref={ref} style={{ marginTop: "clamp(2rem,5vw,3.5rem)", borderTop: "1px solid var(--pmm-border-soft)", padding: "2.5rem clamp(1rem,3vw,2.5rem) 1.75rem", display: "flex", flexDirection: "column", gap: "2.25rem", background: "var(--pmm-surface-2)" }}>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(10.625rem,1fr))", gap: "1.75rem" }}>
@@ -33,6 +38,8 @@ export default function Footer({ v }) {
           <span style={H}>{f.autograding}</span>
           <a className="fx-ul fx-ul-tight" href={agHome} style={L}>{f.agOverview}</a>
           <a className="fx-ul fx-ul-tight" href={agHome + '#industries'} style={L}>{f.agIndustries}</a>
+          {/* Each industry page by name, from every page of the site (they had links only from each other). */}
+          {INDUSTRY_META.map(m => <a key={m.slug} className="fx-ul fx-ul-tight" href={m.path} style={L}>{m[lc].nav}</a>)}
           <a className="fx-ul fx-ul-tight" href={AG_PRICING} style={L}>{f.agPricing}</a>
           <a className="fx-ul fx-ul-tight" href={AG_DOCS} style={L}>{f.agDocs}</a>
           <a className="fx-ul fx-ul-tight" href={AG_APP + '/'} style={L}>{f.agSignin}</a>
@@ -42,6 +49,7 @@ export default function Footer({ v }) {
           <a className="fx-ul fx-ul-tight" href="/start" onClick={goTrial} style={{ color: "var(--pmm-text)", textDecoration: "none", alignSelf: "flex-start" }}>{startLabel}</a>
           <a className="fx-ul fx-ul-tight" href={loginUrl} style={L}>{f.signin}</a>
           <a className="fx-ul fx-ul-tight" href="/contact" style={{ color: "var(--pmm-text)", textDecoration: "none", alignSelf: "flex-start" }}>{f.sales}</a>
+          <a className="fx-ul fx-ul-tight" href={GUIDE} style={L}>{f.guide}</a>
         </div>
         <div data-fx="" data-fx-gap="90" style={{ display: "flex", flexDirection: "column", gap: "0.5rem", fontSize: "1rem" }}>
           <span style={{ fontFamily: "var(--pmm-font-mono)", fontSize: "1rem", letterSpacing: ".02em", color: "var(--pmm-text-3)", marginBottom: "0.25rem" }}>{f.company}</span>
@@ -61,7 +69,11 @@ export default function Footer({ v }) {
           <a className="fx-ul fx-ul-tight" href="/accessibility" style={{ color: "var(--pmm-text)", textDecoration: "none", alignSelf: "flex-start" }}>{f.accessibility}</a>
         </div>
       </div>
-      <div data-fx="fade" style={{ display: "flex", justifyContent: "space-between", gap: "0.75rem", flexWrap: "wrap", paddingTop: "1rem", borderTop: "1px solid var(--pmm-border-soft)", fontFamily: "var(--pmm-font-mono)", fontSize: "1rem", color: "var(--pmm-text-3)" }}><span>{"© 2026 inphox LLC · " + (chrome.lc === "es" ? "Fundada por Christopher Luk" : "Founded by Christopher Luk")}</span><span>{["inphox LLC", COMPANY_POSTAL_ADDRESS, COMPANY_PHONE].filter(Boolean).join(" · ")}</span><span>{f.language + ": "}<span>{langName}</span></span></div>
+      <div data-fx="fade" style={{ display: "flex", justifyContent: "space-between", gap: "0.75rem", flexWrap: "wrap", paddingTop: "1rem", borderTop: "1px solid var(--pmm-border-soft)", fontFamily: "var(--pmm-font-mono)", fontSize: "1rem", color: "var(--pmm-text-3)" }}><span>{"© 2026 inphox LLC · " + (chrome.lc === "es" ? "Fundada por Christopher Luk" : "Founded by Christopher Luk")}</span><span>{["inphox LLC", COMPANY_POSTAL_ADDRESS, COMPANY_PHONE].filter(Boolean).join(" · ")}</span>{/* Plain links to this page in each language (absolute, so the Spanish layer leaves the English one alone): the
+          header's picker is a button, which a crawler does not follow. */}
+        <span data-no-tr="">{f.language + ": "}{hasSpanish(page)
+          ? [['en', 'English'], ['es', 'Español']].map(([code, name], i) => <span key={code}>{i ? ' · ' : ''}<a href={canonicalFor(page, code)} hrefLang={code} lang={code} aria-current={code === lc ? 'true' : undefined} style={{ color: 'inherit', textDecoration: code === lc ? 'none' : 'underline' }}>{name}</a></span>)
+          : <span>{langName}</span>}</span></div>
     </footer>
   );
 }

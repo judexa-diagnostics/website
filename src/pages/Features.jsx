@@ -12,7 +12,7 @@ export default function Features({ v }) {
     <MotionConfig reducedMotion="user">
     <FxScope>
       <section style={{ padding: "clamp(3rem,6vw,4.5rem) clamp(1rem,3vw,2.5rem) 1.5rem", display: "grid", gridTemplateColumns: ui.c48, gap: "clamp(1rem,4vw,3rem)", alignItems: "end" }}>
-        <h1 data-fx="" style={{ margin: "0", fontSize: "clamp(2rem,3.4vw,3.125rem)", lineHeight: "1.02", fontWeight: "650", fontStretch: "104%", letterSpacing: "-.02em" }}>Features</h1>
+        <h1 data-fx="" style={{ margin: "0", fontSize: "clamp(2rem,3.4vw,3.125rem)", lineHeight: "1.02", fontWeight: "650", fontStretch: "104%", letterSpacing: "-.02em" }}>Phone diagnostics, erasure, grading and inventory features</h1>
         <p data-fx="" style={{ margin: "0", fontSize: "1rem", lineHeight: "1.6", color: "#3A342D", maxWidth: "38.75rem" }}>Every feature, listed plainly. Each plan has everything in the plan before it; Pricing shows what each one adds.</p>
       </section>
       <section style={{ padding: "0 clamp(1rem,3vw,2.5rem) clamp(3.5rem,7vw,5.5rem)" }}>
@@ -42,8 +42,12 @@ export default function Features({ v }) {
               <m.div key={r.m + "|" + r.f} layout="position" className="hv-1"
                 transition={{ duration: 0.32, ease: [0.2, 0.75, 0.2, 1] }}
                 style={{ display: "grid", gridTemplateColumns: "8.125rem 1.2fr 2fr", gap: "0.75rem", padding: "0.75rem 0", alignItems: "baseline", borderBottom: "1px solid #EDE7DC", fontSize: "0.875rem" }}>
-                <span data-fx="" data-fx-gap="16" style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: "0.71875rem", color: "#6B6257" }}><span>{r.m}</span></span>
-                <span data-fx="" data-fx-gap="16" style={{ fontWeight: "600" }}><span>{r.f}</span></span>
+                {/* The module is a heading on its first row and the feature a heading under it (an outline for search and screen
+                    readers); both look exactly as the plain cells did. */}
+                {j === 0 || feat.rows[j - 1].m !== r.m
+                  ? <h2 data-fx="" data-fx-gap="16" style={{ margin: 0, fontWeight: "400", lineHeight: "inherit", fontFamily: "'JetBrains Mono',monospace", fontSize: "0.71875rem", color: "#6B6257" }}><span>{r.m}</span></h2>
+                  : <span data-fx="" data-fx-gap="16" style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: "0.71875rem", color: "#6B6257" }}><span>{r.m}</span></span>}
+                <h3 data-fx="" data-fx-gap="16" style={{ margin: 0, fontSize: "inherit", lineHeight: "inherit", fontWeight: "600" }}><span>{r.f}</span></h3>
                 <span data-fx="" data-fx-gap="16" style={{ color: "#3A342D", lineHeight: "1.45" }}><span>{r.d}</span></span>
               </m.div>
             ))}

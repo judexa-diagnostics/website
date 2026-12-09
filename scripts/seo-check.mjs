@@ -28,6 +28,14 @@ for (const r of ROUTES) {
   else if (t[0] !== r.title) fail(where, `title "${t[0]}" is not routes.js "${r.title}"`);
   const d = one(h, /<meta name="description" content="([^"]*)">/g);
   if (d.length !== 1 || !d[0].trim()) fail(where, `${d.length} meta descriptions`);
+  // What a results page shows before it cuts off: about 60 characters of title and 160 of description. A page meant
+  // to be found also says enough to earn the click (SEO pass 2026-12-08: 12 titles and 9 descriptions ran long).
+  if (indexable) {
+    if (r.title.length > 60) fail(where, `title is ${r.title.length} characters (60 at most): "${r.title}"`);
+    if (r.description.length > 160) fail(where, `description is ${r.description.length} characters (160 at most)`);
+    if (r.description.length < 70) fail(where, `description is only ${r.description.length} characters (70 at least)`);
+  }
+  if (/<meta name="keywords"/.test(h)) fail(where, 'a keywords meta tag (search engines ignore it; it only shows competitors the list)');
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) fail(where, `${h1} <h1> tags (one per page: it names the page's topic)`);
   const robots = one(h, /<meta name="robots" content="([^"]*)">/g);
@@ -37,9 +45,30 @@ for (const r of ROUTES) {
   if (canon.length !== 1 || canon[0] !== canonicalFor(r.page, r.lang || 'en')) fail(where, `canonical ${JSON.stringify(canon)} is not ${canonicalFor(r.page, r.lang || 'en')}`);
   const lang = one(html, /<html lang="([^"]*)">/g)[0];
   if (lang !== (r.lang || 'en')) fail(where, `<html lang="${lang}">`);
-  for (const block of one(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
-    try { JSON.parse(block); } catch (e) { fail(where, 'JSON-LD does not parse: ' + e.message); }
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => m[1]);
+  if (indexable && blocks.length !== 1) fail(where, `${blocks.length} JSON-LD blocks (one per indexable page)`);
+  for (const block of blocks) {
+    let data;
+    try { data = JSON.parse(block); } catch (e) { fail(where, 'JSON-LD does not parse: ' + e.message); continue; }
+    // Structured data is about this page, in this page's language: its WebPage has this URL, and nothing on a Spanish
+    // page points at an English page of the site (breadcrumbs, offers), which is how the Spanish pages shipped before.
+    const nodes = data['@graph'] || [];
+    const wp = nodes.find(n => /^(WebPage|AboutPage|ContactPage)$/.test(n['@type']));
+    const self = canonicalFor(r.page, r.lang || 'en');
+    if (!wp || wp.url !== self || wp.inLanguage !== (r.lang || 'en')) fail(where, 'JSON-LD has no WebPage for this URL in this language');
+    if (r.lang === 'es') {
+      const urls = [];
+      JSON.stringify(nodes.filter(n => !/^(Organization|WebSite|Person)$/.test(n['@type'])), (k, val) => { if ((k === 'url' || k === 'item') && typeof val === 'string') urls.push(val); return val; });
+      for (const u of urls) if (u.startsWith(SITE) && !u.startsWith(SITE + '/es')) fail(where, `Spanish page's JSON-LD points at the English ${u}`);
+    }
+    // Questions in structured data must be on the page, word for word.
+    for (const n of nodes.filter(n => n['@type'] === 'FAQPage')) for (const q of n.mainEntity) {
+      if (!unesc(html.replace(/<script[\s\S]*?<\/script>/g, '')).includes(q.name)) fail(where, `FAQ structured data asks "${q.name}", which the page does not show`);
+    }
   }
+  // An outline: a content page has sections under its h1 (the Features page was one h1 over 33 unheaded rows).
+  const h2 = (html.match(/<h2[\s>]/g) || []).length;
+  if (indexable && !['contact', 'start'].includes(r.page) && h2 === 0) fail(where, 'no <h2> under the h1');
   // Every image says what it is: Bing reports a missing or empty alt, even on a logo beside its own name (2026-11-27).
   for (const img of html.match(/<img\b[^>]*>/g) || []) if (!/\balt="[^"]+"/.test(img)) fail(where, `image without alt text: ${img.slice(0, 90)}`);
   // Every same-site link goes to a page that exists or a file that is deployed (no crawl into a 404).
@@ -81,6 +110,7 @@ for (const r of ROUTES) {
 }
 
 // The 404 page is never indexed.
+if (!fs.existsSync(path.join(dist, 'llms.txt'))) fail('llms.txt', 'not written');
 if (!fs.existsSync(path.join(dist, '404.html')) || !/<meta name="robots" content="noindex/.test(read('404.html'))) fail('404.html', 'missing or indexable');
 
 if (errors.length) {

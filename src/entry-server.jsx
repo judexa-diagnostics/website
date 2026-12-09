@@ -13,9 +13,10 @@ setEagerAutograding(Autograding);
 setEagerIndustry(AgIndustry);
 
 export { ROUTES, SITE, SITE_NAME, canonicalFor } from './routes.js';
-export { industryMeta } from './autograding/industryMeta.js';
+export { industryMeta, INDUSTRY_META } from './autograding/industryMeta.js';
+export { homeFaq } from './home.js';
 export { pricing } from './pricing.js';
-export { translateHtml } from './i18n/translate.js';
+export { translateHtml, tr } from './i18n/translate.js';
 export { TEAM, personAlt, COMPANY_LEGAL_NAME, COMPANY_POSTAL_ADDRESS, COMPANY_PHONE, COMPANY_LINKEDIN } from './config.js';
 
 export function render(page, lang = 'en') {

@@ -238,7 +238,7 @@ describe('rendered', () => {
   test('pricing: the "what happens when I go over" answer is in the page; compare comes before questions', () => {
     const html = text(r.render({ page: 'pricing' }));
     assert.ok(html.includes('What happens when I go over my included checks?'));
-    assert.ok(html.indexOf('Compare plans') < html.indexOf('>Questions<'));
+    assert.ok(html.indexOf('Compare plans') < html.indexOf('>Pricing questions<'));
     assert.match(html, /<table>.*<th scope="col">Always Free<\/th>.*<th scope="row">Price a month<\/th>/s);
   });
 

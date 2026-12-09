@@ -6,7 +6,7 @@ export default function Pricing({ v }) {
   return (
     <div className="pl">
       <section className="pl-wrap pl-head">
-        <h1>Plans</h1>
+        <h1>inphox pricing and plans</h1>
         <p>{pr.intro}</p>
       </section>
 
@@ -18,7 +18,7 @@ export default function Pricing({ v }) {
       </section>
 
       <section className="pl-wrap pl-section">
-        <div className="pl-label">Compare plans</div>
+        <h2 className="pl-label">Compare plans</h2>
         <div className="pl-scroll" tabIndex={0} role="region" aria-label="Compare plans, scrolls sideways on a small screen">
           <table>
             <thead>
@@ -34,7 +34,7 @@ export default function Pricing({ v }) {
       </section>
 
       <section className="pl-wrap pl-section">
-        <div className="pl-label">Questions</div>
+        <h2 className="pl-label">Pricing questions</h2>
         <div className="pl-faq">
           {pr.faq.map(f => (
             <div key={f.q}><h3>{f.q}</h3><p>{f.a}</p></div>
