@@ -12,7 +12,7 @@ const dist = path.resolve('dist');
 const ssrEntry = ['entry-server.js', 'entry-server.mjs'].map(f => path.resolve('dist-ssr', f)).find(f => fs.existsSync(f));
 if (!ssrEntry) throw new Error('prerender: dist-ssr/entry-server.js missing; run vite build --ssr src/entry-server.jsx --outDir dist-ssr first');
 const ssr = await import(pathToFileURL(ssrEntry).href);
-const { ROUTES, SITE, SITE_NAME, canonicalFor, industryMeta, TEAM, personAlt, COMPANY_LEGAL_NAME, COMPANY_POSTAL_ADDRESS, COMPANY_PHONE, COMPANY_LINKEDIN, pricing, homeFaq, tr, INDUSTRY_META } = ssr;
+const { ROUTES, SITE, SITE_NAME, canonicalFor, industryMeta, TEAM, personAlt, COMPANY_LEGAL_NAME, COMPANY_POSTAL_ADDRESS, COMPANY_PHONE, COMPANY_LINKEDIN, pricing, homeFaq, tr, INDUSTRY_META, topic } = ssr;
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 if (!template.includes('<div id="root"></div>')) throw new Error('prerender: index.html has no empty #root');
@@ -65,7 +65,7 @@ const CRUMB = {
   refunds: ['Refund policy', 'Política de reembolsos'], copyright: ['Copyright', 'Derechos de autor'], 'law-enforcement': ['Law enforcement requests', 'Solicitudes de las autoridades'],
   subprocessors: ['Subprocessors', 'Subencargados'], erasure: ['Erasure certificates', 'Certificados de borrado'], cookies: ['Cookie policy', 'Política de cookies'], accessibility: ['Accessibility', 'Accesibilidad']
 };
-const crumbName = r => { const c = CRUMB[r.page]; if (!c) throw new Error('prerender: no breadcrumb name for ' + r.page); return c[r.lang === 'es' ? 1 : 0]; };
+const crumbName = r => { const t = topic(r.page); if (t) return t[r.lang === 'es' ? 'es' : 'en'].crumb; const c = CRUMB[r.page]; if (!c) throw new Error('prerender: no breadcrumb name for ' + r.page); return c[r.lang === 'es' ? 1 : 0]; };
 const crumbs = r => ({ '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: SITE_NAME, item: canonicalFor('home', r.lang || 'en') },
   { '@type': 'ListItem', position: 2, name: crumbName(r), item: canonicalFor(r.page, r.lang || 'en') }
@@ -114,6 +114,7 @@ const graphFor = r => {
   }
   // The questions as the page shows them: in Spanish on the Spanish page (structured data must match the visible text).
   else if (page === 'pricing') g.push(webPage(r), inventoryApp(lang), faqPage(pricing.faq.map(f => ({ q: say(f.q, lang), a: say(f.a, lang) })), lang));
+  else if (topic(page)) g.push(webPage(r, 'WebPage', { about: { '@id': SITE + '/#inventory' } }));
   else if (r.index !== false) g.push(webPage(r));
   if (page !== 'home' && r.index !== false) g.push(crumbs(r));
   return g.length ? { '@context': 'https://schema.org', '@graph': g } : null;

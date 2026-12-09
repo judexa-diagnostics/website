@@ -5,6 +5,8 @@ import { AG_APP, AG_DOCS, AG_PRICING } from '../chrome.js';
 import { INDUSTRY_META } from '../autograding/industryMeta.js';
 import { canonicalFor, hasSpanish } from '../routes.js';
 
+import { TOPICS } from '../topics.js';
+
 const GUIDE = 'https://guide.inphox.net/';
 
 export default function Footer({ v }) {
@@ -33,6 +35,7 @@ export default function Footer({ v }) {
           <a className="fx-ul fx-ul-tight" href="/industries" style={L}>{f.industries}</a>
           <a className="fx-ul fx-ul-tight" href="/pricing" style={L}>{f.pricing}</a>
           <a className="fx-ul fx-ul-tight" href="/platform" style={L}>{f.built}</a>
+          {TOPICS.map(t => <a key={t.page} className="fx-ul fx-ul-tight" href={t.path} style={L}>{t[lc].crumb}</a>)}
         </div>
         <div data-fx="" data-fx-gap="90" style={{ display: "flex", flexDirection: "column", gap: "0.5rem", fontSize: "1rem" }}>
           <span style={H}>{f.autograding}</span>

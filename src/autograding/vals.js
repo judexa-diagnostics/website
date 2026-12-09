@@ -27,7 +27,7 @@ export function mainVals(lang = 'en', ref = '') {
         ],
         ctaGradeFirst: 'Grade your first device', howCtaNote: 'New accounts get $2.00 of free credit, about 20 devices. Then from 10¢ a device.', featCtaH: 'Try it on your own devices.', featCtaP: 'Sign up in minutes and grade from your phone, a station or the API.', lifeCta: 'Already on inphox Inventory? See plans',
         explodeLabel: 'The device, layer by layer',
-        benchK: 'Inside the scan', benchH: 'Every side read, one score out of 100.',
+        benchK: 'Inside the scan', benchH: 'Automated cosmetic grading: every side read, one score out of 100.',
         benchP: 'Front, back and four edges, each scored on its own. The worst side sets the grade, and every reason comes with it.',
         docsCta: 'Read the API docs',
         benchStats: [{ big: '6 sides', small: 'front, back and every edge, one photo each' }, { big: '15 kinds', small: 'of cosmetic condition: scratches, scuffs, dents, cracks, chips and more' }, { big: '0 to 100', small: 'one score, banded into A, B, C and D by your standard' }, { big: '7–8 s', small: 'per device, from photos to a grade with its reasons' }],
@@ -46,7 +46,7 @@ export function mainVals(lang = 'en', ref = '') {
           { n: '2', h: 'Score', p: 'A fixed, versioned rule table. Same findings, same grade, every time.' },
           { n: '3', h: 'Confirm', p: 'Anything unsure goes to your team. Nothing is guessed.' }
         ],
-        featK: 'What you get', featH: 'Your standards. Your workflow. Your data.',
+        featK: 'What you get', featH: 'Your grading standard. Your workflow. Your data.',
         fApiK: 'OPEN API', fApiH: 'Grades in your own system', fApiP: 'Upload the photos, create a grade, get the score, the grade and every reason back as JSON.',
         apiFacts: ['A webhook when it is done, or poll the job', 'Idempotency-Key on every create, safe to retry', 'Failed jobs are never charged'],
         apiAlt: 'POST /v1/grades with a phone and its front and back photos returns 202 queued; GET /v1/grades/{id} returns completed with score 84, grade B, light scratches, moderate scuffs, no dents, worst side back.',
@@ -91,7 +91,7 @@ export function mainVals(lang = 'en', ref = '') {
         ],
         ctaGradeFirst: 'Califica tu primer dispositivo', howCtaNote: 'Las cuentas nuevas reciben $2.00 de crédito gratis, unos 20 dispositivos. Después, desde 10¢ por dispositivo.', featCtaH: 'Pruébalo con tus propios dispositivos.', featCtaP: 'Regístrate en minutos y califica desde tu teléfono, una estación o la API.', lifeCta: '¿Ya usas inphox Inventory? Ver planes',
         explodeLabel: 'El dispositivo, capa por capa',
-        benchK: 'Dentro del escaneo', benchH: 'Cada lado revisado, una puntuación sobre 100.',
+        benchK: 'Dentro del escaneo', benchH: 'Calificación estética automática: cada lado revisado, una puntuación sobre 100.',
         benchP: 'Frente, reverso y los cuatro bordes, cada uno puntuado por separado. El peor lado define la calificación, y cada motivo viene con ella.',
         docsCta: 'Lee la documentación de la API',
         benchStats: [{ big: '6 lados', small: 'frente, reverso y cada borde, una foto por lado' }, { big: '15 tipos', small: 'de condición estética: rayones, roces, abolladuras, grietas, despostilladuras y más' }, { big: '0 a 100', small: 'una puntuación, agrupada en A, B, C y D según tu estándar' }, { big: '7–8 s', small: 'por dispositivo, de las fotos a una calificación con sus motivos' }],
@@ -110,7 +110,7 @@ export function mainVals(lang = 'en', ref = '') {
           { n: '2', h: 'Puntúa', p: 'Una tabla de reglas fija y versionada. Los mismos hallazgos, la misma calificación, siempre.' },
           { n: '3', h: 'Confirma', p: 'Lo que no está claro pasa a tu equipo. Nada se adivina.' }
         ],
-        featK: 'Lo que obtienes', featH: 'Tus estándares. Tu flujo de trabajo. Tus datos.',
+        featK: 'Lo que obtienes', featH: 'Tu estándar de calificación. Tu flujo de trabajo. Tus datos.',
         fApiK: 'API ABIERTA', fApiH: 'Calificaciones en tu propio sistema', fApiP: 'Sube las fotos, crea una calificación y recibe la puntuación, la calificación y cada motivo en JSON.',
         apiFacts: ['Un webhook al terminar, o consulta el trabajo', 'Idempotency-Key en cada creación: reintentar es seguro', 'Los trabajos fallidos nunca se cobran'],
         apiAlt: 'POST /v1/grades con un teléfono y sus fotos de frente y reverso responde 202 en cola; GET /v1/grades/{id} responde completado con puntuación 84, calificación B, rayones leves, roces moderados, sin abolladuras, peor lado el reverso.',
@@ -208,10 +208,10 @@ export function mainVals(lang = 'en', ref = '') {
 
 export function heroVals(lang = 'en', ref = '') {
     const T = {
-      en: { film: 'The life of one device', meta: '7 chapters · graded in 7–8 s', grade: 'GRADE', std: 'inphox Standard', yrs: 'yrs', start: 'Start free today', contact: 'Contact us', eyebrow: 'inphox Autograding', h1a: 'Grade any device', h1b: 'in 7–8 seconds.', lead: 'A camera finds scratches, chips and dents with high accuracy. Our rules turn them into a grade you can show a buyer, line by line.', separate: 'Its own product. Use it on its own, or inside your inphox Inventory workflow. Business or enterprise? Contact us.',
+      en: { film: 'The life of one device', meta: '7 chapters · graded in 7–8 s', grade: 'GRADE', std: 'inphox Standard', yrs: 'yrs', start: 'Start free today', contact: 'Contact us', eyebrow: 'inphox Autograding: AI cosmetic grading for used devices', h1a: 'Grade any device', h1b: 'in 7–8 seconds.', lead: 'A camera finds scratches, chips and dents with high accuracy. Our rules turn them into a grade you can show a buyer, line by line.', separate: 'Its own product. Use it on its own, or inside your inphox Inventory workflow. Business or enterprise? Contact us.',
         alt: 'A short film following one device: made on a line of millions, boxed and shipped, sold, used for two years, traded in at a counter, autograded in 7–8 seconds as grade B, and sold again.',
         ch: [['MADE', 'Made', 'Day one. I was made, one of millions.'], ['SHIPPED', 'Shipped', 'Boxed, stacked, shipped across an ocean.'], ['SOLD', 'Sold', 'Somebody picked me out of the box.'], ['LIVED', 'Lived', 'Two years. Pockets, keys, one bad drop.'], ['TRADED IN', 'Traded in', 'Then I was handed over a counter.'], ['AUTOGRADED · 7–8 s', 'Autograded', 'Seven or eight seconds. My scratches, found and measured.'], ['SOLD AGAIN', 'Sold again', 'Graded B, priced fair, off to someone new.']] },
-      es: { film: 'La vida de un dispositivo', meta: '7 capítulos · calificado en 7–8 s', grade: 'CALIFICACIÓN', std: 'inphox Standard', yrs: 'años', start: 'Empieza gratis hoy', contact: 'Contáctanos', eyebrow: 'inphox Autograding', h1a: 'Califica cualquier dispositivo', h1b: 'en 7–8 segundos.', lead: 'Una cámara encuentra rayones, despostilladuras y abolladuras con gran precisión. Nuestras reglas los convierten en una calificación que puedes mostrarle al comprador, punto por punto.', separate: 'Un producto propio. Úsalo por separado o dentro de tu flujo de inphox Inventory. ¿Empresa o corporativo? Contáctanos.',
+      es: { film: 'La vida de un dispositivo', meta: '7 capítulos · calificado en 7–8 s', grade: 'CALIFICACIÓN', std: 'inphox Standard', yrs: 'años', start: 'Empieza gratis hoy', contact: 'Contáctanos', eyebrow: 'inphox Autograding: calificación estética con IA para dispositivos usados', h1a: 'Califica cualquier dispositivo', h1b: 'en 7–8 segundos.', lead: 'Una cámara encuentra rayones, despostilladuras y abolladuras con gran precisión. Nuestras reglas los convierten en una calificación que puedes mostrarle al comprador, punto por punto.', separate: 'Un producto propio. Úsalo por separado o dentro de tu flujo de inphox Inventory. ¿Empresa o corporativo? Contáctanos.',
         alt: 'Un video corto que sigue a un dispositivo: fabricado entre millones, empacado y enviado, vendido, usado dos años, entregado en un mostrador, calificado B en 7–8 segundos y vendido de nuevo.',
         ch: [['FABRICADO', 'Fabricado', 'Día uno. Me fabricaron, uno entre millones.'], ['ENVIADO', 'Enviado', 'Empacado, apilado y enviado al otro lado del mar.'], ['VENDIDO', 'Vendido', 'Alguien me sacó de la caja.'], ['EN USO', 'En uso', 'Dos años. Bolsillos, llaves y una mala caída.'], ['ENTREGADO', 'Entregado', 'Luego me entregaron en un mostrador.'], ['AUTOGRADING · 7–8 s', 'Autograding', 'Siete u ocho segundos. Mis rayones, encontrados y medidos.'], ['VENDIDO DE NUEVO', 'Otra venta', 'Calificado B, a precio justo, rumbo a alguien nuevo.']] }
     };

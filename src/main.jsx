@@ -3,7 +3,7 @@ import { LogicHost } from './lib/dcLogic.jsx';
 import SiteLogic from './SiteLogic.js';
 import Layout from './Layout.jsx';
 import { pageFromPath } from './routes.js';
-import { setEagerAutograding, setEagerIndustry } from './pages/autogradingSlot.js';
+import { setEagerAutograding, setEagerIndustry, setEagerLegal, LEGAL_PAGES } from './pages/autogradingSlot.js';
 import { isIndustryPage } from './autograding/industryMeta.js';
 import { keepVisitorTags } from './chrome.js';
 import { linkClicked } from './analytics.js';
@@ -35,4 +35,6 @@ if (opened === 'autograding') {
   import('./pages/Autograding.jsx').then(m => setEagerAutograding(m.default), () => {}).then(mount);
 } else if (isIndustryPage(opened)) {
   import('./pages/AgIndustry.jsx').then(m => setEagerIndustry(m.default), () => {}).then(mount);
+} else if (LEGAL_PAGES.includes(opened)) {
+  import('./pages/Legal.jsx').then(m => setEagerLegal(m.default), () => {}).then(mount);
 } else mount();

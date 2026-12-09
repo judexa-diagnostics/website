@@ -231,7 +231,7 @@ export const INDUSTRIES = {
       h1: ['Add cosmetic device grading to your software', 'through an open API.'],
       intro: 'Building image analysis and a grading rulebook is a project of its own. The inphox autograde API takes photos of a phone, tablet, laptop or smartwatch and returns a score, a grade and the findings on each side, graded with a profile your users choose. The documentation and the OpenAPI file are public; you can read all of it before you sign up.',
       cta: { primary: { label: 'Read the API docs', to: 'docs' }, secondary: { label: 'Create an API key', to: 'developers' } },
-      flow: { k: 'The sequence', h: 'Upload, submit, get told, fetch.', steps: [
+      flow: { k: 'The sequence', h: 'How the device grading API works: upload, submit, get told, fetch.', steps: [
         ['POST /v1/uploads', 'One request per photo. Keep each upload_id.'],
         ['POST /v1/grades', 'The device type, its photos by side, your external_id. Answers at once: queued.'],
         ['Webhook or poll', 'grade.completed arrives signed, or poll GET /v1/grades/{job_id}.'],
@@ -264,7 +264,7 @@ export const INDUSTRIES = {
       h1: ['Integra la evaluación estética de dispositivos en tu software', 'mediante una API abierta.'],
       intro: 'Construir análisis de imágenes y un reglamento de calificación es un proyecto en sí mismo. La API de inphox autograde recibe fotos de un teléfono, tableta, laptop o reloj inteligente y devuelve una puntuación, una calificación y los hallazgos de cada lado, calificados con un perfil que eligen tus usuarios. La documentación y el archivo OpenAPI son públicos; puedes leerlos completos antes de registrarte.',
       cta: { primary: { label: 'Lee la documentación de la API', to: 'docs' }, secondary: { label: 'Crea una clave de API', to: 'developers' } },
-      flow: { k: 'La secuencia', h: 'Sube, envía, recibe el aviso y consulta.', steps: [
+      flow: { k: 'La secuencia', h: 'Cómo funciona la API de calificación: sube, envía, recibe el aviso y consulta.', steps: [
         ['POST /v1/uploads', 'Una solicitud por foto. Guarda cada upload_id.'],
         ['POST /v1/grades', 'El tipo de dispositivo, sus fotos por lado, tu external_id. Responde al instante: queued.'],
         ['Webhook o consulta', 'grade.completed llega firmado, o consulta GET /v1/grades/{job_id}.'],
@@ -364,7 +364,7 @@ export const INDUSTRIES = {
       h1: ['Document the condition at intake,', 'after the work, and before resale.'],
       intro: 'A refurbished device has more than one condition: the one it arrived in, the one it left the bench in, and the one the buyer receives. inphox autograde grades each from photos under one reference, so you can show what the work changed and what the buyer gets.',
       cta: { primary: { label: 'Grade your next intake', to: 'start' }, secondary: { label: 'Plan a workflow with us', to: 'contact' } },
-      flow: { k: 'Where it fits', h: 'Three grades, one reference.', steps: [
+      flow: { k: 'Where it fits', h: 'Cosmetic grading at intake, after refurbishment and before resale.', steps: [
         ['Intake grade', 'Photos as the device arrives. The grade decides what work it needs.'],
         ['After refurbishment', 'New photos after housing, glass or polish work. A new grade, same reference.'],
         ['Before resale', 'A share link with the final grade, findings and photos for the buyer.']
@@ -394,7 +394,7 @@ export const INDUSTRIES = {
       h1: ['Documenta el estado al recibir,', 'después del trabajo y antes de vender.'],
       intro: 'Un dispositivo reacondicionado tiene más de un estado: el que tenía al llegar, el que tiene al salir de la mesa y el que recibe el comprador. inphox autograde califica cada uno a partir de fotos con una sola referencia, para mostrar qué cambió el trabajo y qué recibe el comprador.',
       cta: { primary: { label: 'Califica tu próxima recepción', to: 'start' }, secondary: { label: 'Planea un flujo con nosotros', to: 'contact' } },
-      flow: { k: 'Dónde encaja', h: 'Tres calificaciones, una referencia.', steps: [
+      flow: { k: 'Dónde encaja', h: 'Calificación estética al recibir, tras reacondicionar y antes de vender.', steps: [
         ['Calificación de recepción', 'Fotos al llegar el dispositivo. La calificación decide qué trabajo necesita.'],
         ['Después del reacondicionamiento', 'Fotos nuevas tras cambiar carcasa o vidrio o pulir. Nueva calificación, misma referencia.'],
         ['Antes de vender', 'Un enlace con la calificación final, los hallazgos y las fotos para el comprador.']
@@ -436,7 +436,7 @@ export const INDUSTRIES = {
       ] },
       sections: [
         { k: '01', h: 'One scale for every seller', p: 'When each seller grades with their own words, buyers learn to discount every grade. Grade every listing with one marketplace profile through the API and the label means the same thing on every listing, with the version that made it named on the result.' },
-        { k: '02', h: 'Evidence on the listing', p: 'A share link opens a page with the grade, what was seen on each side and the photos. Links last from an hour to 30 days, up to 20 live links per device, and the owner can turn one off at any time. Grades made with zero retention can be compared but have no public page.' },
+        { k: '02', h: 'A condition report on every listing', p: 'A share link opens a page with the grade, what was seen on each side and the photos. Links last from an hour to 30 days, up to 20 live links per device, and the owner can turn one off at any time. Grades made with zero retention can be compared but have no public page.' },
         { k: '03', h: 'Business buyers keep their own grade', p: 'Wholesale and trade buyers often have their own standard. With the link and their own account, they read the same inspection under their standard and see their grade and score, without seeing the seller’s rules. Comparing is free.' },
         { k: '04', h: 'Disputes start from the same record', p: 'When a buyer says the device arrived worse than listed, both sides can look at the same photos and findings. It does not settle the dispute for you, and it cannot show what the photos did not: it gives the conversation a starting point.' },
         { k: '05', h: 'Inside your listing flow', p: 'Create the grade as a draft while the seller is still listing. If a photo cannot be judged, that side reopens with the reason, so your flow can ask the seller for a better photo before the listing goes live, and the refused side is refunded. When the grade completes, a signed webhook tells your platform to attach the report.', list: ['draft: true, then submit', 'grade.needs_retake: ask the seller again', 'grade.completed: attach the report'] }
@@ -467,7 +467,7 @@ export const INDUSTRIES = {
       ] },
       sections: [
         { k: '01', h: 'Una escala para todos los vendedores', p: 'Cuando cada vendedor califica con sus propias palabras, los compradores aprenden a desconfiar de todas las calificaciones. Califica cada publicación con un solo perfil del marketplace por la API y la etiqueta significa lo mismo en todas, con la versión que la produjo nombrada en el resultado.' },
-        { k: '02', h: 'Evidencia en la publicación', p: 'Un enlace compartido abre una página con la calificación, lo que se vio en cada lado y las fotos. Los enlaces duran de una hora a 30 días, hasta 20 enlaces activos por dispositivo, y el dueño puede desactivar uno cuando quiera. Las calificaciones hechas con retención cero se pueden comparar pero no tienen página pública.' },
+        { k: '02', h: 'Un reporte de estado en cada publicación', p: 'Un enlace compartido abre una página con la calificación, lo que se vio en cada lado y las fotos. Los enlaces duran de una hora a 30 días, hasta 20 enlaces activos por dispositivo, y el dueño puede desactivar uno cuando quiera. Las calificaciones hechas con retención cero se pueden comparar pero no tienen página pública.' },
         { k: '03', h: 'Los compradores empresariales conservan su calificación', p: 'Los compradores mayoristas y comerciales suelen tener su propio estándar. Con el enlace y su propia cuenta, leen la misma inspección con su estándar y ven su calificación y puntuación, sin ver las reglas del vendedor. Comparar es gratis.' },
         { k: '04', h: 'Las disputas parten del mismo registro', p: 'Cuando un comprador dice que el dispositivo llegó peor de lo publicado, ambas partes pueden revisar las mismas fotos y hallazgos. No resuelve la disputa por ti y no puede mostrar lo que las fotos no muestran: le da a la conversación un punto de partida.' },
         { k: '05', h: 'Dentro de tu flujo de publicación', p: 'Crea la calificación como borrador mientras el vendedor publica. Si una foto no se puede juzgar, ese lado se reabre con el motivo, así tu flujo puede pedir una mejor foto antes de que la publicación salga, y el lado rechazado se reembolsa. Cuando la calificación termina, un webhook firmado avisa a tu plataforma para adjuntar el reporte.', list: ['draft: true y después submit', 'grade.needs_retake: pide la foto otra vez', 'grade.completed: adjunta el reporte'] }

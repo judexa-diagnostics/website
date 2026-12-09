@@ -6,15 +6,18 @@ import SiteLogic from './SiteLogic.js';
 import Layout from './Layout.jsx';
 import Autograding from './pages/Autograding.jsx';
 import AgIndustry from './pages/AgIndustry.jsx';
-import { setEagerAutograding, setEagerIndustry } from './pages/autogradingSlot.js';
+import Legal from './pages/Legal.jsx';
+import { setEagerAutograding, setEagerIndustry, setEagerLegal } from './pages/autogradingSlot.js';
 
 // The prerender writes the whole Autograding page into /autograding.html (crawlers get the words, not a loader).
 setEagerAutograding(Autograding);
 setEagerIndustry(AgIndustry);
+setEagerLegal(Legal);
 
 export { ROUTES, SITE, SITE_NAME, canonicalFor } from './routes.js';
 export { industryMeta, INDUSTRY_META } from './autograding/industryMeta.js';
 export { homeFaq } from './home.js';
+export { topic } from './topics.js';
 export { pricing } from './pricing.js';
 export { translateHtml, tr } from './i18n/translate.js';
 export { TEAM, personAlt, COMPANY_LEGAL_NAME, COMPANY_POSTAL_ADDRESS, COMPANY_PHONE, COMPANY_LINKEDIN } from './config.js';
