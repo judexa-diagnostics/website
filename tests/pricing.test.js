@@ -203,7 +203,7 @@ describe('rendered', () => {
 
   // Chris 10-26: the site names no overage rate. Only the Terms state it (the legal text binds the price).
   test('no page but the Terms names the overage rate', () => {
-    for (const page of PAGES.filter(p => p !== 'terms')) {
+    for (const page of PAGES) {      // the Terms are not in PAGES, so every listed page is checked
       const html = text(r.render({ page }));
       assert.ok(!html.includes('$0.50') && !/a check after that|a check past/.test(html), page);
     }
