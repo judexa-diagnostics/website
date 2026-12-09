@@ -1,7 +1,10 @@
 // First-party, anonymous visit statistics (2026-11-27): which pages people read and which buttons they press, so we know
 // which industry page turns visitors into customers. Sent only to inphox's own app (autograding.inphox.net), never to
-// another company and never to the CRM. No cookies, no IP or personal details: a random visit id kept in sessionStorage
-// (gone when the tab closes). Do Not Track or Global Privacy Control: nothing is sent at all (cookies policy, section 2).
+// another company and never to the CRM. The site sets no cookie and the payload holds no name or email: a random visit id
+// kept in sessionStorage (gone when the tab closes). Like any request it reaches the app with the browser's internet
+// address, and sendBeacon sends cookies for the app's own origin (the sign-in cookie, if signed in to Autograding in the same
+// browser); only the fetch fallback omits them. Do Not Track or Global Privacy Control: nothing is sent at all (cookies
+// policy, section 2).
 // The visit id also rides on links into the app (sid=), so the app can join a page view to the sign-up it led to.
 import { AG_APP, visitId } from './chrome.js';
 export { optedOut, visitId } from './chrome.js';
