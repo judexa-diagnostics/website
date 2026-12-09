@@ -34,3 +34,11 @@ test('the internal Status line of the synced texts never reaches the page', asyn
     assert.ok(!d.paragraphs.some(p => /^Status:|Chris/.test(p)), `${doc}: nothing internal is shown`);
   }
 });
+
+// Chris 2026-12-07 (OD-1207-FLAGS-5): clause 9(h) says selling actions are blocked, not that listings are paused.
+test('Terms clause 9(h) says selling actions are blocked and listings are not paused (EN and ES)', () => {
+  assert.match(read('src/legal/terms.txt'), /we block your selling actions at once \(your existing listings are not paused\)/);
+  assert.match(read('src/legal/es/terms.txt'), /bloqueamos de inmediato tus acciones de venta \(tus publicaciones existentes no se pausan\)/);
+  assert.doesNotMatch(read('src/legal/terms.txt'), /we pause your listings/);
+  assert.doesNotMatch(read('src/legal/es/terms.txt'), /pausamos de inmediato tus publicaciones/);
+});
