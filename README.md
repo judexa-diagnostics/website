@@ -28,7 +28,7 @@ Three optional env vars, read at build time. Copy `.env.example` to `.env.local`
 
 | Variable | Unset | Set |
 |---|---|---|
-| `VITE_PLATFORM_URL` | `https://platform.inphox.net`: the Contact form POSTs to `<platform>/inphox/lead`. | `off`: the form shows its success screen without sending anything (local previews). The site never takes payment. |
+| `VITE_PLATFORM_URL` | `https://platform.inphox.net`: the Contact form POSTs to `<platform>/inphox/lead`. | `off`: the form shows its success screen without sending anything (`npm run dev` only; a build refuses it). The site never takes payment. |
 | `VITE_SHOP_DOMAIN` | Shops are at `<shop>.inphox.net`. | Shops are at `<shop>.<this domain>`. Every Sign in link opens `/signin` ("Sign in to your shop"), which asks for the shop's name and goes to `https://<shop>.<domain>/web/login`; the last shop is remembered in the browser. |
 
 What the billing service receives:
