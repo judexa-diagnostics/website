@@ -18,7 +18,7 @@ test('the address box says it is invalid while there is an error, and points at 
 });
 
 test('with scripts off the page says so and tells the visitor where to go', () => {
-  assert.match(signin, /<noscript>[\s\S]*needs JavaScript[\s\S]*welcome email[\s\S]*<\/noscript>/);
+  assert.match(signin, /<noscript>[\s\S]*needs JavaScript[\s\S]*welcome email[\s\S]*lang="es"[\s\S]*correo de bienvenida[\s\S]*<\/noscript>/);   // the translator skips noscript, so the Spanish is written in
 });
 
 test('the Contact page has no empty placeholder span for an error that never existed', () => {

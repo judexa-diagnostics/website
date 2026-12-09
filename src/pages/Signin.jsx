@@ -50,6 +50,10 @@ export default function Signin({ v }) {
             Signing in from this page needs JavaScript. With it turned off, open your shop's address directly: it is in
             your welcome email.
           </p>
+          <p lang="es" style={{ margin: "0", fontSize: "0.8125rem", lineHeight: "1.6", color: "#B3261E" }}>
+            Para entrar desde esta página se necesita JavaScript. Sin él, abra directamente la dirección de su tienda:
+            está en su correo de bienvenida.
+          </p>
         </noscript>
 
         <p data-fx="fade" style={{ margin: "0", fontSize: "0.8125rem", lineHeight: "1.6", color: "#3A342D" }}>
