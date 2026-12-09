@@ -63,10 +63,43 @@ test('only clean values of the named keys leave the browser', async () => {
   assert.equal(JSON.parse(payload('x', Array(30).fill({ name: 'site_page_viewed' }))).events.length, 10);
 });
 
-test('the cookie policy says what is counted and that Do Not Track and GPC stop it, in both languages', () => {
+// Opus review R5 (2026-12-01): Do Not Track / GPC stops the statistics and the visit id, NOT the tags on links into the
+// app (agQuery has no opt-out check; keepVisitorTags keeps utm/ref whatever the signal). This pins that behaviour so the
+// policy text below can only say what the code does.
+test('Do Not Track or GPC: links into the app still carry the tags, the button and the language, but no visit id', async () => {
+  const { keepVisitorTags, agQuery } = await import('../src/chrome.js');
+  for (const nav of [{ doNotTrack: '1' }, { globalPrivacyControl: true }]) {
+    globalThis.window = {};   // visitorTags() reads storage only in a browser
+    try { await withBrowser(nav, async (sent, store) => {
+      keepVisitorTags('?utm_source=outreach&utm_campaign=w3&ref=w3-acme');
+      assert.ok(store.inphox_ag_utm && store.inphox_ag_ref, 'the tags are kept in session storage whatever the signal');
+      const q = Object.fromEntries(new URLSearchParams(agQuery('buyback-hero', 'en', 'w3-acme')));
+      assert.equal(q.utm_source, 'outreach'); assert.equal(q.ref, 'w3-acme');
+      assert.equal(q.via, 'buyback-hero'); assert.equal(q.lang, 'en');
+      assert.equal(q.sid, undefined, 'no visit id');
+      assert.equal(sent.length, 0, 'no statistics');
+    }); } finally { delete globalThis.window; }
+  }
+});
+
+test('the cookie policy says what is counted and exactly what Do Not Track and GPC stop, in both languages', () => {
   const en = readFileSync(new URL('../src/legal/cookies.txt', import.meta.url), 'utf8');
   const es = readFileSync(new URL('../src/legal/es/cookies.txt', import.meta.url), 'utf8');
-  assert.match(en, /Do Not Track or Global Privacy Control, the website sends nothing at all/);
+  assert.doesNotMatch(en, /sends nothing at all|stored without cookies, IP address|never added to a sales or marketing/);
+  assert.doesNotMatch(es, /el sitio web no envía nada\.|sin cookies, sin dirección IP|nunca se agregan a un sistema de ventas/);
+  assert.match(en, /Do Not Track or Global Privacy Control, the website sends no visit statistics and makes no visit id; its links into inphox Autograding still carry/);
   assert.match(en, /random visit id/);
-  assert.match(es, /No rastrear o Control Global de Privacidad, el sitio web no envía nada/);
+  assert.match(en, /internet address/);
+  assert.match(es, /No rastrear o Control Global de Privacidad, el sitio web no envía estadísticas de visitas y no crea un identificador de visita; sus enlaces hacia inphox Autograding siguen llevando/);
+});
+
+test('the Spanish privacy policy is the same version as the English one and has the corrected paragraphs', () => {
+  const ver = f => /^Version: (\S+)/.exec(readFileSync(new URL(f, import.meta.url), 'utf8'))[1];
+  assert.equal(ver('../src/legal/es/privacy.txt'), ver('../src/legal/privacy.txt'));
+  const es = readFileSync(new URL('../src/legal/es/privacy.txt', import.meta.url), 'utf8');
+  assert.doesNotMatch(es, /no cambia nada/);
+  for (const fact of ['Estadísticas de visitas al sitio web.', 'BSSID', 'dirección IP de Wi-Fi', 'altitud', 'Cuando empieza una sesión de prueba'])
+    assert.ok(es.includes(fact), fact);
+  const paras = f => readFileSync(new URL(f, import.meta.url), 'utf8').split('\n\n').length;
+  assert.equal(paras('../src/legal/es/privacy.txt'), paras('../src/legal/privacy.txt') + 1, 'one paragraph each, plus the translation note');
 });
