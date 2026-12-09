@@ -98,7 +98,6 @@ export default function Contact({ v }) {
               <option>40+</option>
               {" "}
             </select>
-            <span style={{ fontSize: "0.75rem" }} />
           </label>
           <div style={{ display: "flex", flexDirection: "column", gap: "0.375rem", fontSize: "0.8125rem", fontWeight: "600", gridColumn: "1 / -1" }}>
             {"What kind of business? "}
