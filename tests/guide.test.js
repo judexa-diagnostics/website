@@ -32,7 +32,7 @@ test('the pages Double Puff and the apps link to exist (their addresses never ch
   for (const s of ['plug-in-iphone', 'plug-in-android', 'trust-this-computer', 'stuck-or-partial', 'station-wifi',
     'biometrics', 'secure-erase', 'diagnostic-app-android', 'diagnostic-app-iphone', 'report-an-issue', 'plans',
     'repairs-add-on', 'upload-inventory', 'export-data', 'find-phones', 'auto-activate', 'mdm-and-locks',
-    'without-mdm']) {
+    'testing-setup']) {
     assert.ok(slugs.includes(s), s);
   }
 });
@@ -45,22 +45,24 @@ test('the sections Double Puff opens exist', () => {
     '/plug-in-android/#welcome', '/plug-in-iphone/#no-active-lot', '/plug-in-iphone/#steps',
     '/report-an-issue/#what-to-send', '/secure-erase/#from-a-lot', '/station-updates/#strip',
     '/station-wifi/#type-it', '/stuck-or-partial/#quick', '/trust-this-computer/#iphone',
-    '/without-mdm/#iphone-set-up']) {
+    '/testing-setup/#iphone-set-up', '/testing-setup/#not-on']) {
     const [, slug, id] = addr.match(/^\/([a-z0-9-]+)\/#([a-z0-9-]+)$/);
     const html = fs.readFileSync(path.join(out, slug, 'index.html'), 'utf8');
     assert.ok(html.includes(`id="${id}"`), addr);
   }
 });
 
-// MDM is optional for every device (owner OD-1210-STEER-27, package 02): the manual path is written down, and
-// phone-intake's Station phones ("Not enrolled · How") and Double Puff's "Testing without MDM" open #iphone-set-up.
-test('the without-MDM page has its five sections and sits with the station pages', () => {
-  const html = fs.readFileSync(path.join(out, 'without-mdm', 'index.html'), 'utf8');
-  for (const id of ['choose', 'iphone-set-up', 'iphone-wiped', 'declined', 'android']) {
+// MDM is optional for every device (owner OD-1210-STEER-27, package 02); on screen it is the "testing setup"
+// (OD-1210-STEER-36). phone-intake's Station phones card ("Testing setup not on · How") opens #not-on, and Double Puff's
+// "Install the app by hand" replay opens #iphone-set-up.
+test('the testing-setup page has its sections and sits with the station pages', () => {
+  const html = fs.readFileSync(path.join(out, 'testing-setup', 'index.html'), 'utf8');
+  for (const id of ['choose', 'not-on', 'iphone-set-up', 'iphone-wiped', 'declined', 'android']) {
     assert.ok(html.includes(`id="${id}"`), id);
   }
   const station = nav.groups.find((g) => g.title === 'Double Puff station');
-  assert.ok(station.pages.includes('without-mdm'));
+  assert.ok(station.pages.includes('testing-setup'));
+  assert.ok(!slugs.includes('without-mdm'), 'the old page is gone, not kept beside it');
 });
 
 // The words in one section of a built page (from its h2 to the next one), tags and entities left as built.
@@ -71,32 +73,57 @@ const section = (slug, id) => {
   const next = html.indexOf('<h2', start);
   return html.slice(start, next < 0 ? undefined : next);
 };
+// The page's own words (the article only: the sidebar lists every page title, "MDM and locks" among them).
+const article = (slug) => {
+  const html = fs.readFileSync(path.join(out, slug, 'index.html'), 'utf8');
+  const start = html.indexOf('<h2');
+  return html.slice(start, html.indexOf('</article>', start) >= 0 ? html.indexOf('</article>', start) : undefined);
+};
 
-// Package 02 review: the manual path has to work on the phone as it really is.
-test('after an enrolment that did not go through, the guide removes "inphox testing" before the App Store', () => {
-  const choose = section('without-mdm', 'choose');
-  assert.match(choose, /remove the “inphox testing” profile/);
-  assert.match(choose, /VPN &amp; Device Management/);
-  assert.ok(choose.indexOf('inphox testing') < choose.lastIndexOf('App Store'));
+// OD-1210-STEER-36: "Testing setup", never "MDM" or "device management". Apple's own Settings menu name "VPN & Device
+// Management" is the one exception: the operator has to find it on the phone.
+test('the testing-setup page never says MDM or device management', () => {
+  const words = article('testing-setup').replace(/VPN &amp; Device Management/g, '');
+  assert.doesNotMatch(words, /\bMDM\b|device management/i);
+  assert.match(words, /Set up for testing/);
+  assert.match(words, /Set up only/);
 });
 
-test('a wiped iPhone set up without MDM joins the shop Wi-Fi before the App Store step', () => {
-  const wiped = section('without-mdm', 'iphone-wiped');
-  assert.match(wiped, /Join the shop Wi-Fi on the phone/);
-  assert.ok(wiped.indexOf('Wi-Fi on the phone') < wiped.indexOf('App Store'));
+// Until package 02b removes "inphox testing" by itself (OD-1210-STEER-35), the guide says to remove it.
+test('testing setup not on: remove "inphox testing", and the App Store needs an Apple Account', () => {
+  const notOn = section('testing-setup', 'not-on');
+  assert.match(notOn, /Testing setup not on/);
+  assert.match(notOn, /remove the “inphox testing” profile/);
+  assert.match(notOn, /VPN &amp; Device Management/);
+  assert.match(notOn, /Apple Account/);
+  assert.ok(notOn.indexOf('inphox testing') < notOn.lastIndexOf('App Store'));
 });
 
-test('a declined seller is told to turn Auto activate to Do nothing first, and Auto activate says Set it up enrols', () => {
-  const declined = section('without-mdm', 'declined');
+// OD-1210-STEER-36 point 2 (steering M3): a wiped iPhone set up only cannot get the app (no Apple Account, no Wi-Fi),
+// so wiped phones go to "Set up for testing"; the no-profile path is for phones their owner already set up.
+test('a wiped iPhone is sent to Set up for testing, calmly, and the no-profile path is for owner-set-up phones', () => {
+  const wiped = section('testing-setup', 'iphone-wiped');
+  assert.match(wiped, /Set up for testing/);
+  assert.match(wiped, /Apple Account/);
+  assert.doesNotMatch(wiped, /Join the shop Wi-Fi on the phone/);
+  assert.match(section('testing-setup', 'iphone-set-up'), /owner already set up/);
+});
+
+test('a declined seller is told to turn Auto activate to Do nothing first, and Auto activate says Set it up adds it', () => {
+  const declined = section('testing-setup', 'declined');
   assert.match(declined, /Do nothing/);
   assert.match(declined, /before you plug/);
-  assert.match(section('auto-activate', 'choices'), /enrolled in inphox device management/);
+  assert.match(section('auto-activate', 'choices'), /testing setup/);
 });
 
-test('the choices are listed in the order the Station phones toolbar shows them', () => {
-  const choose = section('without-mdm', 'choose');
-  assert.ok(choose.indexOf('Set up (no MDM)') < choose.indexOf('Activate for MDM'));
-  assert.match(section('auto-activate', 'choices'), /Set up \(no MDM\)/);
+test('the choices are listed in the order the Station phones toolbar shows them, with the same names', () => {
+  const choose = section('testing-setup', 'choose');
+  assert.ok(choose.indexOf('Set up for testing') < choose.indexOf('Set up only'));
+  assert.match(section('auto-activate', 'choices'), /Set up for testing/);
+  assert.match(section('station-phones', 'actions'), /Set up for testing/);
+  for (const slug of ['station-phones', 'auto-activate', 'diagnostic-app-iphone']) {
+    assert.doesNotMatch(article(slug), /no MDM|for MDM|device management/i, slug);
+  }
 });
 
 test('the plans table is src/pricing.js', () => {

@@ -3,7 +3,7 @@
     { "title": "Start here", "pages": ["sign-in", "home-inphox", "add-your-people", "plans", "when-a-screen-says-it-cant"] },
     { "title": "Double Puff station", "pages": [
       "double-puff", "install-double-puff", "plug-in-iphone", "plug-in-android", "trust-this-computer",
-      "biometrics", "station-wifi", "station-settings", "auto-activate", "without-mdm", "secure-erase", "mdm-and-locks",
+      "biometrics", "station-wifi", "station-settings", "auto-activate", "testing-setup", "secure-erase", "mdm-and-locks",
       "stuck-or-partial", "diagnostic-app-android", "diagnostic-app-iphone", "station-updates", "cables-and-hubs"
     ] },
     { "title": "Buy phones in", "pages": [
