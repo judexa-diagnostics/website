@@ -31,7 +31,8 @@ test('every page in the index is built, with its title, the logo home link and R
 test('the pages Double Puff and the apps link to exist (their addresses never change)', () => {
   for (const s of ['plug-in-iphone', 'plug-in-android', 'trust-this-computer', 'stuck-or-partial', 'station-wifi',
     'biometrics', 'secure-erase', 'diagnostic-app-android', 'diagnostic-app-iphone', 'report-an-issue', 'plans',
-    'repairs-add-on', 'upload-inventory', 'export-data', 'find-phones', 'auto-activate', 'mdm-and-locks']) {
+    'repairs-add-on', 'upload-inventory', 'export-data', 'find-phones', 'auto-activate', 'mdm-and-locks',
+    'without-mdm']) {
     assert.ok(slugs.includes(s), s);
   }
 });
@@ -43,11 +44,23 @@ test('the sections Double Puff opens exist', () => {
     '/plug-in-android/#no-permission', '/plug-in-android/#not-answering', '/plug-in-android/#set-up',
     '/plug-in-android/#welcome', '/plug-in-iphone/#no-active-lot', '/plug-in-iphone/#steps',
     '/report-an-issue/#what-to-send', '/secure-erase/#from-a-lot', '/station-updates/#strip',
-    '/station-wifi/#type-it', '/stuck-or-partial/#quick', '/trust-this-computer/#iphone']) {
+    '/station-wifi/#type-it', '/stuck-or-partial/#quick', '/trust-this-computer/#iphone',
+    '/without-mdm/#iphone-set-up']) {
     const [, slug, id] = addr.match(/^\/([a-z0-9-]+)\/#([a-z0-9-]+)$/);
     const html = fs.readFileSync(path.join(out, slug, 'index.html'), 'utf8');
     assert.ok(html.includes(`id="${id}"`), addr);
   }
+});
+
+// MDM is optional for every device (owner OD-1210-STEER-27, package 02): the manual path is written down, and
+// phone-intake's Station phones ("Not enrolled · How") and Double Puff's "Testing without MDM" open #iphone-set-up.
+test('the without-MDM page has its five sections and sits with the station pages', () => {
+  const html = fs.readFileSync(path.join(out, 'without-mdm', 'index.html'), 'utf8');
+  for (const id of ['choose', 'iphone-set-up', 'iphone-wiped', 'declined', 'android']) {
+    assert.ok(html.includes(`id="${id}"`), id);
+  }
+  const station = nav.groups.find((g) => g.title === 'Double Puff station');
+  assert.ok(station.pages.includes('without-mdm'));
 });
 
 test('the plans table is src/pricing.js', () => {
