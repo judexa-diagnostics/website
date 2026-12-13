@@ -2,10 +2,10 @@
 <h2 id="choose">Choose per phone</h2>
 <p>On <a href="/station-phones/#actions">Station phones</a>, tick one phone or many (or <b>Select all</b>), then press one of these. Nothing else changes: grading, the checks and the erase are the same either way.</p>
 <div class="g-table"><table><tbody>
+<tr><th scope="row">Set up (no MDM)</th><td>Activated and taken to the home screen. Nothing is installed and nothing is enrolled; the next erase clears it. It joins no Wi-Fi: then follow <a href="/without-mdm/#iphone-wiped">A wiped iPhone, without MDM</a>.</td></tr>
 <tr><th scope="row">Activate for MDM</th><td>For an iPhone at the Hello screen. It's activated, set up to the home screen and enrolled in inphox device management, so the testing app installs by itself. It shows inphox as its organization until it's erased. Greyed when device management isn't set up for your shop: tap it to see why.</td></tr>
-<tr><th scope="row">Set up (no MDM)</th><td>Activated and taken to the home screen. Nothing is installed and nothing is enrolled; the next erase clears it. Then install the app as below.</td></tr>
 </tbody></table></div>
-<p>After a setup that tried to enrol, the phone's card says <b>Enrolled in inphox device management</b> or <b>Not enrolled: install the app from the App Store</b>. Not enrolled is not a fail: use the steps below.</p>
+<p>After a setup that tried to enrol, the phone's card says <b>Enrolled in inphox device management</b> or <b>Not enrolled</b>. Not enrolled is not a fail. That setup also turned the App Store off so the testing app would arrive first, so on the phone open Settings › General › VPN &amp; Device Management and remove the “inphox testing” profile. Then install the app from the App Store (<a href="/without-mdm/#iphone-set-up">An iPhone that is already set up</a>).</p>
 <h2 id="iphone-set-up">An iPhone that is already set up</h2>
 <ol class="g-steps">
   <li>On the iPhone open the App Store and search “inphox”</li>
@@ -15,11 +15,13 @@
 <h2 id="iphone-wiped">A wiped iPhone, without MDM</h2>
 <ol class="g-steps">
   <li>On Station phones, tick it and press <b>Set up (no MDM)</b>. It reaches the home screen in about a minute.</li>
+  <li>Join the shop Wi-Fi on the phone (Settings › Wi-Fi). This setup skips the Wi-Fi screen, so the phone has no network yet.</li>
   <li>Install the app from the App Store (<a href="/without-mdm/#iphone-set-up">An iPhone that is already set up</a>).</li>
 </ol>
 <p>To pick for every wiped phone yourself, set <a href="/auto-activate/#choices">Auto activate</a> to <b>Do nothing</b>: phones then wait at the Hello screen for your choice.</p>
 <h2 id="declined">The seller doesn't want MDM</h2>
 <p>Use <b>Set up (no MDM)</b> for a wiped phone, or the App Store steps for a phone that is already set up (<a href="/without-mdm/#iphone-set-up">An iPhone that is already set up</a>). No management profile is installed on the phone.</p>
+<p>A wiped phone: if <a href="/auto-activate/#choices">Auto activate</a> is on <b>Set it up</b> and your shop has inphox device management, the phone is set up and enrolled within seconds of being plugged in, before anyone can choose. Set Auto activate to <b>Do nothing</b> before you plug it in.</p>
 <h2 id="android">Android</h2>
 <p>An Android phone that is already set up is tested over USB debugging, as its station card says:</p>
 <ol class="g-steps">

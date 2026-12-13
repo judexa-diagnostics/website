@@ -63,6 +63,42 @@ test('the without-MDM page has its five sections and sits with the station pages
   assert.ok(station.pages.includes('without-mdm'));
 });
 
+// The words in one section of a built page (from its h2 to the next one), tags and entities left as built.
+const section = (slug, id) => {
+  const html = fs.readFileSync(path.join(out, slug, 'index.html'), 'utf8');
+  const start = html.indexOf(`id="${id}"`);
+  assert.ok(start >= 0, `${slug}#${id}`);
+  const next = html.indexOf('<h2', start);
+  return html.slice(start, next < 0 ? undefined : next);
+};
+
+// Package 02 review: the manual path has to work on the phone as it really is.
+test('after an enrolment that did not go through, the guide removes "inphox testing" before the App Store', () => {
+  const choose = section('without-mdm', 'choose');
+  assert.match(choose, /remove the “inphox testing” profile/);
+  assert.match(choose, /VPN &amp; Device Management/);
+  assert.ok(choose.indexOf('inphox testing') < choose.lastIndexOf('App Store'));
+});
+
+test('a wiped iPhone set up without MDM joins the shop Wi-Fi before the App Store step', () => {
+  const wiped = section('without-mdm', 'iphone-wiped');
+  assert.match(wiped, /Join the shop Wi-Fi on the phone/);
+  assert.ok(wiped.indexOf('Wi-Fi on the phone') < wiped.indexOf('App Store'));
+});
+
+test('a declined seller is told to turn Auto activate to Do nothing first, and Auto activate says Set it up enrols', () => {
+  const declined = section('without-mdm', 'declined');
+  assert.match(declined, /Do nothing/);
+  assert.match(declined, /before you plug/);
+  assert.match(section('auto-activate', 'choices'), /enrolled in inphox device management/);
+});
+
+test('the choices are listed in the order the Station phones toolbar shows them', () => {
+  const choose = section('without-mdm', 'choose');
+  assert.ok(choose.indexOf('Set up (no MDM)') < choose.indexOf('Activate for MDM'));
+  assert.match(section('auto-activate', 'choices'), /Set up \(no MDM\)/);
+});
+
 test('the plans table is src/pricing.js', () => {
   const html = fs.readFileSync(path.join(out, 'plans', 'index.html'), 'utf8');
   for (const p of pricing.plans) {
