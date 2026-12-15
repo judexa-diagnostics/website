@@ -89,14 +89,14 @@ test('the testing-setup page never says MDM or device management', () => {
   assert.match(words, /Set up only/);
 });
 
-// Until package 02b removes "inphox testing" by itself (OD-1210-STEER-35), the guide says to remove it.
-test('testing setup not on: remove "inphox testing", and the App Store needs an Apple Account', () => {
+// Package 02b (OD-1210-STEER-35): the station takes "inphox testing" off by itself; nobody removes it in Settings.
+test('testing setup not on: the station takes the testing profile off by itself, and a wiped phone starts again', () => {
   const notOn = section('testing-setup', 'not-on');
   assert.match(notOn, /Testing setup not on/);
-  assert.match(notOn, /remove the “inphox testing” profile/);
-  assert.match(notOn, /VPN &amp; Device Management/);
-  assert.match(notOn, /Apple Account/);
-  assert.ok(notOn.indexOf('inphox testing') < notOn.lastIndexOf('App Store'));
+  assert.match(notOn, /The station takes the testing profile off by itself/);
+  assert.match(notOn, /erase it and press <b>Set up for testing<\/b> again/);
+  assert.doesNotMatch(notOn, /remove\b[^.]*\bSettings/i);
+  assert.doesNotMatch(notOn, /VPN &amp; Device Management/);
 });
 
 // OD-1210-STEER-36 point 2 (steering M3): a wiped iPhone set up only cannot get the app (no Apple Account, no Wi-Fi),
