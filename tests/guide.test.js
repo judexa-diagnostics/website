@@ -94,7 +94,10 @@ test('testing setup not on: the station takes the testing profile off by itself,
   const notOn = section('testing-setup', 'not-on');
   assert.match(notOn, /Testing setup not on/);
   assert.match(notOn, /The station takes the testing profile off by itself/);
-  assert.match(notOn, /erase it and press <b>Set up for testing<\/b> again/);
+  // Steering R-6 (02b review): not "again" (a Hello-screen setup started by itself) and the greyed button says why.
+  assert.match(notOn, /erase it, then press <b>Set up for testing<\/b>; if it is greyed, tap it to see why/);
+  assert.doesNotMatch(notOn, /again/);
+  assert.match(notOn, /drops that part once the profile is gone/);
   assert.doesNotMatch(notOn, /remove\b[^.]*\bSettings/i);
   assert.doesNotMatch(notOn, /VPN &amp; Device Management/);
 });
