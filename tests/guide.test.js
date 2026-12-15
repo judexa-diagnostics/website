@@ -125,11 +125,32 @@ test('a wiped iPhone is sent to Set up for testing, calmly, and the no-profile p
   assert.match(section('testing-setup', 'iphone-set-up'), /owner already set up/);
 });
 
-test('a declined seller is told to turn Auto activate to Do nothing first, and Auto activate says Set it up adds it', () => {
+test('a declined seller is told to turn Auto activate to Do nothing first, and Auto activate names the testing setup', () => {
   const declined = section('testing-setup', 'declined');
   assert.match(declined, /Do nothing/);
   assert.match(declined, /before you plug/);
   assert.match(section('auto-activate', 'choices'), /testing setup/);
+});
+
+// Package 02c: the Hello-screen choice that adds the testing setup on plug-in is "Set it up for testing"; "Set it up"
+// adds none.
+test('declined: Set it up for testing is the Hello-screen choice that adds the testing setup, Set it up adds none', () => {
+  const declined = section('testing-setup', 'declined');
+  assert.match(declined, /<b>Set it up for testing<\/b>/);
+  assert.match(declined, /<b>Set it up<\/b> adds none/);
+  assert.doesNotMatch(declined, /is on <b>Set it up<\/b> and your shop has the testing setup/);
+});
+
+// Steering R2-L4: a seller who signed out has no Apple Account; say what to do then.
+test('an owner-set-up phone usually has an Apple Account, and without one the guide says what to do', () => {
+  const setUp = section('testing-setup', 'iphone-set-up');
+  assert.match(setUp, /usually has their Apple Account; without one the App Store asks for it/);
+  assert.match(setUp, /<b>Set up for testing<\/b>/);
+});
+
+test('plug in an iPhone names both Hello-screen set-up choices', () => {
+  const html = fs.readFileSync(path.join(out, 'plug-in-iphone', 'index.html'), 'utf8');
+  assert.match(html, /If your shop chose <b>Set it up<\/b> or <b>Set it up for testing<\/b>, leave it plugged in/);
 });
 
 test('the choices are listed in the order the Station phones toolbar shows them, with the same names', () => {
