@@ -19,7 +19,7 @@ export default function Platform({ v }) {
           <img src="/assets/inphox-logo-144.png" alt="inphox logo" width="48" height="48" style={{ width: "3rem", height: "3rem", flex: "none" }} />
           <span style={{ fontSize: "1.125rem", fontWeight: "700", letterSpacing: "-.01em" }}>inphox platform</span>
         </div>
-        <h1 data-fx="" style={{ margin: "0", fontSize: "clamp(2rem,3.6vw,3.375rem)", lineHeight: "1.02", fontWeight: "650", fontStretch: "104%", letterSpacing: "-.02em", textWrap: "balance", maxWidth: "66.25rem" }}>Built in house, end to end. One record per device.</h1>
+        <h1 data-fx="" style={{ margin: "0", fontSize: "clamp(2rem,3.6vw,3.375rem)", lineHeight: "1.02", fontWeight: "650", fontStretch: "104%", letterSpacing: "-.02em", textWrap: "balance", maxWidth: "66.25rem" }}>One workflow, end to end. One record per device.</h1>
       </section>
       <section style={{ padding: "2rem clamp(1rem,3vw,2.5rem) 0" }}>
         <div style={{ display: "flex", gap: "0.375rem", flexWrap: "wrap", paddingBottom: "1rem", borderBottom: "1px solid #16130F" }}>
@@ -43,12 +43,12 @@ export default function Platform({ v }) {
           <span data-fx="" style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: "0.6875rem", color: "#6B6257", lineHeight: "1.6" }}>BUILT IN = part of inphox today<br />ON REQUEST = set up with your shop when you need it</span>
           <div data-fx="" style={{ display: "flex", flexDirection: "column", gap: "0.875rem", maxWidth: "45rem" }}>
             <p style={{ margin: "0", fontSize: "1.0625rem", lineHeight: "1.6", color: "#3A342D" }}>
-              We build inphox ourselves, from the station that tests a phone to the invoice that sells it. There is no stack of plug-ins underneath, so there is one record per device: the IMEI and everything that has happened to it.
+              We connect every stage from the station that tests a phone to the invoice that sells it around one record per device: the IMEI and everything that has happened to it.
             </p>
             {plat.more ? (
               <div className="fx-mount" style={{ display: "flex", flexDirection: "column", gap: "0.875rem" }}>
                 <p style={{ margin: "0", fontSize: "1rem", lineHeight: "1.6", color: "#3A342D" }}>
-                  Because it is one system, an accepted offer reserves the device, the sales order prints the label and invoice, and a return goes straight back into testing with its history intact.
+                  Because every module writes to that same record, an accepted offer reserves the device, the sales order prints the label and invoice, and a return goes straight back into testing with its history intact.
                 </p>
                 <p style={{ margin: "0", fontSize: "1rem", lineHeight: "1.6", color: "#3A342D" }}>
                   We don't connect to much on purpose. When a shop needs payments, shipping, a marketplace or its books connected, we set that up with them. Tell us what you use and we'll be straight about what works today.

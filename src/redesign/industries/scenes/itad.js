@@ -1072,7 +1072,7 @@ export default async function create(ctx) {
       { at: 0, title: 'One floor, every device tracked', body: 'Thousands of phones a day: receive, test, erase, grade, repair, store and ship, all in inphox.' },
       { at: 3.6, title: 'Receive lots against the manifest', body: 'Trucks unload pallet boxes of phones; every IMEI is scanned to the lot, so nothing goes missing.' },
       { at: 10.6, title: 'Test dozens of phones at once', body: 'Benches run full diagnostics; pass and fail land on each device record automatically.' },
-      { at: 16.6, title: 'Certified erasure for every device', body: 'Each phone is wiped and verified, and its certificate is filed with its history.' },
+      { at: 16.6, title: 'Verified erasure for every device', body: 'Each phone is sanitized by cryptographic erase (purge) per NIST SP 800-88 Rev. 2, verified and logged.' },
       { at: 22.1, title: 'Grade with photos, not guesswork', body: 'The photo booth captures every unit; graders set cosmetic grade in one tap.' },
       { at: 27.6, title: 'Repair what failed, tracked', body: 'Failed units route to technicians, with parts and labor tracked to the device.' },
       { at: 33.1, title: 'Store by bin, find instantly', body: 'Every device has a rack, shelf and bin, so pickers go straight to it.' },
