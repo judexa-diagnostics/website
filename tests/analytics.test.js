@@ -31,6 +31,9 @@ test('Do Not Track or Global Privacy Control: no visit id and nothing sent, ever
   assert.equal(optedOut(null), true, 'no browser (the server render): nothing');
   assert.equal(optedOut({ doNotTrack: '1' }), true);
   assert.equal(optedOut({ globalPrivacyControl: true }), true);
+  assert.equal(optedOut({ doNotTrack: 'yes' }), true, 'old Firefox says yes');
+  assert.equal(optedOut({ msDoNotTrack: '1' }), true);
+  assert.equal(optedOut({ doNotTrack: '0' }), false, 'an explicit 0 is not opted out');
   assert.equal(optedOut({}), false);
   // older browsers spelled it differently: Firefox before 32 answered 'yes', Internet Explorer / old Edge had msDoNotTrack
   assert.equal(optedOut({ doNotTrack: 'yes' }), true);
