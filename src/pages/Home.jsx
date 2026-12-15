@@ -5,6 +5,9 @@ import Station from '../redesign/Station.jsx';
 import PlanCard from '../components/PlanCard.jsx';
 import { FxScope } from '../redesign/fx/index.jsx';
 import { proofFacts, HOW_STEPS, VERIFIED_QUOTES, CAPS_ON_PHONE } from '../home.js';
+import { HOME_COPY } from '../homeCopy.js';
+import Rich from '../components/Rich.jsx';
+import Faq from '../components/Faq.jsx';
 import { TEAM, personAlt } from '../config.js';
 import '../home.css';
 const Story = lazy(() => import('../redesign/Story.jsx'));
@@ -26,12 +29,36 @@ function WhenNear({ children, fallback }) {
   return <div ref={ref}>{near ? children : fallback}</div>;
 }
 
+// The stock-list mockup is a picture of the product made of real controls. Its demo phones are not the site's words, so
+// search snippets skip it (data-nosnippet) and screen readers get one sentence instead (aria-hidden). What is hidden
+// from them must not take keyboard focus either, so every control inside leaves the tab order; a mouse or a finger still
+// plays the demo.
+const FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])';
+function Mockup({ label, children }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    const untab = () => { for (const c of el.querySelectorAll(FOCUSABLE)) if (c.tabIndex !== -1) c.tabIndex = -1; };
+    untab();
+    const mo = new MutationObserver(untab);
+    mo.observe(el, { childList: true, subtree: true });
+    return () => mo.disconnect();
+  }, []);
+  return (
+    <div className="hm-console">
+      <p className="hm-sr">{label}</p>
+      <div ref={ref} aria-hidden="true" data-nosnippet="">{children}</div>
+    </div>
+  );
+}
+
 // Home: hero with one call to action, proof, a short feature story, plan cards, then the close.
 // Every colour, radius and font is a template token (tokens.css, home.css). The 3D walkthrough
 // plays on its own; turned off (or with reduced motion) the stills show instead.
 export default function Home({ v }) {
   const { caps, goTrial, startLabel, home, ledger, moreRef, walkRef, xf, xfRef } = v;
   const proof = proofFacts();
+  const lang = v.langCode === 'ES' ? 'es' : 'en', copy = HOME_COPY[lang];
   return (
     <div className="hm">
       <section className="hm-hero" aria-label="inphox">
@@ -40,9 +67,12 @@ export default function Home({ v }) {
           <HeroPhone goTrial={goTrial} startLabel={startLabel} />
           <p className="hm-trust">{home.trust.map((x, i) => <Fragment key={x}>{i ? <span aria-hidden="true"> · </span> : null}<span>{x}</span></Fragment>)}</p>
         </div>
-        <div className="hm-console">
-          <HeroConsole />
-        </div>
+        <Mockup label="Screenshot of the inphox inventory screen"><HeroConsole /></Mockup>
+      </section>
+
+      <section className="hm-wrap hm-what" aria-labelledby="hm-what" lang={lang} data-no-tr="">
+        <h2 id="hm-what">{copy.what.h}</h2>
+        <p>{copy.what.p}</p>
       </section>
 
       <section className="hm-wrap hm-proof" aria-label="inphox in numbers">
@@ -54,10 +84,19 @@ export default function Home({ v }) {
         ))}
       </section>
 
+      <section className="hm-wrap hm-sec hm-parts" lang={lang} data-no-tr="">
+        {copy.parts.map(x => (
+          <section key={x.id} className="hm-part" aria-labelledby={'hm-part-' + x.id}>
+            <h2 id={'hm-part-' + x.id}>{x.h}</h2>
+            {x.p.map(p => <p key={p}><Rich text={p} lang={lang} /></p>)}
+          </section>
+        ))}
+      </section>
+
       <section id="how" className="hm-wrap hm-sec" aria-labelledby="hm-how">
         <div className="hm-sec-head">
           <span className="hm-kicker">How it works</span>
-          <h2 id="hm-how">From the bench to the buyer, one record per device.</h2>
+          <h2 id="hm-how">How a used phone moves from intake to the buyer.</h2>
         </div>
         <div className="hm-row">
           {home.walk
@@ -81,7 +120,7 @@ export default function Home({ v }) {
         <div className="hm-sec-head hm-sec-head-row">
           <div>
             <span className="hm-kicker">After the sale</span>
-            <h2 id="hm-after">Everything that happens after the sale, too.</h2>
+            <h2 id="hm-after">Returns, listings and customer records.</h2>
             <p>For your customers and your vendors.</p>
           </div>
           <a className="hm-link" href="/features">See every feature →</a>
@@ -102,7 +141,8 @@ export default function Home({ v }) {
       <section ref={xfRef} className="hm-wrap hm-sec hm-xf" aria-labelledby="hm-xf">
         <div className="hm-xf-l">
           <span className="hm-kicker">Before and after</span>
-          <h2 id="hm-xf">The work stays the same. <span>The busywork goes away.</span></h2>
+          <h2 id="hm-xf">Phone store inventory before and with inphox.</h2>
+          <p className="hm-xf-p">The work stays the same. The busywork goes away.</p>
           <div className={'fx-paper hm-ledger' + ((xf.length > 0 && xf[0].on) ? ' fx-ledger-on' : '')}>
             <span className="hm-ledger-margin" />
             <div className="hm-ledger-head"><span>INVENTORY · OCT</span><span>pg 14</span></div>
@@ -148,7 +188,7 @@ export default function Home({ v }) {
         <div className="hm-sec-head hm-sec-head-row">
           <div>
             <span className="hm-kicker">Founders</span>
-            <h2 id="hm-founders">The people who build inphox.</h2>
+            <h2 id="hm-founders">The founders of inphox.</h2>
           </div>
           <a className="hm-link" href="/about">Meet the team →</a>
         </div>
@@ -170,7 +210,7 @@ export default function Home({ v }) {
         <div className="hm-sec-head hm-sec-head-row">
           <div>
             <span className="hm-kicker">Plans</span>
-            <h2 id="hm-plans">Start free. Move up when you need more checks.</h2>
+            <h2 id="hm-plans">Plans for phone stores, starting free.</h2>
           </div>
           <a className="hm-link" href="/pricing">Compare all plans →</a>
         </div>
@@ -179,9 +219,15 @@ export default function Home({ v }) {
         </div>
       </section>
 
+      <section className="hm-wrap hm-sec" aria-labelledby="hm-faq" lang={lang} data-no-tr="">
+        <h2 id="hm-faq">{copy.faqTitle}</h2>
+        <Faq items={copy.faq} />
+      </section>
+
       <section className="hm-wrap hm-sec hm-close" aria-labelledby="hm-close">
         <div className="hm-close-l">
-          <h2 id="hm-close">Start with one station. Add locations when you're ready.</h2>
+          <h2 id="hm-close">How to start with inphox.</h2>
+          <p>Start with one station. Add locations when you are ready.</p>
           <div className="hm-ctas">
             <button type="button" className="ix-btn is-primary hm-cta" onClick={goTrial}>{startLabel}</button>
             <a className="ix-btn hm-cta" href="/pricing">See plans</a>

@@ -1,0 +1,9 @@
+/* The FAQ list on the home page and the product pages (Faq.jsx). Template tokens only. */
+.ix-faq { border-top: 1px solid var(--pmm-text); max-width: 56rem; margin-top: 1.25rem; }
+.ix-faq details { border-bottom: 1px solid var(--pmm-border-soft); }
+.ix-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3rem; padding: .75rem 0; cursor: pointer; list-style: none; font-size: 1.0625rem; font-weight: 700; line-height: 1.35; color: var(--pmm-text); }
+.ix-faq summary::-webkit-details-marker { display: none; }
+.ix-faq summary::after { content: "+"; flex: none; font-weight: 700; color: var(--pmm-brand-fill); }
+.ix-faq details[open] summary::after { content: "\2212"; }
+.ix-faq summary:focus-visible { outline: 2px solid var(--pmm-focus-outline); outline-offset: 2px; }
+.ix-faq p { margin: 0 0 1rem; max-width: 44rem; font-size: 1rem; line-height: 1.6; color: var(--pmm-text-2); }

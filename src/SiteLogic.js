@@ -59,7 +59,7 @@ export default class SiteLogic extends DCLogic {
     menu:false, langOpen:false, w: typeof window !== 'undefined' ? window.innerWidth : 1440, swipe:'',
     walk:false,
     tenStage:[0,0,0,0,0,0,0,0,0,0],
-    xfOn:false, ind:0, platMore:false, platCat:'All',
+    xfOn:false, ind:0, platCat:'All',
     fMod:'All', fQ:'',
     c:{name:'',email:'',company:'',site:'',locs:'',segment:'',volume:'',msg:'',trap:''}, cRep:{}, cErr:{}, cSent:false, cSending:false, cSendErr:'', live:false,
     siShop:'', siErr:'', siLast: readLastShop()
@@ -215,7 +215,7 @@ export default class SiteLogic extends DCLogic {
       ruleR: wide ? '1px solid var(--pmm-border-soft)' : '0'
     };
     const is = {}; PAGES.forEach(p => is[p] = s.page === p); is.notfound = s.page === 'notfound';
-    const nav = { pricing: s.page === 'pricing' ? 'var(--pmm-brand)' : 'transparent', about: s.page === 'about' ? 'var(--pmm-brand)' : 'transparent' };
+    const nav = { pricing: s.page === 'pricing' ? 'var(--pmm-brand)' : 'transparent', about: s.page === 'about' ? 'var(--pmm-brand)' : 'transparent', repairs: s.page === 'repairs' ? 'var(--pmm-brand)' : 'transparent', sales: s.page === 'sales' ? 'var(--pmm-brand)' : 'transparent' };
     // Languages: every page is in English and Spanish (src/i18n); the URL carries the language (/es/...).
     const langs = [['EN','English'],['ES','Español']];
     const lc = s.lang === 'ES' && hasSpanish(s.page) ? 'es' : 'en', cw = CHROME[lc];
@@ -225,8 +225,8 @@ export default class SiteLogic extends DCLogic {
     const chrome = {
       c: cw, lc, product, isAg, showLang: hasSpanish(s.page), swipe: s.swipe,
       switcher: [
-        { key: 'inv', label: cw.inv, long: cw.invLong, desc: cw.invDesc, href: pathFor('home', lc), on: !isAg },
-        { key: 'ag', label: cw.ag, long: cw.agLong, desc: cw.agDesc, href: pathFor('autograding', lc), on: isAg }
+        { key: 'inv', label: cw.inv, long: cw.invLong, desc: cw.invDesc, href: pathFor('inventory', lc), on: !isAg, current: s.page === 'inventory' },
+        { key: 'ag', label: cw.ag, long: cw.agLong, desc: cw.agDesc, href: pathFor('autograding', lc), on: isAg, current: s.page === 'autograding' }
       ],
       // via names the page too on an industry page (buyback-header), so Admin's "By website page" credits the right page
       agStart: agStartUrl(spot('header'), lc, agRef), agStartMenu: agStartUrl(spot('menu'), lc, agRef), agStartFooter: agStartUrl(spot('footer'), lc, agRef)
@@ -239,7 +239,7 @@ export default class SiteLogic extends DCLogic {
       menuOpen: s.menu, menuLabel: s.menu ? cw.close : cw.menu, menuBtnBg: s.menu ? 'var(--pmm-text)' : 'transparent', menuBtnFg: s.menu ? 'var(--pmm-bg)' : 'var(--pmm-text)',
       toggleMenu: () => this.setState({ menu: !s.menu, langOpen:false }),
       chrome,
-      menuItems: isAg ? cw.agMenu.map(([label, href, desc]) => { const ext = /^https?:/.test(href); return { label, desc, href, ext, path: ext ? new URL(href).host : href, bg: !ext && href === pathFor('autograding', lc) ? 'var(--pmm-brand-soft)' : 'var(--pmm-surface)' }; }) : [['Industries','industries','Refurbishers, repair shops, buy and sell shops, retail chains, individual operators'],['Features','features','Every module, listed plainly'],['Pricing','pricing',`${FREE.name}, ${BASICS.name}, ${GROWTH.name}, ${MAX.name} and Enterprise`],['Contact','contact','Talk to sales about volume and locations'],['Learn more','platform','How it is built and the device record'],['About us','about','Who we are, our founders and our team'],['Security','security','Encryption, access, erasure and how long data is kept']]
+      menuItems: isAg ? cw.agMenu.map(([label, href, desc]) => { const ext = /^https?:/.test(href); return { label, desc, href, ext, path: ext ? new URL(href).host : href, bg: !ext && href === pathFor('autograding', lc) ? 'var(--pmm-brand-soft)' : 'var(--pmm-surface)' }; }) : [['Inventory','inventory','Every phone by IMEI, with its status, cost and shelf'],['Repairs','repairs','Repair tickets that stay with the device'],['Sales','sales','Quotes, orders, invoices and shipping'],['Industries','industries','Refurbishers, repair shops, buy and sell shops, retail chains, individual operators'],['Features','features','Every module, listed plainly'],['Pricing','pricing',`${FREE.name}, ${BASICS.name}, ${GROWTH.name}, ${MAX.name} and Enterprise`],['Contact','contact','Talk to sales about volume and locations'],['Learn more','platform','How it is built and the device record'],['About us','about','Who we are, our founders and our team'],['Security','security','Encryption, access, erasure and how long data is kept']]
         .map(([label,p,desc]) => ({ label, desc, href: pathFor(p), path: pathFor(p), bg: s.page === p ? 'var(--pmm-brand-soft)' : 'var(--pmm-surface)' })),
       langOpen: s.langOpen, langCode: s.lang, langName: (langs.find(l => l[0] === s.lang) || langs[0])[1],
       toggleLang: () => this.setState({ langOpen: !s.langOpen }),
@@ -404,7 +404,7 @@ export default class SiteLogic extends DCLogic {
     const plat = {
       cats: cats.map(c => { const sel = c === s.platCat; return { t:c, bg: sel ? '#16130F' : '#FFFFFF', fg: sel ? '#F6F2EA' : '#16130F', bd: sel ? '#16130F' : '#D9D0C2', pick: () => this.setState({ platCat:c }) }; }),
       items: this.integrations.map(([n,c,st]) => { const hit = s.platCat === 'All' || s.platCat === c; return { n, s: st, fg: hit ? '#16130F' : '#D9D0C2', sc: !hit ? '#D9D0C2' : st === 'BUILT IN' ? '#1E7A4A' : MUTED_TEXT }; }),
-      more: s.platMore, moreLabel: s.platMore ? 'Read less ▴' : 'Read more ▾', toggle: () => this.setState({ platMore: !s.platMore })
+      lang: s.lang === 'ES' ? 'es' : 'en'
     };
     const rec = this.record.map(([t,e,src,u,l]) => ({ t, e, s:src, u, l }));
 

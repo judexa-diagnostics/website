@@ -15,6 +15,11 @@ const unesc = s => s.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceA
 const head = html => html.slice(0, html.indexOf('</head>'));
 const one = (html, re) => [...html.matchAll(re)].map(m => unesc(m[1]));
 
+// A title of 50 to 60 characters is shown whole in search results. Policy pages keep their plain names, and /sales keeps
+// the founders' wording (64).
+const PLAIN_TITLES = new Set(['terms', 'privacy', 'refunds', 'copyright', 'law-enforcement', 'subprocessors', 'erasure', 'cookies', 'accessibility']);
+const titleFits = r => r.index === false || PLAIN_TITLES.has(r.page) || (r.page === 'sales' && r.title.length <= 64) || (r.title.length >= 50 && r.title.length <= 60);
+
 const known = new Set(ROUTES.map(r => r.path));
 const titles = new Map(), descriptions = new Map();
 
@@ -26,6 +31,7 @@ for (const r of ROUTES) {
   const t = one(h, /<title>([^<]*)<\/title>/g);
   if (t.length !== 1) fail(where, `${t.length} <title> tags in <head>`);
   else if (t[0] !== r.title) fail(where, `title "${t[0]}" is not routes.js "${r.title}"`);
+  if (!titleFits(r)) fail(where, `title is ${r.title.length} characters, not 50 to 60: "${r.title}"`);
   const d = one(h, /<meta name="description" content="([^"]*)">/g);
   if (d.length !== 1 || !d[0].trim()) fail(where, `${d.length} meta descriptions`);
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
@@ -68,6 +74,8 @@ for (const r of ROUTES) {
 const sitemap = fs.existsSync(path.join(dist, 'sitemap.xml')) ? read('sitemap.xml') : '';
 const listed = new Set(one(sitemap, /<loc>([^<]*)<\/loc>/g));
 const want = new Set(ROUTES.filter(r => r.index !== false).map(r => canonicalFor(r.page, r.lang || 'en')));
+for (const u of listed) if (!u.startsWith(SITE + '/')) fail('sitemap.xml', `lists ${u}, not on ${SITE}`);
+for (const m of one(sitemap, /<lastmod>([^<]*)<\/lastmod>/g)) if (!/^\d{4}-\d{2}-\d{2}$/.test(m)) fail('sitemap.xml', `lastmod "${m}" is not a date`);
 for (const u of want) if (!listed.has(u)) fail('sitemap.xml', 'missing ' + u);
 for (const u of listed) if (!want.has(u)) fail('sitemap.xml', 'lists ' + u + ', which is not an indexable page');
 

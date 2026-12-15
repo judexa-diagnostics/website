@@ -52,6 +52,9 @@
 @keyframes fx-swipe-r { from { opacity: 0; transform: translate3d(-6%, 0, 0); } }
 
 /* The product switch in the header and the menu: two segments, the current product filled. */
+/* The prerendered header is drawn 1440 px wide. A phone lays it out before the script runs, and a link too many makes the
+   page wider than the screen, which the script then measures. So these links are gone from the first paint. */
+@media (max-width: 1239px) { .fx-xwide { display: none !important; } }
 .fx-prod { align-items: center; gap: 2px; margin-left: 0.75rem; padding: 3px; border: 1px solid var(--pmm-border-soft); border-radius: 999px; background: var(--pmm-surface); }
 .fx-prod.is-block { display: flex; margin-left: 0; }
 .fx-prod.is-block .fx-prod-opt { flex: 1; justify-content: center; height: 2.5rem; }

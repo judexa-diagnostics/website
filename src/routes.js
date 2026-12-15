@@ -6,19 +6,25 @@ import { INDUSTRY_META, isIndustryPage } from './autograding/industryMeta.js';
 export const SITE = 'https://www.inphox.net';
 export const SITE_NAME = 'inphox';
 
+// updated: the day the page's words last changed, the sitemap's <lastmod>. Set it when you change a page's copy; a page
+// without one lists no date. crumb: the page's short name in its BreadcrumbList (else the title up to ' | ' or ': ').
 // index: false keeps a page out of the sitemap and adds noindex (account doors and the busy page are not content).
 const EN_ROUTES = [
-  { page: 'home', path: '/', title: 'Used phone testing, data erasure and inventory software | inphox', description: 'Test, erase, grade, track and sell used phones, tablets and laptops. inphox is one platform for intake, diagnostics, verified erasure, inventory, repairs and sales.' },
-  { page: 'autograding', path: '/autograding', title: 'AI device grading for phones, tablets and laptops | inphox Autograding', description: 'Automated cosmetic grading for used phones, tablets, laptops and watches. Photos in, a consistent A to D grade with every flaw measured. Open API, zero data retention.' },
-  { page: 'about', path: '/about', title: 'About inphox: founders and company', description: 'inphox LLC builds software for businesses that buy, fix and resell used electronics. Founder & CEO Christopher Luk; co-founders Sri Vatsa Vuddanti and Iniyan Kannappan.' },
+  { page: 'home', path: '/', title: 'Used phone inventory, repair and sales software | inphox', description: 'Track every phone by IMEI from buy to sale. inphox runs inventory, testing, grading, repairs, sales orders and shipping for phone shops. Start free.', updated: '2026-12-14' },
+  { page: 'inventory', path: '/inventory', title: 'Used phone inventory software with IMEI tracking | inphox', crumb: 'Inventory', description: 'Track each used phone by IMEI with its grade, cost, price, status and shelf. Scan phones in, move stock between stores and export reports. Start free.', updated: '2026-12-14' },
+  { page: 'repairs', path: '/repairs', title: 'Phone repair shop software tied to each device | inphox', crumb: 'Repairs', description: 'Repair tickets for your own stock and for customer phones, on one IMEI record. Parts by serial number, QC checklist and repair status in your stock list.', updated: '2026-12-14' },
+  // 64 characters, 4 over the 50-60 rule: the founders' brief gives this title word for word.
+  { page: 'sales', path: '/sales', title: 'Sales orders, invoices and shipping for phone resellers | inphox', crumb: 'Sales', description: 'Sell used phones one at a time or by the lot. Send quotes, hold each phone for the buyer, invoice, take payment and track shipping from your stock list.', updated: '2026-12-14' },
+  { page: 'autograding', path: '/autograding', title: 'AI grading for used phones from photos | inphox Autograding', description: 'Automated cosmetic grading for used phones, tablets, laptops and watches. Photos in, a consistent A to D grade with every flaw measured. Open API, zero data retention.' },
+  { page: 'about', path: '/about', title: 'About inphox: used phone software company and founders', description: 'inphox LLC builds software for businesses that buy, fix and resell used electronics. Founder & CEO Christopher Luk; co-founders Sri Vatsa Vuddanti and Iniyan Kannappan.' },
   { page: 'features', path: '/features', title: 'Features: testing, erasure, grading and inventory | inphox', description: 'Every inphox feature: device diagnostics, verified erasure, grading, inventory by location, repairs, orders, price lists and the marketplace.' },
-  { page: 'pricing', path: '/pricing', title: 'Pricing and plans | inphox', description: 'inphox plans from Free to Enterprise. Device checks, stations, seats and marketplace fees, with prices shown up front.' },
-  { page: 'industries', path: '/industries', title: 'Industries: refurbishers, repair shops and trade-in stores | inphox', description: 'inphox for refurbishers and ITAD, independent repair shops, buy, sell and trade-in shops, multi-location retail and online sellers.' },
-  { page: 'platform', path: '/platform', title: 'The inphox platform: one workflow, one record per device', description: 'The inphox platform connects testing, erasure, inventory, repairs and sales on one record per device.' },
-  { page: 'security', path: '/security', title: 'Security at inphox', description: 'How inphox protects accounts and data: encryption in transit, hashed credentials, access logging, least-privilege access, verified erasure and clear retention.' },
-  { page: 'careers', path: '/careers', title: 'Careers at inphox', description: 'Open roles at inphox and how to apply.' },
-  { page: 'contact', path: '/contact', title: 'Contact inphox sales and support', description: 'Talk to inphox about plans, enterprise volumes, stations and support.' },
-  { page: 'start', path: '/start', title: 'Start with inphox', description: 'Open your inphox shop and choose a plan.' },
+  { page: 'pricing', path: '/pricing', title: 'Phone shop software plans and pricing, from $0 | inphox', description: 'inphox plans from Free to Enterprise. Device checks, stations, seats and marketplace fees, with prices shown up front.' },
+  { page: 'industries', path: '/industries', title: 'Software for refurbishers, repair and trade-in | inphox', description: 'inphox for refurbishers and ITAD, independent repair shops, buy, sell and trade-in shops, multi-location retail and online sellers.' },
+  { page: 'platform', path: '/platform', title: 'The inphox platform: one workflow, one record per device', description: 'How inphox connects intake, testing, erasure, grading, inventory, repairs and sales on one record per device, and what that record tells you.', updated: '2026-12-14' },
+  { page: 'security', path: '/security', title: 'Security: how inphox protects your shop and its data', description: 'How inphox protects accounts and data: encryption in transit, hashed credentials, access logging, least-privilege access, verified erasure and clear retention.' },
+  { page: 'careers', path: '/careers', title: 'Careers at inphox: open roles in used phone software', description: 'Open roles at inphox and how to apply.' },
+  { page: 'contact', path: '/contact', title: 'Contact inphox: phone shop software sales and support', description: 'Talk to inphox about plans, enterprise volumes, stations and support.' },
+  { page: 'start', path: '/start', title: 'Start free with inphox: open your phone shop account', description: 'Open your inphox shop and choose a plan.' },
   { page: 'signin', path: '/signin', title: 'Sign in to your shop | inphox', description: 'Sign in to your inphox shop.', index: false },
   { page: 'signup-busy', path: '/signup-busy', title: 'Sign-up is busy | inphox', description: 'Sign-up is busy right now. Please try again shortly.', index: false },
   { page: 'terms', path: '/terms', title: 'Terms of Service | inphox', description: 'The terms for using inphox.' },
@@ -34,17 +40,20 @@ const EN_ROUTES = [
 
 // Every page in Spanish too, at /es/<path> (home: /es), with its own title and description (Chris 2026-11-24).
 const ES_META = {
-  home: ['Software para probar, borrar e inventariar teléfonos usados | inphox', 'Prueba, borra, califica y vende teléfonos, tabletas y laptops usados. Una plataforma para recepción, diagnóstico, borrado verificado, inventario y reparaciones.'],
-  autograding: ['Calificación de dispositivos con IA en 7–8 s | inphox Autograding', 'Calificación cosmética automática de teléfonos, tabletas, laptops y relojes usados. Fotos de entrada, una calificación A a D constante con cada defecto medido.'],
-  about: ['Sobre inphox: fundadores y empresa', 'inphox LLC crea software para negocios de electrónicos usados. Fundador y CEO Christopher Luk; cofundadores Sri Vatsa Vuddanti e Iniyan Kannappan.'],
-  features: ['Funciones: pruebas, borrado, calificación e inventario | inphox', 'Todas las funciones de inphox: diagnóstico, borrado verificado, calificación, inventario por ubicación, reparaciones, pedidos, listas de precios y marketplace.'],
-  pricing: ['Precios y planes | inphox', 'Planes de inphox desde Gratis hasta Enterprise. Revisiones de dispositivos, estaciones, usuarios y comisiones del marketplace, con los precios a la vista.'],
-  industries: ['Industrias: reacondicionadores, talleres y tiendas de canje | inphox', 'inphox para reacondicionadores e ITAD, talleres de reparación independientes, tiendas de compra, venta y canje, cadenas con varias sucursales y vendedores en línea.'],
-  platform: ['La plataforma inphox: un flujo continuo, un registro por dispositivo', 'La plataforma inphox conecta pruebas, borrado, inventario, reparaciones y ventas en un solo registro por dispositivo.'],
-  security: ['Seguridad en inphox', 'Cómo inphox protege cuentas y datos: cifrado en tránsito, credenciales con hash, registro de accesos, mínimo privilegio, borrado verificado y retención clara.'],
-  careers: ['Empleo en inphox', 'Vacantes abiertas en inphox y cómo postularte.'],
-  contact: ['Contacta a ventas y soporte de inphox', 'Habla con inphox sobre planes, volúmenes empresariales, estaciones y soporte.'],
-  start: ['Empieza con inphox', 'Abre tu tienda inphox y elige un plan.'],
+  home: ['Software de inventario y venta de teléfonos usados | inphox', 'Rastrea cada teléfono por IMEI desde la compra hasta la venta. Inventario, pruebas, calificación, reparaciones, pedidos y envíos para tu tienda. Empieza gratis.'],
+  inventory: ['Software de inventario de teléfonos con IMEI | inphox', 'Rastrea cada teléfono usado por IMEI con su calificación, costo, precio, estado y estante. Escanea, mueve inventario entre tiendas y exporta. Empieza gratis.', 'Inventario'],
+  repairs: ['Software para talleres de reparación de celulares | inphox', 'Órdenes de reparación para tu inventario y para clientes, en un registro por IMEI. Piezas por número de serie, control de calidad y estado en tu inventario.', 'Reparaciones'],
+  sales: ['Pedidos, facturas y envíos para revender teléfonos | inphox', 'Vende teléfonos usados por unidad o por lote. Cotiza, aparta cada teléfono para el comprador, factura, cobra y rastrea el envío desde tu inventario.', 'Ventas'],
+  autograding: ['Calificación de teléfonos con IA y fotos | Autograding', 'Calificación cosmética automática de teléfonos, tabletas, laptops y relojes usados. Fotos de entrada, una calificación A a D constante con cada defecto medido.'],
+  about: ['Sobre inphox: software para tiendas de teléfonos usados', 'inphox LLC crea software para negocios de electrónicos usados. Fundador y CEO Christopher Luk; cofundadores Sri Vatsa Vuddanti e Iniyan Kannappan.'],
+  features: ['Funciones: pruebas, borrado e inventario por IMEI | inphox', 'Todas las funciones de inphox: diagnóstico, borrado verificado, calificación, inventario por ubicación, reparaciones, pedidos, listas de precios y marketplace.'],
+  pricing: ['Precios y planes para tiendas de teléfonos | inphox', 'Planes de inphox desde Gratis hasta Enterprise. Revisiones de dispositivos, estaciones, usuarios y comisiones del marketplace, con los precios a la vista.'],
+  industries: ['Software para talleres, reacondicionado y canje | inphox', 'inphox para reacondicionadores e ITAD, talleres de reparación independientes, tiendas de compra, venta y canje, cadenas con varias sucursales y vendedores en línea.'],
+  platform: ['Plataforma inphox: un registro para cada dispositivo', 'Cómo inphox conecta recepción, pruebas, borrado, calificación, inventario, reparaciones y ventas en un registro por dispositivo, y qué te dice ese registro.'],
+  security: ['Seguridad en inphox: cómo protegemos tus datos | inphox', 'Cómo inphox protege cuentas y datos: cifrado en tránsito, credenciales con hash, registro de accesos, mínimo privilegio, borrado verificado y retención clara.'],
+  careers: ['Empleo en inphox: vacantes en software para tiendas', 'Vacantes abiertas en inphox y cómo postularte.'],
+  contact: ['Contacta a inphox: ventas y soporte para tu tienda', 'Habla con inphox sobre planes, volúmenes empresariales, estaciones y soporte.'],
+  start: ['Empieza gratis: abre la cuenta de tu tienda | inphox', 'Abre tu tienda inphox y elige un plan.'],
   signin: ['Entra a tu tienda | inphox', 'Entra a tu tienda inphox.'],
   'signup-busy': ['El registro está ocupado | inphox', 'El registro está ocupado en este momento. Inténtalo de nuevo en un momento.'],
   terms: ['Términos del servicio | inphox', 'Los términos para usar inphox.'],
@@ -66,7 +75,7 @@ export const ROUTES = [
   ...ALL_EN.map(r => {
     const m = ES_META[r.page] || IND_ES[r.page];
     if (!m) throw new Error('routes: no Spanish title for ' + r.page);
-    return { ...r, path: r.path === '/' ? '/es' : '/es' + r.path, title: m[0], description: m[1], lang: 'es', enPath: r.path };
+    return { ...r, path: r.path === '/' ? '/es' : '/es' + r.path, title: m[0], description: m[1], ...(m[2] ? { crumb: m[2] } : {}), lang: 'es', enPath: r.path };
   })
 ];
 

@@ -71,7 +71,7 @@ describe('home rendered', () => {
   test('hero: the phone holds a real H1, Start free first, See plans second, the trust line under it', () => {
     const html = render({ page: 'home' });
     const main = html.slice(html.indexOf('<main'));
-    assert.match(main, /<h1 class="hp-h1">The all-in-one platform for used electronics/);
+    assert.match(main, /<h1 class="hp-h1">Inventory, repair and sales software for used phone shops\.<\/h1><p class="hp-p">One system from intake to shipped order\.</);
     assert.equal((main.match(/<h1[ >]/g) || []).length, 1, 'one H1 on the page');
     // Chris 10-27: the phone and its easter eggs (swipe up: home screen, Box it game) stay on the home page.
     assert.match(main, /hp-phone/);
@@ -81,10 +81,10 @@ describe('home rendered', () => {
     assert.ok(hero.indexOf('>Start free<') < hero.indexOf('>See plans<') && hero.indexOf('>See plans<') < hero.indexOf('Free plan: 25 device checks a month'));
   });
 
-  test('order: hero, proof, how it works, after the sale, station, plans, close', () => {
+  test('order: hero, what inphox is, proof, its three parts, how it works, after the sale, station, plans, questions, close', () => {
     const html = render({ page: 'home' });
     const at = s => { const i = html.indexOf(s); assert.ok(i > 0, s); return i; };
-    const order = ['hm-hero', 'hm-proof', 'id="how"', 'id="hm-after"', 'st-root', 'id="hm-plans"', 'id="hm-close"'].map(at);
+    const order = ['hm-hero', 'id="hm-what"', 'hm-proof', 'id="hm-part-inventory"', 'id="hm-part-repairs"', 'id="hm-part-sales"', 'id="how"', 'id="hm-after"', 'st-root', 'id="hm-plans"', 'id="hm-faq"', 'id="hm-close"'].map(at);
     assert.deepEqual(order, [...order].sort((a, b) => a - b));
   });
 
@@ -98,7 +98,7 @@ describe('home rendered', () => {
   test('plan cards: Free, Basics and Growth from pricing.js, linking to the hub (Contact while sign-up is closed), then Compare all plans', async () => {
     const { signupOpen } = await import('../src/config.js');
     const html = render({ page: 'home' });
-    const plans = html.slice(html.indexOf('id="hm-plans"'), html.indexOf('id="hm-close"'));
+    const plans = html.slice(html.indexOf('id="hm-plans"'), html.indexOf('id="hm-faq"'));
     assert.deepEqual([...plans.matchAll(/class="pl-name">([^<]+)</g)].map(m => m[1]), ['Always Free', 'Basics', 'Growth']);
     for (const [code, price] of [['free', '$0'], ['basics', '$30'], ['growth', '$150']]) {
       assert.ok(plans.includes(signupOpen ? `href="https://home.inphox.net/signup?plan=${code}"` : 'href="/contact"'), code);

@@ -16,7 +16,6 @@ Play Box it	Jugar Empácalo
 Play the walkthrough	Ver el recorrido
 Play →	Jugar →
 Playing…	Reproduciendo…
-Plug in ten or more of your phones and judge the results yourself.	Conecta diez o más de tus teléfonos y juzga tú mismo los resultados.
 Plug in your first device	Conecta tu primer dispositivo
 Plug it in	Conéctalo
 Plug it in. The phone tells inphox the rest.	Conéctalo. El teléfono le dice a inphox el resto.
@@ -41,7 +40,6 @@ Quick lookup	Consulta rápida
 Quote, convert, invoice	Cotiza, convierte, factura
 Quotes, sales orders & invoices	Cotizaciones, pedidos de venta y facturas
 RMA intake that brings returned devices back into the test-and-grade flow.	Recepción de RMA que regresa los dispositivos devueltos al flujo de prueba y calificación.
-Read more ▾	Leer más ▾
 Reading device…	Leyendo el dispositivo…
 Receive and verify against the manifest	Recibe y verifica contra el manifiesto
 Receive lot and scan the manifest	Recibe el lote y escanea el manifiesto
@@ -163,11 +161,10 @@ Start	Empezar
 Start at one bench. The system and the price grow in steps you can see in advance.	Empieza con un banco de trabajo. El sistema y el precio crecen en pasos que puedes ver por adelantado.
 Start free	Empieza gratis
 Start free. Every plan includes device checks. Prepaid and overage plans available.	Empieza gratis. Todos los planes incluyen revisiones de dispositivos. Hay planes prepagados y con excedentes.
-Start free. Move up when you need more checks.	Empieza gratis. Sube de plan cuando necesites más revisiones.
 Start with Basics	Empieza con Basics
 Start with Growth	Empieza con Growth
 Start with Max	Empieza con Max
-Start with one station. Add locations when you're ready.	Empieza con una estación. Agrega ubicaciones cuando estés listo.
+Start with one station. Add locations when you are ready.	Empieza con una estación. Agrega ubicaciones cuando estés listo.
 Station B-04	Estación B-04
 Status	Estado
 Stock	Inventario
@@ -202,17 +199,13 @@ Sanitized by cryptographic erase (purge) per NIST SP 800-88 Rev. 2, verified and
 Supported devices are sanitized by cryptographic erase (purge) per NIST SP 800-88 Rev. 2, verified and logged. Each erase records the device identifier, method, standard, verification result and time in a signed record. If a device is locked, faulty or cannot be verified, no certificate is issued.	Los dispositivos compatibles se sanitizan mediante borrado criptográfico (purga) conforme a NIST SP 800-88 Rev. 2, verificado y registrado. Cada borrado guarda el identificador del dispositivo, el método, el estándar, el resultado de verificación y la hora en un registro firmado. Si un dispositivo está bloqueado, tiene una falla o no puede verificarse, no se emite certificado.
 Testing, erasure, inventory, repairs and sales share one record per IMEI from intake to sale.	Pruebas, borrado, inventario, reparaciones y ventas comparten un solo registro por IMEI desde la recepción hasta la venta.
 Tests, erasure and grading run side by side. Each device gets a card, and each card prints the label that goes on the device. Hover one.	Las pruebas, el borrado y la calificación corren lado a lado. Cada dispositivo recibe una tarjeta, y cada tarjeta imprime la etiqueta que va en el dispositivo. Pasa el cursor sobre una.
-The all-in-one platform for used electronics.	La plataforma todo en uno para electrónica usada.
 The assistant	El asistente
-The busywork goes away.	El trabajo tedioso desaparece.
 The device fills its own record: identity, storage, carrier, locks, battery and parts. No typing.	El dispositivo llena su propio registro: identidad, almacenamiento, operador, bloqueos, batería y piezas. Sin escribir.
 The link may be old or mistyped.	Es posible que el enlace sea antiguo o esté mal escrito.
-The people who build inphox.	Las personas que construyen inphox.
 The providers that host our databases, take payments, deliver email and text messages, ship, check addresses and supply device data are listed, with what each one does.	Los proveedores que alojan nuestras bases de datos, procesan pagos, entregan correos y mensajes de texto, envían, verifican direcciones y suministran datos de dispositivos están en la lista, con lo que hace cada uno.
 The records you put into inphox belong to you or your business. When you delete your account we delete or de-identify the rest within 30 days, except what the law or security needs us to keep, such as billing and tax records.	Los registros que ingresas en inphox te pertenecen a ti o a tu negocio. Cuando eliminas tu cuenta, eliminamos o desidentificamos el resto dentro de 30 días, salvo lo que la ley o la seguridad nos obliguen a conservar, como los registros de facturación e impuestos.
 The same system runs a single repair counter or a 40-store network. You move up a plan as your volume grows, and every price is published.	El mismo sistema opera un solo mostrador de reparación o una red de 40 tiendas. Subes de plan a medida que crece tu volumen, y todos los precios están publicados.
 The walkthrough as stills	El recorrido en imágenes fijas
-The work stays the same.	El trabajo sigue igual.
 Third-party routing	Enrutamiento a terceros
 This is the audit trail buyers, insurers and compliance teams ask for, built as a side effect of normal work.	Este es el historial de auditoría que piden compradores, aseguradoras y equipos de cumplimiento, creado como efecto secundario del trabajo normal.
 This page does not exist	Esta página no existe

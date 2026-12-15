@@ -100,6 +100,7 @@ export const CHROME = {
     invLong: 'inphox Inventory', agLong: 'inphox Autograding',
     about: 'About', pricing: 'Pricing', signin: 'Sign in',
     agPricing: 'Autograding pricing', agDocs: 'API docs', agSignin: 'Sign in to Autograding', agStart: 'Start free',
+    repairs: 'Repairs', sales: 'Sales',
     menu: 'Menu', close: 'Close', language: 'Language',
     switchTo: 'Switch product',
     invDesc: 'Testing, erasure, inventory, repairs and sales for your shop',
@@ -113,7 +114,7 @@ export const CHROME = {
     ],
     foot: {
       blurb: 'Diagnostics, inventory, repair and sales for businesses that buy, fix and resell electronics.',
-      inventory: 'inphox Inventory', features: 'Features', industries: 'Industries', pricing: 'Pricing', built: "How it's built",
+      inventory: 'inphox Inventory', invPage: 'Inventory', repairs: 'Repairs', salesPage: 'Sales', features: 'Features', industries: 'Industries', pricing: 'Pricing', built: "How it's built",
       autograding: 'inphox Autograding', agOverview: 'Overview', agIndustries: 'By industry', agDocs: 'API docs', agPricing: 'Pricing', agSignin: 'Sign in to Autograding',
       start: 'Start', signin: 'Sign in to inphox Inventory', sales: 'Contact sales',
       company: 'Company', aboutUs: 'About us', security: 'Security & compliance', careers: 'Careers', contact: 'Contact',
@@ -127,6 +128,7 @@ export const CHROME = {
     invLong: 'inphox Inventory', agLong: 'inphox Autograding',
     about: 'Nosotros', pricing: 'Precios', signin: 'Entrar',
     agPricing: 'Precios de Autograding', agDocs: 'Documentación de la API', agSignin: 'Entrar a Autograding', agStart: 'Empieza gratis',
+    repairs: 'Reparaciones', sales: 'Ventas',
     menu: 'Menú', close: 'Cerrar', language: 'Idioma',
     switchTo: 'Cambiar de producto',
     invDesc: 'Pruebas, borrado, inventario, reparaciones y ventas para tu negocio',
@@ -140,7 +142,7 @@ export const CHROME = {
     ],
     foot: {
       blurb: 'Diagnóstico, inventario, reparación y ventas para negocios que compran, reparan y revenden electrónicos.',
-      inventory: 'inphox Inventory', features: 'Funciones', industries: 'Industrias', pricing: 'Precios', built: 'Cómo está hecho',
+      inventory: 'inphox Inventory', invPage: 'Inventario', repairs: 'Reparaciones', salesPage: 'Ventas', features: 'Funciones', industries: 'Industrias', pricing: 'Precios', built: 'Cómo está hecho',
       autograding: 'inphox Autograding', agOverview: 'Resumen', agIndustries: 'Por industria', agDocs: 'Documentación de la API', agPricing: 'Precios', agSignin: 'Entrar a Autograding',
       start: 'Empezar', signin: 'Entrar a inphox Inventory', sales: 'Hablar con ventas',
       company: 'Empresa', aboutUs: 'Nosotros', security: 'Seguridad y cumplimiento', careers: 'Empleo', contact: 'Contacto',

@@ -1,0 +1,25 @@
+name: Tell search engines what changed
+
+# After the host reports a production deployment as live, names the pages whose copy changed in the last 2 days
+# (src/routes.js `updated`, the sitemap's <lastmod>). No secret: the key is a public file. A failure here changes nothing
+# on the site. If the host does not send deployment events to this repo, run it by hand: Actions > this workflow > Run.
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node scripts/indexnow.mjs

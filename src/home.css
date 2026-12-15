@@ -46,6 +46,19 @@
 .hm-fact > span { font-size: .875rem; line-height: 1.45; color: var(--pmm-text-2); }
 .hm-pill { font-size: .6875rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: .125rem .5rem; border-radius: var(--pmm-radius-pill); background: var(--pmm-brand-soft); color: var(--pmm-brand-fill); }
 
+/* ---- 2b. What inphox is, and its three parts (src/homeCopy.js) ---- */
+.hm-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hm-what { padding-block: 0 clamp(1.5rem, 3vw, 2.5rem); }
+.hm-what h2, .hm-part h2, .hm-sec > h2 { font-size: clamp(1.5rem, 2.4vw, 2.125rem); line-height: 1.14; font-weight: 700; letter-spacing: -.015em; text-wrap: balance; }
+.hm-what p { margin: .75rem 0 0; max-width: 52rem; font-size: clamp(1.0625rem, 1.4vw, 1.1875rem); line-height: 1.6; color: var(--pmm-text-2); }
+.hm-parts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+@media (min-width: 61.25rem) { .hm-parts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 3vw, 3rem); } }
+.hm-part { border-top: 2px solid var(--pmm-text); padding-top: 1.125rem; }
+.hm-part h2 { font-size: clamp(1.375rem, 1.8vw, 1.625rem); }
+.hm-part p { margin: .75rem 0 0; font-size: 1rem; line-height: 1.6; color: var(--pmm-text-2); }
+.hm-part a { color: var(--pmm-brand-fill); text-underline-offset: 3px; }
+.hm-xf-p { margin: .75rem 0 0; font-size: 1.0625rem; line-height: 1.5; color: var(--pmm-text-2); }
+
 /* ---- Sections ---- */
 .hm-sec { padding-block: clamp(3rem, 6vw, 5rem) 0; }
 .hm-sec-head { display: grid; gap: .25rem; margin-bottom: 1.5rem; max-width: 44rem; }
@@ -86,7 +99,6 @@
 .hm-xf { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); }
 @media (min-width: 61.25rem) { .hm-xf { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
 .hm-xf-l h2 { font-size: clamp(1.625rem, 2.6vw, 2.25rem); line-height: 1.1; font-weight: 700; letter-spacing: -.015em; text-wrap: balance; }
-.hm-xf-l h2 span { color: var(--pmm-brand-fill); }
 .hm-ledger {
   --paper: #FFFBF2; --paper-rule: #E3CDB0; --paper-margin: #E9A79F; /* illustration only */
   margin-top: 1.5rem; position: relative; max-width: 32.5rem; padding: 0 1.125rem 1rem 3.25rem;
