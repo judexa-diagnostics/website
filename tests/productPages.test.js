@@ -57,7 +57,8 @@ test('plain words: no hype, no dashes or semicolons, the brand in lower case, sh
   const hype = /revolutioni|game-changing|cutting-edge|seamless|streamline|\bunlock\b|unlocking|transform|empower|robust|leverage|best-in-class|industry-leading|next level|delve|utilize|testament|pivotal/i;
   for (const l of LANGS) for (const [name, copy] of COPY(l)) for (const s of strings(copy).map(plain)) {
     assert.doesNotMatch(s, hype, name);
-    assert.doesNotMatch(s, /[—–;]|InPhox|Inphox|INPHOX/, `${name} ${l}: ${s}`);
+    assert.doesNotMatch(s, /[—–;]/, `${name} ${l}: ${s}`);
+    for (const m of s.matchAll(/inphox/gi)) assert.equal(m[0], 'inphox', `${name} ${l}: ${s}`);
     if (l === 'en') {
       assert.doesNotMatch(s, /\b(can|don|won|isn|doesn|aren|didn|couldn|wouldn)'t\b|\b(you|we|they)'(re|ve|ll)\b|\bit's\b/i, `${name}: a contraction: ${s}`);
       for (const line of s.split(/(?<=[.?!:])\s+/)) assert.ok(count(line) <= 25, `${name}: ${count(line)} words: ${line}`);
