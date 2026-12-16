@@ -24,6 +24,9 @@ export default function Footer({ v }) {
         </div>
         <div data-fx="" data-fx-gap="90" style={{ display: "flex", flexDirection: "column", gap: "0.5rem", fontSize: "1rem" }}>
           <span style={H}>{f.inventory}</span>
+          <a className="fx-ul fx-ul-tight" href="/inventory" style={L}>{f.invPage}</a>
+          <a className="fx-ul fx-ul-tight" href="/repairs" style={L}>{f.repairs}</a>
+          <a className="fx-ul fx-ul-tight" href="/sales" style={L}>{f.salesPage}</a>
           <a className="fx-ul fx-ul-tight" href="/features" style={L}>{f.features}</a>
           <a className="fx-ul fx-ul-tight" href="/industries" style={L}>{f.industries}</a>
           <a className="fx-ul fx-ul-tight" href="/pricing" style={L}>{f.pricing}</a>

@@ -325,7 +325,9 @@ describe('rendered', () => {
     assert.ok(!/>Sign in<\/a>/.test(head) && !/>Pricing<\/a>/.test(head), 'no bare Sign in or Pricing in the Autograding header or menu');
     assert.match(head, /aria-current="page"[^>]*>Autograding</, 'the product switch shows Autograding as current');
     const home = r.render({ page: 'home' });
-    assert.match(home.slice(0, home.indexOf('<main')), /aria-current="page"[^>]*>Inventory</);
+    assert.match(home.slice(0, home.indexOf('<main')), /href="\/inventory" aria-current="true"[^>]*>Inventory</, 'on the home page: the product shown, but not the page itself');
+    const inv = r.render({ page: 'inventory' });
+    assert.match(inv.slice(0, inv.indexOf('<main')), /href="\/inventory" aria-current="page"[^>]*>Inventory</);
   });
 
   test('Sign in to your shop: asks for the shop name on inphox.net; remembers the last one', () => {

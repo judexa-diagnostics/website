@@ -1,0 +1,61 @@
+/* /inventory, /repairs and /sales (ProductPage.jsx). Colours, radii, fonts and shadows are template tokens (tokens.css). */
+.pp { font-family: var(--pmm-font-sans); color: var(--pmm-text); padding-bottom: clamp(2rem, 4vw, 3rem); }
+.pp *, .pp *::before, .pp *::after { box-sizing: border-box; }
+.pp-wrap { padding-inline: clamp(1rem, 3vw, 2.5rem); max-width: 76rem; margin-inline: auto; }
+.pp h1, .pp h2, .pp p, .pp figure { margin: 0; }
+.pp p a, .pp-crumb a { color: var(--pmm-brand-fill); text-underline-offset: 3px; }
+.pp a:focus-visible, .pp-scroll:focus-visible { outline: 2px solid var(--pmm-focus-outline); outline-offset: 2px; }
+
+/* hero */
+.pp-hero { display: grid; gap: 2rem; align-items: center; padding-block: clamp(1.75rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3rem); }
+.pp-crumb { font-family: var(--pmm-font-mono); font-size: .8125rem; color: var(--pmm-text-3); margin-bottom: 1rem; }
+.pp h1 { font-size: clamp(2.125rem, 4.4vw, 3.5rem); line-height: 1.06; font-weight: 700; letter-spacing: -.025em; text-wrap: balance; }
+.pp-lead { margin-top: 1.125rem !important; max-width: 40rem; font-size: clamp(1.0625rem, 1.4vw, 1.1875rem); line-height: 1.6; color: var(--pmm-text-2); }
+.pp-ctas { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: 1.5rem; }
+@media (min-width: 48rem) { .pp-hero { grid-template-columns: minmax(0, 1fr) 17rem; gap: clamp(2rem, 6vw, 5rem); } }
+@media (max-width: 30rem) { .pp-ctas .ix-btn { flex: 1 1 100%; } }
+
+/* sections */
+.pp-sec { padding-block: clamp(2rem, 4vw, 3.25rem) 0; }
+.pp-row { display: grid; gap: 1.75rem; border-top: 1px solid var(--pmm-border-soft); padding-top: clamp(1.75rem, 3.5vw, 2.75rem); }
+.pp h2 { font-size: clamp(1.5rem, 2.5vw, 2.125rem); line-height: 1.14; font-weight: 700; letter-spacing: -.015em; text-wrap: balance; max-width: 36rem; }
+.pp-text { min-width: 0; }
+.pp-text > p { margin-top: .875rem; max-width: 42rem; font-size: 1.0625rem; line-height: 1.65; color: var(--pmm-text-2); }
+.pp-text > ul { margin: .75rem 0 0; padding-left: 1.25rem; max-width: 42rem; font-size: 1.0625rem; line-height: 1.6; color: var(--pmm-text-2); }
+.pp-text > ul li { margin-top: .25rem; }
+@media (min-width: 48rem) {
+  .pp-row.has-side { grid-template-columns: minmax(0, 1fr) 17rem; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+}
+
+/* a screen of the shop app: whole in the hero, cropped to the part a section is about, so the words stay close together */
+.pp-shot { width: 100%; max-width: 17rem; margin-inline: auto !important; border: 1px solid var(--pmm-border-soft); border-radius: 1.5rem; overflow: hidden; background: var(--pmm-surface-2); box-shadow: var(--pmm-shadow); }
+.pp-shot img { display: block; width: 100%; height: auto; }
+.pp-shot:not(.is-whole) img { aspect-ratio: 390 / 540; object-fit: cover; object-position: top; }
+.pp-shot.is-foot:not(.is-whole) img { object-position: bottom; }
+@media (max-width: 47.99rem) { .pp-shot.is-whole img { aspect-ratio: 390 / 540; object-fit: cover; object-position: top; } .pp-shot.is-whole.is-foot img { object-position: bottom; } }
+
+/* tables */
+.pp-scroll { margin-top: 1rem; overflow-x: auto; border: 1px solid var(--pmm-border-soft); border-radius: var(--pmm-radius-card); }
+.pp-table { width: 100%; border-collapse: collapse; font-size: .9375rem; line-height: 1.45; text-align: left; }
+.pp-table th, .pp-table td { padding: .625rem .875rem; border-top: 1px solid var(--pmm-border-soft); vertical-align: top; }
+.pp-table thead th { border-top: 0; background: var(--pmm-surface-2); font-weight: 700; }
+.pp-table tbody th { font-weight: 700; white-space: nowrap; }
+.pp-table td { color: var(--pmm-text-2); }
+
+/* the CSV sample and the worked example */
+.pp-code { margin-top: 1rem !important; max-width: 24rem; }
+.pp-code figcaption { font-family: var(--pmm-font-mono); font-size: .8125rem; color: var(--pmm-text-3); margin-bottom: .375rem; }
+.pp-code pre { margin: 0; padding: .875rem 1rem; background: var(--pmm-surface-2); border-radius: var(--pmm-radius); overflow-x: auto; font-family: var(--pmm-font-mono); font-size: .875rem; line-height: 1.6; }
+.pp-example { border: 1px solid var(--pmm-border-soft); border-radius: var(--pmm-radius-card); padding: 1.125rem; background: var(--pmm-surface); box-shadow: var(--pmm-shadow); }
+.pp-example figcaption { display: grid; gap: .625rem; justify-items: start; font-size: 1.0625rem; }
+.pp-tag { font-size: .75rem; font-weight: 700; padding: .125rem .5rem; border-radius: var(--pmm-radius-pill); background: var(--pmm-brand-soft); color: var(--pmm-text); }
+.pp-example ol { list-style: none; margin: .875rem 0 0; padding: 0; }
+.pp-example li { position: relative; display: grid; gap: .125rem; padding: 0 0 1rem 1.125rem; border-left: 2px solid var(--pmm-border-soft); font-size: .9375rem; line-height: 1.4; }
+.pp-example li:last-child { padding-bottom: 0; }
+.pp-example li::before { content: ""; position: absolute; left: -.3125rem; top: .375rem; width: .5rem; height: .5rem; border-radius: 50%; background: var(--pmm-brand); }
+.pp-example li span { color: var(--pmm-text-2); }
+
+/* close */
+.pp-close { padding: clamp(1.5rem, 4vw, 2.75rem); background: var(--pmm-surface-2); border-radius: var(--pmm-radius-card); }
+.pp-close p a { color: var(--pmm-text); } /* the brand colour is 4.3:1 on this grey */
+.pp-close p { margin-top: .75rem; max-width: 42rem; font-size: 1.0625rem; line-height: 1.6; color: var(--pmm-text-2); }

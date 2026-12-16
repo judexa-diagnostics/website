@@ -561,7 +561,7 @@ function Bench({ goTrial }) {
   const head = (
     <div className="st-head">
       <div className="st-h-l">
-        <h2>Plug in ten or more of your phones and judge the results yourself.</h2>
+        <h2>Phone testing station: plug in ten or more of your phones.</h2>
       </div>
       <div className="st-h-r">
         <p>Every plan includes device checks and inventory. Growth and up add Phone Intake and the station app on your own bench.</p>

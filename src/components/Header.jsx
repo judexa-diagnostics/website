@@ -27,7 +27,7 @@ export default function Header({ v }) {
       {/* The two inphox products. Plain links (crawlable); in the browser they swap pages without a reload. */}
       <nav aria-label={c.products} className="fx-prod" style={{ display: ui.wideFlex, marginRight: "auto" }}>
         {switcher.map(p => (
-          <a key={p.key} href={p.href} aria-current={p.on ? "page" : undefined} className={"fx-prod-opt" + (p.on ? " is-on" : "")}>{p.label}</a>
+          <a key={p.key} href={p.href} aria-current={p.current ? "page" : p.on ? "true" : undefined} className={"fx-prod-opt" + (p.on ? " is-on" : "")}>{p.label}</a>
         ))}
       </nav>
       <nav style={{ display: "flex", alignItems: "center", gap: "0.25rem", fontSize: "0.9375rem", fontWeight: "500" }}>
@@ -59,6 +59,9 @@ export default function Header({ v }) {
           </>
         ) : (
           <>
+            {/* The product pages beside the switch's Inventory; on narrower screens they are in the menu and the footer. */}
+            <a className="hv-0 fx-ul fx-xwide" href="/repairs" style={{ ...link, display: ui.xwideFlex, borderBottom: `2px solid ${nav.repairs}` }}>{c.repairs}</a>
+            <a className="hv-0 fx-ul fx-xwide" href="/sales" style={{ ...link, display: ui.xwideFlex, borderBottom: `2px solid ${nav.sales}` }}>{c.sales}</a>
             <a className="hv-0 fx-ul" href="/about" style={{ ...link, borderBottom: `2px solid ${nav.about}` }}>{c.about}</a>
             <a className="hv-0 fx-ul" href="/pricing" style={{ ...link, borderBottom: `2px solid ${nav.pricing}` }}>{c.pricing}</a>
             <a className="hv-0 fx-ul" href={loginUrl} style={{ ...link, marginRight: "0.375rem" }}>{c.signin}</a>

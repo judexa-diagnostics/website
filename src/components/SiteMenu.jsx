@@ -13,7 +13,7 @@ export default function SiteMenu({ v }) {
           <div style={{ fontFamily: "var(--pmm-font-mono)", fontSize: "0.875rem", color: "var(--pmm-text-2)", marginBottom: "0.5rem" }}>{c.switchTo}</div>
           <div className="fx-prod is-block">
             {switcher.map(p => (
-              <a key={p.key} href={p.href} aria-current={p.on ? "page" : undefined} className={"fx-prod-opt" + (p.on ? " is-on" : "")}>{p.label}</a>
+              <a key={p.key} href={p.href} aria-current={p.current ? "page" : p.on ? "true" : undefined} className={"fx-prod-opt" + (p.on ? " is-on" : "")}>{p.label}</a>
             ))}
           </div>
           {chrome.showLang ? (

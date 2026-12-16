@@ -1,4 +1,6 @@
 import { Fragment } from 'react';
+import { PLATFORM_COPY } from '../platformCopy.js';
+import Rich from '../components/Rich.jsx';
 import { LazyMotion, MotionConfig, domMax, m } from 'motion/react';
 import { FxScope } from '../redesign/fx/index.jsx';
 
@@ -6,6 +8,8 @@ const SEL = '#16130F';
 
 export default function Platform({ v }) {
   const { plat, rec, ui } = v;
+  const copy = PLATFORM_COPY[plat.lang];
+  const P = { margin: "0", fontSize: "1rem", lineHeight: "1.6", color: "#3A342D" };
   // The picked category: its words lift back in, one after another.
   const cat = (plat.cats.find(c => c.bg === SEL) || {}).t || 'All';
   let hitIdx = 0;
@@ -45,19 +49,30 @@ export default function Platform({ v }) {
             <p style={{ margin: "0", fontSize: "1.0625rem", lineHeight: "1.6", color: "#3A342D" }}>
               We connect every stage from the station that tests a phone to the invoice that sells it around one record per device: the IMEI and everything that has happened to it.
             </p>
-            {plat.more ? (
-              <div className="fx-mount" style={{ display: "flex", flexDirection: "column", gap: "0.875rem" }}>
-                <p style={{ margin: "0", fontSize: "1rem", lineHeight: "1.6", color: "#3A342D" }}>
-                  Because every module writes to that same record, an accepted offer reserves the device, the sales order prints the label and invoice, and a return goes straight back into testing with its history intact.
-                </p>
-                <p style={{ margin: "0", fontSize: "1rem", lineHeight: "1.6", color: "#3A342D" }}>
-                  We don't connect to much on purpose. When a shop needs payments, shipping, a marketplace or its books connected, we set that up with them. Tell us what you use and we'll be straight about what works today.
-                </p>
-              </div>
-            ) : null}
-            <button className="fx-press" onClick={plat.toggle} style={{ alignSelf: "flex-start", height: "2.25rem", padding: "0 2px", background: "transparent", border: "0", borderBottom: "1px solid #16130F", fontSize: "0.875rem", fontWeight: "600", cursor: "pointer", color: "#16130F" }}><span>{plat.moreLabel}</span></button>
+            <p style={P}>
+              Because every module writes to that same record, an accepted offer reserves the device, the sales order prints the label and invoice, and a return goes straight back into testing with its history intact.
+            </p>
+            <p style={P}>
+              We don't connect to much on purpose. When a shop needs payments, shipping, a marketplace or its books connected, we set that up with them. Tell us what you use and we'll be straight about what works today.
+            </p>
           </div>
         </div>
+      </section>
+      {/* Each stage in words, with links to the product pages (written in both languages: src/platformCopy.js). */}
+      <section lang={plat.lang} data-no-tr="" style={{ padding: "clamp(2.5rem,5vw,4rem) clamp(1rem,3vw,2.5rem)", borderTop: "2px solid #16130F" }}>
+        <h2 style={{ margin: "0", fontSize: "clamp(1.5rem,2.3vw,2rem)", lineHeight: "1.1", fontWeight: "600" }}>{copy.h}</h2>
+        <p style={{ ...P, marginTop: "0.75rem", maxWidth: "45rem" }}>{copy.intro}</p>
+        <ol style={{ listStyle: "none", margin: "1.5rem 0 0", padding: "0", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,22rem),1fr))", gap: "1.5rem clamp(1.5rem,3vw,2.5rem)" }}>
+          {copy.stages.map(([h, p]) => (
+            <li key={h} style={{ borderTop: "1px solid #D9D0C2", paddingTop: "0.875rem" }}>
+              <h3 style={{ margin: "0 0 0.375rem", fontSize: "1.125rem", fontWeight: "600" }}>{h}</h3>
+              <p style={P}><Rich text={p} lang={plat.lang} /></p>
+            </li>
+          ))}
+        </ol>
+        <h2 style={{ margin: "2.5rem 0 0", fontSize: "clamp(1.5rem,2.3vw,2rem)", lineHeight: "1.1", fontWeight: "600" }}>{copy.recordH}</h2>
+        <ul style={{ ...P, margin: "0.75rem 0", paddingLeft: "1.25rem" }}>{copy.record.map(q => <li key={q}>{q}</li>)}</ul>
+        <p style={{ ...P, maxWidth: "45rem" }}>{copy.recordP}</p>
       </section>
       <section style={{ padding: "clamp(3rem,6vw,5rem) clamp(1rem,3vw,2.5rem) clamp(3.5rem,7vw,6rem)", borderTop: "2px solid #16130F" }}>
         <div style={{ display: "grid", gridTemplateColumns: ui.c48, gap: "clamp(1rem,4vw,3rem)", marginBottom: "1.5rem" }}>

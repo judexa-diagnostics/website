@@ -13,7 +13,7 @@ const dist = path.resolve('dist');
 const ssrEntry = ['entry-server.js', 'entry-server.mjs'].map(f => path.resolve('dist-ssr', f)).find(f => fs.existsSync(f));
 if (!ssrEntry) throw new Error('prerender: dist-ssr/entry-server.js missing; run vite build --ssr src/entry-server.jsx --outDir dist-ssr first');
 const ssr = await import(pathToFileURL(ssrEntry).href);
-const { ROUTES, SITE, SITE_NAME, canonicalFor, industryMeta, TEAM, personAlt, COMPANY_LEGAL_NAME, COMPANY_POSTAL_ADDRESS, COMPANY_PHONE, COMPANY_LINKEDIN, pricing } = ssr;
+const { ROUTES, SITE, SITE_NAME, canonicalFor, industryMeta, isProductPage, PRODUCT_COPY, HOME_COPY, TEAM, personAlt, COMPANY_LEGAL_NAME, COMPANY_POSTAL_ADDRESS, COMPANY_PHONE, COMPANY_LINKEDIN, pricing } = ssr;
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 if (!template.includes('<div id="root"></div>')) throw new Error('prerender: index.html has no empty #root');
@@ -57,7 +57,7 @@ const organization = {
 const website = { '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: SITE_NAME, inLanguage: ['en', 'es'], publisher: { '@id': ORG_ID } };
 const crumbs = r => ({ '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: SITE_NAME, item: SITE + '/' },
-  { '@type': 'ListItem', position: 2, name: r.title.split(/ \| |: /)[0], item: canonicalFor(r.page, r.lang) }
+  { '@type': 'ListItem', position: 2, name: r.crumb || r.title.split(/ \| |: /)[0], item: canonicalFor(r.page, r.lang) }
 ] });
 // The shop platform as software, with every self-serve plan as an offer (prices come from pricing.js, like the page).
 const inventoryApp = {
@@ -68,15 +68,16 @@ const inventoryApp = {
 };
 const agApp = lang => ({
   '@type': 'SoftwareApplication', '@id': SITE + '/autograding#app', name: 'inphox Autograding', applicationCategory: 'BusinessApplication',
-  operatingSystem: 'Web', url: 'https://autograding.inphox.net/', inLanguage: lang, publisher: { '@id': ORG_ID },
+  operatingSystem: 'Web', url: canonicalFor('autograding', lang), inLanguage: lang, publisher: { '@id': ORG_ID },
   description: lang === 'es'
     ? 'Calificación cosmética automática con IA para teléfonos, tabletas, laptops y relojes usados, con API abierta y cero retención de datos.'
     : 'AI cosmetic grading for used phones, tablets, laptops and watches from photos, with an open API and zero data retention.',
   offers: { '@type': 'Offer', price: '0.10', priceCurrency: 'USD', description: lang === 'es' ? 'Máximo por dispositivo calificado, con créditos prepagados' : 'At most per graded device, from prepaid credits', url: 'https://autograding.inphox.net/api/docs#pricing' }
 });
+const faqPage = items => ({ '@type': 'FAQPage', mainEntity: items.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 const graphFor = r => {
   const page = r.page, g = [];
-  if (page === 'home') g.push(organization, website, inventoryApp);
+  if (page === 'home') g.push(organization, website, inventoryApp, faqPage(HOME_COPY[r.lang || 'en'].faq));
   else if (page === 'about') g.push({ '@type': 'AboutPage', '@id': SITE + '/about', url: SITE + '/about', name: 'About inphox', about: { '@id': ORG_ID } }, organization, ...people);
   else if (page === 'autograding') g.push(agApp(r.lang || 'en'));
   else if (industryMeta(page)) {
@@ -90,7 +91,14 @@ const graphFor = r => {
       ] });
     return { '@context': 'https://schema.org', '@graph': g };
   }
-  else if (page === 'pricing') g.push(inventoryApp, { '@type': 'FAQPage', mainEntity: pricing.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+  else if (isProductPage(page)) {
+    // /inventory, /repairs, /sales: the page, about the shop software, with the questions it answers.
+    const lang = r.lang || 'en', url = canonicalFor(page, lang);
+    g.push({ '@type': 'WebPage', '@id': url, url, name: r.title, description: r.description, inLanguage: lang, dateModified: r.updated,
+      about: { '@type': 'SoftwareApplication', '@id': SITE + '/#inventory', name: inventoryApp.name, applicationCategory: inventoryApp.applicationCategory, operatingSystem: inventoryApp.operatingSystem, offers: inventoryApp.offers },
+      publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME, url: SITE + '/' } }, faqPage(PRODUCT_COPY[page][lang].faq));
+  }
+  else if (page === 'pricing') g.push(inventoryApp, faqPage(pricing.faq));
   if (page !== 'home' && r.index !== false) g.push(crumbs(r));
   return g.length ? { '@context': 'https://schema.org', '@graph': g } : null;
 };
@@ -141,8 +149,8 @@ const notFound = page(replaceFirst(template, '<div id="root"></div>', `<div id="
 fs.writeFileSync(path.join(dist, '404.html'), notFound);
 written.push('404.html');
 
-// No <lastmod>: the build date on every URL says every page changed on every deploy, and Google ignores lastmod that is
-// not accurate (and changefreq/priority altogether). Bing still reads changefreq/priority, so they stay (2026-11-27).
+// <lastmod> only where routes.js says when the page's words last changed (updated). Never the build date: that says every
+// page changed on every deploy, and Google ignores lastmod that is not accurate (and changefreq/priority altogether). Bing still reads changefreq/priority, so they stay (2026-11-27).
 // Each URL once; a page with a Spanish twin lists both languages as xhtml:link alternates (Google's sitemap form).
 const urls = ROUTES.filter(r => r.index !== false).map(r => {
   const twin = twinOf(r), loc = canonicalFor(r.page, r.lang || 'en');
@@ -150,7 +158,7 @@ const urls = ROUTES.filter(r => r.index !== false).map(r => {
   // changefreq and priority as the device-software sites list them: product pages weekly, policies monthly.
   const legalPage = ['terms', 'privacy', 'refunds', 'copyright', 'law-enforcement', 'subprocessors', 'erasure', 'cookies', 'accessibility'].includes(r.page);
   const prio = r.page === 'home' ? '1.0' : legalPage ? '0.3' : '0.8';
-  return `  <url><loc>${esc(loc)}</loc><changefreq>${legalPage ? 'monthly' : 'weekly'}</changefreq><priority>${prio}</priority>${alt}${alt ? '\n  ' : ''}</url>`;
+  return `  <url><loc>${esc(loc)}</loc>${r.updated ? `<lastmod>${r.updated}</lastmod>` : ''}<changefreq>${legalPage ? 'monthly' : 'weekly'}</changefreq><priority>${prio}</priority>${alt}${alt ? '\n  ' : ''}</url>`;
 });
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
 written.push('sitemap.xml');

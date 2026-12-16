@@ -19,13 +19,13 @@ export const INDUSTRY_META = [
       title: 'Cosmetic grading for ITAD and asset recovery | inphox',
       description: 'Photo-based cosmetic grading for ITAD: your asset IDs on every result, batches with CSV export, your grading standard, and an API into the systems you use.' },
     es: { nav: 'ITAD y recuperación de activos', blurb: 'Calificaciones estéticas documentadas dentro de tu proceso actual.',
-      title: 'Evaluación estética para ITAD y recuperación de activos | inphox',
+      title: 'Evaluación estética para ITAD y activos de TI | inphox',
       description: 'Evaluación estética por fotos para ITAD: tus ID de activo en cada resultado, lotes con exportación CSV, tu estándar y una API hacia tus sistemas actuales.' }
   },
   {
     slug: 'repair-shops',
     en: { nav: 'Repair shops', blurb: 'Grade a device from your phone. Pay per device, no contract.',
-      title: 'Simple cosmetic grading for repair shops | inphox',
+      title: 'Simple cosmetic phone grading for repair shops | inphox',
       description: 'Grade a used phone, tablet, laptop or watch from photos taken with your own phone. Prepaid per device, no contract, no new hardware, a report to show customers.' },
     es: { nav: 'Talleres de reparación', blurb: 'Califica con tu teléfono. Pagas por dispositivo, sin contrato.',
       title: 'Evaluación estética sencilla para talleres | inphox',
