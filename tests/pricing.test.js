@@ -110,6 +110,16 @@ describe('plan data', async () => {
     assert.equal(by['Listing'], undefined);
   });
 
+  test('Chris 2026-12-13: the assistant is not advertised (no plan card or compare row); the plans check knows why', () => {
+    const labels = pricing.plans.flatMap(p => (p.adds || []).map(a => a.label));
+    assert.ok(labels.length > 20);
+    assert.ok(!labels.some(l => /assistant/i.test(l)), labels.join(', '));
+    assert.ok(!P.compareRows().some(r => /assistant/i.test(r[0])));
+    assert.ok(!pricing.plans.some(p => (p.adds || []).some(a => a.flags.includes('ai'))));
+    // tools/central_sync.py --website: a sold flag missing from the site needs a reason of 10+ characters
+    assert.ok(P.WEBSITE_UNLISTED.ai.trim().length >= 10);
+  });
+
   test('Chris 2026-11-23 "growth and up for phone-intake": no page says every plan has intake; the station says Growth', () => {
     const src = ['src/redesign/Station.jsx', 'src/SiteLogic.js', 'index.html'].map(f => [f, readFileSync(new URL('../' + f, import.meta.url), 'utf8')]);
     for (const [f, text] of src) assert.doesNotMatch(text, /every plan (includes|has)[^.]*\bintake\b/i, f);
