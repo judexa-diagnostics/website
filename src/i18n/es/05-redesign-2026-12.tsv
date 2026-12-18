@@ -1,0 +1,159 @@
+# Spanish for the Dec 2026 redesign (home, /industries hub, header, menu and footer). Machine-drafted by Claude; not yet reviewed by a person.
+Learn	Aprende
+The all-in-one device operations platform for used-electronics businesses.	La plataforma todo en uno de operaciones de dispositivos para negocios de electrónicos usados.
+From intake and diagnostics through cosmetic autograding, inventory, repair and resale. Every phone, tablet, laptop or watch gets one record that follows it from the counter to the buyer.	Desde la recepción y el diagnóstico hasta la autocalificación estética, el inventario, la reparación y la reventa. Cada teléfono, tableta, laptop o reloj tiene un registro que lo acompaña del mostrador al comprador.
+Phone repair shops	Talleres de reparación de teléfonos
+Buy, sell and trade-in stores	Tiendas de compra, venta y canje
+Online sellers	Vendedores en línea
+Wholesalers	Mayoristas
+Refurbishers	Reacondicionadores
+Trade-in programs	Programas de canje
+Start free with $2.00 Autograding credit	Empieza gratis con $2.00 de crédito de Autograding
+Book a demo	Pide una demo
+$2.00 in Autograding credit, added when you create your account.	$2.00 de crédito de Autograding, que se suman al crear tu cuenta.
+Blacklist: Clean	Lista negra: limpio
+Find My: On	Buscar: activado
+MDM: Off	MDM: desactivado
+inphox Autograding · example	inphox Autograding · ejemplo
+Front	Frente
+Light scratches	Rayones leves
+Back	Reverso
+Moderate scuffs	Roces moderados
+Left edge	Borde izquierdo
+One small nick	Una muesca pequeña
+Right edge	Borde derecho
+No findings	Sin hallazgos
+Worst side: back · your standard v3	Peor lado: reverso · tu estándar v3
+Problems we solve	Problemas que resolvemos
+Where used-device businesses lose money, and what fixes it.	Dónde pierden dinero los negocios de dispositivos usados, y qué lo resuelve.
+Buying a locked phone, grading the same phone two ways, losing a device on the shelf, arguing with a buyer about what arrived. Each one has a fix in inphox, and each fix writes to the same device record.	Comprar un teléfono bloqueado, calificar el mismo teléfono de dos formas, perder un equipo en el estante, discutir con un comprador sobre lo que llegó. Cada problema tiene una solución en inphox, y cada solución escribe en el mismo registro del dispositivo.
+You paid cash for a phone and found out later it was blacklisted or still signed in to Find My.	Pagaste en efectivo por un teléfono y después descubriste que estaba en lista negra o seguía con la sesión de Buscar abierta.
+Checks before you pay	Revisiones antes de pagar
+One device check covers carrier, Find My, blacklist and MDM by IMEI. The result is on screen before anyone names a price.	Una revisión cubre operador, Buscar, lista negra y MDM por IMEI. El resultado está en pantalla antes de que alguien diga un precio.
+inphox Diagnostics →	inphox Diagnostics →
+Two people grade the same phone and land on different grades, so prices and returns follow the person.	Dos personas califican el mismo teléfono y llegan a grados distintos, así que los precios y las devoluciones dependen de quién lo revisó.
+One grading standard	Un solo estándar de calificación
+inphox Autograding scores each side from photos against one versioned standard. Same findings, same grade, on every bench.	inphox Autograding puntúa cada lado con fotos según un estándar versionado. Mismos hallazgos, mismo grado, en cada mesa de trabajo.
+inphox Autograding →	inphox Autograding →
+Test results, grades and costs are copied into a spreadsheet at the end of every shift.	Los resultados, las calificaciones y los costos se copian a una hoja de cálculo al final de cada turno.
+One record per device	Un registro por dispositivo
+Checks, grade, erasure, repairs and the sale all write to the device itself. Nobody re-types an IMEI.	Revisiones, calificación, borrado, reparaciones y venta se escriben en el propio dispositivo. Nadie vuelve a teclear un IMEI.
+inphox Inventory →	inphox Inventory →
+“Which shelf is it on?” Devices go missing, and slow stock sits for months without anyone noticing.	“¿En qué estante está?” Los equipos se pierden y el inventario lento se queda meses sin que nadie lo note.
+Locations and days in stock	Ubicaciones y días en inventario
+Every device has a location, a scan history and a days-in-stock count. Search by model, IMEI or serial.	Cada dispositivo tiene una ubicación, un historial de escaneos y un conteo de días en inventario. Busca por modelo, IMEI o número de serie.
+Track stock →	Controla tu inventario →
+A buyer says the phone is not as described, or that units were missing from the box.	Un comprador dice que el teléfono no es como se describió, o que faltaban unidades en la caja.
+Proof that travels with the device	Pruebas que viajan con el dispositivo
+Share a grade with its photos and reasons, quote with the lock results attached, and let the buyer scan what arrived.	Comparte una calificación con sus fotos y razones, cotiza con los resultados de bloqueo adjuntos y deja que el comprador escanee lo que llegó.
+inphox Resale →	inphox Resale →
+A client or a buyer asks for proof the data was wiped, and the answer is a factory reset.	Un cliente o un comprador pide pruebas de que se borraron los datos, y la respuesta es un restablecimiento de fábrica.
+A certificate per IMEI	Un certificado por IMEI
+Phones are sanitized by cryptographic erase (purge) per NIST SP 800-88 Rev. 2, verified and logged, with a signed certificate.	Los teléfonos se sanitizan mediante borrado criptográfico (purga) conforme a NIST SP 800-88 Rev. 2, verificado y registrado, con un certificado firmado.
+Erasure checklist →	Lista de verificación de borrado →
+One device, five stops, one record.	Un dispositivo, cinco paradas, un registro.
+Intake, diagnose, autograde, repair or list, resell. Scroll through the steps; the screens are the inphox app.	Recibir, diagnosticar, autocalificar, reparar o publicar, revender. Desplázate por los pasos; las pantallas son de la app de inphox.
+Intake	Recepción
+Scan the IMEI or the box. When the check knows the phone, the model, storage, colour and carrier fill in on their own, with a suggested buy price for each grade.	Escanea el IMEI o la caja. Cuando la revisión reconoce el teléfono, el modelo, el almacenamiento, el color y el operador se llenan solos, con un precio de compra sugerido para cada grado.
+Camera or scanner, no typing	Cámara o escáner, sin teclear
+Spreadsheets in through Upload inventory	Hojas de cálculo mediante Subir inventario
+Seller ID and bill of sale at the counter	Identificación del vendedor y comprobante de venta en el mostrador
+How intake works →	Cómo funciona la recepción →
+Carrier, Find My, blacklist and MDM by IMEI. On the station, battery health, replaced parts, Face ID or Touch ID and the functional tests are read over the cable.	Operador, Buscar, lista negra y MDM por IMEI. En la estación, la salud de la batería, las piezas reemplazadas, Face ID o Touch ID y las pruebas funcionales se leen por el cable.
+A lock found: don’t buy it as a working phone	Si hay un bloqueo, no lo compres como teléfono funcional
+Battery under 80% caps the suggested grade at B	Una batería bajo 80% limita el grado sugerido a B
+Erase with a certificate per IMEI	Borra con un certificado por IMEI
+What the checks cover →	Qué cubren las revisiones →
+Autograde	Autocalificar
+Photograph the front, back and each edge. inphox Autograding finds the visible flaws on each side, scores them out of 100 and bands the score into your grade.	Fotografía el frente, el reverso y cada borde. inphox Autograding encuentra los defectos visibles de cada lado, los puntúa sobre 100 y convierte la puntuación en tu grado.
+Your own grading standard	Tu propio estándar de calificación
+Every finding with its side and photo	Cada hallazgo con su lado y su foto
+Anything unsure goes to your team	Lo que no sea seguro pasa a tu equipo
+How Autograding works →	Cómo funciona Autograding →
+Repair or list	Reparar o publicar
+Route each device by its results: repair tickets with a QC checklist and a retest, or straight to a shelf and a listing.	Envía cada dispositivo según sus resultados: a una orden de reparación con lista de control de calidad y nueva prueba, o directo a un estante y a una publicación.
+Repair Board and My Repairs	Tablero de reparaciones y Mis reparaciones
+Outside repairers on Max	Reparadores externos en Max
+Device history shows every step	El historial del dispositivo muestra cada paso
+Repairs and retests →	Reparaciones y nuevas pruebas →
+Resell	Revender
+Quote with the checks attached, share a link buyers can offer on, accept or counter by profit, take payment and ship with a label.	Cotiza con las revisiones adjuntas, comparte un enlace donde los compradores ofertan, acepta o contraoferta según la ganancia, cobra y envía con una etiqueta.
+Card invoicing on every plan	Facturación con tarjeta en todos los planes
+Listing on the inphox Marketplace	Publicación en el Marketplace de inphox
+The buyer scans what arrived	El comprador escanea lo que llegó
+Selling with inphox →	Vender con inphox →
+The counter, the bench, the warehouse and the online store have different problems. Pick yours to see them in your own words, with the workflow that fixes them.	El mostrador, la mesa de trabajo, el almacén y la tienda en línea tienen problemas distintos. Elige el tuyo para verlos en tus propias palabras, con el flujo que los resuelve.
+Tickets, parts, intake checks and the phones you buy, on one record per device.	Órdenes, piezas, revisiones de recepción y los teléfonos que compras, en un registro por dispositivo.
+See how it works →	Mira cómo funciona →
+Lock checks before you pay, the same price for the same grade, seller records you can find.	Revisión de bloqueos antes de pagar, el mismo precio para el mismo grado y registros de vendedores fáciles de encontrar.
+Online sellers and marketplaces	Vendedores en línea y marketplaces
+Consistent grades with photos, offers by link, labels and a buyer-side delivery check.	Calificaciones constantes con fotos, ofertas por enlace, etiquetas y revisión de entrega por parte del comprador.
+Wholesalers and liquidators	Mayoristas y liquidadores
+Grade lots on arrival, check every IMEI, sell by link and settle what arrived.	Califica lotes al llegar, revisa cada IMEI, vende por enlace y deja claro qué llegó.
+Test, erase, grade, repair and retest on one record, with margin by unit.	Prueba, borra, califica, repara y vuelve a probar en un solo registro, con margen por unidad.
+Trade-in program operators	Operadores de programas de canje
+A photo grade before the device ships, a lock check when it arrives, fewer requotes.	Una calificación por fotos antes del envío, una revisión de bloqueos al llegar y menos recotizaciones.
+Enterprise IT asset disposition	Disposición de activos de TI empresariales
+MDM and lock checks on arrival, a certificate per IMEI and documented grades for each client.	Revisión de MDM y bloqueos al llegar, un certificado por IMEI y calificaciones documentadas para cada cliente.
+Start free. Pay for more when you use more.	Empieza gratis. Paga más cuando uses más.
+Every price is published. Move up a plan when you need more checks, staff or locations.	Todos los precios están publicados. Sube de plan cuando necesites más revisiones, personal o ubicaciones.
+Scanning, stock list, receipts and CSV export	Escaneo, lista de inventario, recibos y exportación CSV
+Card invoicing and a Marketplace listing	Facturación con tarjeta y publicación en el Marketplace
+Up to 5 locations and 30 staff	Hasta 5 ubicaciones y 30 usuarios
+Station app, secure erasure and label printing	App de estación, borrado seguro e impresión de etiquetas
+Compare all plans	Compara todos los planes
+$2.00 credit	$2.00 de crédito
+Then prepaid, at most 10¢ a graded device on the starting tier	Después, prepago: como máximo 10¢ por dispositivo calificado en el nivel inicial
+A device that fails to grade is never charged	Un dispositivo que no se puede calificar nunca se cobra
+Contract	Contrato
+No location or staff limit	Sin límite de ubicaciones ni de usuarios
+Custom roles, API access, warehouse tools	Roles personalizados, acceso a la API, herramientas de almacén
+Questions people ask	Preguntas frecuentes
+What is inphox Device Operations?	¿Qué es inphox Device Operations?
+One platform for businesses that buy, fix and resell used electronics: intake, diagnostics, cosmetic autograding, inventory, repair and resale, with one record per device from the day it arrives to the day it ships.	Una plataforma para negocios que compran, reparan y revenden electrónicos usados: recepción, diagnóstico, autocalificación estética, inventario, reparación y reventa, con un registro por dispositivo desde que llega hasta que se envía.
+Who is it for?	¿Para quién es?
+Phone repair shops, buy, sell and trade-in stores, online sellers, wholesalers and liquidators, refurbishers, trade-in programs and IT asset disposition teams.	Talleres de reparación de teléfonos, tiendas de compra, venta y canje, vendedores en línea, mayoristas y liquidadores, reacondicionadores, programas de canje y equipos de disposición de activos de TI.
+What does it cost to start?	¿Cuánto cuesta empezar?
+inphox Diagnostics and Inventory have an Always Free plan with 25 device checks a month. For inphox Autograding: $2.00 in Autograding credit, added when you create your account. After that you pay per graded device from prepaid credit.	inphox Diagnostics e Inventory tienen un plan Siempre gratis con 25 revisiones de dispositivos al mes. Para inphox Autograding: $2.00 de crédito de Autograding, que se suman al crear tu cuenta. Después pagas por dispositivo calificado con crédito prepagado.
+Do I need special hardware?	¿Necesito equipo especial?
+No. Scanning, checks, stock and selling work from a phone or a browser, and Autograding uses the camera in your pocket. The station app for over-the-cable diagnostics and erasure runs on a Windows PC or a Mac with ordinary data cables.	No. El escaneo, las revisiones, el inventario y las ventas funcionan desde un teléfono o un navegador, y Autograding usa la cámara que llevas en el bolsillo. La app de estación para diagnóstico y borrado por cable funciona en una PC con Windows o una Mac con cables de datos comunes.
+Is the erasure NIST certified?	¿El borrado está certificado por NIST?
+NIST publishes SP 800-88 and certifies no product. inphox sanitizes phones by cryptographic erase (purge) per NIST SP 800-88 Rev. 2, verifies the result and records it on a certificate per IMEI.	NIST publica SP 800-88 y no certifica productos. inphox sanitiza los teléfonos mediante borrado criptográfico (purga) conforme a NIST SP 800-88 Rev. 2, verifica el resultado y lo registra en un certificado por IMEI.
+Can I use only Autograding?	¿Puedo usar solo Autograding?
+Yes. inphox Autograding works on its own in the app or through the API, or inside the rest of inphox Device Operations.	Sí. inphox Autograding funciona solo, en la app o con la API, o dentro del resto de inphox Device Operations.
+Put your next device through inphox.	Pasa tu próximo dispositivo por inphox.
+Run your next device through inphox.	Pasa tu próximo dispositivo por inphox.
+Resale	Reventa
+Resources	Recursos
+Guides	Guías
+Blog	Blog
+Glossary	Glosario
+Free tools	Herramientas gratis
+IMEI checker	Verificador de IMEI
+Built for	Hecho para
+inphox app, Home: stock count, money this week and the in-stock list with grade, storage, lock flags and price per device	App de inphox, Inicio: conteo de inventario, dinero de la semana y la lista en inventario con grado, almacenamiento, bloqueos y precio por dispositivo
+Example inphox Autograding result: score 84 of 100, grade B, worst side the back with moderate scuffs	Ejemplo de resultado de inphox Autograding: puntuación 84 de 100, grado B, peor lado el reverso con roces moderados
+inphox app, Add inventory: scanned phones with lock and blacklist results and suggested buy prices	App de inphox, Agregar inventario: teléfonos escaneados con resultados de bloqueo y lista negra y precios de compra sugeridos
+inphox app, a quote: three iPhones with grade, SIM lock, blacklist, MDM and Find My results, price, cost and estimated profit	App de inphox, una cotización: tres iPhone con grado, bloqueo de SIM, lista negra, MDM y Buscar, precio, costo y ganancia estimada
+inphox app, a device menu: Select, Device history, Edit device and Adjust cost	App de inphox, menú de un dispositivo: Seleccionar, Historial, Editar dispositivo y Ajustar costo
+inphox app, the buyer page: devices with their checks and an offer price, then Submit offer	App de inphox, la página del comprador: dispositivos con sus revisiones y un precio de oferta, luego Enviar oferta
+inphox Device Operations runs a single repair counter, a trade-in store, an online shop, a wholesale floor, a refurbishing line or an ITAD program on the same device record. Pick your business to see its problems and the workflow that fixes them.	inphox Device Operations opera un mostrador de reparación, una tienda de canje, una tienda en línea, un piso mayorista, una línea de reacondicionamiento o un programa de ITAD sobre el mismo registro de dispositivo. Elige tu negocio para ver sus problemas y el flujo que los resuelve.
+Choose your industry	Elige tu industria
+inphox Autograding by industry	inphox Autograding por industria
+Photo-based cosmetic grading on its own, for teams that only need the grade.	Calificación estética por fotos por sí sola, para equipos que solo necesitan el grado.
+Buyback and trade-in	Recompra y canje
+ITAD and asset recovery	ITAD y recuperación de activos
+Repair shops	Talleres de reparación
+Developers and API	Desarrolladores y API
+Wholesale and liquidation	Mayoreo y liquidación
+Refurbishers and remarketers	Reacondicionadores y revendedores
+Marketplaces and auctions	Marketplaces y subastas
+IMEI, lock and blacklist checks, tests and erasure	Revisión de IMEI, bloqueos y lista negra, pruebas y borrado
+One record per device, tracked by IMEI	Un registro por dispositivo, controlado por IMEI
+Tickets, parts, QC and retests	Órdenes, piezas, control de calidad y nuevas pruebas
+Quotes, offers, payment and shipping	Cotizaciones, ofertas, cobro y envío
+Repair shops, trade-in stores, online sellers, wholesalers, refurbishers, ITAD	Talleres, tiendas de canje, vendedores en línea, mayoristas, reacondicionadores, ITAD
+Multi-site operators and ITAD on a contract	Operadores con varias sedes e ITAD bajo contrato
+Guides, glossary and free tools	Guías, glosario y herramientas gratis
+Breadcrumb	Ruta de navegación
+The problem	El problema

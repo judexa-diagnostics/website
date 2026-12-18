@@ -59,7 +59,8 @@ export default function Header({ v }) {
           </>
         ) : (
           <>
-            <a className="hv-0 fx-ul" href="/about" style={{ ...link, borderBottom: `2px solid ${nav.about}` }}>{c.about}</a>
+            <a className="hv-0 fx-ul" href="/industries" style={{ ...link, display: ui.xwideFlex }}>Industries</a>
+            <a className="hv-0 fx-ul" href="/learn" style={{ ...link, display: ui.xwideFlex }}>Learn</a>
             <a className="hv-0 fx-ul" href="/pricing" style={{ ...link, borderBottom: `2px solid ${nav.pricing}` }}>{c.pricing}</a>
             <a className="hv-0 fx-ul" href={loginUrl} style={{ ...link, marginRight: "0.375rem" }}>{c.signin}</a>
           </>
