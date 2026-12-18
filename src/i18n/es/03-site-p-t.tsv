@@ -80,7 +80,7 @@ Roles & permissions	Roles y permisos
 Round	Ronda
 Route	Enrutamiento
 Route to sale, repair or recycling	Envía a venta, reparación o reciclaje
-Run hundreds of devices a day through test, erasure and grading, with a certificate for every IMEI your buyers will ask about.	Pasa cientos de dispositivos al día por pruebas, borrado y calificación, con un certificado para cada IMEI que tus compradores van a pedir.
+Run hundreds of devices a day through test, erasure and grading, with a verification record for every IMEI your buyers will ask about.	Pasa cientos de dispositivos al día por pruebas, borrado y calificación, con un registro de verificación para cada IMEI que tus compradores van a pedir.
 Runs automatically as soon as a device is connected	Se ejecuta automáticamente en cuanto se conecta un dispositivo
 SELL	VENTA
 SELL VALUE	VALOR DE VENTA
@@ -198,7 +198,9 @@ Test and grade	Prueba y califica
 Test up to 40 devices per station in parallel	Prueba hasta 40 dispositivos por estación en paralelo
 Test, erase and grade	Prueba, borra y califica
 Testing	Probando
-Testing, erasure, inventory, repairs and sales are one product we build ourselves, not a bundle of plug-ins.	Pruebas, borrado, inventario, reparaciones y ventas son un solo producto que construimos nosotros, no un paquete de complementos.
+Sanitized by cryptographic erase (purge) per NIST SP 800-88 Rev. 2, verified and logged	Sanitizado mediante borrado criptográfico (purga) conforme a NIST SP 800-88 Rev. 2, verificado y registrado
+Supported devices are sanitized by cryptographic erase (purge) per NIST SP 800-88 Rev. 2, verified and logged. Each erase records the device identifier, method, standard, verification result and time in a signed record. If a device is locked, faulty or cannot be verified, no certificate is issued.	Los dispositivos compatibles se sanitizan mediante borrado criptográfico (purga) conforme a NIST SP 800-88 Rev. 2, verificado y registrado. Cada borrado guarda el identificador del dispositivo, el método, el estándar, el resultado de verificación y la hora en un registro firmado. Si un dispositivo está bloqueado, tiene una falla o no puede verificarse, no se emite certificado.
+Testing, erasure, inventory, repairs and sales share one record per IMEI from intake to sale.	Pruebas, borrado, inventario, reparaciones y ventas comparten un solo registro por IMEI desde la recepción hasta la venta.
 Tests, erasure and grading run side by side. Each device gets a card, and each card prints the label that goes on the device. Hover one.	Las pruebas, el borrado y la calificación corren lado a lado. Cada dispositivo recibe una tarjeta, y cada tarjeta imprime la etiqueta que va en el dispositivo. Pasa el cursor sobre una.
 The all-in-one platform for used electronics.	La plataforma todo en uno para electrónica usada.
 The busywork goes away.	El trabajo tedioso desaparece.

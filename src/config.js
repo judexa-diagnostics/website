@@ -96,7 +96,7 @@ export const TEAM = [
     email: FOUNDER_EMAIL,
     linkedin: FOUNDER_LINKEDIN,
     image: '/assets/team/christopher-luk.jpg',
-    bio: 'Founded inphox LLC and leads the company. inphox is built in house, end to end, for shops that buy, fix and resell used electronics.'
+    bio: 'Founded inphox LLC and leads the company. Builds software for shops that buy, fix and resell used electronics.'
   },
   {
     name: 'Sri Vatsa Vuddanti',

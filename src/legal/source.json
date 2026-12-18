@@ -1,0 +1,17 @@
+{
+  "repo": "judexa-diagnostics/inphox-id",
+  "branch": "master",
+  "commit": "9174a8c38517701dd6fcced751f81a302ed81ec4",
+  "files": {
+    "terms": {
+      "path": "app/data/legal/terms.txt",
+      "version": "2026-11-21",
+      "sha256": "5498d6ba07a55aa410cf31ba65472d2113418e8706dd8a1ec05fdb9419ff17a4"
+    },
+    "privacy": {
+      "path": "app/data/legal/privacy.txt",
+      "version": "2026-12-09",
+      "sha256": "bfc05bba3c711547e7b5feba4c34cf47f74ba6404e6e12ee207ceded8b6e364d"
+    }
+  }
+}

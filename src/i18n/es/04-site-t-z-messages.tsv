@@ -26,6 +26,7 @@ Usually starts on	Suele empezar con
 VARIANT	VARIANTE
 Variant	Variante
 Vendor CRM	CRM de proveedores
+Verified erasure	Borrado verificado
 Verify by scan	Verifica escaneando
 Verify every unit against the manifest on arrival, flag discrepancies automatically, and counter offers using rules instead of gut feel.	Verifica cada unidad contra el manifiesto al llegar, marca las diferencias automáticamente y contraoferta con reglas en lugar de corazonadas.
 WH-A · Dock 2	WH-A · Andén 2
@@ -33,14 +34,14 @@ Waiting	En espera
 Warehouse A	Almacén A
 Warehouse management	Gestión de almacén
 We are hiring. See	Estamos contratando. Mira
-We build inphox ourselves, from the station that tests a phone to the invoice that sells it. There is no stack of plug-ins underneath, so there is one record per device: the IMEI and everything that has happened to it.	Construimos inphox nosotros mismos, desde la estación que prueba un teléfono hasta la factura que lo vende. No hay una pila de complementos debajo, así que hay un registro por dispositivo: el IMEI y todo lo que le ha pasado.
+We connect every stage from the station that tests a phone to the invoice that sells it around one record per device: the IMEI and everything that has happened to it.	Conectamos cada etapa, desde la estación que prueba un teléfono hasta la factura que lo vende, en torno a un registro por dispositivo: el IMEI y todo lo que le ha pasado.
 We build the system that used electronics run on.	Construimos el sistema con el que funciona la electrónica usada.
 We collect your name, email and how you sign in to run and secure your account. We never sell or share them.	Recopilamos tu nombre, tu correo y la forma en que inicias sesión para operar y proteger tu cuenta. Nunca los vendemos ni compartimos.
 We use encryption in transit, hashed credentials, access logging and least-privilege access. Every account keeps a security log. No system is perfectly secure.	Usamos cifrado en tránsito, credenciales con hash, registro de accesos y acceso con el mínimo privilegio. Cada cuenta tiene un registro de seguridad. Ningún sistema es perfectamente seguro.
 We use what you send only to reply to you. See our	Usamos lo que envías solo para responderte. Consulta nuestra
 We'll only use this to follow up on your request.	Solo lo usaremos para dar seguimiento a tu solicitud.
 We're a small team building the system that used electronics run on. If you think you can help, we'd like to hear from you, whatever you do.	Somos un equipo pequeño que construye el sistema con el que funciona la electrónica usada. Si crees que puedes ayudar, nos gustaría saber de ti, sin importar a qué te dediques.
-We're small, we build everything in house, and we work closely with the shops that use inphox every day. No forms and no portals: email us and a person will reply.	Somos pequeños, construimos todo en casa y trabajamos de cerca con las tiendas que usan inphox todos los días. Sin formularios ni portales: escríbenos y te responderá una persona.
+We're small, we build the product directly, and we work closely with the shops that use inphox every day. No forms and no portals: email us and a person will reply.	Somos pequeños, desarrollamos el producto directamente y trabajamos de cerca con las tiendas que usan inphox todos los días. Sin formularios ni portales: escríbenos y te responderá una persona.
 Welcome to inphox	Te damos la bienvenida a inphox
 What are you using today?	¿Qué usas hoy?
 What counts as a device check?	¿Qué cuenta como una revisión de dispositivo?
@@ -98,13 +99,12 @@ iPhone 16, Waiting	iPhone 16, en espera
 if you still can't find it.	si aun así no la encuentras.
 inbox	bandeja de entrada
 inphox LLC is a small software company based in San Jose, California, founded by	inphox LLC es una pequeña empresa de software con sede en San José, California, fundada por
-inphox erases supported devices by cryptographic erase, a purge method under NIST SP 800-88. Each erase is recorded with the device identifier, method, standard, result and time, and kept as a signed record. If a device is locked, faulty or cannot be verified, no certificate is issued.	inphox borra los dispositivos compatibles mediante borrado criptográfico, un método de purga según NIST SP 800-88. Cada borrado se registra con el identificador del dispositivo, el método, el estándar, el resultado y la hora, y se guarda como un registro firmado. Si un dispositivo está bloqueado, tiene una falla o no puede verificarse, no se emite un certificado.
 inphox in numbers	inphox en números
 inphox platform	Plataforma inphox
 inphox products	Productos de inphox
 inphox signs you in with sign-in links and one-time codes. They are removed 7 days after they can no longer be used. Keep your sign-in methods safe, do not share them, and tell us at once if you think someone else used your account.	inphox inicia tu sesión con enlaces de acceso y códigos de un solo uso. Se eliminan 7 días después de que ya no pueden usarse. Mantén seguros tus métodos de acceso, no los compartas y avísanos de inmediato si crees que otra persona usó tu cuenta.
 kiosk / WH?	¿quiosco / almacén?
-makes inphox, one platform to diagnose, erase, grade, repair, store and sell used phones and devices. Every device is tracked by IMEI from the moment it is plugged in until it ships. We build it ourselves, in house, and we work closely with the shops that use it every day.	crea inphox, una plataforma para diagnosticar, borrar, calificar, reparar, almacenar y vender teléfonos y dispositivos usados. Cada dispositivo se rastrea por IMEI desde que se conecta hasta que se envía. Lo construimos nosotros mismos, en casa, y trabajamos de cerca con las tiendas que lo usan todos los días.
+makes inphox, a platform to diagnose, erase, grade, repair, store and sell used phones and devices. Every device is tracked by IMEI from the moment it is plugged in until it ships, and we work closely with the shops that use it every day.	crea inphox, una plataforma para diagnosticar, borrar, calificar, reparar, almacenar y vender teléfonos y dispositivos usados. Cada dispositivo se rastrea por IMEI desde que se conecta hasta que se envía, y trabajamos de cerca con las tiendas que lo usan todos los días.
 on the line	en la línea
 or fifteen zeros.	o quince ceros.
 ports	puertos
