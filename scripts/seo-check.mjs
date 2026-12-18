@@ -61,6 +61,8 @@ for (const r of ROUTES) {
     if (!canon.length || !canon[0].startsWith(SITE + '/') && canon[0] !== SITE) fail(where, 'canonical is not on ' + SITE);
     const og = one(h, /<meta property="og:image" content="([^"]*)">/g)[0] || '';
     if (!og.startsWith(SITE + '/') || !fs.existsSync(path.join(dist, og.slice(SITE.length)))) fail(where, `og:image ${og} is not a deployed file on ${SITE}`);
+    // A guide must ship its words in the HTML, not a loader (a prerender cache miss once left only the header).
+    if (r.guide) { const n = ((html.match(/<main[\s\S]*<\/main>/) || [''])[0].replace(/<[^>]+>/g, ' ').match(/[A-Za-z]{2,}/g) || []).length; if (n < 1000) fail(where, `guide has only ${n} words in its HTML`); }
     const key = (r.lang || 'en');
     for (const [map, val, name] of [[titles, t[0], 'title'], [descriptions, d[0], 'description']]) {
       const k = key + '|' + val;

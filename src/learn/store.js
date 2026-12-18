@@ -9,7 +9,7 @@ export async function loadGuide(slug) {
   if (cache[slug] == null && guides[key]) cache[slug] = await guides[key]();
   return cache[slug];
 }
-export const putGuides = map => { for (const [k, v] of Object.entries(map)) cache[k.replace('./content/', '').replace('.md', '')] = v; };
+export const putGuides = map => { for (const [k, v] of Object.entries(map)) cache[k.split('/').pop().replace(/\.md$/, '')] = v; };
 
 let glossary = null;
 export const cachedGlossary = () => glossary;
