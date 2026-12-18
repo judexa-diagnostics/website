@@ -10,7 +10,7 @@ export const TOOLS = [
     description: 'Answer five questions about a used phone’s screen, back, frame, function and battery and see where it fits on the common A to D grading scale, and why.' },
   { slug: 'data-erasure-checklist', name: 'Data erasure checklist', short: 'Walk a phone from intake to certificate: accounts, locks, MDM, erase method, verification and the record you keep. Print it for the bench.',
     title: 'Phone data erasure checklist for resellers | inphox',
-    description: 'A step-by-step checklist for erasing used phones before resale: sign-outs, locks, MDM, the erase method, verification and what the certificate should record.' }
+    description: 'A step-by-step checklist for erasing used phones before resale: sign-outs, locks, MDM, the erase method, verification and what the certificate records.' }
 ];
 
 /** Luhn check digit for a string of digits (the digit that would make digits+check pass). */

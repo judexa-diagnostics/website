@@ -41,7 +41,7 @@ export const INDUSTRY_PAGES = [
   {
     slug: 'buy-sell-trade-in-stores', blurb: 'Lock checks before you pay, the same price for the same grade, seller records you can find.', nav: 'Buy, sell and trade-in stores', screen: 'quote', ag: '/autograding/buyback',
     title: 'Software for buy, sell and trade-in phone stores | inphox',
-    description: 'Check locks before you pay, capture the seller’s ID and signature, grade and price at the counter and keep the records your state asks for. Built for counters.',
+    description: 'Check locks before you pay, capture the seller’s ID and signature, grade and price at the counter and keep the records your state asks for.',
     h1: 'For buy, sell and trade-in stores that pay cash at the counter.',
     answer: [
       'At a trade-in counter the expensive mistake is paying for a phone you cannot resell. inphox checks carrier, Find My, blacklist and MDM by IMEI before you name a price, then records the seller, the grade, the price and the signature in one lot.',
@@ -100,6 +100,7 @@ export const INDUSTRY_PAGES = [
     detail: [
       { h: 'Consistency is the product you sell', p: 'Online buyers cannot hold the phone. What they buy is your description, so the cost of an inconsistent grade is a return, a fee and a worse seller rating. A fixed, versioned grading standard means the same scratches get the same grade on Monday and on Friday, whoever is holding the camera.' },
       { h: 'Photos that settle disputes', p: 'Every Autograding finding comes with its photo and the side it is on. With zero data retention turned on, the photos are deleted the moment the grade is made and the grade and its reasons stay; leave it off if you want to keep the photos as evidence for disputes.' },
+      { h: 'Returns that come back into the flow', p: 'When a device does come back, scan it and the record shows what was sold: the grade, the photos, the IMEI and the delivery check the buyer confirmed. If it is the same unit in the same condition, it goes back on a shelf; if it is not, you have the evidence for the marketplace case.' },
       { h: 'Starting small', p: 'You can start with Autograding alone: $2.00 in Autograding credit is added when you create your account, and after that you pay per graded device from prepaid credit, at most 10¢ a device on the starting tier. Add the inventory and resale side on Always Free when you want the stock list and Marketplace listing.' }
     ],
     features: ['autograding', 'diagnostics', 'resale', 'inventory'],
@@ -146,7 +147,7 @@ export const INDUSTRY_PAGES = [
   },
   {
     slug: 'refurbishers', blurb: 'Test, erase, grade, repair and retest on one record, with margin by unit.', nav: 'Refurbishers', screen: 'analytics', ag: '/autograding/refurbishers',
-    title: 'Refurbishing software for phones, tablets and laptops | inphox',
+    title: 'Refurbishing software for phones and tablets | inphox',
     description: 'Test, erase, grade, repair and retest used devices on one record, then sell with the proof attached. See margin by model and grade, not by guesswork.',
     h1: 'For refurbishers who need every unit tested, erased, graded and accounted for.',
     answer: [
@@ -170,13 +171,14 @@ export const INDUSTRY_PAGES = [
     detail: [
       { h: 'Margin by model and grade', p: 'Cost, repair and sale sit on the same record, so profit is a property of each unit rather than an estimate at month end. Analytics show revenue, profit, margin and units sold, and call out units with an unknown cost so the margin is not silently overstated.' },
       { h: 'Battery and parts history buyers ask about', p: 'The station records battery health and whether parts are original or replaced. A battery under 80% or not genuine is flagged as needing service and caps the suggested grade at B, which keeps a weak battery from being sold as a top-grade unit by accident.' },
+      { h: 'Routing by result, not by guesswork', p: 'Each unit’s results decide its next stop. A lock found sends it back to the supplier or to parts; a failed functional test sends it to a repair ticket; a clean, erased unit with a B grade goes to a shelf and a listing. Because the route comes from the record, a new technician sends units to the same place your most experienced one would.' },
       { h: 'Scaling the line', p: 'Growth adds the station app, automated diagnostics, secure erasure and label printing with up to five locations; Max adds warehouse management, workflow automations, custom roles and API access with no location limit. Multi-site refurbishers can move to an Enterprise contract.' }
     ],
     features: ['diagnostics', 'autograding', 'repair', 'inventory', 'resale'],
     faq: [
       { q: 'Does inphox grade laptops and watches?', a: 'inphox Autograding grades phones, tablets, laptops and watches from photos. The station diagnostics are for phones.' },
       { q: 'Can we use our own grade names?', a: 'Yes. Write your own rules or start from ours; every scan follows them.' },
-      { q: 'Is the erasure certified?', a: 'NIST certifies no product. inphox sanitizes by cryptographic erase (purge) per NIST SP 800-88 Rev. 2, verifies it and logs it on a certificate.' }
+      { q: 'Is the erasure NIST certified?', a: 'NIST certifies no product. inphox sanitizes by cryptographic erase (purge) per NIST SP 800-88 Rev. 2, verifies it and logs it on a certificate.' }
     ]
   },
   {
@@ -205,6 +207,7 @@ export const INDUSTRY_PAGES = [
     detail: [
       { h: 'Why requotes happen', p: 'Requotes are usually not fraud. Customers miss hairline cracks, underestimate scuffs on the frame, or forget the phone is still signed in. A grade made from the customer’s own photos before shipping catches most visible issues early, and the lock check on arrival catches the account problems that photos cannot.' },
       { h: 'Grading on the customer’s phone', p: 'The Autograding screen guides each shot: front, back and each edge. The camera marks what it sees, a fixed rule table scores it, and anything it is unsure about goes to your team rather than being guessed.' },
+      { h: 'Receiving without a backlog', p: 'Receiving teams scan the IMEI, see the customer’s photo grade beside the device and only look closely where the two disagree. Devices that match the quote move straight to erasure and stock; the ones that do not get a requote with the specific side and finding attached, which is a conversation a customer can follow.' },
       { h: 'Built into your flow', p: 'Programs that run their own quoting site use the API; smaller programs use the Autograding app directly. Either way the grade, the findings and the receiving result end up on the device’s record in inphox.' }
     ],
     features: ['autograding', 'diagnostics', 'inventory', 'enterprise'],
@@ -216,7 +219,7 @@ export const INDUSTRY_PAGES = [
   },
   {
     slug: 'itad', blurb: 'MDM and lock checks on arrival, a certificate per IMEI and documented grades for each client.', nav: 'Enterprise IT asset disposition', screen: 'delivery', ag: '/autograding/itad',
-    title: 'IT asset disposition (ITAD) software for mobile devices | inphox',
+    title: 'ITAD software for mobile devices | inphox',
     description: 'Receive client devices by asset, check locks and MDM, erase with a certificate per IMEI, grade to one standard and report back. Built for mobile ITAD.',
     h1: 'For ITAD teams that have to account for every client device.',
     answer: [
@@ -240,6 +243,7 @@ export const INDUSTRY_PAGES = [
     detail: [
       { h: 'Chain of custody on one record', p: 'Every scan carries who scanned it, where and when. Moves between locations and stations are on the device history. When a client asks where serial number X is, the answer is one search away rather than a phone call to the warehouse.' },
       { h: 'What we do not claim', p: 'inphox does not claim R2v3, e-Stewards, NAID AAA or other certifications on this site, and NIST certifies no product. We describe exactly what the erasure does and how it is verified, so your own certification audit can judge it.' },
+      { h: 'Remarketing value per client', p: 'Each client’s devices carry their own records, so the report you send back can list every serial with its lock status, erasure certificate, cosmetic grade and what happened to it: resold, returned, sent to repair or recycled. That turns the end of a project into an export instead of a week of spreadsheet work, and it gives the client a document their own auditors can check line by line.' },
       { h: 'Roles for client-facing work', p: 'Custom roles decide who can erase, grade, price or ship. Staff access on our side is logged. Larger ITAD operations run on an Enterprise contract with the volume and price in the agreement.' }
     ],
     features: ['diagnostics', 'autograding', 'inventory', 'enterprise'],
