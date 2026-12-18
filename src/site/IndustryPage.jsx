@@ -1,7 +1,7 @@
 // /industries/<slug>: the operator's problems in their words, the fix for each (with a real app screen), the
 // workflow, more detail, the features that matter, an FAQ and the call to action.
 import { Phone, Crumbs, Faq, CtaBand, useReveal, crumbName } from './ui.jsx';
-import { OFFER, OFFER_CTA, DEMO_CTA, DEMO_HREF, offerHref } from './facts.js';
+import { OFFERS_NOTE, FREE_CTA, freeHref, DEMO_CTA, DEMO_HREF } from './facts.js';
 import { industryBySlug, INDUSTRY_PAGES } from './industries.js';
 import { PRODUCTS } from './products.js';
 
@@ -21,10 +21,10 @@ export default function IndustryPage({ page }) {
               <h1 className="nx-h1">{ind.h1}</h1>
               <div style={{ marginTop: '1.25rem' }}>{ind.answer.map(a => <p key={a}>{a}</p>)}</div>
               <div className="nx-btns">
-                <a className="ix-btn is-primary" href={offerHref(slug + '-hero')}>{OFFER_CTA}</a>
+                <a className="ix-btn is-primary" href={freeHref()}>{FREE_CTA}</a>
                 <a className="ix-btn" href={DEMO_HREF}>{DEMO_CTA}</a>
               </div>
-              <p className="nx-note">{OFFER}</p>
+              <p className="nx-note">{OFFERS_NOTE}</p>
             </div>
             <div className="nx-hero-art" style={{ minHeight: 0 }}>
               <Phone screen={ind.screen} priority label="A screen from the inphox app" />

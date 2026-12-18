@@ -1,7 +1,7 @@
 // Pricing in one row: Always Free and Growth from src/pricing.js (Diagnostics pricing unchanged), Autograding's
 // sign-up credit, and Enterprise. The full table stays on /pricing.
 import { findPlan, money, count } from '../pricing.js';
-import { OFFER, OFFER_CTA, offerHref } from './facts.js';
+import { OFFER_CTA, offerHref } from './facts.js';
 
 export function PriceTeaser({ v, via }) {
   const free = findPlan('free'), growth = findPlan('growth');
@@ -35,13 +35,13 @@ export function PriceTeaser({ v, via }) {
         </div>
         <div className="nx-price nx-d2" data-rv="">
           <span className="nx-k">inphox Autograding</span>
-          <b>$2.00 credit</b>
+          <b>Billed separately</b>
           <ul>
-            <li>{OFFER}</li>
+            <li>New Autograding accounts get a one-time $2.00 credit</li>
             <li>Then prepaid, at most 10¢ a graded device on the starting tier</li>
             <li>A device that fails to grade is never charged</li>
           </ul>
-          <a className="ix-btn is-primary" href={offerHref(via)}>{OFFER_CTA}</a>
+          <a className="ix-btn" href={offerHref(via)}>{OFFER_CTA}</a>
         </div>
         <div className="nx-price nx-d3" data-rv="">
           <span className="nx-k">Enterprise</span>

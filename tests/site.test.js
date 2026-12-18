@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { INDUSTRY_PAGES } from '../src/site/industries.js';
 import { PRODUCTS } from '../src/site/products.js';
 import { HOME_PROBLEMS, HOME_FAQ, HOME_STEPS } from '../src/site/home.js';
-import { OFFER, POSITIONING } from '../src/site/facts.js';
+import { OFFER, FREE_OFFER, POSITIONING } from '../src/site/facts.js';
 import { luhnCheckDigit, inspectIdentifier, gradeFrom, ERASURE_STEPS } from '../src/site/tools.js';
 import { ROUTES, routeFor } from '../src/routes.js';
 
@@ -19,7 +19,9 @@ const words = o => { const out = []; const w = v => { if (typeof v === 'string')
 
 test('the positioning line and the offer are the founder’s words', () => {
   assert.equal(POSITIONING, 'inphox Device Operations is the all-in-one device operations platform for used-electronics businesses, from intake and diagnostics through cosmetic autograding, inventory, repair and resale.');
-  assert.equal(OFFER, '$2.00 in Autograding credit, added when you create your account.');
+  // Two separate offers (founder, 2026-12-18): the Always Free plan and the one-time $2.00 Autograding credit.
+  assert.equal(FREE_OFFER, 'Always Free plan: 25 device checks a month, every month.');
+  assert.equal(OFFER, 'Autograding is billed separately: new Autograding accounts get a one-time $2.00 credit.');
 });
 
 test('no "inphox Autograde", no station or device-capacity number, no other free offer anywhere in src/', () => {

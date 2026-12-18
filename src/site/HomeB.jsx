@@ -2,7 +2,7 @@
 // its problems first; the product is told as the life of one device record. Preview only (/preview/home-b).
 import { useState } from 'react';
 import { Phone, GradeCard, Faq, CtaBand, useReveal } from './ui.jsx';
-import { OFFER, OFFER_CTA, DEMO_CTA, DEMO_HREF, offerHref } from './facts.js';
+import { OFFERS_NOTE, FREE_CTA, freeHref, DEMO_CTA, DEMO_HREF } from './facts.js';
 import { HOME_FAQ } from './home.js';
 import { INDUSTRY_PAGES } from './industries.js';
 import { PRODUCTS } from './products.js';
@@ -31,10 +31,10 @@ export default function HomeB({ v }) {
           <h1 id="b-h" className="nx-h1" style={{ maxWidth: '58rem', margin: '0 auto' }}>The all-in-one device operations platform for used-electronics businesses.</h1>
           <p className="nx-lead">Intake, diagnostics, cosmetic autograding, inventory, repair and resale, on one record per device.</p>
           <div className="nx-btns">
-            <a className="ix-btn is-primary" href={offerHref('homeb-hero')}>{OFFER_CTA}</a>
+            <a className="ix-btn is-primary" href={freeHref()}>{FREE_CTA}</a>
             <a className="ix-btn" href={DEMO_HREF}>{DEMO_CTA}</a>
           </div>
-          <p className="nx-note">{OFFER}</p>
+          <p className="nx-note">{OFFERS_NOTE}</p>
           <div className="nb-tabs" role="tablist" aria-label="Your business">
             {INDUSTRY_PAGES.map((i, k) => <button key={i.slug} type="button" role="tab" aria-selected={k === tab} onClick={() => setTab(k)}>{i.nav}</button>)}
           </div>

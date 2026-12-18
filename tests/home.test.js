@@ -70,15 +70,17 @@ describe('home rendered', () => {
 
   // The Dec 2026 redesign (founder brief): positioning line as the H1, the $2.00 offer and Book a demo, real app
   // screens instead of 3D, problems, how it works, industries, pricing, FAQ, close.
-  test('hero: the positioning line is the one H1, then the offer CTA and Book a demo, then the offer line', async () => {
-    const { OFFER, OFFER_CTA } = await import('../src/site/facts.js');
+  test('hero: the positioning line is the one H1, then Start free and Book a demo, then both offers as separate sentences', async () => {
+    const { FREE_OFFER, OFFER, FREE_CTA, OFFER_CTA } = await import('../src/site/facts.js');
     const html = render({ page: 'home' });
     const main = html.slice(html.indexOf('<main'));
     assert.match(main, /<h1[^>]*>The all-in-one device operations platform for used-electronics businesses\.<\/h1>/);
     assert.equal((main.match(/<h1[ >]/g) || []).length, 1, 'one H1 on the page');
     const hero = main.slice(0, main.indexOf('id="probs-h"'));
-    assert.ok(hero.indexOf('>' + OFFER_CTA + '<') > 0 && hero.indexOf('>' + OFFER_CTA + '<') < hero.indexOf('>Book a demo<'));
-    assert.ok(hero.includes(OFFER));
+    assert.ok(hero.indexOf('>' + FREE_CTA + '<') > 0 && hero.indexOf('>' + FREE_CTA + '<') < hero.indexOf('>Book a demo<'));
+    assert.ok(hero.includes(FREE_OFFER) && hero.includes(OFFER), 'both offers are stated, each on its own');
+    assert.ok(!hero.includes('>' + OFFER_CTA + '<'), 'the hero button is Start free, not the Autograding credit');
+    assert.doesNotMatch(hero, /start free (with|and|plus)[^.<]{0,30}\$2/i, 'the two offers are never joined');
     assert.ok(hero.includes('src="/assets/ui/stock-list.webp"'), 'a real app screen, not a 3D scene');
     assert.ok(!html.includes('sx-root') && !html.includes('st-root') && !html.includes('hp-phone'), 'no 3D walkthrough, station or phone game on the home page');
   });

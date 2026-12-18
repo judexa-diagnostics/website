@@ -1,7 +1,7 @@
 // /diagnostics, /inventory, /repair, /resale, /enterprise: the answer first, a real app screen, what it does in
 // operator-level detail, the flow, the FAQ and links to the rest of the cluster (products, industries, guides, tools).
 import { Phone, Crumbs, Faq, CtaBand, useReveal } from './ui.jsx';
-import { OFFER_CTA, DEMO_CTA, DEMO_HREF, offerHref } from './facts.js';
+import { OFFER_CTA, FREE_CTA, freeHref, DEMO_CTA, DEMO_HREF, offerHref } from './facts.js';
 import { PRODUCTS } from './products.js';
 import { routeFor } from '../routes.js';
 import { crumbName } from './ui.jsx';
@@ -22,7 +22,7 @@ export default function ProductPage({ page }) {
               <div className="nx-btns">
                 {page === 'enterprise'
                   ? <><a className="ix-btn is-primary" href={DEMO_HREF}>{DEMO_CTA}</a><a className="ix-btn" href="/pricing">See plans</a></>
-                  : <><a className="ix-btn is-primary" href={offerHref(page + '-hero')}>{OFFER_CTA}</a><a className="ix-btn" href={DEMO_HREF}>{DEMO_CTA}</a></>}
+                  : <>{page === 'autograding' ? <a className="ix-btn is-primary" href={offerHref(page + '-hero')}>{OFFER_CTA}</a> : <a className="ix-btn is-primary" href={freeHref()}>{FREE_CTA}</a>}<a className="ix-btn" href={DEMO_HREF}>{DEMO_CTA}</a></>}
               </div>
             </div>
             <div className="nx-hero-art" style={{ minHeight: 0 }}>

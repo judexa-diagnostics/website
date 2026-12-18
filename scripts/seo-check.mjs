@@ -84,7 +84,8 @@ const RULES = [
   [/\b(twelve|forty|dozen|doce|cuarenta|docena)\s+(phones|devices|at a time|a la vez|teléfonos|dispositivos)/i, 'states a station capacity number'],
   [/\b\d+[- ](stores|stations|tiendas|estaciones)\b|\b\d+-(store|station)\b/i, 'states a store or station count'],
   [/free credits?|credits? free|cr[ée]ditos? gratis|grade one device free|about \d+ devices|unos \d+ dispositivos/i, 'states a free offer other than the $2.00 Autograding credit'],
-  [/\$(?!2\.00)\d+(\.\d\d)? (in |of |de )?(free |gratis )?(autograding )?(credit|crédito)/i, 'states a sign-up credit other than $2.00']
+  [/\$(?!2\.00)\d+(\.\d\d)? (in |of |de )?(free |gratis )?(autograding )?(credit|crédito)/i, 'states a sign-up credit other than $2.00'],
+  [/start(ing)? free (with|and|plus|\+)[^.<]{0,30}\$2|empieza gratis (con|y|más)[^.<]{0,30}\$2/i, 'joins the Always Free plan and the $2.00 Autograding credit into one offer (they are separate)']
 ];
 const VENDORS = /\b(Odoo|Stripe|Shippo|Twilio|Cloudflare|Heroku|Supabase|OpenAI|Gemini|NIIMBOT|libimobiledevice|Judexa)\b/;
 const visible = html => (html.match(/<body[\s\S]*<\/body>/) || [''])[0].replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, ' ').replace(/\s+/g, ' ');
@@ -109,7 +110,7 @@ if (noLastmod) console.warn(`seo-check: warning: ${noLastmod} sitemap URL(s) hav
 const robotsTxt = fs.existsSync(path.join(dist, 'robots.txt')) ? read('robots.txt') : '';
 // /llms.txt exists and repeats the positioning and the offer; robots.txt keeps search and AI crawlers allowed.
 const llms = fs.existsSync(path.join(dist, 'llms.txt')) ? read('llms.txt') : '';
-if (!llms.includes('inphox Device Operations') || !llms.includes('$2.00 in Autograding credit')) fail('llms.txt', 'missing, or without the positioning line and the offer');
+if (!llms.includes('inphox Device Operations') || !llms.includes('$2.00 credit')) fail('llms.txt', 'missing, or without the positioning line and the offer');
 for (const bot of ['GPTBot', 'OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended', 'Bingbot']) {
   const block = new RegExp(`User-agent:\\s*${bot}\\s*\\n(?:[^\\n]+\\n)*?Disallow:\\s*/\\s*$`, 'mi');
   if (block.test(robotsTxt)) fail('robots.txt', `blocks ${bot}`);

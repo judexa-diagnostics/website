@@ -2,7 +2,7 @@
 // the closing call to action and the illustrative Autograding result. Motion is CSS (site.css): this file only adds
 // `nx-in` when an element scrolls into view. Without JavaScript, or with reduced motion, everything is simply shown.
 import { useEffect, useRef, useState } from 'react';
-import { SCREENS, OFFER, OFFER_CTA, DEMO_CTA, DEMO_HREF, offerHref } from './facts.js';
+import { SCREENS, OFFERS_NOTE, OFFER_CTA, FREE_CTA, freeHref, DEMO_CTA, DEMO_HREF, offerHref } from './facts.js';
 import { routeFor, parentOf, pathFor } from '../routes.js';
 
 /** Adds nx-in to every [data-rv] inside the returned ref once it enters the viewport (once). */
@@ -86,10 +86,11 @@ export function CtaBand({ via, title = 'Run your next device through inphox.', t
       <div className="nx-cta" data-rv="">
         <div>
           <h2 id={'cta-' + via} className="nx-h2">{title}</h2>
-          <p>{text || OFFER}</p>
+          <p>{text || OFFERS_NOTE}</p>
         </div>
         <div className="nx-cta-btns">
-          <a className="ix-btn is-primary" href={offerHref(via)}>{OFFER_CTA}</a>
+          <a className="ix-btn is-primary" href={freeHref()}>{FREE_CTA}</a>
+          <a className="ix-btn" href={offerHref(via)}>{OFFER_CTA}</a>
           <a className="ix-btn" href={DEMO_HREF}>{DEMO_CTA}</a>
         </div>
       </div>

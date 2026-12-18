@@ -41,7 +41,7 @@ export const HOME_STEPS = [
 export const HOME_FAQ = [
   { q: 'What is inphox Device Operations?', a: 'One platform for businesses that buy, fix and resell used electronics: intake, diagnostics, cosmetic autograding, inventory, repair and resale, with one record per device from the day it arrives to the day it ships.' },
   { q: 'Who is it for?', a: 'Phone repair shops, buy, sell and trade-in stores, online sellers, wholesalers and liquidators, refurbishers, trade-in programs and IT asset disposition teams.' },
-  { q: 'What does it cost to start?', a: `inphox Diagnostics and Inventory have an Always Free plan with ${FREE_CHECKS} device checks a month. For inphox Autograding: ${OFFER} After that you pay per graded device from prepaid credit.` },
+  { q: 'What does it cost to start?', a: `inphox Diagnostics and Inventory have an Always Free plan with ${FREE_CHECKS} device checks a month. inphox Autograding is billed separately, and new Autograding accounts get a one-time $2.00 credit. After that you pay per graded device from prepaid credit.` },
   { q: 'Do I need special hardware?', a: 'No. Scanning, checks, stock and selling work from a phone or a browser, and Autograding uses the camera in your pocket. The station app for over-the-cable diagnostics and erasure runs on a Windows PC or a Mac with ordinary data cables.' },
   { q: 'Is the erasure NIST certified?', a: 'NIST publishes SP 800-88 and certifies no product. inphox sanitizes phones by cryptographic erase (purge) per NIST SP 800-88 Rev. 2, verifies the result and records it on a certificate per IMEI.' },
   { q: 'Can I use only Autograding?', a: 'Yes. inphox Autograding works on its own in the app or through the API, or inside the rest of inphox Device Operations.' }

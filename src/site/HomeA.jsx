@@ -2,7 +2,7 @@
 // moves through it (a sticky phone showing the real app beside the steps), the industries, plans and FAQ.
 // Real HTML text throughout; real app screens, no 3D. This is the live home page (src/Layout.jsx).
 import { Phone, GradeCard, Chip, Faq, CtaBand, useReveal, useActiveIndex } from './ui.jsx';
-import { OFFER, OFFER_CTA, DEMO_CTA, DEMO_HREF, offerHref } from './facts.js';
+import { OFFERS_NOTE, FREE_CTA, freeHref, DEMO_CTA, DEMO_HREF } from './facts.js';
 import { HOME_PROBLEMS, HOME_STEPS, HOME_FAQ, HOME_FOR } from './home.js';
 import { INDUSTRY_PAGES } from './industries.js';
 import { PriceTeaser } from './PriceTeaser.jsx';
@@ -25,10 +25,10 @@ export default function HomeA({ v, preview = false }) {
               {HOME_FOR.map(f => <li key={f}>{f}</li>)}
             </ul>
             <div className="nx-btns">
-              <a className="ix-btn is-primary" href={offerHref('home-hero')}>{OFFER_CTA}</a>
+              <a className="ix-btn is-primary" href={freeHref()}>{FREE_CTA}</a>
               <a className="ix-btn" href={DEMO_HREF}>{DEMO_CTA}</a>
             </div>
-            <p className="nx-note">{OFFER}</p>
+            <p className="nx-note">{OFFERS_NOTE}</p>
           </div>
           <div className="nx-hero-art">
             <Chip tone="ok" style={{ left: '2%', top: '12%' }}>Blacklist: Clean</Chip>

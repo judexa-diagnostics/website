@@ -199,7 +199,7 @@ written.push('sitemap.xml');
 const en = ROUTES.filter(r => !r.lang && r.index !== false);
 const section = (h, rs) => rs.length ? `\n## ${h}\n\n` + rs.map(r => `- [${r.crumb || r.title.split(/ \| /)[0]}](${canonicalFor(r.page, 'en')}): ${r.description}`).join('\n') + '\n' : '';
 const legal = ['terms', 'privacy', 'refunds', 'copyright', 'law-enforcement', 'subprocessors', 'erasure', 'cookies', 'accessibility'];
-fs.writeFileSync(path.join(dist, 'llms.txt'), `# inphox\n\n> ${POSITIONING}\n\nSign-up offer: ${OFFER} inphox Diagnostics has an Always Free plan with ${pricing.plans[0].checksIncluded} device checks a month. Prices: ${SITE}/pricing. Company: inphox LLC, San Jose, California.\n`
+fs.writeFileSync(path.join(dist, 'llms.txt'), `# inphox\n\n> ${POSITIONING}\n\nTwo separate offers. 1) inphox Device Operations (Diagnostics, Inventory, Resale) has an Always Free plan: ${pricing.plans[0].checksIncluded} device checks a month, every month. 2) inphox Autograding is billed separately; new Autograding accounts get a one-time $2.00 credit. Prices: ${SITE}/pricing. Company: inphox LLC, San Jose, California.\n`
   + section('Products', en.filter(r => ['home', 'autograding', ...Object.keys(PRODUCTS), 'pricing', 'features', 'platform'].includes(r.page)))
   + section('Industries', en.filter(r => r.page === 'industries' || r.page.startsWith('industries/') || r.page.startsWith('ag-')))
   + section('Guides and articles', en.filter(r => r.guide || ['learn', 'blog', 'learn/glossary'].includes(r.page)))

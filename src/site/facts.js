@@ -2,14 +2,25 @@
 // names. One edit here changes every page, and scripts/seo-check.mjs fails the build when a page says something that
 // conflicts with them (a station count, the old product name, another free offer). Plain data: tests import it directly.
 import { agStartUrl } from '../chrome.js';
-import { FOUNDER_LINKEDIN } from '../config.js';
+import { FOUNDER_LINKEDIN, signupOpen, hubUrl } from '../config.js';
+import { FREE_CHECKS, START_FREE, signupUrl } from '../pricing.js';
 
 export const BRAND = 'inphox';
 export const SOLUTION = 'inphox Device Operations';
 export const POSITIONING = 'inphox Device Operations is the all-in-one device operations platform for used-electronics businesses, from intake and diagnostics through cosmetic autograding, inventory, repair and resale.';
-/** The one sign-up offer on the site (founder decision 2026-12-18). */
-export const OFFER = '$2.00 in Autograding credit, added when you create your account.';
-export const OFFER_CTA = 'Start free with $2.00 Autograding credit';
+/*
+ * Two separate offers (founder, 2026-12-18). Never join them in one sentence or one button:
+ * 1. inphox Device Operations (Diagnostics, Inventory, Resale) has an Always Free plan: 25 device checks a month, every month.
+ * 2. inphox Autograding is billed separately; a new Autograding account gets a one-time $2.00 credit.
+ */
+export const FREE_OFFER = `Always Free plan: ${FREE_CHECKS} device checks a month, every month.`;
+export const FREE_CTA = START_FREE;
+/** Same rule as every other "Start free" button: the hub sign-up when it is open, otherwise the contact page. */
+export const freeHref = () => (signupOpen && signupUrl('free', hubUrl)) || '/contact';
+export const OFFER = 'Autograding is billed separately: new Autograding accounts get a one-time $2.00 credit.';
+export const OFFER_CTA = 'Try Autograding ($2.00 credit)';
+/** Both offers, each in its own sentence, for notes under the hero buttons. */
+export const OFFERS_NOTE = `${FREE_OFFER} ${OFFER}`;
 export const DEMO_CTA = 'Book a demo';
 export const DEMO_HREF = '/contact';
 /** The account that carries the $2.00 credit today is the Autograding account (autograding.inphox.net). */
