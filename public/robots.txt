@@ -1,4 +1,24 @@
+# Search engines and AI answer engines are welcome: inphox wants to be found and cited.
 User-agent: *
+Allow: /
+
+# Named so nobody "tidies" them into a block by accident (seo-check fails if one of these is disallowed).
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://www.inphox.net/sitemap.xml

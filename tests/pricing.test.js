@@ -161,6 +161,9 @@ async function renderWith(envFile) {
   // Like the build prerender: hand the lazy Autograding page in directly, so it renders synchronously.
   const { default: Autograding } = await server.ssrLoadModule('/src/pages/Autograding.jsx');
   (await server.ssrLoadModule('/src/pages/autogradingSlot.js')).setEagerAutograding(Autograding);
+  // Features, Platform, Careers and the legal pages are their own chunks in the browser (pageSlots.js); hand them in.
+  const slots = await server.ssrLoadModule('/src/pages/pageSlots.js');
+  for (const [name, file] of [['features', 'Features'], ['platform', 'Platform'], ['careers', 'Careers'], ['legal', 'Legal']]) slots.setEagerPage(name, (await server.ssrLoadModule(`/src/pages/${file}.jsx`)).default);
   /** A SiteLogic whose setState applies directly, for driving handlers without a browser. */
   const logicWith = state => {
     const logic = new SiteLogic({ showPromo: false });
@@ -337,7 +340,7 @@ describe('rendered', () => {
     assert.ok(!/>Sign in<\/a>/.test(head) && !/>Pricing<\/a>/.test(head), 'no bare Sign in or Pricing in the Autograding header or menu');
     assert.match(head, /aria-current="page"[^>]*>Autograding</, 'the product switch shows Autograding as current');
     const home = r.render({ page: 'home' });
-    assert.match(home.slice(0, home.indexOf('<main')), /aria-current="page"[^>]*>Inventory</);
+    assert.match(home.slice(0, home.indexOf('<main')), /aria-current="page"[^>]*>Device Operations</);
   });
 
   test('Sign in to your shop: asks for the shop name on inphox.net; remembers the last one', () => {

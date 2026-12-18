@@ -24,6 +24,11 @@ export default function Footer({ v }) {
         </div>
         <div data-fx="" data-fx-gap="90" style={{ display: "flex", flexDirection: "column", gap: "0.5rem", fontSize: "1rem" }}>
           <span style={H}>{f.inventory}</span>
+          <a className="fx-ul fx-ul-tight" href="/diagnostics" style={L}>Diagnostics</a>
+          <a className="fx-ul fx-ul-tight" href="/inventory" style={L}>Inventory</a>
+          <a className="fx-ul fx-ul-tight" href="/repair" style={L}>Repair</a>
+          <a className="fx-ul fx-ul-tight" href="/resale" style={L}>Resale</a>
+          <a className="fx-ul fx-ul-tight" href="/enterprise" style={L}>Enterprise</a>
           <a className="fx-ul fx-ul-tight" href="/features" style={L}>{f.features}</a>
           <a className="fx-ul fx-ul-tight" href="/industries" style={L}>{f.industries}</a>
           <a className="fx-ul fx-ul-tight" href="/pricing" style={L}>{f.pricing}</a>
@@ -36,6 +41,14 @@ export default function Footer({ v }) {
           <a className="fx-ul fx-ul-tight" href={AG_PRICING} style={L}>{f.agPricing}</a>
           <a className="fx-ul fx-ul-tight" href={AG_DOCS} style={L}>{f.agDocs}</a>
           <a className="fx-ul fx-ul-tight" href={AG_APP + '/'} style={L}>{f.agSignin}</a>
+        </div>
+        <div data-fx="" data-fx-gap="90" style={{ display: "flex", flexDirection: "column", gap: "0.5rem", fontSize: "1rem" }}>
+          <span style={H}>Resources</span>
+          <a className="fx-ul fx-ul-tight" href="/learn" style={L}>Guides</a>
+          <a className="fx-ul fx-ul-tight" href="/blog" style={L}>Blog</a>
+          <a className="fx-ul fx-ul-tight" href="/learn/glossary" style={L}>Glossary</a>
+          <a className="fx-ul fx-ul-tight" href="/tools" style={L}>Free tools</a>
+          <a className="fx-ul fx-ul-tight" href="/tools/imei-checker" style={L}>IMEI checker</a>
         </div>
         <div data-fx="" data-fx-gap="90" style={{ display: "flex", flexDirection: "column", gap: "0.5rem", fontSize: "1rem" }}>
           <span style={{ fontFamily: "var(--pmm-font-mono)", fontSize: "1rem", letterSpacing: ".02em", color: "var(--pmm-text-3)", marginBottom: "0.25rem" }}>{f.start}</span>
