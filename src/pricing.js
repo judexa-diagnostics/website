@@ -57,7 +57,7 @@ const ADDS = {
     { label: 'Device lock checks', flags: ['lock_checks'] }
   ],
   growth: [
-    { label: 'The assistant (Beta)', flags: ['ai'] },
+    { label: 'inphox AI (Beta)', flags: ['ai'] },
     { label: 'CRM: leads and pipeline', flags: ['crm'] },
     { label: 'Driver’s licence scan', flags: ['id_scan'] },
     { label: 'CAPSS compliance file', flags: ['capss'] },
@@ -82,7 +82,8 @@ const ADDS = {
 
 /**
  * Flags a plan includes that the site does not advertise (tools/central_sync.py --website reads this): each needs a
- * reason. Chris 2026-12-18: the assistant is advertised again, as Beta (it ships off; the owner turns it on).
+ * reason. Chris 2026-12-18: the assistant is advertised again, as Beta (it ships off; the owner turns it on), under its
+ * name "inphox AI" (Chris 2026-12-18 ~08:00Z "rename it all the inphox AI").
  */
 export const WEBSITE_UNLISTED = {};
 
