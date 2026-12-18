@@ -1,0 +1,318 @@
+{
+ "/": {
+  "date": "2026-12-18",
+  "hash": "371c4a52848cd4be"
+ },
+ "/autograding": {
+  "date": "2026-12-18",
+  "hash": "1dd6edca5e27ce77"
+ },
+ "/about": {
+  "date": "2026-12-18",
+  "hash": "01aa74119f95a823"
+ },
+ "/features": {
+  "date": "2026-12-18",
+  "hash": "24994246b37aa6f8"
+ },
+ "/pricing": {
+  "date": "2026-12-18",
+  "hash": "11ef4b6cacde45e4"
+ },
+ "/industries": {
+  "date": "2026-12-18",
+  "hash": "1f9b5025c499d816"
+ },
+ "/platform": {
+  "date": "2026-12-18",
+  "hash": "59ee28033a4b7c76"
+ },
+ "/security": {
+  "date": "2026-12-18",
+  "hash": "4028755f71c99f29"
+ },
+ "/careers": {
+  "date": "2026-12-18",
+  "hash": "222304aeade08cd7"
+ },
+ "/contact": {
+  "date": "2026-12-18",
+  "hash": "66df17675bed7e87"
+ },
+ "/start": {
+  "date": "2026-12-18",
+  "hash": "4583473d086f247d"
+ },
+ "/terms": {
+  "date": "2026-12-18",
+  "hash": "3152673e43e7a3b2"
+ },
+ "/privacy": {
+  "date": "2026-12-18",
+  "hash": "80d751ba94e685c2"
+ },
+ "/refunds": {
+  "date": "2026-12-18",
+  "hash": "0bf9f35f80e2843d"
+ },
+ "/copyright": {
+  "date": "2026-12-18",
+  "hash": "9c5aa3a2a2eebcf2"
+ },
+ "/law-enforcement": {
+  "date": "2026-12-18",
+  "hash": "9768b589ba4718f3"
+ },
+ "/subprocessors": {
+  "date": "2026-12-18",
+  "hash": "24ad2e79ec564d47"
+ },
+ "/erasure": {
+  "date": "2026-12-18",
+  "hash": "c401236bd7d8ba3f"
+ },
+ "/cookies": {
+  "date": "2026-12-18",
+  "hash": "27ecfaad9e11cd82"
+ },
+ "/accessibility": {
+  "date": "2026-12-18",
+  "hash": "a45d838a5cb46350"
+ },
+ "/autograding/buyback": {
+  "date": "2026-12-18",
+  "hash": "0c42b9988558d58d"
+ },
+ "/autograding/itad": {
+  "date": "2026-12-18",
+  "hash": "ddeac5511be826b3"
+ },
+ "/autograding/repair-shops": {
+  "date": "2026-12-18",
+  "hash": "62b20fae3806296b"
+ },
+ "/autograding/api": {
+  "date": "2026-12-18",
+  "hash": "79a1a2028ac6a906"
+ },
+ "/autograding/wholesale": {
+  "date": "2026-12-18",
+  "hash": "4ac9b688cbca0415"
+ },
+ "/autograding/refurbishers": {
+  "date": "2026-12-18",
+  "hash": "0828683278e45da6"
+ },
+ "/autograding/marketplaces": {
+  "date": "2026-12-18",
+  "hash": "db4f6b4cec4ed0b5"
+ },
+ "/diagnostics": {
+  "date": "2026-12-18",
+  "hash": "20e5c4b6e0811b92"
+ },
+ "/inventory": {
+  "date": "2026-12-18",
+  "hash": "0941bb136496072e"
+ },
+ "/repair": {
+  "date": "2026-12-18",
+  "hash": "68f5b37f31d12120"
+ },
+ "/resale": {
+  "date": "2026-12-18",
+  "hash": "dcd6c0f30061e496"
+ },
+ "/enterprise": {
+  "date": "2026-12-18",
+  "hash": "dba8412ce83a8afc"
+ },
+ "/industries/phone-repair-shops": {
+  "date": "2026-12-18",
+  "hash": "2801a84e6b473e89"
+ },
+ "/industries/buy-sell-trade-in-stores": {
+  "date": "2026-12-18",
+  "hash": "6b2a68e989518392"
+ },
+ "/industries/online-sellers-and-marketplaces": {
+  "date": "2026-12-18",
+  "hash": "b5c51668d0be1d9c"
+ },
+ "/industries/wholesalers-and-liquidators": {
+  "date": "2026-12-18",
+  "hash": "c1cf243c7dc10107"
+ },
+ "/industries/refurbishers": {
+  "date": "2026-12-18",
+  "hash": "47b41e892e6e7c74"
+ },
+ "/industries/trade-in-programs": {
+  "date": "2026-12-18",
+  "hash": "dc421562b1913570"
+ },
+ "/industries/itad": {
+  "date": "2026-12-18",
+  "hash": "e0f1bd1d8908e468"
+ },
+ "/tools": {
+  "date": "2026-12-18",
+  "hash": "5d7b5c5c9ca4c4e6"
+ },
+ "/tools/imei-checker": {
+  "date": "2026-12-18",
+  "hash": "02a5759869a051ed"
+ },
+ "/tools/cosmetic-grade-guide": {
+  "date": "2026-12-18",
+  "hash": "57549b673d0bff73"
+ },
+ "/tools/data-erasure-checklist": {
+  "date": "2026-12-18",
+  "hash": "8010928df74a5506"
+ },
+ "/learn": {
+  "date": "2026-12-18",
+  "hash": "5bc4485e9194b9f1"
+ },
+ "/learn/glossary": {
+  "date": "2026-12-18",
+  "hash": "604ce9ac3338ca4f"
+ },
+ "/blog": {
+  "date": "2026-12-18",
+  "hash": "0594e7a4680bf773"
+ },
+ "/learn/phone-grading-scale": {
+  "date": "2026-12-18",
+  "hash": "099b612adf766fea"
+ },
+ "/learn/imei-explained": {
+  "date": "2026-12-18",
+  "hash": "33178b35b0bc8455"
+ },
+ "/learn/check-used-phone-before-buying": {
+  "date": "2026-12-18",
+  "hash": "af34e83108768039"
+ },
+ "/learn/trade-in-counter-checklist": {
+  "date": "2026-12-18",
+  "hash": "6e0cf79f321cd1bf"
+ },
+ "/blog/factory-reset-vs-data-erasure": {
+  "date": "2026-12-18",
+  "hash": "b69fa2e1438656a8"
+ },
+ "/blog/why-trade-in-requotes-happen": {
+  "date": "2026-12-18",
+  "hash": "887611e8088acc10"
+ },
+ "/es": {
+  "date": "2026-12-18",
+  "hash": "042911536de565ad"
+ },
+ "/es/autograding": {
+  "date": "2026-12-18",
+  "hash": "30e6db58e67153ea"
+ },
+ "/es/about": {
+  "date": "2026-12-18",
+  "hash": "2bec8ed29d043601"
+ },
+ "/es/features": {
+  "date": "2026-12-18",
+  "hash": "2dbdd0ecbcc7a9da"
+ },
+ "/es/pricing": {
+  "date": "2026-12-18",
+  "hash": "52166b38f41a8bfc"
+ },
+ "/es/industries": {
+  "date": "2026-12-18",
+  "hash": "45575c11fffaf5e0"
+ },
+ "/es/platform": {
+  "date": "2026-12-18",
+  "hash": "d2fb0e382ee79cc2"
+ },
+ "/es/security": {
+  "date": "2026-12-18",
+  "hash": "df507414fa79dc75"
+ },
+ "/es/careers": {
+  "date": "2026-12-18",
+  "hash": "e3dc625e5d45e25f"
+ },
+ "/es/contact": {
+  "date": "2026-12-18",
+  "hash": "65c9019cbf259ae1"
+ },
+ "/es/start": {
+  "date": "2026-12-18",
+  "hash": "8a2d3ec03f8ce0f9"
+ },
+ "/es/terms": {
+  "date": "2026-12-18",
+  "hash": "eba52d86138116d7"
+ },
+ "/es/privacy": {
+  "date": "2026-12-18",
+  "hash": "5099fd5e4b18a237"
+ },
+ "/es/refunds": {
+  "date": "2026-12-18",
+  "hash": "5137d79730854fdc"
+ },
+ "/es/copyright": {
+  "date": "2026-12-18",
+  "hash": "db6314f3cd453d92"
+ },
+ "/es/law-enforcement": {
+  "date": "2026-12-18",
+  "hash": "2a56c218aa784873"
+ },
+ "/es/subprocessors": {
+  "date": "2026-12-18",
+  "hash": "8a53f4459106820c"
+ },
+ "/es/erasure": {
+  "date": "2026-12-18",
+  "hash": "3ef1e17b91cbac27"
+ },
+ "/es/cookies": {
+  "date": "2026-12-18",
+  "hash": "f991bbb228baea50"
+ },
+ "/es/accessibility": {
+  "date": "2026-12-18",
+  "hash": "c8e902241f046b99"
+ },
+ "/es/autograding/buyback": {
+  "date": "2026-12-18",
+  "hash": "24373907e9705ffe"
+ },
+ "/es/autograding/itad": {
+  "date": "2026-12-18",
+  "hash": "928ce4b7e364ea38"
+ },
+ "/es/autograding/repair-shops": {
+  "date": "2026-12-18",
+  "hash": "5ae7a5f5e439a31e"
+ },
+ "/es/autograding/api": {
+  "date": "2026-12-18",
+  "hash": "50cbed01e7a0923d"
+ },
+ "/es/autograding/wholesale": {
+  "date": "2026-12-18",
+  "hash": "13c93bb867af9395"
+ },
+ "/es/autograding/refurbishers": {
+  "date": "2026-12-18",
+  "hash": "3b065ef4b50d624b"
+ },
+ "/es/autograding/marketplaces": {
+  "date": "2026-12-18",
+  "hash": "0dd2ab7ba0a1f84f"
+ }
+}
