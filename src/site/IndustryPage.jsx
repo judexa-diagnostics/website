@@ -41,6 +41,7 @@ export default function IndustryPage({ page }) {
         <ul className="nx-probs">
           {ind.pains.map((p, i) => (
             <li key={p.h} className={'nx-prob nx-d' + (i % 3)} data-rv="">
+              <span className="nx-prob-k">The problem</span>
               <p className="nx-prob-q">{p.q}</p>
               <div className="nx-prob-a"><b>{p.h}</b><p>{p.a}</p></div>
               <a className="nx-link" href={p.link}>Learn more →</a>

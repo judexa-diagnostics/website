@@ -24,8 +24,9 @@ test('every page is a real path: a route, a prerendered file, served with clean 
   assert.ok(!(v.redirects || []).some((r) => /#/.test(r.destination)), 'no redirect sends a page to a #/ address');
   const { ROUTES, pageFromPath, pageFromHash, pathFor } = await import('../src/routes.js');
   for (const r of ROUTES) {
-    // One level more for Autograding by industry (/autograding/buyback, /es/autograding/buyback), 2026-11-27.
-    assert.match(r.path, /^(\/es)?(\/[a-z-]*|\/autograding\/[a-z-]+)?$/, r.page);
+    // One level more for Autograding by industry (/autograding/buyback, /es/autograding/buyback), 2026-11-27, and for
+    // the redesign's clusters (/industries/<slug>, /tools/<slug>, /learn/<slug>, /blog/<slug>, /preview/<slug>), 2026-12-18.
+    assert.match(r.path, /^(\/es)?(\/[a-z-]*|\/(autograding|industries|tools|learn|blog|preview)\/[a-z0-9-]+)?$/, r.page);
     assert.equal(pageFromPath(r.path), r.page, r.path);
     assert.equal(pathFor(r.page, r.lang || 'en'), r.path);
     assert.ok(r.title && r.title.length <= 70, `${r.page}: a title of at most 70 characters`);
@@ -42,8 +43,10 @@ test('every page is a real path: a route, a prerendered file, served with clean 
   assert.equal(pathFor('autograding', 'es'), '/es/autograding');
   assert.equal(langFromPath('/es/autograding'), 'es');
   assert.equal(langFromPath('/autograding'), 'en');
-  // Every page is in Spanish too (Chris 2026-11-24), Spanish home at /es.
-  for (const r of ROUTES.filter(x => !x.lang)) assert.ok(hasSpanish(r.page), `${r.page} has a Spanish page`);
+  // Every page is in Spanish too (Chris 2026-11-24), Spanish home at /es; the redesign's new pages (en: true) are English
+  // only until they are translated, so they carry no hreflang (2026-12-18).
+  for (const r of ROUTES.filter(x => !x.lang && !x.en)) assert.ok(hasSpanish(r.page), `${r.page} has a Spanish page`);
+  for (const r of ROUTES.filter(x => x.en)) assert.ok(!hasSpanish(r.page), `${r.page} is English only`);
   assert.equal(pathFor('pricing', 'es'), '/es/pricing');
   assert.equal(pathFor('home', 'es'), '/es');
   assert.equal(pageFromPath('/es'), 'home');

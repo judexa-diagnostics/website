@@ -1,6 +1,6 @@
 // The few sentences every new page repeats word for word: the positioning line, the sign-up offer and the product
 // names. One edit here changes every page, and scripts/seo-check.mjs fails the build when a page says something that
-// conflicts with them (a station count, "inphox Autograde", another free offer). Plain data: tests import it directly.
+// conflicts with them (a station count, the old product name, another free offer). Plain data: tests import it directly.
 import { agStartUrl } from '../chrome.js';
 import { FOUNDER_LINKEDIN } from '../config.js';
 

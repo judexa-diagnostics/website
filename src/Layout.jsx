@@ -43,6 +43,12 @@ function sitePage(page, v) {
   return null;
 }
 
+// The legal pages, from their own chunk (pageSlots.js); the server render gets the page itself.
+function Legal(props) {
+  const Page = slots.SlotPages.legal;
+  return <Suspense fallback={<div style={{ minHeight: "100vh" }} />}><Page {...props} /></Suspense>;
+}
+
 export default function Layout({ v }) {
   const { is, menuOpen } = v;
   const page = Object.keys(is).find(k => is[k]) || 'home';
@@ -80,15 +86,15 @@ export default function Layout({ v }) {
         {is.start ? <Start v={v} /> : null}
         {is.signin ? <Signin v={v} /> : null}
         {is['signup-busy'] ? <SignupBusy /> : null}
-        {is.terms ? <Suspense fallback={<div style={{ minHeight: "100vh" }} />}><slots.SlotPages.legal doc="terms" lang={lc} /></Suspense> : null}
-        {is.privacy ? <Suspense fallback={<div style={{ minHeight: "100vh" }} />}><slots.SlotPages.legal doc="privacy" lang={lc} /></Suspense> : null}
-        {is.refunds ? <Suspense fallback={<div style={{ minHeight: "100vh" }} />}><slots.SlotPages.legal doc="refunds" lang={lc} /></Suspense> : null}
-        {is.copyright ? <Suspense fallback={<div style={{ minHeight: "100vh" }} />}><slots.SlotPages.legal doc="copyright" lang={lc} /></Suspense> : null}
-        {is['law-enforcement'] ? <Suspense fallback={<div style={{ minHeight: "100vh" }} />}><slots.SlotPages.legal doc="law-enforcement" lang={lc} /></Suspense> : null}
-        {is.subprocessors ? <Suspense fallback={<div style={{ minHeight: "100vh" }} />}><slots.SlotPages.legal doc="subprocessors" lang={lc} /></Suspense> : null}
-        {is.erasure ? <Suspense fallback={<div style={{ minHeight: "100vh" }} />}><slots.SlotPages.legal doc="erasure" lang={lc} /></Suspense> : null}
-        {is.cookies ? <Suspense fallback={<div style={{ minHeight: "100vh" }} />}><slots.SlotPages.legal doc="cookies" lang={lc} /></Suspense> : null}
-        {is.accessibility ? <Suspense fallback={<div style={{ minHeight: "100vh" }} />}><slots.SlotPages.legal doc="accessibility" lang={lc} /></Suspense> : null}
+        {is.terms ? <Legal doc="terms" lang={lc} /> : null}
+        {is.privacy ? <Legal doc="privacy" lang={lc} /> : null}
+        {is.refunds ? <Legal doc="refunds" lang={lc} /> : null}
+        {is.copyright ? <Legal doc="copyright" lang={lc} /> : null}
+        {is['law-enforcement'] ? <Legal doc="law-enforcement" lang={lc} /> : null}
+        {is.subprocessors ? <Legal doc="subprocessors" lang={lc} /> : null}
+        {is.erasure ? <Legal doc="erasure" lang={lc} /> : null}
+        {is.cookies ? <Legal doc="cookies" lang={lc} /> : null}
+        {is.accessibility ? <Legal doc="accessibility" lang={lc} /> : null}
         {is.security ? <Security /> : null}
         {is.notfound ? <NotFound /> : null}
       </main>

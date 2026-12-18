@@ -34,7 +34,7 @@ export default function HomeA({ v, preview = false }) {
             <Chip tone="ok" style={{ left: '2%', top: '12%' }}>Blacklist: Clean</Chip>
             <Chip tone="bad" style={{ right: '4%', top: '6%', animationDelay: '-2s' }}>Find My: On</Chip>
             <Chip tone="info" style={{ left: '-2%', top: '52%', animationDelay: '-4s' }}>MDM: Off</Chip>
-            <Phone screen="stock" priority label="The inphox app: stock with grade, locks and price per device" />
+            <Phone screen="stock" priority />
             <GradeCard />
           </div>
         </div>
@@ -49,6 +49,7 @@ export default function HomeA({ v, preview = false }) {
         <ul className="nx-probs">
           {HOME_PROBLEMS.map((p, i) => (
             <li key={p.q} className={'nx-prob nx-d' + (i % 3)} data-rv="">
+              <span className="nx-prob-k">The problem</span>
               <p className="nx-prob-q">{p.q}</p>
               <div className="nx-prob-a"><b>{p.fixName}</b><p>{p.a}</p></div>
               <a className="nx-link" href={p.href}>{p.cta}</a>

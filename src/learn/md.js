@@ -14,7 +14,7 @@ function inline(text) {
   });
   s = s.replace(/(^|[\s(])(https?:\/\/[^\s)<]+[^\s)<.,;])/g, (_, pre, url) => { links.push(`<a href="${url}" rel="noopener">${url}</a>`); return `${pre}\u0000${links.length - 1}\u0000`; });
   s = s.replace(/`([^`]+)`/g, '<code>$1</code>')
-    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/(^|[\s(])\*([A-Za-z][^*]*?[A-Za-z.])\*(?=[\s.,;:)]|$)/g, '$1<em>$2</em>');
   return s.replace(/\u0000(\d+)\u0000/g, (_, i) => links[+i]);
 }

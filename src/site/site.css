@@ -57,7 +57,7 @@ html.nx-js [data-rv]:not(.nx-in) { opacity: 0; transform: translateY(18px); }
 .nx-prob { display: flex; flex-direction: column; gap: .75rem; padding: 1.5rem; border: 1px solid var(--nx-line); border-radius: var(--pmm-radius-card); background: var(--pmm-surface); transition: border-color .2s, box-shadow .2s, transform .2s; }
 .nx-prob:hover { border-color: var(--pmm-brand); box-shadow: 0 12px 30px -18px var(--nx-glow); transform: translateY(-2px); }
 .nx-prob-q { margin: 0; font-size: 1.0625rem; line-height: 1.45; font-weight: 650; color: var(--pmm-text); }
-.nx-prob-q::before { content: "The problem"; display: block; margin-bottom: .375rem; font-family: var(--pmm-font-mono); font-size: .75rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--pmm-danger); }
+.nx-prob-k { display: block; margin-bottom: -.375rem; font-family: var(--pmm-font-mono); font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; color: var(--pmm-danger); }
 .nx-prob-a { padding-top: .75rem; border-top: 1px dashed var(--nx-line); }
 .nx-prob-a b { display: block; font-size: .75rem; font-family: var(--pmm-font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--pmm-ok); margin-bottom: .25rem; }
 .nx-prob-a p { margin: 0; font-size: .9875rem; line-height: 1.6; color: var(--pmm-text-2); }
@@ -76,11 +76,11 @@ html.nx-js [data-rv]:not(.nx-in) { opacity: 0; transform: translateY(18px); }
 .nx-how-stage .nx-stack .nx-grade { inset: auto 0 20% 0; }
 .nx-steps { margin: 0; padding: 0; list-style: none; position: relative; }
 .nx-steps::before { content: ""; position: absolute; left: 1.125rem; top: .5rem; bottom: .5rem; width: 2px; background: rgba(255, 255, 255, .12); }
-.nx-step { position: relative; display: grid; grid-template-columns: 2.25rem 1fr; gap: 1rem; min-height: 48vh; align-content: center; padding: 1rem 0; }
+.nx-step { position: relative; display: grid; grid-template-columns: 2.25rem 1fr; gap: 1rem; min-height: min(56vh, 34rem); align-content: center; padding: 1rem 0; }
 .nx-step-n { width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 50%; background: var(--nx-ink-2); border: 1px solid rgba(255, 255, 255, .2); font-family: var(--pmm-font-mono); font-size: .8125rem; color: #e2e8f0; transition: background .3s, color .3s, border-color .3s; z-index: 1; }
-.nx-step.is-on .nx-step-n { background: var(--pmm-brand); border-color: var(--pmm-brand); color: #fff; }
+.nx-step.is-on .nx-step-n { background: var(--pmm-brand-fill); border-color: var(--pmm-brand-fill); color: #fff; }
 .nx-step .nx-step-img { display: none; }
-.nx-step ul { margin: .75rem 0 0; padding-left: 1.1rem; color: #cbd5e1; line-height: 1.6; }
+.nx-step > div > ul { margin: .75rem 0 0; padding-left: 1.1rem; color: #cbd5e1; line-height: 1.6; }
 .nx-progress { position: fixed; left: 0; top: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: var(--pmm-brand); z-index: 80; pointer-events: none; }
 @supports (animation-timeline: scroll()) {
   .nx-progress { animation: nx-grow linear both; animation-timeline: scroll(root); }
@@ -127,7 +127,7 @@ html.nx-js [data-rv]:not(.nx-in) { opacity: 0; transform: translateY(18px); }
 .nx-grade-k { grid-column: 1 / -1; font-family: var(--pmm-font-mono); font-size: .6875rem; color: var(--pmm-text-3); letter-spacing: .03em; text-transform: uppercase; }
 .nx-grade-score b { font-size: 1.75rem; letter-spacing: -.02em; } .nx-grade-score small { color: var(--pmm-text-3); }
 .nx-grade-letter { grid-column: 3; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border-radius: .625rem; background: var(--pmm-brand-fill); color: #fff; font-weight: 800; font-size: 1.25rem; }
-.nx-grade ul { list-style: none; margin: .5rem 0; padding: 0; }
+.nx-grade ul { list-style: none; margin: .5rem 0; padding: 0; color: var(--pmm-text); }
 .nx-grade li { display: flex; justify-content: space-between; gap: .75rem; padding: .375rem 0; border-bottom: 1px dashed var(--nx-line); }
 .nx-grade li span:first-child { color: var(--pmm-text-3); }
 .nx-grade li.is-moderate span:last-child { color: var(--pmm-warn); font-weight: 650; }
