@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { execFileSync } from 'node:child_process';
 import { leadActionFor } from './src/config.js';
 
 // Stable code at the start of the refusal, for tests and for anyone searching a failed deploy's log.
@@ -28,8 +29,20 @@ function refuseBuildWithoutLeadEndpoint() {
 // No <noscript> copy of the plans: scripts/prerender.mjs writes every page's real words (the plans on /pricing) into
 // its HTML, so a crawler or a browser with JavaScript off already reads them. The old <noscript> block put a second
 // <h1> and the whole plan list on every one of the 46 pages (2026-11-27).
+// The blog's posts (content/blog/*.md) become generated/blog/ before Vite reads src/routes.js, whichever command started
+// Vite for a build (npm scripts run scripts/blog.mjs too; this covers a host whose build command calls vite directly).
+// Not on the dev server: `npm run dev` already ran it with drafts, and the tests start dev servers in parallel.
+function blogPosts() {
+  return {
+    name: 'inphox-blog-posts',
+    configResolved(config) {
+      if (config.command === 'build' && !config.build.ssr) execFileSync(process.execPath, ['scripts/blog.mjs'], { stdio: 'inherit' });
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), refuseBuildWithoutLeadEndpoint()],
+  plugins: [blogPosts(), react(), refuseBuildWithoutLeadEndpoint()],
   // Absolute asset paths: pages are real paths now (/about), so assets must not resolve relative to the page.
   base: '/',
 });
