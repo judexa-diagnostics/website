@@ -47,9 +47,10 @@ export function chooseSource(env) {
 
 // The source for the build step (`npm run build`, b28-10): inphox-id master read from GitHub only. A checkout is never
 // used there: nothing proves it is inphox-id or that it was fetched, so a stale or stand-in checkout would let a build
-// ship old Terms or Privacy.
+// ship old Terms or Privacy. LEGAL_SOURCE_TOKEN (the CI secret's name) is read too, after the other two: a host set
+// up with the CI name had a token the build never saw (Chris 2026-12-18).
 export function chooseGitHubSource(env) {
-  const token = env.GH_TOKEN || env.GITHUB_TOKEN;
+  const token = env.GH_TOKEN || env.GITHUB_TOKEN || env.LEGAL_SOURCE_TOKEN;
   if (token) return { kind: 'github', token };
   return null;
 }
