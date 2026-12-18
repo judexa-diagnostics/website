@@ -24,6 +24,9 @@ export default function Footer({ v }) {
         </div>
         <div data-fx="" data-fx-gap="90" style={{ display: "flex", flexDirection: "column", gap: "0.5rem", fontSize: "1rem" }}>
           <span style={H}>{f.inventory}</span>
+          <a className="fx-ul fx-ul-tight" href="/inventory" style={L}>{f.inventoryPage}</a>
+          <a className="fx-ul fx-ul-tight" href="/repairs" style={L}>{f.repairsPage}</a>
+          <a className="fx-ul fx-ul-tight" href="/sales" style={L}>{f.salesPage}</a>
           <a className="fx-ul fx-ul-tight" href="/features" style={L}>{f.features}</a>
           <a className="fx-ul fx-ul-tight" href="/industries" style={L}>{f.industries}</a>
           <a className="fx-ul fx-ul-tight" href="/pricing" style={L}>{f.pricing}</a>
@@ -48,6 +51,7 @@ export default function Footer({ v }) {
           <a className="fx-ul fx-ul-tight" href="/about" style={{ color: "var(--pmm-text)", textDecoration: "none", alignSelf: "flex-start" }}>{f.aboutUs}</a>
           <a className="fx-ul fx-ul-tight" href="/security" style={L}>{f.security}</a>
           <a className="fx-ul fx-ul-tight" href="/careers" style={{ color: "var(--pmm-text)", textDecoration: "none", alignSelf: "flex-start" }}>{f.careers}</a>
+          <a className="fx-ul fx-ul-tight" href="/blog" style={L}>{f.blog}</a>
           <a className="fx-ul fx-ul-tight" href={COMPANY_LINKEDIN} rel="me noopener" target="_blank" style={L}>LinkedIn</a>
           <a className="fx-ul fx-ul-tight" href="/contact" style={{ color: "var(--pmm-text)", textDecoration: "none", alignSelf: "flex-start" }}>{f.contact}</a>
           <a className="fx-ul fx-ul-tight" href="/privacy" style={{ color: "var(--pmm-text)", textDecoration: "none", alignSelf: "flex-start" }}>{f.privacy}</a>

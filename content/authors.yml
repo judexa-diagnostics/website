@@ -1,0 +1,20 @@
+# Who can be named as a post's author (the `author:` field of a post is one of these ids).
+# Only what the /about page already says. image is a file in public/.
+christopher-luk:
+  name: Christopher Luk
+  role: Founder & CEO
+  bio: Founded inphox LLC and leads the company. Builds software for shops that buy, fix and resell used electronics.
+  linkedin: https://www.linkedin.com/in/christopher-luk-22312331b/
+  image: /assets/team/christopher-luk.jpg
+sri-vatsa-vuddanti:
+  name: Sri Vatsa Vuddanti
+  role: Co-founder
+  bio: Computer science student at San José State University. Works on LLM agents and evals.
+  linkedin: https://www.linkedin.com/in/srivatsavudd
+  image: /assets/team/sri-vatsa-vuddanti.jpg
+iniyan-kannappan:
+  name: Iniyan Kannappan
+  role: Co-founder
+  bio: Computer science and linguistics student at San José State University. Builds software across AI, embedded systems and backend.
+  linkedin: https://www.linkedin.com/in/iniyan-kannappan-492b16315/
+  image: /assets/team/iniyan-kannappan.jpg

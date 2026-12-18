@@ -164,7 +164,7 @@ export default function HeroPhone({ goTrial, startLabel = START_FREE }) {
                   <div className="hp-status"><span>9:41</span><span className="hp-bars"><i /><i /><i /><i /><b /></span></div>
                   <div className="hp-app">
                     <div className="hp-brand"><img src="/assets/inphox-logo-144.png" alt="inphox logo" /><span>inphox</span></div>
-                    <h1 className="hp-h1">The all-in-one platform for used electronics. <span>Literally.</span></h1>
+                    <h1 className="hp-h1">Inventory, repair and sales software <span>for used phone shops.</span></h1>
                     <p className="hp-p">Diagnose, erase, grade, repair, store and sell from one system. Every device is tracked by IMEI from the moment it's plugged in until it ships.</p>
                     <div className="hp-ctas">
                       <button className="hv-2 hp-join" onClick={goTrial} tabIndex={appOpen ? undefined : -1}>{startLabel}</button>

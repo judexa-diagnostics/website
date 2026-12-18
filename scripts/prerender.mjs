@@ -13,7 +13,7 @@ const dist = path.resolve('dist');
 const ssrEntry = ['entry-server.js', 'entry-server.mjs'].map(f => path.resolve('dist-ssr', f)).find(f => fs.existsSync(f));
 if (!ssrEntry) throw new Error('prerender: dist-ssr/entry-server.js missing; run vite build --ssr src/entry-server.jsx --outDir dist-ssr first');
 const ssr = await import(pathToFileURL(ssrEntry).href);
-const { ROUTES, SITE, SITE_NAME, canonicalFor, industryMeta, TEAM, personAlt, COMPANY_LEGAL_NAME, COMPANY_POSTAL_ADDRESS, COMPANY_PHONE, COMPANY_LINKEDIN, pricing } = ssr;
+const { ROUTES, SITE, SITE_NAME, canonicalFor, industryMeta, TEAM, personAlt, COMPANY_LEGAL_NAME, COMPANY_POSTAL_ADDRESS, COMPANY_PHONE, COMPANY_LINKEDIN, pricing, POSTS, PRODUCT_PAGES, HOME_TOPICS, plainText } = ssr;
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 if (!template.includes('<div id="root"></div>')) throw new Error('prerender: index.html has no empty #root');
@@ -74,9 +74,35 @@ const agApp = lang => ({
     : 'AI cosmetic grading for used phones, tablets, laptops and watches from photos, with an open API and zero data retention.',
   offers: { '@type': 'Offer', price: '0.10', priceCurrency: 'USD', description: lang === 'es' ? 'Máximo por dispositivo calificado, con créditos prepagados' : 'At most per graded device, from prepaid credits', url: 'https://autograding.inphox.net/api/docs#pricing' }
 });
+const faqPage = items => ({ '@type': 'FAQPage', mainEntity: items.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plainText(f.a) } })) });
+const BLOG_URL = SITE + '/blog';
+const blogCrumbs = (name, url) => ({ '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: SITE_NAME, item: SITE + '/' },
+  { '@type': 'ListItem', position: 2, name: 'Blog', item: BLOG_URL },
+  ...(name ? [{ '@type': 'ListItem', position: 3, name, item: url }] : [])
+] });
+const blogPosting = r => {
+  const p = r.post, url = canonicalFor(r.page, 'en');
+  return { '@type': 'BlogPosting', '@id': url + '#post', url, mainEntityOfPage: url, headline: p.title, description: p.description,
+    datePublished: p.date, dateModified: p.updated || p.date, inLanguage: 'en', keywords: [p.primaryKeyword, ...p.tags].join(', '), wordCount: p.words,
+    author: { '@type': 'Person', name: p.author.name, ...(p.author.role ? { jobTitle: p.author.role } : {}), ...(p.author.linkedin ? { url: p.author.linkedin, sameAs: [p.author.linkedin] } : {}) },
+    publisher: { '@id': ORG_ID }, isPartOf: { '@id': BLOG_URL + '#blog' }, image: SITE + (p.image || '/assets/og-image.png') };
+};
 const graphFor = r => {
   const page = r.page, g = [];
-  if (page === 'home') g.push(organization, website, inventoryApp);
+  if (r.post) return { '@context': 'https://schema.org', '@graph': [blogPosting(r), blogCrumbs(r.post.title, canonicalFor(r.page, 'en'))] };
+  if (page === 'blog' || page.startsWith('blog-page-')) {
+    g.push({ '@type': 'Blog', '@id': BLOG_URL + '#blog', url: BLOG_URL, name: 'inphox blog', inLanguage: 'en', publisher: { '@id': ORG_ID },
+      blogPost: POSTS.filter(p => !p.preview).slice(0, 20).map(p => ({ '@id': BLOG_URL + '/' + p.slug + '#post' })) }, blogCrumbs(page === 'blog' ? null : r.title.split(' | ')[0], canonicalFor(page, 'en')));
+    return { '@context': 'https://schema.org', '@graph': g };
+  }
+  if (PRODUCT_PAGES[page]) {
+    // A product page: the page itself, about inphox Inventory, with its FAQ (and the breadcrumbs below).
+    const lang = r.lang || 'en', t = PRODUCT_PAGES[page][lang];
+    g.push({ '@type': 'WebPage', '@id': canonicalFor(page, lang), url: canonicalFor(page, lang), name: r.title, description: r.description, inLanguage: lang, about: { '@id': SITE + '/#inventory' }, publisher: { '@id': ORG_ID } },
+      inventoryApp, faqPage(t.faq));
+  }
+  if (page === 'home') g.push(organization, website, inventoryApp, faqPage(HOME_TOPICS[r.lang || 'en'].faq));
   else if (page === 'about') g.push({ '@type': 'AboutPage', '@id': SITE + '/about', url: SITE + '/about', name: 'About inphox', about: { '@id': ORG_ID } }, organization, ...people);
   else if (page === 'autograding') g.push(agApp(r.lang || 'en'));
   else if (industryMeta(page)) {
@@ -95,7 +121,7 @@ const graphFor = r => {
   return g.length ? { '@context': 'https://schema.org', '@graph': g } : null;
 };
 
-function page(html, { title, description, canonical, noindex, graph, lang = 'en', alternates = null }) {
+function page(html, { title, description, canonical, noindex, graph, lang = 'en', alternates = null, image = null, article = false, feed = false }) {
   const set = (re, val) => { if (!re.test(html)) throw new Error('prerender: template lost ' + re); html = replaceFirst(html, re, val); };
   set(/<html lang="[^"]*">/, `<html lang="${lang}">`);
   set(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
@@ -107,6 +133,11 @@ function page(html, { title, description, canonical, noindex, graph, lang = 'en'
   set(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${esc(title)}">`);
   set(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${esc(description)}">`);
   if (lang === 'es') set(/<meta name="keywords" content="[^"]*">/, '<meta name="keywords" content="software para probar teléfonos, borrado de datos, NIST SP 800-88 Rev. 2, diagnóstico de dispositivos, revisión de IMEI, lista negra, calificación cosmética, inventario de teléfonos usados, software para reacondicionadores, software para talleres de reparación, canje de teléfonos">');
+  if (image) for (const re of [/<meta property="og:image" content="[^"]*">/, /<meta name="twitter:image" content="[^"]*">/]) set(re, html.match(re)[0].replace(/content="[^"]*"/, `content="${esc(image.src)}"`));
+  if (image) for (const re of [/<meta property="og:image:alt" content="[^"]*">/, /<meta name="twitter:image:alt" content="[^"]*">/]) set(re, html.match(re)[0].replace(/content="[^"]*"/, `content="${esc(image.alt)}"`));
+  // The post's own picture has its own size: drop the default card's width and height.
+  if (image) for (const re of [/<meta property="og:image:width" content="[^"]*">\n?/, /<meta property="og:image:height" content="[^"]*">\n?/]) html = replaceFirst(html, re, '');
+  if (article) set(/<meta property="og:type" content="[^"]*">/, '<meta property="og:type" content="article">');
   set(/<meta name="robots" content="[^"]*">/, `<meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}">`);
   const extra = [
     canonical ? `<link rel="canonical" href="${esc(canonical)}">` : '',
@@ -115,6 +146,9 @@ function page(html, { title, description, canonical, noindex, graph, lang = 'en'
       `<meta property="og:locale:alternate" content="${lang === 'es' ? 'en_US' : 'es_LA'}">`,
       ...alternates.map(([l, href]) => `<link rel="alternate" hreflang="${l}" href="${esc(href)}">`)
     ] : []),
+    feed ? `<link rel="alternate" type="application/rss+xml" title="inphox blog" href="${SITE}/blog/rss.xml">` : '',
+    article && article.published ? `<meta property="article:published_time" content="${esc(article.published)}">` : '',
+    article && article.modified ? `<meta property="article:modified_time" content="${esc(article.modified)}">` : '',
     graph ? `<script type="application/ld+json">${json(graph)}</script>` : ''
   ].filter(Boolean).join('\n');
   return replaceFirst(html, '</head>', extra + '\n</head>');
@@ -129,7 +163,10 @@ for (const r of ROUTES) {
   const body = replaceFirst(template, '<div id="root"></div>', `<div id="root">${app}</div>`);
   const en = lang === 'en' ? r : twin;
   const alternates = twin ? [['en', canonicalFor(r.page, 'en')], ['es', canonicalFor(r.page, 'es')], ['x-default', canonicalFor(en.page, 'en')]] : null;
-  const html = page(body, { title: r.title, description: r.description, canonical: canonicalFor(r.page, lang), noindex: r.index === false, graph: graphFor(r), lang, alternates });
+  const blogPage = r.page === 'blog' || r.page.startsWith('blog-page-') || !!r.post;
+  const image = r.post && r.post.image ? { src: SITE + r.post.image, alt: r.post.imageAlt } : null;
+  const article = r.post ? { published: r.post.date, modified: r.post.updated || r.post.date } : false;
+  const html = page(body, { title: r.title, description: r.description, canonical: canonicalFor(r.page, lang), noindex: r.index === false, graph: graphFor(r), lang, alternates, image, article, feed: blogPage });
   const file = r.path === '/' ? 'index.html' : r.path.slice(1) + '.html';
   fs.mkdirSync(path.dirname(path.join(dist, file)), { recursive: true });
   fs.writeFileSync(path.join(dist, file), html);
@@ -150,10 +187,37 @@ const urls = ROUTES.filter(r => r.index !== false).map(r => {
   // changefreq and priority as the device-software sites list them: product pages weekly, policies monthly.
   const legalPage = ['terms', 'privacy', 'refunds', 'copyright', 'law-enforcement', 'subprocessors', 'erasure', 'cookies', 'accessibility'].includes(r.page);
   const prio = r.page === 'home' ? '1.0' : legalPage ? '0.3' : '0.8';
-  return `  <url><loc>${esc(loc)}</loc><changefreq>${legalPage ? 'monthly' : 'weekly'}</changefreq><priority>${prio}</priority>${alt}${alt ? '\n  ' : ''}</url>`;
+  // Blog posts carry a real <lastmod>: the date in the post (updated, else date), not the build date.
+  const lastmod = r.post ? `<lastmod>${r.post.updated || r.post.date}</lastmod>` : '';
+  return `  <url><loc>${esc(loc)}</loc>${lastmod}<changefreq>${legalPage ? 'monthly' : 'weekly'}</changefreq><priority>${prio}</priority>${alt}${alt ? '\n  ' : ''}</url>`;
 });
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
 written.push('sitemap.xml');
+
+// The blog's RSS 2.0 feed: published posts only, newest first (drafts and future posts never, even on a preview).
+const xml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const rfc822 = d => new Date(d + 'T12:00:00Z').toUTCString();
+const feedPosts = POSTS.filter(p => !p.preview);
+fs.mkdirSync(path.join(dist, 'blog'), { recursive: true });
+fs.writeFileSync(path.join(dist, 'blog', 'rss.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>inphox blog</title>
+<link>${SITE}/blog</link>
+<atom:link href="${SITE}/blog/rss.xml" rel="self" type="application/rss+xml"/>
+<description>Guides for shops that buy, fix and resell used phones.</description>
+<language>en-us</language>
+${feedPosts.length ? `<lastBuildDate>${rfc822(feedPosts.map(p => p.updated || p.date).sort().pop())}</lastBuildDate>\n` : ''}${feedPosts.slice(0, 50).map(p => `<item>
+<title>${xml(p.title)}</title>
+<link>${SITE}/blog/${p.slug}</link>
+<guid isPermaLink="true">${SITE}/blog/${p.slug}</guid>
+<pubDate>${rfc822(p.date)}</pubDate>
+<description>${xml(p.description)}</description>
+</item>
+`).join('')}</channel>
+</rss>
+`);
+written.push('blog/rss.xml');
 
 console.log(`prerender: wrote ${written.length} files: ${written.join(', ')}`);
 // Founder alt text must exist for every photo (step 8 of the crawlability brief).

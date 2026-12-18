@@ -2,13 +2,18 @@
 // prerender (scripts/prerender.mjs), the sitemap and each page's <title>, description and canonical tag all read
 // from here, so a page can never have a path the sitemap does not know or a title the browser tab does not show.
 import { INDUSTRY_META, isIndustryPage } from './autograding/industryMeta.js';
+import { PRODUCT_PAGES } from './productPages.js';
+// Blog posts come from content/blog/*.md through scripts/blog.mjs (it runs before dev, test and build).
+import { POSTS } from '../generated/blog/index.js';
 
 export const SITE = 'https://www.inphox.net';
 export const SITE_NAME = 'inphox';
 
 // index: false keeps a page out of the sitemap and adds noindex (account doors and the busy page are not content).
 const EN_ROUTES = [
-  { page: 'home', path: '/', title: 'Used phone testing, data erasure and inventory software | inphox', description: 'Test, erase, grade, track and sell used phones, tablets and laptops. inphox is one platform for intake, diagnostics, verified erasure, inventory, repairs and sales.' },
+  { page: 'home', path: '/', title: 'Used phone inventory, repair and sales software | inphox', description: 'Track every phone by IMEI from buy to sale. inphox runs inventory, testing, grading, repairs, sales orders and shipping for phone shops. Start free.' },
+  // The three product pages (inventory, repairs, sales): their words, titles and descriptions live in productPages.js.
+  ...['inventory', 'repairs', 'sales'].map(page => ({ page, path: '/' + page, title: PRODUCT_PAGES[page].en.title, description: PRODUCT_PAGES[page].en.description })),
   { page: 'autograding', path: '/autograding', title: 'AI device grading for phones, tablets and laptops | inphox Autograding', description: 'Automated cosmetic grading for used phones, tablets, laptops and watches. Photos in, a consistent A to D grade with every flaw measured. Open API, zero data retention.' },
   { page: 'about', path: '/about', title: 'About inphox: founders and company', description: 'inphox LLC builds software for businesses that buy, fix and resell used electronics. Founder & CEO Christopher Luk; co-founders Sri Vatsa Vuddanti and Iniyan Kannappan.' },
   { page: 'features', path: '/features', title: 'Features: testing, erasure, grading and inventory | inphox', description: 'Every inphox feature: device diagnostics, verified erasure, grading, inventory by location, repairs, orders, price lists and the marketplace.' },
@@ -34,7 +39,8 @@ const EN_ROUTES = [
 
 // Every page in Spanish too, at /es/<path> (home: /es), with its own title and description (Chris 2026-11-24).
 const ES_META = {
-  home: ['Software para probar, borrar e inventariar teléfonos usados | inphox', 'Prueba, borra, califica y vende teléfonos, tabletas y laptops usados. Una plataforma para recepción, diagnóstico, borrado verificado, inventario y reparaciones.'],
+  home: ['Inventario, reparación y ventas de teléfonos usados | inphox', 'Rastrea cada teléfono por IMEI de la compra a la venta. inphox lleva inventario, pruebas, calificación, reparaciones, pedidos y envíos. Empieza gratis.'],
+  ...Object.fromEntries(['inventory', 'repairs', 'sales'].map(page => [page, [PRODUCT_PAGES[page].es.title, PRODUCT_PAGES[page].es.description]])),
   autograding: ['Calificación de dispositivos con IA en 7–8 s | inphox Autograding', 'Calificación cosmética automática de teléfonos, tabletas, laptops y relojes usados. Fotos de entrada, una calificación A a D constante con cada defecto medido.'],
   about: ['Sobre inphox: fundadores y empresa', 'inphox LLC crea software para negocios de electrónicos usados. Fundador y CEO Christopher Luk; cofundadores Sri Vatsa Vuddanti e Iniyan Kannappan.'],
   features: ['Funciones: pruebas, borrado, calificación e inventario | inphox', 'Todas las funciones de inphox: diagnóstico, borrado verificado, calificación, inventario por ubicación, reparaciones, pedidos, listas de precios y marketplace.'],
@@ -60,6 +66,26 @@ const ES_META = {
 // Autograding by industry (/autograding/buyback ...): their titles live with the industry list (industryMeta.js).
 const IND_EN = INDUSTRY_META.map(m => ({ page: m.page, path: m.path, title: m.en.title, description: m.en.description }));
 const IND_ES = Object.fromEntries(INDUSTRY_META.map(m => [m.page, [m.es.title, m.es.description]]));
+// The blog, in English only: /blog (newest first, 20 a page: /blog/page/2 ...) and /blog/<slug> for each post.
+// A draft or future-dated post exists only in preview builds, and then with noindex (scripts/blog.mjs).
+export const BLOG_PAGE_SIZE = 20;
+export const postPage = slug => 'post:' + slug;
+export const slugOfPost = page => (String(page).startsWith('post:') ? page.slice(5) : null);
+export const blogListPage = n => (n <= 1 ? 'blog' : 'blog-page-' + n);
+function BLOG_ROUTES() {
+  const published = POSTS.filter(p => !p.preview).length;
+  const pages = Math.max(1, Math.ceil(POSTS.length / BLOG_PAGE_SIZE));
+  return [
+    { page: 'blog', path: '/blog', title: 'Blog: inventory, repair and grading guides | inphox', description: 'Practical guides for shops that buy, fix and resell used phones: IMEI inventory, grading, repairs, pricing and selling to dealers. From the inphox team.',
+      ...(published ? {} : { index: false }) },
+    ...Array.from({ length: pages - 1 }, (_, i) => ({ page: blogListPage(i + 2), path: '/blog/page/' + (i + 2), title: `Blog, page ${i + 2} | inphox`, description: `Older posts from the inphox blog, page ${i + 2}: guides for shops that buy, fix and resell used phones.` })),
+    ...POSTS.map(p => ({ page: postPage(p.slug), path: '/blog/' + p.slug, title: p.title + ' | inphox', description: p.description, post: p,
+      ...(p.preview ? { index: false } : {}) }))
+  ];
+}
+/** The posts on one page of the blog list (page 1 is /blog). */
+export const postsOnListPage = n => POSTS.slice((n - 1) * BLOG_PAGE_SIZE, n * BLOG_PAGE_SIZE);
+export { POSTS };
 const ALL_EN = [...EN_ROUTES, ...IND_EN];
 export const ROUTES = [
   ...ALL_EN,
@@ -67,10 +93,12 @@ export const ROUTES = [
     const m = ES_META[r.page] || IND_ES[r.page];
     if (!m) throw new Error('routes: no Spanish title for ' + r.page);
     return { ...r, path: r.path === '/' ? '/es' : '/es' + r.path, title: m[0], description: m[1], lang: 'es', enPath: r.path };
-  })
+  }),
+  ...BLOG_ROUTES()
 ];
 
-// Each page exists in English and Spanish (lang: 'es', at /es/<path>).
+
+// Each page but the blog exists in English and Spanish (lang: 'es', at /es/<path>).
 export const PAGES = [...new Set(ROUTES.map(r => r.page))];
 const langOf = r => r.lang || 'en';
 const BY_PAGE = Object.fromEntries(ROUTES.filter(r => langOf(r) === 'en').map(r => [r.page, r]));

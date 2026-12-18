@@ -24,8 +24,9 @@ test('every page is a real path: a route, a prerendered file, served with clean 
   assert.ok(!(v.redirects || []).some((r) => /#/.test(r.destination)), 'no redirect sends a page to a #/ address');
   const { ROUTES, pageFromPath, pageFromHash, pathFor } = await import('../src/routes.js');
   for (const r of ROUTES) {
-    // One level more for Autograding by industry (/autograding/buyback, /es/autograding/buyback), 2026-11-27.
-    assert.match(r.path, /^(\/es)?(\/[a-z-]*|\/autograding\/[a-z-]+)?$/, r.page);
+    // One level more for Autograding by industry (/autograding/buyback, /es/autograding/buyback), 2026-11-27, and for
+    // the blog's posts and list pages (/blog/<slug>, /blog/page/2), English only.
+    assert.match(r.path, /^((\/es)?(\/[a-z-]*|\/autograding\/[a-z-]+)?|\/blog\/[a-z0-9-]+|\/blog\/page\/\d+)$/, r.page);
     assert.equal(pageFromPath(r.path), r.page, r.path);
     assert.equal(pathFor(r.page, r.lang || 'en'), r.path);
     assert.ok(r.title && r.title.length <= 70, `${r.page}: a title of at most 70 characters`);
@@ -43,7 +44,8 @@ test('every page is a real path: a route, a prerendered file, served with clean 
   assert.equal(langFromPath('/es/autograding'), 'es');
   assert.equal(langFromPath('/autograding'), 'en');
   // Every page is in Spanish too (Chris 2026-11-24), Spanish home at /es.
-  for (const r of ROUTES.filter(x => !x.lang)) assert.ok(hasSpanish(r.page), `${r.page} has a Spanish page`);
+  // The blog is the one exception: posts are written in English (2026-12-18, a decision left to the founders in the PR).
+  for (const r of ROUTES.filter(x => !x.lang && !x.path.startsWith('/blog'))) assert.ok(hasSpanish(r.page), `${r.page} has a Spanish page`);
   assert.equal(pathFor('pricing', 'es'), '/es/pricing');
   assert.equal(pathFor('home', 'es'), '/es');
   assert.equal(pageFromPath('/es'), 'home');

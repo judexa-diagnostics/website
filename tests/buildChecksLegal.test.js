@@ -44,8 +44,8 @@ describe('the production build checks the legal texts first', () => {
     assert.equal(chooseGitHubSource({ LEGAL_SOURCE_DIR: '/x' }), null);
   });
 
-  test('the site build is the bundle, the prerender and the SEO check, with no legal step', () => {
-    assert.equal(scripts['build:site'], 'vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr '
+  test('the site build is the blog step, the bundle, the prerender and the SEO check, with no legal step', () => {
+    assert.equal(scripts['build:site'], 'node scripts/blog.mjs && vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr '
       + '&& node scripts/prerender.mjs && node scripts/seo-check.mjs');
   });
 

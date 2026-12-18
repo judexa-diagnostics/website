@@ -52,6 +52,10 @@
     {
       "source": "/es/autograding",
       "destination": "/es/autograding.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog.html"
     }
   ]
 }

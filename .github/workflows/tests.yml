@@ -30,6 +30,10 @@ jobs:
         with:
           node-version: "24"
       - run: npm ci --no-audit --no-fund
+      # The blog posts in content/blog/: frontmatter, lengths, slugs, authors, tags, images, links, brand spelling and
+      # claims (errors fail the job), plus copy warnings. The report is on the run's Summary page (PUBLISHING.md).
+      - name: Blog posts
+        run: node scripts/blog.mjs --check
       - name: Tests
         run: npm test
       # build:site is `npm run build` without its first step, the legal check: that runs in the job below, which has the
