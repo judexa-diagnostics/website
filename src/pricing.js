@@ -57,6 +57,7 @@ const ADDS = {
     { label: 'Device lock checks', flags: ['lock_checks'] }
   ],
   growth: [
+    { label: 'The assistant (Beta)', flags: ['ai'] },
     { label: 'CRM: leads and pipeline', flags: ['crm'] },
     { label: 'Driver’s licence scan', flags: ['id_scan'] },
     { label: 'CAPSS compliance file', flags: ['capss'] },
@@ -81,9 +82,9 @@ const ADDS = {
 
 /**
  * Flags a plan includes that the site does not advertise (tools/central_sync.py --website reads this): each needs a
- * reason. ai: Chris 2026-12-13, the assistant is not advertised for now; Growth and up still include it.
+ * reason. Chris 2026-12-18: the assistant is advertised again, as Beta (it ships off; the owner turns it on).
  */
-export const WEBSITE_UNLISTED = { ai: 'The assistant is not advertised for now (Chris 2026-12-13); Growth and up still include it.' };
+export const WEBSITE_UNLISTED = {};
 
 /** How many device checks the Always Free plan includes each month; every sentence that says so is built from this. */
 export const FREE_CHECKS = 25;
