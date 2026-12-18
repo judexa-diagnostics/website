@@ -15,6 +15,9 @@ import SignupBusy from './pages/SignupBusy.jsx';
 import Legal from './pages/Legal.jsx';
 import Security from './pages/Security.jsx';
 import NotFound from './pages/NotFound.jsx';
+import ProductPage from './pages/ProductPage.jsx';
+import { BlogIndex, BlogPost } from './pages/Blog.jsx';
+import { slugOfPost } from './routes.js';
 import Footer from './components/Footer.jsx';
 import { Suspense, useLayoutEffect, useRef } from 'react';
 import { translateLive } from './i18n/translate.js';
@@ -60,6 +63,9 @@ export default function Layout({ v }) {
         {is.cookies ? <Legal doc="cookies" lang={lc} /> : null}
         {is.accessibility ? <Legal doc="accessibility" lang={lc} /> : null}
         {is.security ? <Security /> : null}
+        {is.inventory || is.repairs || is.sales ? <ProductPage v={v} page={page} /> : null}
+        {page === 'blog' || page.startsWith('blog-page-') ? <BlogIndex n={page === 'blog' ? 1 : Number(page.slice(10))} /> : null}
+        {slugOfPost(page) ? <BlogPost v={v} slug={slugOfPost(page)} /> : null}
         {is.notfound ? <NotFound /> : null}
       </main>
       <Footer v={v} />

@@ -1,0 +1,7 @@
+# The tags a post may use (the `tags:` list of a post). Each tag names the product page the post links to at the end.
+grading: /autograding
+inventory: /inventory
+repairs: /repairs
+sales: /sales
+buying: /inventory
+shop-operations: /features

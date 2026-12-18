@@ -8,3 +8,4 @@ dist
 dist-guide/
 dist-ssr
 harvest.json
+generated/

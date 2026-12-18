@@ -113,7 +113,7 @@ export const CHROME = {
     ],
     foot: {
       blurb: 'Diagnostics, inventory, repair and sales for businesses that buy, fix and resell electronics.',
-      inventory: 'inphox Inventory', features: 'Features', industries: 'Industries', pricing: 'Pricing', built: "How it's built",
+      inventory: 'inphox Inventory', inventoryPage: 'Inventory', repairsPage: 'Repairs', salesPage: 'Sales', blog: 'Blog', features: 'Features', industries: 'Industries', pricing: 'Pricing', built: "How it's built",
       autograding: 'inphox Autograding', agOverview: 'Overview', agIndustries: 'By industry', agDocs: 'API docs', agPricing: 'Pricing', agSignin: 'Sign in to Autograding',
       start: 'Start', signin: 'Sign in to inphox Inventory', sales: 'Contact sales',
       company: 'Company', aboutUs: 'About us', security: 'Security & compliance', careers: 'Careers', contact: 'Contact',
@@ -140,7 +140,7 @@ export const CHROME = {
     ],
     foot: {
       blurb: 'Diagnóstico, inventario, reparación y ventas para negocios que compran, reparan y revenden electrónicos.',
-      inventory: 'inphox Inventory', features: 'Funciones', industries: 'Industrias', pricing: 'Precios', built: 'Cómo está hecho',
+      inventory: 'inphox Inventory', inventoryPage: 'Inventario', repairsPage: 'Reparaciones', salesPage: 'Ventas', blog: 'Blog', features: 'Funciones', industries: 'Industrias', pricing: 'Precios', built: 'Cómo está hecho',
       autograding: 'inphox Autograding', agOverview: 'Resumen', agIndustries: 'Por industria', agDocs: 'Documentación de la API', agPricing: 'Precios', agSignin: 'Entrar a Autograding',
       start: 'Empezar', signin: 'Entrar a inphox Inventory', sales: 'Hablar con ventas',
       company: 'Empresa', aboutUs: 'Nosotros', security: 'Seguridad y cumplimiento', careers: 'Empleo', contact: 'Contacto',

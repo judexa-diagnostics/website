@@ -6,6 +6,9 @@ import PlanCard from '../components/PlanCard.jsx';
 import { FxScope } from '../redesign/fx/index.jsx';
 import { proofFacts, HOW_STEPS, VERIFIED_QUOTES, CAPS_ON_PHONE } from '../home.js';
 import { TEAM, personAlt } from '../config.js';
+import { HOME_TOPICS } from '../productPages.js';
+import { Inline, Faq, hrefIn } from './ProductPage.jsx';
+import '../content.css';
 import '../home.css';
 const Story = lazy(() => import('../redesign/Story.jsx'));
 
@@ -40,7 +43,9 @@ export default function Home({ v }) {
           <HeroPhone goTrial={goTrial} startLabel={startLabel} />
           <p className="hm-trust">{home.trust.map((x, i) => <Fragment key={x}>{i ? <span aria-hidden="true"> · </span> : null}<span>{x}</span></Fragment>)}</p>
         </div>
-        <div className="hm-console">
+        {/* The console is a demo with a made-up shop, IMEIs and totals: data-nosnippet keeps its text out of search
+            snippets (it stays on the page and keyboard-usable, so it is not aria-hidden). */}
+        <div className="hm-console" data-nosnippet="">
           <HeroConsole />
         </div>
       </section>
@@ -53,6 +58,8 @@ export default function Home({ v }) {
           </div>
         ))}
       </section>
+
+      <HomeTopics lc={v.chrome.lc === 'es' ? 'es' : 'en'} />
 
       <section id="how" className="hm-wrap hm-sec" aria-labelledby="hm-how">
         <div className="hm-sec-head">
@@ -194,6 +201,30 @@ export default function Home({ v }) {
         </ol>
       </section>
     </div>
+  );
+}
+
+// What inphox is, in plain words, with a link to each product page, then the questions shops ask (FAQPage JSON-LD in
+// the prerender). The Spanish is written in productPages.js, so the block is marked data-no-tr.
+function HomeTopics({ lc }) {
+  const t = HOME_TOPICS[lc];
+  return (
+    <section className="hm-wrap hm-sec" aria-labelledby="hm-what" data-no-tr="">
+      <div className="hm-sec-head" style={{ maxWidth: '50rem' }}>
+        <h2 id="hm-what">{t.h2}</h2>
+        <p className="ct-intro">{t.intro}</p>
+      </div>
+      <div className="ct-topics">
+        {t.topics.map(x => (
+          <div key={x.h2} className="ct-topic">
+            <h3>{x.h2}</h3>
+            <p>{x.p}</p>
+            <a href={hrefIn(lc, x.link[1])}>{x.link[0]} →</a>
+          </div>
+        ))}
+      </div>
+      <Faq items={t.faq} title={t.faqTitle} lc={lc} />
+    </section>
   );
 }
 

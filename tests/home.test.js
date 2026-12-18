@@ -71,7 +71,7 @@ describe('home rendered', () => {
   test('hero: the phone holds a real H1, Start free first, See plans second, the trust line under it', () => {
     const html = render({ page: 'home' });
     const main = html.slice(html.indexOf('<main'));
-    assert.match(main, /<h1 class="hp-h1">The all-in-one platform for used electronics/);
+    assert.match(main, /<h1 class="hp-h1">Inventory, repair and sales software <span>for used phone shops/);
     assert.equal((main.match(/<h1[ >]/g) || []).length, 1, 'one H1 on the page');
     // Chris 10-27: the phone and its easter eggs (swipe up: home screen, Box it game) stay on the home page.
     assert.match(main, /hp-phone/);

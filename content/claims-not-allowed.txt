@@ -1,0 +1,12 @@
+# Claims a blog post may not make (scripts/blog.mjs fails the build on them). One case-insensitive pattern per line.
+# Kept in step with tests/marketingClaims.test.js, which keeps the same claims out of the site's own pages.
+no stack of plug-?ins
+no plug-?in stack
+bundle of plug-?ins
+certified to nist
+certified erasure
+erasure certified
+certified data erasure
+certified stock
+borrado certificado
+inventario certificado

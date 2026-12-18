@@ -2,7 +2,8 @@ import { createRoot } from 'react-dom/client';
 import { LogicHost } from './lib/dcLogic.jsx';
 import SiteLogic from './SiteLogic.js';
 import Layout from './Layout.jsx';
-import { pageFromPath } from './routes.js';
+import { pageFromPath, slugOfPost } from './routes.js';
+import { loadBody } from './blog/bodies.js';
 import { setEagerAutograding, setEagerIndustry } from './pages/autogradingSlot.js';
 import { isIndustryPage } from './autograding/industryMeta.js';
 import { keepVisitorTags } from './chrome.js';
@@ -31,4 +32,7 @@ if (opened === 'autograding') {
   import('./pages/Autograding.jsx').then(m => setEagerAutograding(m.default), () => {}).then(mount);
 } else if (isIndustryPage(opened)) {
   import('./pages/AgIndustry.jsx').then(m => setEagerIndustry(m.default), () => {}).then(mount);
+} else if (slugOfPost(opened)) {
+  // A blog post: fetch its body first, so the prerendered words stay on screen until the live page has them.
+  loadBody(slugOfPost(opened)).then(mount, mount);
 } else mount();
