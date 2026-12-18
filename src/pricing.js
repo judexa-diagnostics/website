@@ -57,7 +57,7 @@ const ADDS = {
     { label: 'Device lock checks', flags: ['lock_checks'] }
   ],
   growth: [
-    { label: 'inphox AI (Beta)', flags: ['ai'] },
+    { label: 'inphox AI (Experimental)', flags: ['ai'] },
     { label: 'CRM: leads and pipeline', flags: ['crm'] },
     { label: 'Driver’s licence scan', flags: ['id_scan'] },
     { label: 'CAPSS compliance file', flags: ['capss'] },
