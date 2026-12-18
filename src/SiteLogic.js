@@ -75,7 +75,7 @@ export default class SiteLogic extends DCLogic {
     ['Auction and vendor marketplace','Sell lots to vetted buyers, or buy from vendors, without leaving inphox.'],
     ['Data insights','Dwell time, margin by model and grade, and technician throughput.'],
     ['Third-party routing','Send devices to outside repair or recycling partners and track them while they are out.'],
-    ['Built in house','Testing, erasure, inventory, repairs and sales are one product we build ourselves, not a bundle of plug-ins.'],
+    ['One device record','Testing, erasure, inventory, repairs and sales share one record per IMEI from intake to sale.'],
     ['Exports','Any list, report or certificate comes out as CSV or PDF when your accountant or buyer asks.']
   ].map(([t,d]) => ({t,d}));
   xfRows = [
@@ -268,7 +268,7 @@ export default class SiteLogic extends DCLogic {
     };
   }
   industries = [
-    ['Refurbishers & ITAD','High volume in, certified stock out.','Run hundreds of devices a day through test, erasure and grading, with a certificate for every IMEI your buyers will ask about.',['Receive lot and scan the manifest','Bulk-diagnose on stations','Certified erasure','Grade and photograph','Route to sale, repair or recycling'],['Diagnostics','Erasure','Grading','Inventory','Sales orders'],MAX.name],
+    ['Refurbishers & ITAD','High volume in, verified stock out.','Run hundreds of devices a day through test, erasure and grading, with a verification record for every IMEI your buyers will ask about.',['Receive lot and scan the manifest','Bulk-diagnose on stations','Verified erasure','Grade and photograph','Route to sale, repair or recycling'],['Diagnostics','Erasure','Grading','Inventory','Sales orders'],MAX.name],
     ['Independent repair shops','Know every part and every device on the bench.','Check in customer devices, log the fault, pull the part with its serial and retest before handing it back. The customer history stays with the device.',['Check in the customer device','Diagnose the fault','Pull the part and log its serial','Repair and retest','Notify the customer and hand back'],['Repair suite','Parts inventory','Retest','Invoices'],BASICS.name],
     ['Buy, sell & trade-in shops','Price lots quickly, and pay only for what arrived.','Verify every unit against the manifest on arrival, flag discrepancies automatically, and counter offers using rules instead of gut feel.',['Accept an offer or send a quote','Receive and verify against the manifest','Flag discrepancies to the vendor','Grade','Resell in lots'],['Offers & auto-counter','Diagnostics','Vendor CRM','Auction marketplace'],GROWTH.name],
     ['Multi-location retail','Every store, every shelf, one count.','Trade-ins at the counter, transfers to a refurb hub and restocking by demand, with staff roles and live stock for every location.',['Take the trade-in at the counter','Transfer to the refurb hub','Restock stores by demand','Sell in store or online'],['Locations & transfers','Roles & permissions','Listings','Data insights'],MAX.name],
@@ -281,7 +281,7 @@ export default class SiteLogic extends DCLogic {
     ['Diagnostics','IMEI, carrier & blacklist check','Runs automatically as soon as a device is connected'],
     ['Diagnostics','iCloud / FRP lock detection','Locked devices are flagged before anyone works on them'],
     ['Diagnostics','Battery health','Capacity and cycle count recorded on the device'],
-    ['Erasure','Certified erasure','Cryptographic erase following NIST SP 800-88, with a certificate per device'],
+    ['Erasure','Cryptographic erase (purge)','Sanitized by cryptographic erase (purge) per NIST SP 800-88 Rev. 2, verified and logged'],
     ['Erasure','Erasure certificates','A PDF per IMEI, attachable to invoices'],
     ['Grading','Cosmetic grading','Grades A–D with photo capture'],
     ['Grading','Grade rules by model','Define what counts as A or B for each model'],
@@ -311,7 +311,7 @@ export default class SiteLogic extends DCLogic {
     ['Platform','Connections on request','Tell us what your shop needs connected']
   ];
   integrations = [['Diagnostics','Devices','BUILT IN'],['Erasure certificates','Devices','BUILT IN'],['Grading','Devices','BUILT IN'],['Repairs & parts','Devices','BUILT IN'],['Inventory & locations','Stock','BUILT IN'],['Transfers','Stock','BUILT IN'],['Offers','Sales','BUILT IN'],['Sales orders & invoices','Sales','BUILT IN'],['Customer portal','Sales','BUILT IN'],['Reports','Stock','BUILT IN'],['CSV & PDF export','Connections','BUILT IN'],['Payments','Connections','ON REQUEST'],['Shipping labels','Connections','ON REQUEST'],['Marketplaces','Connections','ON REQUEST'],['Accounting','Connections','ON REQUEST']];
-  record = [['Oct 2 · 08:14','Received in lot L-0418','Manifest scan','D. Chen','WH-A · Dock 2'],['08:31','Connected · port 17','Station B-04','D. Chen','WH-A'],['08:33','Functional test 41/42 · rear camera','inphox Diagnostics','—','Station B-04'],['08:34','Erasure certified · NIST 800-88','inphox Diagnostics','—','Station B-04'],['09:02','Repair RT-2207 · rear camera replaced','Repair suite','M. Ortiz','Bench R-2'],['09:24','Retest 42/42 · graded A-','inphox Diagnostics','M. Ortiz','Bench R-2'],['09:30','Shelved','Handheld scan','Sam P.','C-14-03'],['Oct 3 · 10:02','Offer accepted at $869','Offers','—','—'],['14:47','Sold · label printed','Sales order SO-10422','Sam P.','Dock 1']];
+  record = [['Oct 2 · 08:14','Received in lot L-0418','Manifest scan','D. Chen','WH-A · Dock 2'],['08:31','Connected · port 17','Station B-04','D. Chen','WH-A'],['08:33','Functional test 41/42 · rear camera','inphox Diagnostics','—','Station B-04'],['08:34','Sanitized by cryptographic erase (purge) per NIST SP 800-88 Rev. 2, verified and logged','inphox Diagnostics','—','Station B-04'],['09:02','Repair RT-2207 · rear camera replaced','Repair suite','M. Ortiz','Bench R-2'],['09:24','Retest 42/42 · graded A-','inphox Diagnostics','M. Ortiz','Bench R-2'],['09:30','Shelved','Handheld scan','Sam P.','C-14-03'],['Oct 3 · 10:02','Offer accepted at $869','Offers','—','—'],['14:47','Sold · label printed','Sales order SO-10422','Sam P.','Dock 1']];
 
   // One plan card's values (Plans page and home page): pricing.js planCard() plus where its button goes.
   // The site takes no payment and has no sign-up form: a plan button is a link to the hub's sign-up

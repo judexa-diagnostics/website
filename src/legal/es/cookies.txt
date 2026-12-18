@@ -1,4 +1,4 @@
-Version: 2026-12-01
+Version: 2026-12-09
 Title: Cookies
 
 Esta es una traducción al español para tu comodidad. La versión en inglés es la que rige; si hay alguna diferencia entre ambas, prevalece la versión en inglés.

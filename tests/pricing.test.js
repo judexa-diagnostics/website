@@ -110,12 +110,12 @@ describe('plan data', async () => {
     assert.equal(by['Listing'], undefined);
   });
 
-  test('Chris 2026-12-18: the assistant is advertised as "inphox AI (Beta)" on Growth (it ships off; the owner turns it on)', () => {
+  test('Chris 2026-12-18: the assistant is advertised as "inphox AI (Experimental)" on Growth (same tag word as the apps, steering 12-18 08:25Z) (it ships off; the owner turns it on)', () => {
     // Chris 2026-12-18 ~08:00Z: "Keep assistant, but rename it all the inphox AI instead."
     const growth = pricing.plans.find(p => p.code === 'growth' || /growth/i.test(p.name || ''));
     const labels = (growth.adds || []).map(a => a.label);
-    assert.ok(labels.includes('inphox AI (Beta)'), labels.join(', '));
-    assert.ok(P.compareRows().some(r => r[0] === 'inphox AI (Beta)'));
+    assert.ok(labels.includes('inphox AI (Experimental)'), labels.join(', '));
+    assert.ok(P.compareRows().some(r => r[0] === 'inphox AI (Experimental)'));
     // nothing sold is unlisted any more: central_sync --website finds the ai flag on the site
     assert.equal(P.WEBSITE_UNLISTED.ai, undefined);
     // the old name is gone from the plan rows

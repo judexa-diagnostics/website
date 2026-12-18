@@ -1,4 +1,4 @@
-Version: 2026-12-01
+Version: 2026-12-09
 Title: Cookies
 
 This page covers the inphox website (inphox.net). The inphox apps and the sign-in service use only the cookies needed to sign you in and keep your account safe, as our Privacy Policy says.

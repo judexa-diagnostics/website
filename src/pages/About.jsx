@@ -218,7 +218,7 @@ export default function About({ v }) {
           <div data-fx="" style={{ ...label, textTransform: 'none', letterSpacing: '.02em' }}>About us</div>
           <h1 data-fx="" style={{ margin: 0, fontSize: 'clamp(2rem,3.4vw,3.125rem)', lineHeight: 1.04, fontWeight: 650, fontStretch: '104%', letterSpacing: '-.02em', textWrap: 'balance', maxWidth: '44rem' }}>We build the system that used electronics run on.</h1>
           <p data-fx="" style={{ margin: 0, fontSize: '1.0625rem', lineHeight: 1.6, color: '#3A342D', maxWidth: '40rem', textWrap: 'pretty' }}>
-            {COMPANY_LEGAL_NAME} makes inphox, one platform to diagnose, erase, grade, repair, store and sell used phones and devices. Every device is tracked by IMEI from the moment it is plugged in until it ships. We build it ourselves, in house, and we work closely with the shops that use it every day.
+            {COMPANY_LEGAL_NAME} makes inphox, a platform to diagnose, erase, grade, repair, store and sell used phones and devices. Every device is tracked by IMEI from the moment it is plugged in until it ships, and we work closely with the shops that use it every day.
           </p>
         </div>
         <HeroCluster />
