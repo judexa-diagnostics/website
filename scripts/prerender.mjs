@@ -13,7 +13,10 @@ const dist = path.resolve('dist');
 const ssrEntry = ['entry-server.js', 'entry-server.mjs'].map(f => path.resolve('dist-ssr', f)).find(f => fs.existsSync(f));
 if (!ssrEntry) throw new Error('prerender: dist-ssr/entry-server.js missing; run vite build --ssr src/entry-server.jsx --outDir dist-ssr first');
 const ssr = await import(pathToFileURL(ssrEntry).href);
-const { ROUTES, SITE, SITE_NAME, canonicalFor, industryMeta, TEAM, personAlt, COMPANY_LEGAL_NAME, COMPANY_POSTAL_ADDRESS, COMPANY_PHONE, COMPANY_LINKEDIN, pricing } = ssr;
+const { ROUTES, SITE, SITE_NAME, canonicalFor, routeFor, parentOf, industryMeta, TEAM, personAlt, COMPANY_LEGAL_NAME, COMPANY_POSTAL_ADDRESS, COMPANY_PHONE, COMPANY_LINKEDIN, pricing,
+  renderMarkdown, cachedGuide, GUIDES, HOME_FAQ, PRODUCTS, INDUSTRY_PAGES, TOOLS, OFFER, SOLUTION, POSITIONING, guideUpdated } = ssr;
+// Per-page last-modified dates (scripts/lastmod.mjs keeps them; a page with no entry gets no <lastmod>).
+const LASTMOD = fs.existsSync(path.resolve('src/lastmod.json')) ? JSON.parse(fs.readFileSync(path.resolve('src/lastmod.json'), 'utf8')) : {};
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 if (!template.includes('<div id="root"></div>')) throw new Error('prerender: index.html has no empty #root');
@@ -55,10 +58,27 @@ const organization = {
   founder: founders.map(p => ({ '@id': p['@id'] }))
 };
 const website = { '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: SITE_NAME, inLanguage: ['en', 'es'], publisher: { '@id': ORG_ID } };
-const crumbs = r => ({ '@type': 'BreadcrumbList', itemListElement: [
-  { '@type': 'ListItem', position: 1, name: SITE_NAME, item: SITE + '/' },
-  { '@type': 'ListItem', position: 2, name: r.title.split(/ \| |: /)[0], item: canonicalFor(r.page, r.lang) }
-] });
+const crumbName = r => r.crumb || r.title.split(/ \| |: /)[0];
+const crumbs = r => {
+  const trail = [];
+  for (let p = r.page; p; p = parentOf(p)) trail.unshift(p);
+  return { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: SITE_NAME, item: SITE + '/' },
+    ...trail.map((p, i) => ({ '@type': 'ListItem', position: i + 2, name: crumbName(p === r.page ? r : routeFor(p)), item: canonicalFor(p, r.lang) }))
+  ] };
+};
+const orgRef = { '@id': ORG_ID };
+const faqPage = items => ({ '@type': 'FAQPage', mainEntity: items.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+const personFor = name => people.find(p => p.name === name) || { '@type': 'Person', name };
+// inphox Device Operations as one piece of software: the Always Free plan and the sign-up credit as its free offers.
+const deviceOps = {
+  '@type': 'SoftwareApplication', '@id': SITE + '/#device-operations', name: SOLUTION, applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web, Windows, macOS, iOS, Android', url: SITE + '/', publisher: orgRef, description: POSITIONING,
+  offers: [
+    { '@type': 'Offer', name: '$2.00 Autograding credit', price: '0', priceCurrency: 'USD', description: OFFER, url: 'https://autograding.inphox.net/' },
+    ...pricing.plans.filter(p => p.price != null).map(p => ({ '@type': 'Offer', name: p.name, price: String(p.price), priceCurrency: 'USD', url: SITE + '/pricing', category: 'subscription' }))
+  ]
+};
 // The shop platform as software, with every self-serve plan as an offer (prices come from pricing.js, like the page).
 const inventoryApp = {
   '@type': 'SoftwareApplication', '@id': SITE + '/#inventory', name: 'inphox Inventory', applicationCategory: 'BusinessApplication',
@@ -76,7 +96,24 @@ const agApp = lang => ({
 });
 const graphFor = r => {
   const page = r.page, g = [];
-  if (page === 'home') g.push(organization, website, inventoryApp);
+  if (r.en && r.index !== false) {
+    const url = canonicalFor(page, 'en');
+    const web = type => ({ '@type': type, '@id': url, url, name: r.title, description: r.description, inLanguage: 'en', isPartOf: { '@id': SITE + '/#website' }, publisher: orgRef });
+    if (PRODUCTS[page]) g.push({ ...web('WebPage'), about: { '@id': SITE + '/#device-operations' } }, deviceOps, faqPage(PRODUCTS[page].faq));
+    else if (page.startsWith('industries/')) { const ind = INDUSTRY_PAGES.find(i => 'industries/' + i.slug === page); g.push({ ...web('WebPage'), about: { '@id': SITE + '/#device-operations' }, audience: { '@type': 'BusinessAudience', name: ind.nav } }, faqPage(ind.faq)); }
+    else if (page.startsWith('tools/')) { const t = TOOLS.find(x => 'tools/' + x.slug === page); g.push(web('WebPage'), { '@type': 'WebApplication', name: t.name, url, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (runs in the browser)', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: orgRef }); }
+    else if (r.guide) {
+      const gd = GUIDES.find(x => x.slug === r.guide), md = cachedGuide(r.guide), rendered = md ? renderMarkdown(md) : { faq: [] };
+      g.push({ '@type': r.parent === 'blog' ? 'BlogPosting' : 'Article', '@id': url + '#article', headline: gd.h1.slice(0, 110), description: r.description, url, mainEntityOfPage: url, inLanguage: 'en',
+        image: SITE + (r.og || '/assets/og-image.png'), author: personFor(gd.author), publisher: orgRef, datePublished: guideUpdated, dateModified: (LASTMOD[r.path] && LASTMOD[r.path].date) || guideUpdated });
+      if (rendered.faq.length) g.push(faqPage(rendered.faq));
+    }
+    else if (page === 'learn/glossary') g.push(web('WebPage'), { '@type': 'DefinedTermSet', '@id': url + '#terms', name: 'Used device glossary', url, hasDefinedTerm: ssr.glossaryTerms().map(t => ({ '@type': 'DefinedTerm', name: t.name, description: t.short, url: url + '#' + t.id })) });
+    else g.push(web('CollectionPage'));
+    g.push(organization, crumbs(r));
+    return { '@context': 'https://schema.org', '@graph': g };
+  }
+  if (page === 'home') g.push(organization, website, deviceOps, inventoryApp, faqPage(HOME_FAQ));
   else if (page === 'about') g.push({ '@type': 'AboutPage', '@id': SITE + '/about', url: SITE + '/about', name: 'About inphox', about: { '@id': ORG_ID } }, organization, ...people);
   else if (page === 'autograding') g.push(agApp(r.lang || 'en'));
   else if (industryMeta(page)) {
@@ -92,10 +129,11 @@ const graphFor = r => {
   }
   else if (page === 'pricing') g.push(inventoryApp, { '@type': 'FAQPage', mainEntity: pricing.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
   if (page !== 'home' && r.index !== false) g.push(crumbs(r));
+  if (page !== 'home' && page !== 'about' && r.index !== false) g.push({ '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME, url: SITE + '/' });
   return g.length ? { '@context': 'https://schema.org', '@graph': g } : null;
 };
 
-function page(html, { title, description, canonical, noindex, graph, lang = 'en', alternates = null }) {
+function page(html, { title, description, canonical, noindex, graph, lang = 'en', alternates = null, og = null }) {
   const set = (re, val) => { if (!re.test(html)) throw new Error('prerender: template lost ' + re); html = replaceFirst(html, re, val); };
   set(/<html lang="[^"]*">/, `<html lang="${lang}">`);
   set(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
@@ -106,6 +144,7 @@ function page(html, { title, description, canonical, noindex, graph, lang = 'en'
   set(/<meta property="og:locale" content="[^"]*">/, `<meta property="og:locale" content="${lang === 'es' ? 'es_LA' : 'en_US'}">`);
   set(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${esc(title)}">`);
   set(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${esc(description)}">`);
+  if (og) { set(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${esc(SITE + og)}">`); set(/<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${esc(SITE + og)}">`); set(/<meta property="og:image:alt" content="[^"]*">/, `<meta property="og:image:alt" content="${esc(title)}">`); set(/<meta name="twitter:image:alt" content="[^"]*">/, `<meta name="twitter:image:alt" content="${esc(title)}">`); }
   if (lang === 'es') set(/<meta name="keywords" content="[^"]*">/, '<meta name="keywords" content="software para probar teléfonos, borrado de datos, NIST SP 800-88 Rev. 2, diagnóstico de dispositivos, revisión de IMEI, lista negra, calificación cosmética, inventario de teléfonos usados, software para reacondicionadores, software para talleres de reparación, canje de teléfonos">');
   set(/<meta name="robots" content="[^"]*">/, `<meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}">`);
   const extra = [
@@ -129,7 +168,7 @@ for (const r of ROUTES) {
   const body = replaceFirst(template, '<div id="root"></div>', `<div id="root">${app}</div>`);
   const en = lang === 'en' ? r : twin;
   const alternates = twin ? [['en', canonicalFor(r.page, 'en')], ['es', canonicalFor(r.page, 'es')], ['x-default', canonicalFor(en.page, 'en')]] : null;
-  const html = page(body, { title: r.title, description: r.description, canonical: canonicalFor(r.page, lang), noindex: r.index === false, graph: graphFor(r), lang, alternates });
+  const html = page(body, { title: r.title, description: r.description, canonical: canonicalFor(r.page, lang), noindex: r.index === false, graph: graphFor(r), lang, alternates, og: r.og || null });
   const file = r.path === '/' ? 'index.html' : r.path.slice(1) + '.html';
   fs.mkdirSync(path.dirname(path.join(dist, file)), { recursive: true });
   fs.writeFileSync(path.join(dist, file), html);
@@ -141,19 +180,33 @@ const notFound = page(replaceFirst(template, '<div id="root"></div>', `<div id="
 fs.writeFileSync(path.join(dist, '404.html'), notFound);
 written.push('404.html');
 
-// No <lastmod>: the build date on every URL says every page changed on every deploy, and Google ignores lastmod that is
-// not accurate (and changefreq/priority altogether). Bing still reads changefreq/priority, so they stay (2026-11-27).
+// <lastmod> only from src/lastmod.json, which scripts/lastmod.mjs moves when a page's words change (never the build
+// date: Google ignores lastmod that is not accurate). Bing still reads changefreq/priority, so they stay.
 // Each URL once; a page with a Spanish twin lists both languages as xhtml:link alternates (Google's sitemap form).
 const urls = ROUTES.filter(r => r.index !== false).map(r => {
   const twin = twinOf(r), loc = canonicalFor(r.page, r.lang || 'en');
   const alt = twin ? ['en', 'es'].map(l => `\n    <xhtml:link rel="alternate" hreflang="${l}" href="${esc(canonicalFor(r.page, l))}"/>`).join('') + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(canonicalFor(r.page, 'en'))}"/>` : '';
   // changefreq and priority as the device-software sites list them: product pages weekly, policies monthly.
   const legalPage = ['terms', 'privacy', 'refunds', 'copyright', 'law-enforcement', 'subprocessors', 'erasure', 'cookies', 'accessibility'].includes(r.page);
-  const prio = r.page === 'home' ? '1.0' : legalPage ? '0.3' : '0.8';
-  return `  <url><loc>${esc(loc)}</loc><changefreq>${legalPage ? 'monthly' : 'weekly'}</changefreq><priority>${prio}</priority>${alt}${alt ? '\n  ' : ''}</url>`;
+  const prio = r.page === 'home' ? '1.0' : legalPage ? '0.3' : r.lang === 'es' ? '0.5' : '0.8';
+  const lm = LASTMOD[r.path] ? `<lastmod>${LASTMOD[r.path].date}</lastmod>` : '';
+  return `  <url><loc>${esc(loc)}</loc>${lm}<changefreq>${legalPage ? 'monthly' : 'weekly'}</changefreq><priority>${prio}</priority>${alt}${alt ? '\n  ' : ''}</url>`;
 });
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
 written.push('sitemap.xml');
+
+// /llms.txt: a plain map of the site for AI assistants and answer engines (llmstxt.org format), built from the routes.
+const en = ROUTES.filter(r => !r.lang && r.index !== false);
+const section = (h, rs) => rs.length ? `\n## ${h}\n\n` + rs.map(r => `- [${r.crumb || r.title.split(/ \| /)[0]}](${canonicalFor(r.page, 'en')}): ${r.description}`).join('\n') + '\n' : '';
+const legal = ['terms', 'privacy', 'refunds', 'copyright', 'law-enforcement', 'subprocessors', 'erasure', 'cookies', 'accessibility'];
+fs.writeFileSync(path.join(dist, 'llms.txt'), `# inphox\n\n> ${POSITIONING}\n\nSign-up offer: ${OFFER} inphox Diagnostics has an Always Free plan with ${pricing.plans[0].checksIncluded} device checks a month. Prices: ${SITE}/pricing. Company: inphox LLC, San Jose, California.\n`
+  + section('Products', en.filter(r => ['home', 'autograding', ...Object.keys(PRODUCTS), 'pricing', 'features', 'platform'].includes(r.page)))
+  + section('Industries', en.filter(r => r.page === 'industries' || r.page.startsWith('industries/') || r.page.startsWith('ag-')))
+  + section('Guides and articles', en.filter(r => r.guide || ['learn', 'blog', 'learn/glossary'].includes(r.page)))
+  + section('Free tools', en.filter(r => r.page === 'tools' || r.page.startsWith('tools/')))
+  + section('Company', en.filter(r => ['about', 'security', 'careers', 'contact'].includes(r.page)))
+  + section('Optional', en.filter(r => legal.includes(r.page))));
+written.push('llms.txt');
 
 console.log(`prerender: wrote ${written.length} files: ${written.join(', ')}`);
 // Founder alt text must exist for every photo (step 8 of the crawlability brief).

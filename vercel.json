@@ -30,6 +30,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "inphox.net"
+        }
+      ],
+      "destination": "https://www.inphox.net/:path",
+      "permanent": true
+    },
+    {
       "source": "/home",
       "destination": "/",
       "permanent": true
@@ -37,6 +48,41 @@
     {
       "source": "/index",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/glossary",
+      "destination": "/learn/glossary",
+      "permanent": true
+    },
+    {
+      "source": "/guides",
+      "destination": "/learn",
+      "permanent": true
+    },
+    {
+      "source": "/guides/phone-grading-scale",
+      "destination": "/learn/phone-grading-scale",
+      "permanent": true
+    },
+    {
+      "source": "/guides/imei-explained",
+      "destination": "/learn/imei-explained",
+      "permanent": true
+    },
+    {
+      "source": "/guides/check-used-phone-before-buying",
+      "destination": "/learn/check-used-phone-before-buying",
+      "permanent": true
+    },
+    {
+      "source": "/guides/trade-in-counter-checklist",
+      "destination": "/learn/trade-in-counter-checklist",
+      "permanent": true
+    },
+    {
+      "source": "/tools/imei-check",
+      "destination": "/tools/imei-checker",
       "permanent": true
     }
   ],
@@ -52,6 +98,22 @@
     {
       "source": "/es/autograding",
       "destination": "/es/autograding.html"
+    },
+    {
+      "source": "/industries",
+      "destination": "/industries.html"
+    },
+    {
+      "source": "/tools",
+      "destination": "/tools.html"
+    },
+    {
+      "source": "/learn",
+      "destination": "/learn.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog.html"
     }
   ]
 }

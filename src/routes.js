@@ -2,6 +2,10 @@
 // prerender (scripts/prerender.mjs), the sitemap and each page's <title>, description and canonical tag all read
 // from here, so a page can never have a path the sitemap does not know or a title the browser tab does not show.
 import { INDUSTRY_META, isIndustryPage } from './autograding/industryMeta.js';
+import { PRODUCTS } from './site/products.js';
+import { INDUSTRY_PAGES } from './site/industries.js';
+import { TOOLS } from './site/tools.js';
+import { GUIDES } from './learn/guides.js';
 
 export const SITE = 'https://www.inphox.net';
 export const SITE_NAME = 'inphox';
@@ -60,9 +64,25 @@ const ES_META = {
 // Autograding by industry (/autograding/buyback ...): their titles live with the industry list (industryMeta.js).
 const IND_EN = INDUSTRY_META.map(m => ({ page: m.page, path: m.path, title: m.en.title, description: m.en.description }));
 const IND_ES = Object.fromEntries(INDUSTRY_META.map(m => [m.page, [m.es.title, m.es.description]]));
+// The device-operations pages added in the Dec 2026 redesign: English only for now (no Spanish twin, so no hreflang;
+// tests/site.test.js lists them). `parent` builds the breadcrumb, `og` the share image.
+const P = (page, path, title, description, extra = {}) => ({ page, path, title, description, en: true, ...extra });
+const SITE_EN = [
+  ...Object.values(PRODUCTS).map(p => P(p.page, p.path, p.title, p.description, { crumb: p.nav, og: '/assets/og/' + p.page + '.png' })),
+  ...INDUSTRY_PAGES.map(i => P('industries/' + i.slug, '/industries/' + i.slug, i.title, i.description, { parent: 'industries', crumb: i.nav, og: '/assets/og/industries.png' })),
+  P('tools', '/tools', 'Free tools for used phone buyers and sellers | inphox', 'Free tools for shops that buy and sell used phones: check an IMEI’s format and check digit, pick a cosmetic grade and walk through a data erasure checklist.', { crumb: 'Tools', og: '/assets/og/tools.png' }),
+  ...TOOLS.map(t => P('tools/' + t.slug, '/tools/' + t.slug, t.title, t.description, { parent: 'tools', crumb: t.name, og: '/assets/og/tools.png' })),
+  P('learn', '/learn', 'Guides to phone grading, locks, IMEI and erasure | inphox', 'Practical guides for used-electronics businesses: phone grading scales, lock and IMEI checks, trade-in counter steps, data erasure and a glossary of trade terms.', { crumb: 'Learn', og: '/assets/og/learn.png' }),
+  P('learn/glossary', '/learn/glossary', 'Used device glossary: grading, locks and erasure terms', 'Plain definitions of the terms used in the used phone trade: grades, locks, IMEI and ESN, erasure standards, trade-in and wholesale words, with sources.', { parent: 'learn', crumb: 'Glossary', og: '/assets/og/learn.png' }),
+  P('blog', '/blog', 'The inphox blog: notes from the used device trade', 'Articles for people who buy, test, grade and resell used phones: why trade-in requotes happen, factory reset versus real data erasure, and more to come.', { crumb: 'Blog', og: '/assets/og/learn.png' }),
+  ...GUIDES.map(g => P(g.path.slice(1), g.path, g.title, g.description, { parent: g.section, guide: g.slug, crumb: g.title.split(':')[0], og: '/assets/og/learn.png' })),
+  P('preview/home-a', '/preview/home-a', 'Homepage direction A (preview) | inphox', 'Preview of homepage direction A. Not indexed.', { index: false }),
+  P('preview/home-b', '/preview/home-b', 'Homepage direction B (preview) | inphox', 'Preview of homepage direction B. Not indexed.', { index: false })
+];
 const ALL_EN = [...EN_ROUTES, ...IND_EN];
 export const ROUTES = [
   ...ALL_EN,
+  ...SITE_EN,
   ...ALL_EN.map(r => {
     const m = ES_META[r.page] || IND_ES[r.page];
     if (!m) throw new Error('routes: no Spanish title for ' + r.page);
@@ -86,6 +106,8 @@ export const hasSpanish = page => Boolean(BY_PAGE_ES[page]);
 export const langFromPath = (pathname = '/') => (/^\/es(\/|$)/.test(String(pathname)) ? 'es' : 'en');
 /** inphox sells two products on this site; the header, menu and page swipe follow the one being shown. */
 export const productOf = page => (page === 'autograding' || isIndustryPage(page) ? 'ag' : 'inv');
+/** The parent page of a page (breadcrumbs), or null. */
+export const parentOf = page => (BY_PAGE[page] && BY_PAGE[page].parent) || null;
 
 /** '/about', '/about/', '/about?x' → 'about'; anything unknown → null. */
 export const pageFromPath = (pathname = '/') => {
