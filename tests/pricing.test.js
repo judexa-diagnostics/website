@@ -110,14 +110,13 @@ describe('plan data', async () => {
     assert.equal(by['Listing'], undefined);
   });
 
-  test('Chris 2026-12-13: the assistant is not advertised (no plan card or compare row); the plans check knows why', () => {
-    const labels = pricing.plans.flatMap(p => (p.adds || []).map(a => a.label));
-    assert.ok(labels.length > 20);
-    assert.ok(!labels.some(l => /assistant/i.test(l)), labels.join(', '));
-    assert.ok(!P.compareRows().some(r => /assistant/i.test(r[0])));
-    assert.ok(!pricing.plans.some(p => (p.adds || []).some(a => a.flags.includes('ai'))));
-    // tools/central_sync.py --website: a sold flag missing from the site needs a reason of 10+ characters
-    assert.ok(P.WEBSITE_UNLISTED.ai.trim().length >= 10);
+  test('Chris 2026-12-18: the assistant is advertised as Beta on Growth (it ships off; the owner turns it on)', () => {
+    const growth = pricing.plans.find(p => p.code === 'growth' || /growth/i.test(p.name || ''));
+    const labels = (growth.adds || []).map(a => a.label);
+    assert.ok(labels.includes('The assistant (Beta)'), labels.join(', '));
+    assert.ok(P.compareRows().some(r => r[0] === 'The assistant (Beta)'));
+    // nothing sold is unlisted any more: central_sync --website finds the ai flag on the site
+    assert.equal(P.WEBSITE_UNLISTED.ai, undefined);
   });
 
   test('Chris 2026-11-23 "growth and up for phone-intake": no page says every plan has intake; the station says Growth', () => {
