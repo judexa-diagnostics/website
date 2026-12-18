@@ -80,6 +80,19 @@ const article = (slug) => {
   return html.slice(start, html.indexOf('</article>', start) >= 0 ? html.indexOf('</article>', start) : undefined);
 };
 
+// Steering R2-L2 on package 02: a page's title and summary (the first-line comment) are its words too: the page title,
+// the lede under it and the meta description. The sidebar is left out (it lists every page title).
+const titleAndSummary = (slug) => {
+  const html = fs.readFileSync(path.join(out, slug, 'index.html'), 'utf8');
+  const title = html.match(/<title>([^<]*) · inphox guide<\/title>/);
+  const lede = html.match(/<p class="g-lede">([^<]*)<\/p>/);
+  const meta = html.match(/<meta name="description" content="([^"]*)">/);
+  assert.ok(title && lede && meta, slug);
+  return [title[1], lede[1], meta[1]].join('\n');
+};
+const SCARY_WORDS = /\bMDM\b|device management/i;
+const THE_FOUR_CHOICES = ['Set it up', 'Set it up for testing', 'Activate only', 'Do nothing'];
+
 // OD-1210-STEER-36: "Testing setup", never "MDM" or "device management". Apple's own Settings menu name "VPN & Device
 // Management" is the one exception: the operator has to find it on the phone.
 test('the testing-setup page never says MDM or device management', () => {
@@ -89,14 +102,17 @@ test('the testing-setup page never says MDM or device management', () => {
   assert.match(words, /Set up only/);
 });
 
-// Until package 02b removes "inphox testing" by itself (OD-1210-STEER-35), the guide says to remove it.
-test('testing setup not on: remove "inphox testing", and the App Store needs an Apple Account', () => {
+// Package 02b (OD-1210-STEER-35): the station takes "inphox testing" off by itself; nobody removes it in Settings.
+test('testing setup not on: the station takes the testing profile off by itself, and a wiped phone starts again', () => {
   const notOn = section('testing-setup', 'not-on');
   assert.match(notOn, /Testing setup not on/);
-  assert.match(notOn, /remove the “inphox testing” profile/);
-  assert.match(notOn, /VPN &amp; Device Management/);
-  assert.match(notOn, /Apple Account/);
-  assert.ok(notOn.indexOf('inphox testing') < notOn.lastIndexOf('App Store'));
+  assert.match(notOn, /The station takes the testing profile off by itself/);
+  // Steering R-6 (02b review): not "again" (a Hello-screen setup started by itself) and the greyed button says why.
+  assert.match(notOn, /erase it, then press <b>Set up for testing<\/b>; if it is greyed, tap it to see why/);
+  assert.doesNotMatch(notOn, /again/);
+  assert.match(notOn, /drops that part once the profile is gone/);
+  assert.doesNotMatch(notOn, /remove\b[^.]*\bSettings/i);
+  assert.doesNotMatch(notOn, /VPN &amp; Device Management/);
 });
 
 // OD-1210-STEER-36 point 2 (steering M3): a wiped iPhone set up only cannot get the app (no Apple Account, no Wi-Fi),
@@ -109,11 +125,32 @@ test('a wiped iPhone is sent to Set up for testing, calmly, and the no-profile p
   assert.match(section('testing-setup', 'iphone-set-up'), /owner already set up/);
 });
 
-test('a declined seller is told to turn Auto activate to Do nothing first, and Auto activate says Set it up adds it', () => {
+test('a declined seller is told to turn Auto activate to Do nothing first, and Auto activate names the testing setup', () => {
   const declined = section('testing-setup', 'declined');
   assert.match(declined, /Do nothing/);
   assert.match(declined, /before you plug/);
   assert.match(section('auto-activate', 'choices'), /testing setup/);
+});
+
+// Package 02c: the Hello-screen choice that adds the testing setup on plug-in is "Set it up for testing"; "Set it up"
+// adds none.
+test('declined: Set it up for testing is the Hello-screen choice that adds the testing setup, Set it up adds none', () => {
+  const declined = section('testing-setup', 'declined');
+  assert.match(declined, /<b>Set it up for testing<\/b>/);
+  assert.match(declined, /<b>Set it up<\/b> adds none/);
+  assert.doesNotMatch(declined, /is on <b>Set it up<\/b> and your shop has the testing setup/);
+});
+
+// Steering R2-L4: a seller who signed out has no Apple Account; say what to do then.
+test('an owner-set-up phone usually has an Apple Account, and without one the guide says what to do', () => {
+  const setUp = section('testing-setup', 'iphone-set-up');
+  assert.match(setUp, /usually has their Apple Account; without one the App Store asks for it/);
+  assert.match(setUp, /<b>Set up for testing<\/b>/);
+});
+
+test('plug in an iPhone names both Hello-screen set-up choices', () => {
+  const html = fs.readFileSync(path.join(out, 'plug-in-iphone', 'index.html'), 'utf8');
+  assert.match(html, /If your shop chose <b>Set it up<\/b> or <b>Set it up for testing<\/b>, leave it plugged in/);
 });
 
 test('the choices are listed in the order the Station phones toolbar shows them, with the same names', () => {
@@ -156,4 +193,35 @@ test('the build never empties a folder that is not an earlier guide build', () =
   fs.writeFileSync(path.join(dir, 'keep.txt'), 'mine');
   assert.throws(() => execFileSync(process.execPath, ['guide/build.mjs', dir], { stdio: 'pipe' }));
   assert.equal(fs.readFileSync(path.join(dir, 'keep.txt'), 'utf8'), 'mine');
+});
+
+// Package 02c (OD-1210-STEER-35 Q-02-1, OD-36 point 4): a fourth Hello-screen choice, worded as Settings words it.
+test('the title and summary of testing-setup and auto-activate never say MDM or device management', () => {
+  for (const slug of ['testing-setup', 'auto-activate']) {
+    assert.doesNotMatch(titleAndSummary(slug), SCARY_WORDS, slug);
+  }
+});
+
+test('auto activate names all four choices, in its summary and in its choices table', () => {
+  const summary = titleAndSummary('auto-activate');
+  for (const choice of ['set it up with no taps', 'set it up for testing', 'only activate it', 'leave it alone']) {
+    assert.ok(summary.includes(choice), choice);
+  }
+  const choices = section('auto-activate', 'choices');
+  assert.match(choices, /The four choices/);
+  const rows = [...choices.matchAll(/<th scope="row">([^<]+)<\/th>/g)].map((m) => m[1]);
+  assert.deepEqual([...rows].sort(), [...THE_FOUR_CHOICES].sort());
+  assert.equal(rows.indexOf('Set it up for testing'), rows.indexOf('Set it up') + 1, 'next to Set it up');
+});
+
+test('Set it up adds nothing for testing; Set it up for testing reads as it does in Settings', () => {
+  const choices = section('auto-activate', 'choices');
+  const row = (name) => choices.match(new RegExp(`<th scope="row">${name}</th><td>(.*?)</td>`))[1];
+  assert.doesNotMatch(row('Set it up'), /gets it too|testing app installs/);
+  assert.match(row('Set it up'), /adds nothing for testing/);
+  // Settings' help line, word for word (phone-intake settings.html).
+  assert.match(row('Set it up for testing'), /The same, plus the testing setup, so the testing app installs by itself\. A phone waits at the Hello screen when the testing setup isn’t available for this shop or has no Wi-Fi; its card says why\./);
+  // Steering R2-L3: someone else's management is "company management" beside the testing setup.
+  assert.match(row('Set it up'), /Company management is then read off the phone for free\./);
+  assert.doesNotMatch(choices, SCARY_WORDS);
 });

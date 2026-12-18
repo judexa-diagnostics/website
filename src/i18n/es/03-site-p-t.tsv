@@ -203,7 +203,6 @@ Supported devices are sanitized by cryptographic erase (purge) per NIST SP 800-8
 Testing, erasure, inventory, repairs and sales share one record per IMEI from intake to sale.	Pruebas, borrado, inventario, reparaciones y ventas comparten un solo registro por IMEI desde la recepción hasta la venta.
 Tests, erasure and grading run side by side. Each device gets a card, and each card prints the label that goes on the device. Hover one.	Las pruebas, el borrado y la calificación corren lado a lado. Cada dispositivo recibe una tarjeta, y cada tarjeta imprime la etiqueta que va en el dispositivo. Pasa el cursor sobre una.
 The all-in-one platform for used electronics.	La plataforma todo en uno para electrónica usada.
-The assistant	El asistente
 The busywork goes away.	El trabajo tedioso desaparece.
 The device fills its own record: identity, storage, carrier, locks, battery and parts. No typing.	El dispositivo llena su propio registro: identidad, almacenamiento, operador, bloqueos, batería y piezas. Sin escribir.
 The link may be old or mistyped.	Es posible que el enlace sea antiguo o esté mal escrito.
@@ -221,3 +220,4 @@ Thousands of phones a day: receive, test, erase, grade, repair, store and ship, 
 Three hundred phones in totes, from a trade-in run, a wholesale lot or a stack of returns. One gets picked. Nothing is known about it yet.	Trescientos teléfonos en contenedores, de una ronda de canjes, un lote mayorista o una pila de devoluciones. Se elige uno. Todavía no se sabe nada de él.
 Time	Hora
 Today	Hoy
+inphox AI (Experimental)	inphox AI (Experimental)

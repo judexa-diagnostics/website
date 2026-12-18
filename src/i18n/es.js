@@ -665,7 +665,7 @@ export const ES = {
 "That name is not a shop. Enter your own shop's name.": "Ese nombre no es una tienda. Escribe el nombre de tu propia tienda.",
 "That name is too long. Shop names have at most 63 characters.": "Ese nombre es demasiado largo. Los nombres de tienda tienen como máximo 63 caracteres.",
 "The all-in-one platform for used electronics.": "La plataforma todo en uno para electrónica usada.",
-"The assistant": "El asistente",
+"inphox AI (Experimental)": "inphox AI (Experimental)",
 "The busywork goes away.": "El trabajo tedioso desaparece.",
 "The device fills its own record: identity, storage, carrier, locks, battery and parts. No typing.": "El dispositivo llena su propio registro: identidad, almacenamiento, operador, bloqueos, batería y piezas. Sin escribir.",
 "The link may be old or mistyped.": "Es posible que el enlace sea antiguo o esté mal escrito.",

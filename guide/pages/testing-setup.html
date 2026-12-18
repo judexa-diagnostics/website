@@ -7,9 +7,9 @@
 </tbody></table></div>
 <p>After <b>Set up for testing</b>, the phone's card says <b>Testing setup on</b> or <b>Testing setup not on</b> (<a href="/testing-setup/#not-on">what to do</a>).</p>
 <h2 id="not-on">Testing setup not on</h2>
-<p>The phone is set up, but the testing app can't install by itself. That setup also turned the App Store off so the testing app would arrive first. On the phone, open Settings › General › VPN &amp; Device Management and remove the “inphox testing” profile. The App Store then works once an Apple Account is signed in on the phone (<a href="/testing-setup/#iphone-set-up">install the app</a>).</p>
+<p>The phone is set up, but the testing app can't install by itself. That setup also added the “inphox testing” profile, which keeps the App Store off so the testing app arrives first. The station takes the testing profile off by itself while the phone is plugged in; nobody needs to open Settings, and the card drops that part once the profile is gone. To test this phone, erase it, then press <b>Set up for testing</b>; if it is greyed, tap it to see why.</p>
 <h2 id="iphone-set-up">An iPhone its owner already set up</h2>
-<p>A phone its owner already set up has their Apple Account, so the app comes from the App Store and no profile is added:</p>
+<p>A phone its owner already set up usually has their Apple Account; without one the App Store asks for it. A seller who signed out and has none: erase the phone and use <b>Set up for testing</b> (<a href="/testing-setup/#iphone-wiped">A wiped iPhone</a>). Otherwise the app comes from the App Store and no profile is added:</p>
 <ol class="g-steps">
   <li>On the iPhone open the App Store and search “inphox”</li>
   <li>Install it and keep the phone plugged in: the station pairs it by itself</li>
@@ -23,7 +23,7 @@
 <p>A wiped phone set up only has no Apple Account and no Wi-Fi, so the App Store can't install the testing app on it: for a phone you'll test, use <b>Set up for testing</b>.</p>
 <h2 id="declined">The seller doesn't want the testing setup</h2>
 <p>A phone its owner already set up: use the App Store steps (<a href="/testing-setup/#iphone-set-up">An iPhone its owner already set up</a>); no profile is added. A wiped phone: press <b>Set up only</b> and grade it by hand (<a href="/diagnostic-app-iphone/#wont-run">grade it yourself</a>).</p>
-<p>If <a href="/auto-activate/#choices">Auto activate</a> is on <b>Set it up</b> and your shop has the testing setup, a wiped phone gets it within seconds of being plugged in, before anyone can choose. Set Auto activate to <b>Do nothing</b> before you plug it in.</p>
+<p>If <a href="/auto-activate/#choices">Auto activate</a> is on <b>Set it up for testing</b>, a wiped phone gets the testing setup within seconds of being plugged in, before anyone can choose. Set Auto activate to <b>Do nothing</b> before you plug it in. <b>Set it up</b> adds none.</p>
 <h2 id="android">Android</h2>
 <p>An Android phone that is already set up is tested over USB debugging, as its station card says:</p>
 <ol class="g-steps">

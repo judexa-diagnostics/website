@@ -57,11 +57,11 @@ const ADDS = {
     { label: 'Device lock checks', flags: ['lock_checks'] }
   ],
   growth: [
+    { label: 'inphox AI (Experimental)', flags: ['ai'] },
     { label: 'CRM: leads and pipeline', flags: ['crm'] },
     { label: 'Driver’s licence scan', flags: ['id_scan'] },
     { label: 'CAPSS compliance file', flags: ['capss'] },
     { label: 'Deep and OEM checks', flags: ['deep_checks'] },
-    { label: 'The assistant', flags: ['ai'] },
     { label: 'Phone Intake', flags: ['intake'] },
     { label: 'Double Puff station app', flags: ['double_puff'] },
     { label: 'Secure erasure', flags: ['secure_erasure'] },
@@ -79,6 +79,13 @@ const ADDS = {
     { label: 'Compliance automation', flags: ['capss_automation'] }
   ]
 };
+
+/**
+ * Flags a plan includes that the site does not advertise (tools/central_sync.py --website reads this): each needs a
+ * reason. Chris 2026-12-18: the assistant is advertised again, as Beta (it ships off; the owner turns it on), under its
+ * name "inphox AI" (Chris 2026-12-18 ~08:00Z "rename it all the inphox AI").
+ */
+export const WEBSITE_UNLISTED = {};
 
 /** How many device checks the Always Free plan includes each month; every sentence that says so is built from this. */
 export const FREE_CHECKS = 25;

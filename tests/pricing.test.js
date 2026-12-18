@@ -110,6 +110,18 @@ describe('plan data', async () => {
     assert.equal(by['Listing'], undefined);
   });
 
+  test('Chris 2026-12-18: the assistant is advertised as "inphox AI (Experimental)" on Growth (same tag word as the apps, steering 12-18 08:25Z) (it ships off; the owner turns it on)', () => {
+    // Chris 2026-12-18 ~08:00Z: "Keep assistant, but rename it all the inphox AI instead."
+    const growth = pricing.plans.find(p => p.code === 'growth' || /growth/i.test(p.name || ''));
+    const labels = (growth.adds || []).map(a => a.label);
+    assert.ok(labels.includes('inphox AI (Experimental)'), labels.join(', '));
+    assert.ok(P.compareRows().some(r => r[0] === 'inphox AI (Experimental)'));
+    // nothing sold is unlisted any more: central_sync --website finds the ai flag on the site
+    assert.equal(P.WEBSITE_UNLISTED.ai, undefined);
+    // the old name is gone from the plan rows
+    assert.ok(!labels.some(l => /assistant/i.test(l)), labels.join(', '));
+  });
+
   test('Chris 2026-11-23 "growth and up for phone-intake": no page says every plan has intake; the station says Growth', () => {
     const src = ['src/redesign/Station.jsx', 'src/SiteLogic.js', 'index.html'].map(f => [f, readFileSync(new URL('../' + f, import.meta.url), 'utf8')]);
     for (const [f, text] of src) assert.doesNotMatch(text, /every plan (includes|has)[^.]*\bintake\b/i, f);
