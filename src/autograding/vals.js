@@ -25,7 +25,7 @@ export function mainVals(lang = 'en', ref = '') {
           { n: '03', q: 'New staff take weeks to learn your standard.', h: 'The screen does the teaching.', a: 'It guides every shot, front, back and each edge. The rules do the judging, so a new hire grades like your best tech on day one.' },
           { n: '04', q: 'Every seller and every location grades differently.', h: 'One standard, read in your terms.', a: 'Every station uses your grading standard. Buying from another shop? Normalization converts their autograded result as if you had graded it yourself.' }
         ],
-        ctaGradeFirst: 'Grade your first device', howCtaNote: 'New accounts get $2.00 of free credit, about 20 devices. Then from 10¢ a device.', featCtaH: 'Try it on your own devices.', featCtaP: 'Sign up in minutes and grade from your phone, a station or the API.', lifeCta: 'Already on inphox Inventory? See plans',
+        ctaGradeFirst: 'Grade your first device', howCtaNote: '$2.00 in Autograding credit, added when you create your account. Then from 10¢ a device.', featCtaH: 'Try it on your own devices.', featCtaP: 'Sign up in minutes and grade from your phone, a station or the API.', lifeCta: 'Already on inphox Inventory? See plans',
         explodeLabel: 'The device, layer by layer',
         benchK: 'Inside the scan', benchH: 'Every side read, one score out of 100.',
         benchP: 'Front, back and four edges, each scored on its own. The worst side sets the grade, and every reason comes with it.',
@@ -89,7 +89,7 @@ export function mainVals(lang = 'en', ref = '') {
           { n: '03', q: 'El personal nuevo tarda semanas en aprender tu estándar.', h: 'La pantalla enseña.', a: 'Guía cada toma: frente, reverso y cada borde. Las reglas hacen el juicio, así un empleado nuevo califica como tu mejor técnico desde el primer día.' },
           { n: '04', q: 'Cada vendedor y cada sucursal califica distinto.', h: 'Un estándar, en tus términos.', a: 'Cada estación usa tu estándar. ¿Compras a otra tienda? La normalización convierte su resultado como si tú lo hubieras calificado.' }
         ],
-        ctaGradeFirst: 'Califica tu primer dispositivo', howCtaNote: 'Las cuentas nuevas reciben $2.00 de crédito gratis, unos 20 dispositivos. Después, desde 10¢ por dispositivo.', featCtaH: 'Pruébalo con tus propios dispositivos.', featCtaP: 'Regístrate en minutos y califica desde tu teléfono, una estación o la API.', lifeCta: '¿Ya usas inphox Inventory? Ver planes',
+        ctaGradeFirst: 'Califica tu primer dispositivo', howCtaNote: '$2.00 de crédito de Autograding, que se suman al crear tu cuenta. Después, desde 10¢ por dispositivo.', featCtaH: 'Pruébalo con tus propios dispositivos.', featCtaP: 'Regístrate en minutos y califica desde tu teléfono, una estación o la API.', lifeCta: '¿Ya usas inphox Inventory? Ver planes',
         explodeLabel: 'El dispositivo, capa por capa',
         benchK: 'Dentro del escaneo', benchH: 'Cada lado revisado, una puntuación sobre 100.',
         benchP: 'Frente, reverso y los cuatro bordes, cada uno puntuado por separado. El peor lado define la calificación, y cada motivo viene con ella.',
