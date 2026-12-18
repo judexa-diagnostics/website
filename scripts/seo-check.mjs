@@ -55,6 +55,12 @@ for (const r of ROUTES) {
     if (!known.has(p) && !fs.existsSync(path.join(dist, p))) fail(where, `links to ${href}, which is no page`);
   }
   if (indexable) {
+    // Lengths search engines show in full (Bing flagged short titles, 2026-12): titles 30-60 characters, descriptions 120-155.
+    if (t.length === 1 && (t[0].length < 30 || t[0].length > 60)) fail(where, `title is ${t[0].length} characters (30-60): "${t[0]}"`);
+    if (d.length === 1 && (d[0].length < 120 || d[0].length > 155)) fail(where, `meta description is ${d[0].length} characters (120-155)`);
+    if (!canon.length || !canon[0].startsWith(SITE + '/') && canon[0] !== SITE) fail(where, 'canonical is not on ' + SITE);
+    const og = one(h, /<meta property="og:image" content="([^"]*)">/g)[0] || '';
+    if (!og.startsWith(SITE + '/') || !fs.existsSync(path.join(dist, og.slice(SITE.length)))) fail(where, `og:image ${og} is not a deployed file on ${SITE}`);
     const key = (r.lang || 'en');
     for (const [map, val, name] of [[titles, t[0], 'title'], [descriptions, d[0], 'description']]) {
       const k = key + '|' + val;
@@ -64,15 +70,50 @@ for (const r of ROUTES) {
   }
 }
 
+// Founder decisions (2026-12-18), checked on every page's visible words, so a page can not drift back:
+// the product is "inphox Autograding" (never "Autograde"), no page states a station or device-capacity number, and the
+// only sign-up offer is the $2.00 Autograding credit. Vendors behind inphox features are never named outside the legal
+// pages (the Subprocessors list must name its providers).
+const LEGAL = /^(es\/)?(terms|privacy|refunds|copyright|law-enforcement|subprocessors|erasure|cookies|accessibility)\.html$/;
+const RULES = [
+  [/inphox\s+autograde(?!ing)/i, 'says "inphox Autograde" (the product is inphox Autograding)'],
+  [/\b(up to|test|tests|testing|probar|prueba)\s+\d+\s+(devices|phones|dispositivos|teléfonos)/i, 'states a device capacity number'],
+  [/\b\d+\s+(devices|phones|dispositivos|teléfonos)\s+(at once|at a time|per station|on one station|in parallel|side by side|a la vez|por estación|en paralelo)/i, 'states a station capacity number'],
+  [/\b(twelve|forty|dozen|doce|cuarenta|docena)\s+(phones|devices|at a time|a la vez|teléfonos|dispositivos)/i, 'states a station capacity number'],
+  [/\b\d+[- ](stores|stations|tiendas|estaciones)\b|\b\d+-(store|station)\b/i, 'states a store or station count'],
+  [/free credits?|credits? free|cr[ée]ditos? gratis|grade one device free|about \d+ devices|unos \d+ dispositivos/i, 'states a free offer other than the $2.00 Autograding credit'],
+  [/\$(?!2\.00)\d+(\.\d\d)? (in |of |de )?(free |gratis )?(autograding )?(credit|crédito)/i, 'states a sign-up credit other than $2.00']
+];
+const VENDORS = /\b(Odoo|Stripe|Shippo|Twilio|Cloudflare|Heroku|Supabase|OpenAI|Gemini|NIIMBOT|libimobiledevice|Judexa)\b/;
+const visible = html => (html.match(/<body[\s\S]*<\/body>/) || [''])[0].replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, ' ').replace(/\s+/g, ' ');
+const htmlFiles = d => fs.readdirSync(d).flatMap(f => { const p = path.join(d, f); return fs.statSync(p).isDirectory() ? (f === 'assets' ? [] : htmlFiles(p)) : f.endsWith('.html') ? [p] : []; });
+for (const f of htmlFiles(dist)) {
+  const rel = path.relative(dist, f).replace(/\\/g, '/'), html = fs.readFileSync(f, 'utf8'), text = visible(html), headText = head(html);
+  for (const [re, what] of RULES) { const m = re.exec(text) || re.exec(unesc(headText)); if (m) fail(rel, `${what}: "${m[0]}"`); }
+  if (!LEGAL.test(rel)) { const v = VENDORS.exec(text); if (v) fail(rel, `names a vendor or internal tool: ${v[0]}`); }
+}
+
 // The sitemap lists exactly the indexable pages, at their canonical address.
 const sitemap = fs.existsSync(path.join(dist, 'sitemap.xml')) ? read('sitemap.xml') : '';
 const listed = new Set(one(sitemap, /<loc>([^<]*)<\/loc>/g));
 const want = new Set(ROUTES.filter(r => r.index !== false).map(r => canonicalFor(r.page, r.lang || 'en')));
 for (const u of want) if (!listed.has(u)) fail('sitemap.xml', 'missing ' + u);
 for (const u of listed) if (!want.has(u)) fail('sitemap.xml', 'lists ' + u + ', which is not an indexable page');
+for (const m of sitemap.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)) if (!/^\d{4}-\d{2}-\d{2}$/.test(m[1])) fail('sitemap.xml', 'lastmod ' + m[1] + ' is not a date');
+const noLastmod = (sitemap.match(/<url>(?:(?!<\/url>)[\s\S])*<\/url>/g) || []).filter(u => !u.includes('<lastmod>')).length;
+if (noLastmod) console.warn(`seo-check: warning: ${noLastmod} sitemap URL(s) have no <lastmod>; run node scripts/lastmod.mjs --write after a build`);
 
 // robots.txt names the sitemap and blocks nothing a page needs.
 const robotsTxt = fs.existsSync(path.join(dist, 'robots.txt')) ? read('robots.txt') : '';
+// /llms.txt exists and repeats the positioning and the offer; robots.txt keeps search and AI crawlers allowed.
+const llms = fs.existsSync(path.join(dist, 'llms.txt')) ? read('llms.txt') : '';
+if (!llms.includes('inphox Device Operations') || !llms.includes('$2.00 in Autograding credit')) fail('llms.txt', 'missing, or without the positioning line and the offer');
+for (const bot of ['GPTBot', 'OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended', 'Bingbot']) {
+  const block = new RegExp(`User-agent:\\s*${bot}\\s*\\n(?:[^\\n]+\\n)*?Disallow:\\s*/\\s*$`, 'mi');
+  if (block.test(robotsTxt)) fail('robots.txt', `blocks ${bot}`);
+}
+
+
 if (!robotsTxt.includes(`Sitemap: ${SITE}/sitemap.xml`)) fail('robots.txt', 'does not name the sitemap');
 if (/^Disallow:\s*\/\s*$/m.test(robotsTxt)) fail('robots.txt', 'disallows the whole site');
 
