@@ -13,7 +13,7 @@ export const ES = {
 "01 · Internship": "01 · Prácticas",
 "02 · Open application": "02 · Solicitud abierta",
 "1 location": "1 ubicación",
-"42-point functional test": "Prueba funcional de 42 puntos",
+"36-point functional test": "Prueba funcional de 36 puntos",
 "5 plans": "5 planes",
 "8 of 8 scanned in": "8 de 8 escaneados",
 "98% graded": "98% calificados",

@@ -277,7 +277,7 @@ export default class SiteLogic extends DCLogic {
   ladder = [['One bench','A single technician testing and repairing.',`${FREE.name} · ${money(FREE.price)}/mo`],['One store','Counter trade-ins, repairs and retail stock.',`${BASICS.name} · ${money(BASICS.price)}/mo`],['A few locations','Transfers, staff roles and shared stock.',`${GROWTH.name} · ${money(GROWTH.price)}/mo`],['A network','Refurb hubs, many stores and insights.',`${MAX.name} · ${money(MAX.price)}/mo`]];
   features = [
     ['Diagnostics','Bulk port diagnostics','Test many devices on one station in parallel'],
-    ['Diagnostics','42-point functional test','Screen, touch, cameras, speakers, sensors, charging and more'],
+    ['Diagnostics','36-point functional test','Screen, touch, cameras, speakers, sensors, charging and more'],
     ['Diagnostics','IMEI, carrier & blacklist check','Runs automatically as soon as a device is connected'],
     ['Diagnostics','iCloud / FRP lock detection','Locked devices are flagged before anyone works on them'],
     ['Diagnostics','Battery health','Capacity and cycle count recorded on the device'],

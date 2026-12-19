@@ -544,7 +544,7 @@ export default async function create(ctx) {
     ],
     count: card({ theme: 'dark', kicker: 'BAG · WALK-IN', title: '3 of 8 scanned', sub: '0 flagged · 0 locked', icon: 'scan' }),
     offer: card({ theme: 'dark', kicker: 'OFFER ACCEPTED', title: '$1,240 · 8 units', sub: 'Paid · receipt texted', icon: 'check', accent: ORANGE, kickerCol: ORANGE, big: true }, { h: 230 }),
-    test: card({ kicker: 'STATION · BACK-01', title: 'Testing 4 · 42 checks', sub: 'Grade lands on each record', icon: 'scan' }),
+    test: card({ kicker: 'STATION · BACK-01', title: 'Testing 4 · 36 checks', sub: 'Grade lands on each record', icon: 'scan' }),
     passed: card({ kicker: 'STATION · BACK-01', title: '4/4 passed · Grade A', sub: 'Ready to bin', icon: 'check', accent: '#1E7A4A' }),
     bin: card({ theme: 'dark', kicker: 'PUT AWAY · iPHONE 13 · A', title: 'Shelf B · bin 4', sub: '12 units in bin', icon: 'pin' }),
     pack: card({ kicker: 'WHOLESALE · SO-1042', title: 'Packing 0/8', sub: 'Scan each phone into the box', icon: 'box' }),
@@ -972,7 +972,7 @@ export default async function create(ctx) {
     { at: 0, title: 'Buy, sell and trade, one system', body: 'A small store that buys bags of phones, tests them, shelves them and ships wholesale.' },
     { at: 5.6, title: 'Scan the bag at the counter', body: 'A phone camera reads each IMEI; blacklist and lock checks come back in seconds.' },
     { at: 12.6, title: 'Offer accepted, paid on the spot', body: 'Built from model, grade and your buy prices. One tap, paid, receipt sent.' },
-    { at: 17.4, title: 'Tested at the desk station', body: 'Plug in, run 42 checks, and the grade lands on each device record.' },
+    { at: 17.4, title: 'Tested at the desk station', body: 'Plug in, run 36 checks, and the grade lands on each device record.' },
     { at: 22.8, title: 'Every phone gets a bin', body: 'Shelf and bin are saved with the IMEI, so anyone can find it fast.' },
     { at: 27.6, title: 'Pack wholesale orders by scan', body: 'Each phone is scanned into the box, the order checks off, the label prints.' },
     { at: 34.2, title: 'Courier picks up out front', body: 'Tracking attaches to the order; stock and the buyer update as it leaves.' }

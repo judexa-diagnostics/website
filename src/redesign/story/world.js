@@ -261,7 +261,7 @@ export function createWorld(canvas, { onEarthReady } = {}) {
   function OFF() { return TEX.off || (TEX.off = screenTexture('off')); }
   function resultTex(kind, grade) {
     const k = kind + grade;
-    if (!TEX[k]) TEX[k] = screenTexture(kind, { grade, sub: kind === 'pass' ? '42 / 42 checks' : kind === 'fail' ? 'Needs repair' : 'Activation lock' });
+    if (!TEX[k]) TEX[k] = screenTexture(kind, { grade, sub: kind === 'pass' ? '42 / 36 checks' : kind === 'fail' ? 'Needs repair' : 'Activation lock' });
     return TEX[k];
   }
   TEX.boot = TEX.boot || screenTexture('boot');
