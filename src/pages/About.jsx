@@ -1,6 +1,6 @@
 import { FxScope } from '../redesign/fx/index.jsx';
 import ObfuscatedEmail from '../components/ObfuscatedEmail.jsx';
-import { personAlt, TEAM, COMPANY_LEGAL_NAME, COMPANY_POSTAL_ADDRESS, COMPANY_PHONE, FOUNDER_NAME, FOUNDER_TITLE, FOUNDER_EMAIL } from '../config.js';
+import { personAlt, TEAM, COMPANY_LEGAL_NAME, COMPANY_POSTAL_ADDRESS, COMPANY_PHONE, FOUNDER_NAME, FOUNDER_TITLE, SUPPORT_EMAIL } from '../config.js';
 
 const mono = "'JetBrains Mono',monospace";
 const label = { fontFamily: mono, fontSize: '0.6875rem', letterSpacing: '.06em', textTransform: 'uppercase', color: '#6B6257' };
@@ -247,7 +247,7 @@ export default function About({ v }) {
           {TEAM.map(p => <Person key={p.name} p={p} />)}
         </div>
         <p data-fx="" style={{ margin: 0, fontSize: '1rem', lineHeight: 1.6, color: '#3A342D' }}>
-          We are hiring. See <a href="/careers" style={{ color: '#16130F', textDecoration: 'underline' }}>Careers</a> for open roles, or write to <a href={`mailto:${FOUNDER_EMAIL}`} style={{ color: '#16130F', textDecoration: 'underline' }}>{FOUNDER_EMAIL}</a>.
+          We are hiring. See <a href="/careers" style={{ color: '#16130F', textDecoration: 'underline' }}>Careers</a> for open roles, or write to <a href={`mailto:${SUPPORT_EMAIL}`} style={{ color: '#16130F', textDecoration: 'underline' }}>{SUPPORT_EMAIL}</a>.
         </p>
       </section>
     </FxScope>

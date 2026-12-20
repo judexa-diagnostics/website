@@ -59,9 +59,9 @@ test('the footer shows the real address and phone, and no footer text is under 1
 test('the site shows founder contact info for startup compliance (Chris 2026-11-20)', () => {
   const c = readFileSync(join(root, 'src/config.js'), 'utf8');
   assert.match(c, /FOUNDER_NAME = 'Christopher Luk'/);
-  assert.match(c, /FOUNDER_EMAIL = 'christopher@inphox.net'/);
+  assert.match(c, /SUPPORT_EMAIL = 'support@inphox.net'/);
   const contact = readFileSync(join(root, 'src/pages/Contact.jsx'), 'utf8');
-  assert.ok(contact.includes('FOUNDER_NAME') && contact.includes('FOUNDER_EMAIL'), 'Contact page links founder info');
+  assert.ok(contact.includes('FOUNDER_NAME') && contact.includes('SUPPORT_EMAIL'), 'Contact page links founder info');
   const footer = readFileSync(join(root, 'src/components/Footer.jsx'), 'utf8');
   assert.match(footer, /Founded by Christopher Luk/);
 });
@@ -81,4 +81,13 @@ test('the About Us page lists the founder and team, and the footer and menu link
   assert.match(footer, /href="\/about"[^>]*>\{f\.aboutUs\}</);
   assert.match(read('src/chrome.js'), /aboutUs: 'About us'/);
   assert.ok(!/christoper@/.test(footer + read('src/config.js') + read('src/pages/Contact.jsx')), 'founder email is spelled christopher@');
+});
+
+test('the footer and the Organization JSON-LD list every company profile, and no page shows the founder mailbox (Chris 2026-12-20)', () => {
+  const c = read('src/config.js');
+  for (const url of ['https://www.facebook.com/inphoxhq', 'https://www.instagram.com/inphoxhq', 'https://www.youtube.com/@inphoxhq', 'https://x.com/inphoxhq']) assert.ok(c.includes(url), url);
+  assert.match(read('src/components/Footer.jsx'), /COMPANY_SOCIALS\.map/);
+  assert.match(read('scripts/prerender.mjs'), /sameAs: COMPANY_SOCIALS\.map/);
+  const walk = dir => readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]);
+  for (const f of walk(join(root, 'src'))) assert.ok(!readFileSync(f, 'utf8').includes('christopher@inphox.net'), f);
 });

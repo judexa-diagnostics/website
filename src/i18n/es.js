@@ -691,7 +691,7 @@ export const ES = {
 "Seller ID and bill of sale at the counter": "Identificación del vendedor y comprobante de venta en el mostrador",
 "Selling with inphox →": "Vender con inphox →",
 "Send devices to outside repair or recycling partners and track them while they are out.": "Envía dispositivos a socios externos de reparación o reciclaje y rastréalos mientras están fuera.",
-"Send your CV to christopher@inphox.net": "Envía tu CV a christopher@inphox.net",
+"Send your CV to support@inphox.net": "Envía tu CV a support@inphox.net",
 "Send your CV, or a link to work you’re proud of": "Envía tu CV o un enlace a un trabajo del que estés orgulloso",
 "Separate diagnostics app": "App de diagnóstico aparte",
 "Separate tools for repair, shipping and listings": "Herramientas separadas para reparación, envíos y publicaciones",

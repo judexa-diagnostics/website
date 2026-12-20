@@ -64,7 +64,7 @@ WH-A / 05-B1
 WIN-BENCH-04
 Wi-Fi
 christopher
-christopher@inphox.net
+support@inphox.net
 export_station_B04.csv
 https://
 iPad Air (5th)
@@ -95,3 +95,7 @@ yourshop.com
 English
 Leave this box empty
 inphox Device Operations
+Facebook
+Instagram
+YouTube
+X
