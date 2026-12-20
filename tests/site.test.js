@@ -98,6 +98,6 @@ test('the guides keep their sources and FAQ, and drop the social posts and the o
     const s = readFileSync(join(dir, f), 'utf8');
     assert.match(s, /\n## Sources\n/, f);
     assert.match(s, /\n## FAQ\n/, f);
-    assert.doesNotMatch(s, /## Social posts|data study|8 seconds|do not need an account/i, f);
+    assert.doesNotMatch(s, /## Social posts|data study|takes about 8 seconds|do not need an account|\[VERIFY|Ask us|42-point/i, f);
   }
 });

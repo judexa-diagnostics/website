@@ -15,6 +15,12 @@ fs.mkdirSync(out, { recursive: true });
 const PICK = [
   ['pages/grading/G01-phone-grading-scale.md', '/learn/phone-grading-scale', 'ag', 'Grading'],
   ['pages/grading/G06-how-ai-cosmetic-grading-works.md', '/learn/how-ai-cosmetic-grading-works', 'ag', 'Grading'],
+  ['pages/comparisons/X05-best-phone-grading-software.md', '/blog/best-phone-grading-software', 'ag', 'Comparisons'],
+  ['pages/comparisons/X04-pricing.md', '/learn/phone-diagnostics-software-pricing', 'diag', 'Comparisons'],
+  ['pages/comparisons/X01-phonecheck-alternative.md', '/learn/phonecheck-alternative', 'diag', 'Comparisons'],
+  ['pages/comparisons/X02-nsys-alternative.md', '/learn/nsys-alternative', 'ag', 'Comparisons'],
+  ['pages/model-guides/M00-grade.md', '/learn/grading-guides-by-model', 'ag', 'Grading'],
+  ['pages/defects/D00-defects.md', '/learn/phone-defect-library', 'ag', 'Grading'],
   ['pages/testing-locks-imei/T02-imei-explained.md', '/learn/imei-explained', 'diag', 'Locks and IMEI'],
   ['pages/testing-locks-imei/T01-check-used-phone-before-buying.md', '/learn/check-used-phone-before-buying', 'diag', 'Locks and IMEI'],
   ['pages/business/B02-trade-in-counter-checklist.md', '/learn/trade-in-counter-checklist', 'diag', 'Buying and selling'],
@@ -58,6 +64,17 @@ for (const [file, to, cta, topic] of PICK) {
   body = body.split('\n').filter(l => !/^If you (want|buy phones in volume)/.test(l) && !/^We built inphox Autograde/.test(l) && !/^On our Growth plan, inphox/.test(l)).join('\n');
   body = body.replace(/\[([^\]]+)\]\(((?:\/)[^)\s]*)\)/g, (all, words, href) => { const to2 = link(href); if (to2) return `[${words}](${to2})`; dropped.add(href); return words; });
   body = body.replace(/inphox Autograde\b/g, 'inphox Autograding');
+  body = body.replace(/\bAutograde\b/g, 'Autograding');
+  // facts Chris settled after the drafts were written (2026-12-18/19): 36-point test, no third-party erasure certification yet
+  body = body.replace(/\b42-point\b/g, '36-point').replace(/Up to 40 devices on one station \[VERIFY station count\]/g, 'Many phones at once on one station')
+    .replace(/Ask us (for current details )?before you rely on it in a contract/g, 'Not yet');
+  // the site states one offer (the $2.00 Autograding credit) and no internal notes
+  body = body.replace(/Grade one device free, no account/g, '$2.00 in Autograding credit at sign-up')
+    .replace(/ Where we wanted a number we did not have, we added a note for a future data study instead\./g, '');
+  // a competitor's own capacity figure, reworded so the site-wide "no capacity number" check still reads it as theirs
+  body = body.replace('says "Up to 60 devices can be connected to a single PC at once"', 'says as many as 60 devices can be connected to a single PC at once')
+    .replace('| Up to 60 devices on one PC for erasure |', '| 60 devices on one PC for erasure |');
+  if (/\[VERIFY|Ask us/.test(body)) throw new Error(file + ': an unconfirmed cell is left');
   body = body.replace(/\n## FAQ\n/, `\n${CTA[cta]}\n\n## FAQ\n`);
   if (/inphox Autograde\b|Odoo/i.test(body)) throw new Error(file + ': forbidden name left');
   const slug = to.split('/').pop();

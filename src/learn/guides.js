@@ -25,6 +25,78 @@ export const GUIDES = [
     "source": "pages/grading/G06-how-ai-cosmetic-grading-works.md"
   },
   {
+    "slug": "best-phone-grading-software",
+    "path": "/blog/best-phone-grading-software",
+    "section": "blog",
+    "id": "X05",
+    "topic": "Comparisons",
+    "title": "Best Phone Grading Software in 2027, Picked by Use Case",
+    "h1": "The best phone grading software in 2027, picked by use case",
+    "description": "Phone grading software for 2027 sorted by use case: robotic lines, grading stations, photo AI with no hardware and grading in diagnostics, with sources.",
+    "author": "Christopher Luk",
+    "source": "pages/comparisons/X05-best-phone-grading-software.md"
+  },
+  {
+    "slug": "phone-diagnostics-software-pricing",
+    "path": "/learn/phone-diagnostics-software-pricing",
+    "section": "learn",
+    "id": "X04",
+    "topic": "Comparisons",
+    "title": "Phone Diagnostics, Erasure and Grading Software Prices",
+    "h1": "Phone diagnostics, erasure and grading software prices compared (December 2026)",
+    "description": "Public prices from 14 phone diagnostics, data erasure and grading vendors, including Phonecheck, NSYS and Blancco, with the page each price came from.",
+    "author": "Iniyan Kannappan",
+    "source": "pages/comparisons/X04-pricing.md"
+  },
+  {
+    "slug": "phonecheck-alternative",
+    "path": "/learn/phonecheck-alternative",
+    "section": "learn",
+    "id": "X01",
+    "topic": "Comparisons",
+    "title": "Phonecheck Alternative: Public Prices and Photo Grading",
+    "h1": "Phonecheck alternative: when to pick Phonecheck and when to pick inphox",
+    "description": "An honest Phonecheck alternative page. What Phonecheck does well, who should pick it, where inphox differs on price, photo grading and setup, with sources.",
+    "author": "Christopher Luk",
+    "source": "pages/comparisons/X01-phonecheck-alternative.md"
+  },
+  {
+    "slug": "nsys-alternative",
+    "path": "/learn/nsys-alternative",
+    "section": "learn",
+    "id": "X02",
+    "topic": "Comparisons",
+    "title": "NSYS Alternative: Per-Photo Grading With an Open API",
+    "h1": "NSYS alternative: how NSYS and inphox compare on grading, testing and price",
+    "description": "A fair NSYS alternative page. What NSYS does well, who should pick it, and how inphox differs on public pricing, open API and per-photo grading cost.",
+    "author": "Iniyan Kannappan",
+    "source": "pages/comparisons/X02-nsys-alternative.md"
+  },
+  {
+    "slug": "grading-guides-by-model",
+    "path": "/learn/grading-guides-by-model",
+    "section": "learn",
+    "id": "M00",
+    "topic": "Grading",
+    "title": "Used Phone, Tablet, Watch and Laptop Grading Guides by Model",
+    "h1": "Model-by-model grading guides for used iPhone, Galaxy, Pixel, iPad, Apple Watch and MacBook",
+    "description": "Grading guides for each used iPhone, Galaxy, Pixel, iPad, Apple Watch and MacBook: how to identify the model, check locks and parts, test it and grade it.",
+    "author": "Christopher Luk",
+    "source": "pages/model-guides/M00-grade.md"
+  },
+  {
+    "slug": "phone-defect-library",
+    "path": "/learn/phone-defect-library",
+    "section": "learn",
+    "id": "D00",
+    "topic": "Grading",
+    "title": "Phone Defect Library: How to Spot and Grade 24 Defects",
+    "h1": "Phone defect library: how to spot, tell apart and grade 24 common defects on used devices",
+    "description": "A guide to 24 cosmetic and functional defects on used phones, tablets and laptops: how to spot each one, usual grade impact and whether it can be fixed.",
+    "author": "Christopher Luk",
+    "source": "pages/defects/D00-defects.md"
+  },
+  {
     "slug": "imei-explained",
     "path": "/learn/imei-explained",
     "section": "learn",
