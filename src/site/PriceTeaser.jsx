@@ -1,10 +1,10 @@
-// Pricing in one row: Always Free and Growth from src/pricing.js (Diagnostics pricing unchanged), Autograding's
+// Pricing in one row: Always Free, Basics, Growth and Max from src/pricing.js (Diagnostics pricing unchanged), Autograding's
 // sign-up credit, and Enterprise. The full table stays on /pricing.
 import { findPlan, money, count } from '../pricing.js';
 import { OFFER_CTA, offerHref } from './facts.js';
 
 export function PriceTeaser({ v, via }) {
-  const free = findPlan('free'), growth = findPlan('growth');
+  const free = findPlan('free'), basics = findPlan('basics'), growth = findPlan('growth'), max = findPlan('max');
   return (
     <section className="nx-wrap nx-sec" aria-labelledby={via + '-h'}>
       <div className="nx-sub">
@@ -23,6 +23,16 @@ export function PriceTeaser({ v, via }) {
           </ul>
           <button type="button" className="ix-btn" onClick={v.goTrial}>{v.startLabel}</button>
         </div>
+        <div className="nx-price nx-d1" data-rv="">
+          <span className="nx-k">{basics.name}</span>
+          <b>{money(basics.price) + ' / month'}</b>
+          <ul>
+            <li>{`${count(basics.checksIncluded)} device checks a month`}</li>
+            <li>{`${basics.locations} location and ${basics.staff} staff`}</li>
+            <li>Customer records, shipping and device lock checks</li>
+          </ul>
+          <a className="ix-btn" href="/pricing">Compare all plans</a>
+        </div>
         <div className="nx-price is-hi nx-d1" data-rv="">
           <span className="nx-k">{growth.name}</span>
           <b>{money(growth.price) + ' / month'}</b>
@@ -30,6 +40,16 @@ export function PriceTeaser({ v, via }) {
             <li>{`${count(growth.checksIncluded)} device checks a month`}</li>
             <li>{`Up to ${growth.locations} locations and ${growth.staff} staff`}</li>
             <li>Station app, secure erasure and label printing</li>
+          </ul>
+          <a className="ix-btn" href="/pricing">Compare all plans</a>
+        </div>
+        <div className="nx-price nx-d2" data-rv="">
+          <span className="nx-k">{max.name}</span>
+          <b>{money(max.price) + ' / month'}</b>
+          <ul>
+            <li>{`${count(max.checksIncluded)} device checks a month`}</li>
+            <li>No location or staff limit</li>
+            <li>Reverse logistics and workflow automations</li>
           </ul>
           <a className="ix-btn" href="/pricing">Compare all plans</a>
         </div>
