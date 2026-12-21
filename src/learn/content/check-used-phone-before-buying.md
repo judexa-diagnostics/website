@@ -102,7 +102,7 @@ None of the checks above tell you whether the phone is still being paid off. Swa
 3. iPhone: Carrier Lock line, [Parts and Service History](/learn/iphone-parts-and-service-history), Battery Health. Android: accounts screen, Find My Mobile on Samsung.
 4. Seller signs out of every account and resets from Settings.
 5. You run setup to the Home Screen. Watch for Activation Lock, FRP and Remote Management.
-6. Only then run the functional test checklist and grade it.
+6. Only then run the [functional test checklist](/learn/used-phone-test-checklist) and grade it.
 7. Pay.
 
 If you take phones as a business, your state may also want an ID record and the IMEI on a police report. The [trade-in counter checklist](/learn/trade-in-counter-checklist) covers that part.

@@ -58,7 +58,7 @@ Check every device in the same order so each one gets the same checks and the re
 5. **Ports, buttons and liquid indicators.** Light, cable, data, then the LCI.
 6. **Parts and repair history.** Settings on iPhone, then screws and seals.
 
-Our used phone test checklist covers the full functional run, and [how to take grading photos](/learn/how-to-take-grading-photos) covers the lighting and angles that make defects show up in photos.
+Our [used phone test checklist](/learn/used-phone-test-checklist) covers the full functional run, and [how to take grading photos](/learn/how-to-take-grading-photos) covers the lighting and angles that make defects show up in photos.
 
 ## Look-alikes to watch for
 

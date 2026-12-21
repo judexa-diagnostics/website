@@ -94,6 +94,7 @@ const PICK = [
   ['pages/model-guides/M24-macbook.md', '/learn/grade-macbook', 'ag', 'Grading by model'],
   ['pages/testing-locks-imei/T04-carrier-unlock-rules.md', '/learn/carrier-unlock-rules', 'diag', 'Locks and IMEI'],
   ['pages/testing-locks-imei/T05-financed-phones-buyback-risk.md', '/blog/financed-phones-buyback-risk', 'diag', 'Locks and IMEI'],
+  ['pages/testing-locks-imei/T06-used-phone-test-checklist.md', '/learn/used-phone-test-checklist', 'diag', 'Testing'],
   ['pages/testing-locks-imei/T07-battery-health-resale.md', '/learn/battery-health-resale', 'diag', 'Testing'],
   ['pages/testing-locks-imei/T08-iphone-parts-and-service-history.md', '/learn/iphone-parts-and-service-history', 'diag', 'Testing'],
   ['pages/testing-locks-imei/T09-mdm-remote-management-lock.md', '/learn/mdm-remote-management-lock', 'diag', 'Locks and IMEI']

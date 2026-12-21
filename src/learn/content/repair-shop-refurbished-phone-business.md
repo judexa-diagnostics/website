@@ -37,7 +37,7 @@ Before money changes hands, check:
 
 ## Step 3: Test, then repair, then test again
 
-Run a full function test on intake, because it tells you what the phone needs and what it is worth. Our used phone test checklist lists every function by brand. After any repair, run the full test again. A screen swap that works at the bench but breaks Face ID or True Tone is not a sellable phone.
+Run a full function test on intake, because it tells you what the phone needs and what it is worth. Our [used phone test checklist](/learn/used-phone-test-checklist) lists every function by brand. After any repair, run the full test again. A screen swap that works at the bench but breaks Face ID or True Tone is not a sellable phone.
 
 ### Parts and disclosure
 

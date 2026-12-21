@@ -41,7 +41,7 @@ Apple's Repair Assistant, which installs calibration data after a part swap, sup
 5. **Rear camera and flash.** Take one photo in good light and one with flash.
 6. **Activation Lock.** A Hello screen means the SE was erased. "iPhone Locked to Owner" means it is still locked, and Apple says not to buy it.
 
-Our used phone test checklist covers the rest of the functional run.
+Our [used phone test checklist](/learn/used-phone-test-checklist) covers the rest of the functional run.
 
 ## Grading notes by side
 

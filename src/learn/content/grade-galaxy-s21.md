@@ -41,7 +41,7 @@ For battery, Samsung points users to the Samsung Members app (Support, then Batt
 5. **Calls on both SIM and eSIM** if your process allows.
 6. **FRP state.** Reset from Settings and confirm the phone reaches the welcome screen with no account prompt.
 
-Our used phone test checklist covers the rest.
+Our [used phone test checklist](/learn/used-phone-test-checklist) covers the rest.
 
 ## Grading notes by side
 

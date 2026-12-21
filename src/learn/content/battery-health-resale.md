@@ -1,6 +1,6 @@
 For resale, 80% is the line that matters. Apple, Google and Back Market all treat 80% of original capacity as the point where a battery is worn, so a phone below 80% should get a new battery or be clearly listed as needing one.
 
-That does not make 81% a great battery. It just means 80% is the number buyers, marketplaces and the makers themselves already use. Battery is one line in the used phone test checklist, and this guide goes deeper on it. Below, we cover what each maker publishes, where to read the numbers, how marketplaces use them and what to do with a swollen battery.
+That does not make 81% a great battery. It just means 80% is the number buyers, marketplaces and the makers themselves already use. Battery is one line in the [used phone test checklist](/learn/used-phone-test-checklist), and this guide goes deeper on it. Below, we cover what each maker publishes, where to read the numbers, how marketplaces use them and what to do with a swollen battery.
 
 ## Why 80% is the number everyone uses
 

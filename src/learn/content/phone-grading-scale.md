@@ -62,7 +62,7 @@ A perfect-looking phone can still have a dead speaker, a weak battery or a lock.
 
 SERI's summary of the R2 standard says a "functioning" device must also have no lock or encumbrance that blocks testing or reuse, and enough battery life for ordinary use without a power source. If you sell to R2-certified buyers, they will grade function this way too.
 
-So when someone hands you a "Grade A" phone, ask two questions. What does A mean to them cosmetically, and what testing did it pass? Our used phone test checklist covers the functional side.
+So when someone hands you a "Grade A" phone, ask two questions. What does A mean to them cosmetically, and what testing did it pass? Our [used phone test checklist](/learn/used-phone-test-checklist) covers the functional side.
 
 ## Where battery health fits
 

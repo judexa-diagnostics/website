@@ -889,6 +889,18 @@ export const GUIDES = [
     "source": "pages/testing-locks-imei/T05-financed-phones-buyback-risk.md"
   },
   {
+    "slug": "used-phone-test-checklist",
+    "path": "/learn/used-phone-test-checklist",
+    "section": "learn",
+    "id": "T06",
+    "topic": "Testing",
+    "title": "Used Phone Test Checklist: Every Check Before Resale",
+    "h1": "The used phone test checklist: every functional check a phone should pass before you resell it",
+    "description": "A full used phone test checklist for resale: display, touch, buttons, audio, cameras, Face ID, sensors, radios, charging, battery and water indicators.",
+    "author": "Iniyan Kannappan",
+    "source": "pages/testing-locks-imei/T06-used-phone-test-checklist.md"
+  },
+  {
     "slug": "battery-health-resale",
     "path": "/learn/battery-health-resale",
     "section": "learn",
