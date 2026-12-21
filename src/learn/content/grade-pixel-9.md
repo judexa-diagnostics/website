@@ -26,7 +26,7 @@ Battery Health Assistance gradually lowers the battery's maximum voltage from 20
 
 ## Locks
 
-Factory Reset Protection works the same as on earlier Pixels, so ask the seller to remove the Google Account before any reset. Our Pixel 6 guide explains what setup asks for if they do not.
+Factory Reset Protection works the same as on earlier Pixels, so ask the seller to remove the Google Account before any reset. Our [Pixel 6 guide](/learn/grade-pixel-6) explains what setup asks for if they do not.
 
 ## Model-specific tests
 
@@ -42,7 +42,7 @@ Factory Reset Protection works the same as on earlier Pixels, so ask the seller 
 
 - **Front.** Victus 2 on most models, Gorilla Glass 3 on the 9a. Check the edges and the front camera area for chips.
 - **Back.** Victus 2 glass on the 9, Pros and Fold. Plastic on the 9a, graded on measured marks.
-- **Inner screen on the Fold.** GSMArena lists plastic, Google lists Ultra Thin Glass. Grade it as its own surface, as we explain in our Galaxy Z Fold guide, which covers the same idea for Samsung's foldables.
+- **Inner screen on the Fold.** GSMArena lists plastic, Google lists Ultra Thin Glass. Grade it as its own surface, as we explain in our [Galaxy Z Fold guide](/learn/grade-galaxy-z-fold), which covers the same idea for Samsung's foldables.
 - **Frame.** Metal. Corners first, and the hinge spine on the Fold.
 - **Camera bar.** Each lens cover and the bar's edges.
 - **Port.** USB-C and speaker grille.
@@ -51,7 +51,7 @@ Five models with different surfaces is a lot to keep consistent across stores. i
 
 ## How to tell a Pixel 9 from a Pixel 9 Pro
 
-Both are 6.3" with Victus 2 glass and an ultrasonic sensor. The 9 Pro has an LTPO display and the 9 does not. The model check in Settings is the only quick, sure answer. See our Pixel 8 guide for the previous family.
+Both are 6.3" with Victus 2 glass and an ultrasonic sensor. The 9 Pro has an LTPO display and the 9 does not. The model check in Settings is the only quick, sure answer. See our [Pixel 8 guide](/learn/grade-pixel-8) for the previous family.
 
 ## How to tell a Pixel 9 from a Pixel 10
 

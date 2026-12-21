@@ -46,7 +46,7 @@ Factory Reset Protection works as on older Pixels, so the Google Account has to 
 
 - **Front.** Look for chips along the edges and at the camera cutout.
 - **Back.** Victus 2 on all four, with a silky matte finish on the Pro, Pro XL and Fold. Matte finishes can hide fine scratches and can show rubbed or polished patches, so look at the back at a low angle.
-- **Inner screen on the Fold.** Grade it as its own surface. Our Galaxy Z Fold guide explains why for foldables in general.
+- **Inner screen on the Fold.** Grade it as its own surface. Our [Galaxy Z Fold guide](/learn/grade-galaxy-z-fold) explains why for foldables in general.
 - **Frame.** Aluminum. Corners and edges, plus the hinge spine on the Fold.
 - **Camera bar.** Each lens cover and the bar's edges.
 - **Port.** USB-C and speaker grille.
