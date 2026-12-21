@@ -29,7 +29,7 @@ There is no single required grading scale for used phones in the US. CTIA publis
 
 Marketplaces measure wear in different ways too. Back Market's Excellent grade allows very light micro-scratches not visible from 8 inches, and its Good grade allows light micro-scratches not visible at 20 inches. eBay's refurbished grading criteria say Excellent has no visible scratches from 7 inches away, and Good allows up to 10 visible scuffs, nicks or dents across the body. So a "B" from one supplier can sit anywhere in that range.
 
-Fixably, a repair software company, lists the questions buyers end up asking. How do I compare costs across suppliers whose grades differ? Do I have to pay my own staff to re-grade every lot? Our pages on how grading scales compare and why shops grade the same phone differently go deeper.
+Fixably, a repair software company, lists the questions buyers end up asking. How do I compare costs across suppliers whose grades differ? Do I have to pay my own staff to re-grade every lot? Our pages on [how grading scales compare](/learn/grading-scales-compared) and [why shops grade the same phone differently](/blog/why-shops-grade-the-same-phone-differently) go deeper.
 
 ## Step 1: Vet the supplier before you talk price
 
@@ -59,7 +59,7 @@ Ask the supplier to send their grade definitions as a document, not a sentence i
 - **Function:** whether every unit is fully functional or some are "as-is."
 - **Locks:** a clear statement that units are free of Activation Lock, FRP, MDM and blacklist, or a list of the units that are not.
 
-If the supplier uses a known scale, such as CTIA or a marketplace scale, ask them to say which one and which version. If they use their own, map it to yours before you order. Our grade normalization guide shows how to do that mapping.
+If the supplier uses a known scale, such as CTIA or a marketplace scale, ask them to say which one and which version. If they use their own, map it to yours before you order. Our [grade normalization](/learn/grade-normalization) guide shows how to do that mapping.
 
 ## Step 3: Get the manifest and IMEI log before you pay
 
@@ -106,7 +106,7 @@ Do this the same day the lot arrives, before units mix with your other stock.
 
 ## Step 8: Dispute with evidence
 
-When the lot does not match, send the supplier a list of IMEIs with the reason for each and the photos. Keep the language factual. "IMEI ending 4421, manifest grade B, screen crack across the top third, photo attached" is a claim a supplier can check. "A lot of these are bad" is not. Our guide to resolving grade disputes with photos has a template.
+When the lot does not match, send the supplier a list of IMEIs with the reason for each and the photos. Keep the language factual. "IMEI ending 4421, manifest grade B, screen crack across the top third, photo attached" is a claim a supplier can check. "A lot of these are bad" is not. Our guide to [resolving grade disputes with photos](/learn/resolve-grade-disputes-with-photos) has a template.
 
 ## Common wholesale scams and how to spot them
 

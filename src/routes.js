@@ -75,7 +75,7 @@ const SITE_EN = [
   P('learn', '/learn', 'Guides to phone grading, locks, IMEI and erasure | inphox', 'Practical guides for used-electronics businesses: phone grading scales, lock and IMEI checks, trade-in counter steps, erasure and a glossary of terms.', { crumb: 'Learn', og: '/assets/og/learn.png' }),
   P('learn/glossary', '/learn/glossary', 'Used device glossary: grading, locks and erasure terms', 'Plain definitions of the terms used in the used phone trade: grades, locks, IMEI and ESN, erasure standards, trade-in and wholesale words, with sources.', { parent: 'learn', crumb: 'Glossary', og: '/assets/og/learn.png' }),
   P('blog', '/blog', 'The inphox blog: notes from the used device trade', 'Articles for people who buy, test, grade and resell used phones: why trade-in requotes happen, factory reset versus real data erasure, and more to come.', { crumb: 'Blog', og: '/assets/og/learn.png' }),
-  ...GUIDES.map(g => P(g.path.slice(1), g.path, g.title, g.description, { parent: g.section, guide: g.slug, crumb: g.title.split(':')[0], og: '/assets/og/learn.png' })),
+  ...GUIDES.map(g => P(g.path.slice(1), g.path, g.title, g.description, { parent: g.section, guide: g.slug, crumb: g.title.split(':')[0], og: '/assets/og/guides/' + g.slug + '.jpg' })),
   P('preview/home-a', '/preview/home-a', 'Homepage direction A (preview) | inphox', 'Preview of homepage direction A. Not indexed.', { index: false }),
   P('preview/home-b', '/preview/home-b', 'Homepage direction B (preview) | inphox', 'Preview of homepage direction B. Not indexed.', { index: false })
 ];

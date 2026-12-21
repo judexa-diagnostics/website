@@ -33,7 +33,7 @@ Those versions are old now, but this is where a lot of the "a reset is not enoug
 
 NIST published Rev 2 in September 2025. It says a manufacturer reset can count as Clear when "the device interface available to the user does not facilitate retrieval of the original data." It also says that, when possible, Purge should be used instead of Clear, and cryptographic erase is the main logical Purge technique.
 
-Rev 2 also expects assurance after the erase: verification that the tool finished without errors, a validation decision by someone responsible, and a certificate per device. A seller who taps reset at home produces none of that. Our NIST 800-88 Rev 2 guide covers the details.
+Rev 2 also expects assurance after the erase: verification that the tool finished without errors, a validation decision by someone responsible, and a certificate per device. A seller who taps reset at home produces none of that. Our [NIST 800-88 Rev 2 guide](/learn/nist-800-88-rev-2-phones) covers the details.
 
 ## Why ITAD buyers still want verified erasure and a record
 
@@ -41,7 +41,7 @@ A lot of you already do the reset yourself before a phone goes back out. The pro
 
 **The buyer cannot see what happened.** A phone at the setup screen looks the same whether it was erased properly or reset from a recovery menu with an account still attached.
 
-**Corporate sellers need evidence.** NIST Rev 2 says media given up for warranty or rebates is out of the owner's control. A trade-in is that situation. The seller cannot recheck the phone later, so they want a certificate of erasure tied to each IMEI.
+**Corporate sellers need evidence.** NIST Rev 2 says media given up for warranty or rebates is out of the owner's control. A trade-in is that situation. The seller cannot recheck the phone later, so they want a [certificate of erasure](/learn/certificate-of-erasure) tied to each IMEI.
 
 **Certifications ask for it.** R2v3 requires facilities that do logical sanitization to be certified to Appendix B. SERI also says an R2 "functioning" phone must be logically sanitized per Appendix B and have no lock blocking reuse.
 
@@ -65,7 +65,7 @@ Samsung says a reset from the Settings menu does not trigger Device Protection, 
 
 ### Remote management and work profiles
 
-Company phones may be enrolled in a device management system, and the organization that manages the phone may need to release it before the next owner can use it. Do not assume a reset took care of it. Our guide to MDM and Remote Management locks covers how to detect it.
+Company phones may be enrolled in a device management system, and the organization that manages the phone may need to release it before the next owner can use it. Do not assume a reset took care of it. Our guide to [MDM and Remote Management locks](/learn/mdm-remote-management-lock) covers how to detect it.
 
 ### SD cards
 

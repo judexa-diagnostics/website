@@ -65,7 +65,7 @@ Ask the seller to:
 1. Open Settings > Accounts and confirm no Samsung account is signed in.
 2. Open Settings > Biometrics and security > Find My Mobile and confirm every toggle is off.
 
-Knox Guard is a different thing. Samsung describes it as a risk-management service against fraud, loss, theft or financial default, and recommends it to carriers, retailers, lenders and companies that resell devices with financing. When a financed device is paid off, the company managing it sets the status to Complete and Samsung says the policies are removed. The seller cannot remove it themselves. If a Galaxy shows a payment or lender lock screen, treat it the same as a blacklisted phone. We go deeper on this in financed phones and buyback risk.
+Knox Guard is a different thing. Samsung describes it as a risk-management service against fraud, loss, theft or financial default, and recommends it to carriers, retailers, lenders and companies that resell devices with financing. When a financed device is paid off, the company managing it sets the status to Complete and Samsung says the policies are removed. The seller cannot remove it themselves. If a Galaxy shows a payment or lender lock screen, treat it the same as a blacklisted phone. We go deeper on this in [financed phones and buyback risk](/blog/financed-phones-buyback-risk).
 
 ## Step 5: Check for MDM and Remote Management
 
@@ -73,7 +73,7 @@ This is the lock that catches people who skip straight to an erase. Company-owne
 
 On a phone that powers on to the Home Screen, look through Settings for a device management profile or an organization name. On a phone at the Hello screen, go through setup and watch for a Remote Management screen. Community threads on Apple's forums are full of buyers who hit that screen after a reset and found they could not remove it.
 
-Only the organization can fix it, by releasing the device from Apple Business Manager. Apple notes that release cannot be undone and the device then needs to be erased and restored. On Samsung, the matching enrollment tool is Knox Mobile Enrollment. Our MDM and Remote Management guide covers how to spot both.
+Only the organization can fix it, by releasing the device from Apple Business Manager. Apple notes that release cannot be undone and the device then needs to be erased and restored. On Samsung, the matching enrollment tool is Knox Mobile Enrollment. Our [MDM and Remote Management guide](/learn/mdm-remote-management-lock) covers how to spot both.
 
 ## Step 6: Run the IMEI against a blacklist database
 
@@ -89,7 +89,7 @@ On iPhone, Apple says to go to Settings > General > About. If "No SIM restrictio
 
 On Galaxy phones, AT&T's help page gives two paths depending on release date. For Samsung phones released after September 1, 2025, check Settings > Connections > More connection settings > Network lock status. On older ones, look under Settings > About phone > Software information. The surest check on any phone is a SIM from another carrier. A locked phone will reject it.
 
-A locked phone can still be a fine buy. You just price it as locked, and you check whether the account qualifies for an unlock. Each carrier's rules are in carrier unlock rules.
+A locked phone can still be a fine buy. You just price it as locked, and you check whether the account qualifies for an unlock. Each carrier's rules are in [carrier unlock rules](/learn/carrier-unlock-rules).
 
 ## Step 8: Ask about payments still owed
 
@@ -99,7 +99,7 @@ None of the checks above tell you whether the phone is still being paid off. Swa
 
 1. Seller present, phone powered on. Note the first screen.
 2. IMEI by *#06#. Run the blacklist check before anything else.
-3. iPhone: Carrier Lock line, Parts and Service History, Battery Health. Android: accounts screen, Find My Mobile on Samsung.
+3. iPhone: Carrier Lock line, [Parts and Service History](/learn/iphone-parts-and-service-history), Battery Health. Android: accounts screen, Find My Mobile on Samsung.
 4. Seller signs out of every account and resets from Settings.
 5. You run setup to the Home Screen. Watch for Activation Lock, FRP and Remote Management.
 6. Only then run the functional test checklist and grade it.

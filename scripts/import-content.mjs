@@ -23,8 +23,84 @@ const PICK = [
   ['pages/testing-locks-imei/T03-blacklisted-phone-clean-vs-bad-esn.md', '/learn/blacklisted-phone-clean-vs-bad-esn', 'diag', 'Locks and IMEI'],
   ['pages/business/B03-buy-wholesale-phone-lots.md', '/learn/buy-wholesale-phone-lots', 'ag', 'Buying and selling'],
   ['pages/business/B04-track-used-phone-inventory-by-imei.md', '/learn/track-used-phone-inventory-by-imei', 'diag', 'Buying and selling'],
-  ['pages/grading/G05-photo-vs-bench-vs-robotic-grading.md', '/blog/photo-vs-bench-vs-robotic-grading', 'ag', 'Grading']
+  ['pages/grading/G05-photo-vs-bench-vs-robotic-grading.md', '/blog/photo-vs-bench-vs-robotic-grading', 'ag', 'Grading'],
+  ['pages/business/B05-repair-intake-condition-documentation.md', '/learn/repair-intake-condition-documentation', 'ag', 'Buying and selling'],
+  ['pages/business/B06-repair-shop-refurbished-phone-business.md', '/blog/repair-shop-refurbished-phone-business', 'ag', 'Buying and selling'],
+  ['pages/business/B07-marketplace-condition-rules.md', '/learn/marketplace-condition-rules', 'ag', 'Buying and selling'],
+  ['pages/business/B08-used-phone-market-numbers.md', '/blog/used-phone-market-numbers', 'diag', 'Buying and selling'],
+  ['pages/business/B09-used-phone-industry-trivia.md', '/blog/used-phone-industry-trivia', 'ag', 'Buying and selling'],
+  ['pages/comparisons/X06-do-you-need-robotics-to-grade-phones.md', '/blog/do-you-need-robotics-to-grade-phones', 'ag', 'Comparisons'],
+  ['pages/defects/D00-defects.md', '/learn/phone-defect-library', 'ag', 'Defects'],
+  ['pages/defects/D01-screen-scratches-micro-vs-deep.md', '/learn/screen-scratches-micro-vs-deep', 'ag', 'Defects'],
+  ['pages/defects/D02-hairline-crack.md', '/learn/hairline-crack', 'ag', 'Defects'],
+  ['pages/defects/D03-cracked-back-glass.md', '/learn/cracked-back-glass', 'ag', 'Defects'],
+  ['pages/defects/D04-frame-dents-and-chips.md', '/learn/frame-dents-and-chips', 'ag', 'Defects'],
+  ['pages/defects/D05-bent-frame.md', '/learn/bent-frame', 'ag', 'Defects'],
+  ['pages/defects/D06-camera-lens-scratches-and-cracks.md', '/learn/camera-lens-scratches-and-cracks', 'ag', 'Defects'],
+  ['pages/defects/D07-oled-burn-in.md', '/learn/oled-burn-in', 'ag', 'Defects'],
+  ['pages/defects/D08-lcd-backlight-bleed-and-clouding.md', '/learn/lcd-backlight-bleed-and-clouding', 'ag', 'Defects'],
+  ['pages/defects/D09-dead-and-stuck-pixels.md', '/learn/dead-and-stuck-pixels', 'ag', 'Defects'],
+  ['pages/defects/D10-oled-green-pink-lines.md', '/learn/oled-green-pink-lines', 'ag', 'Defects'],
+  ['pages/defects/D11-pressure-marks-white-spots.md', '/learn/pressure-marks-white-spots', 'ag', 'Defects'],
+  ['pages/defects/D12-mura-uneven-tint.md', '/learn/mura-uneven-tint', 'ag', 'Defects'],
+  ['pages/defects/D13-ghost-touch.md', '/learn/ghost-touch', 'ag', 'Defects'],
+  ['pages/defects/D14-screen-delamination-coating-wear.md', '/learn/screen-delamination-coating-wear', 'ag', 'Defects'],
+  ['pages/defects/D15-swollen-battery.md', '/learn/swollen-battery', 'ag', 'Defects'],
+  ['pages/defects/D16-liquid-damage-lci.md', '/learn/liquid-damage-lci', 'ag', 'Defects'],
+  ['pages/defects/D17-charging-port-wear-lint-corrosion.md', '/learn/charging-port-wear-lint-corrosion', 'ag', 'Defects'],
+  ['pages/defects/D18-face-id-touch-id-failure.md', '/learn/face-id-touch-id-failure', 'ag', 'Defects'],
+  ['pages/defects/D19-true-tone-missing.md', '/learn/true-tone-missing', 'ag', 'Defects'],
+  ['pages/defects/D20-non-genuine-part-message.md', '/learn/non-genuine-part-message', 'ag', 'Defects'],
+  ['pages/defects/D21-discoloration-yellowing-sticker-residue.md', '/learn/discoloration-yellowing-sticker-residue', 'ag', 'Defects'],
+  ['pages/defects/D22-engraving-personalization.md', '/learn/engraving-personalization', 'ag', 'Defects'],
+  ['pages/defects/D23-prior-repair-signs.md', '/learn/prior-repair-signs', 'ag', 'Defects'],
+  ['pages/defects/D24-foldable-crease-hinge-wear.md', '/learn/foldable-crease-hinge-wear', 'ag', 'Defects'],
+  ['pages/erasure-compliance/C01-nist-800-88-rev-2-phones.md', '/learn/nist-800-88-rev-2-phones', 'diag', 'Erasure'],
+  ['pages/erasure-compliance/C02-certificate-of-erasure.md', '/learn/certificate-of-erasure', 'diag', 'Erasure'],
+  ['pages/erasure-compliance/C04-r2-e-stewards-naid-adisa.md', '/learn/r2-e-stewards-naid-adisa', 'diag', 'Erasure'],
+  ['pages/erasure-compliance/C06-right-to-repair-parts-pairing-laws.md', '/learn/right-to-repair-parts-pairing-laws', 'diag', 'Compliance'],
+  ['pages/erasure-compliance/C07-eu-battery-and-ecodesign-rules-2027.md', '/blog/eu-battery-and-ecodesign-rules-2027', 'diag', 'Compliance'],
+  ['pages/grading/G02-grading-scales-compared.md', '/learn/grading-scales-compared', 'ag', 'Grading'],
+  ['pages/grading/G03-why-shops-grade-the-same-phone-differently.md', '/blog/why-shops-grade-the-same-phone-differently', 'ag', 'Grading'],
+  ['pages/grading/G04-grade-normalization.md', '/learn/grade-normalization', 'ag', 'Grading'],
+  ['pages/grading/G07-how-to-take-grading-photos.md', '/learn/how-to-take-grading-photos', 'ag', 'Grading'],
+  ['pages/grading/G08-condition-score-vs-letter-grade.md', '/blog/condition-score-vs-letter-grade', 'ag', 'Grading'],
+  ['pages/grading/G09-grade-d-phones.md', '/blog/grade-d-phones', 'ag', 'Grading'],
+  ['pages/grading/G10-resolve-grade-disputes-with-photos.md', '/learn/resolve-grade-disputes-with-photos', 'ag', 'Grading'],
+  ['pages/model-guides/M00-grade.md', '/learn/grading-guides-by-model', 'ag', 'Grading by model'],
+  ['pages/model-guides/M01-iphone-11.md', '/learn/grade-iphone-11', 'ag', 'Grading by model'],
+  ['pages/model-guides/M02-iphone-se.md', '/learn/grade-iphone-se', 'ag', 'Grading by model'],
+  ['pages/model-guides/M03-iphone-12.md', '/learn/grade-iphone-12', 'ag', 'Grading by model'],
+  ['pages/model-guides/M04-iphone-13.md', '/learn/grade-iphone-13', 'ag', 'Grading by model'],
+  ['pages/model-guides/M05-iphone-14.md', '/learn/grade-iphone-14', 'ag', 'Grading by model'],
+  ['pages/model-guides/M06-iphone-15.md', '/learn/grade-iphone-15', 'ag', 'Grading by model'],
+  ['pages/model-guides/M07-iphone-16.md', '/learn/grade-iphone-16', 'ag', 'Grading by model'],
+  ['pages/model-guides/M08-iphone-17.md', '/learn/grade-iphone-17', 'ag', 'Grading by model'],
+  ['pages/model-guides/M09-galaxy-s21.md', '/learn/grade-galaxy-s21', 'ag', 'Grading by model'],
+  ['pages/model-guides/M10-galaxy-s22.md', '/learn/grade-galaxy-s22', 'ag', 'Grading by model'],
+  ['pages/model-guides/M11-galaxy-s23.md', '/learn/grade-galaxy-s23', 'ag', 'Grading by model'],
+  ['pages/model-guides/M12-galaxy-s24.md', '/learn/grade-galaxy-s24', 'ag', 'Grading by model'],
+  ['pages/model-guides/M13-galaxy-s25.md', '/learn/grade-galaxy-s25', 'ag', 'Grading by model'],
+  ['pages/model-guides/M14-galaxy-z-fold.md', '/learn/grade-galaxy-z-fold', 'ag', 'Grading by model'],
+  ['pages/model-guides/M15-galaxy-z-flip.md', '/learn/grade-galaxy-z-flip', 'ag', 'Grading by model'],
+  ['pages/model-guides/M16-pixel-6.md', '/learn/grade-pixel-6', 'ag', 'Grading by model'],
+  ['pages/model-guides/M17-pixel-7.md', '/learn/grade-pixel-7', 'ag', 'Grading by model'],
+  ['pages/model-guides/M18-pixel-8.md', '/learn/grade-pixel-8', 'ag', 'Grading by model'],
+  ['pages/model-guides/M19-pixel-9.md', '/learn/grade-pixel-9', 'ag', 'Grading by model'],
+  ['pages/model-guides/M20-pixel-10.md', '/learn/grade-pixel-10', 'ag', 'Grading by model'],
+  ['pages/model-guides/M21-ipad.md', '/learn/grade-ipad', 'ag', 'Grading by model'],
+  ['pages/model-guides/M22-ipad-pro.md', '/learn/grade-ipad-pro', 'ag', 'Grading by model'],
+  ['pages/model-guides/M23-apple-watch.md', '/learn/grade-apple-watch', 'ag', 'Grading by model'],
+  ['pages/model-guides/M24-macbook.md', '/learn/grade-macbook', 'ag', 'Grading by model'],
+  ['pages/testing-locks-imei/T04-carrier-unlock-rules.md', '/learn/carrier-unlock-rules', 'diag', 'Locks and IMEI'],
+  ['pages/testing-locks-imei/T05-financed-phones-buyback-risk.md', '/blog/financed-phones-buyback-risk', 'diag', 'Locks and IMEI'],
+  ['pages/testing-locks-imei/T07-battery-health-resale.md', '/learn/battery-health-resale', 'diag', 'Testing'],
+  ['pages/testing-locks-imei/T08-iphone-parts-and-service-history.md', '/learn/iphone-parts-and-service-history', 'diag', 'Testing'],
+  ['pages/testing-locks-imei/T09-mdm-remote-management-lock.md', '/learn/mdm-remote-management-lock', 'diag', 'Locks and IMEI']
 ];
+// pages whose source check is not finished yet: not imported until it is
+const HOLD = /\/(M1[3-8]|M00)-/;
+for (let i = PICK.length - 1; i >= 0; i--) if (HOLD.test(PICK[i][0])) PICK.splice(i, 1);
 const CTA = {
   ag: 'To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.',
   diag: 'inphox Diagnostics runs the IMEI, carrier, blacklist, Find My and MDM checks in one pass and keeps them on one record per device. [See inphox Diagnostics](/diagnostics); the Always Free plan includes 25 device checks a month.'
@@ -61,9 +137,11 @@ for (const [file, to, cta, topic] of PICK) {
   // the old product lines: the free-offer wording waits on a decision (content#3), so they go
   body = body.split('\n').filter(l => !/^If you (want|buy phones in volume)/.test(l) && !/^We built inphox Autograde/.test(l) && !/^On our Growth plan, inphox/.test(l)).join('\n');
   body = body.replace(/\[([^\]]+)\]\(((?:\/)[^)\s]*)\)/g, (all, words, href) => { const to2 = link(href); if (to2) return `[${words}](${to2})`; dropped.add(href); return words; });
-  body = body.replace(/inphox Autograde\b/g, 'inphox Autograding');
+  // the same old offer when it sits inside a paragraph: the sentence goes, with the one after it about seconds or accounts
+  body = body.replace(/[ \t]*(?:If you|Once your)[^.\n]*grade one device free[^.\n]*\.(?:[ \t]+[^.\n]*(?:8 seconds|account|sign[- ]up)[^.\n]*\.)?/g, '');
+  body = body.replace(/\bAutograde\b/g, 'Autograding');
   body = body.replace(/\n## FAQ\n/, `\n${CTA[cta]}\n\n## FAQ\n`);
-  if (/inphox Autograde\b|Odoo/i.test(body)) throw new Error(file + ': forbidden name left');
+  if (/\bAutograde\b|Odoo|one device free/i.test(body)) throw new Error(file + ': forbidden name left');
   if (/\[VERIFY|Ask us/.test(body)) throw new Error(file + ': an unconfirmed cell is left');
   const slug = to.split('/').pop();
   fs.writeFileSync(path.join(out, slug + '.md'), body.trim() + '\n');

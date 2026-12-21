@@ -22,7 +22,7 @@ From these threads, I think customers are fine with a fair inspection. What upse
 
 ### The cosmetic condition did not match
 
-This is the biggest one. Online forms ask the customer to pick a condition such as "good" or "fair," and a lot of people grade their own phone kindly. A scratch they stopped noticing, a chip on the frame or a crack under a case shows up on the bench. Grading also varies between inspectors, so a borderline device can land in different grades on different days. Our guide on why shops grade the same phone differently goes deeper on that.
+This is the biggest one. Online forms ask the customer to pick a condition such as "good" or "fair," and a lot of people grade their own phone kindly. A scratch they stopped noticing, a chip on the frame or a crack under a case shows up on the bench. Grading also varies between inspectors, so a borderline device can land in different grades on different days. Our guide on [why shops grade the same phone differently](/blog/why-shops-grade-the-same-phone-differently) goes deeper on that.
 
 ### Activation Lock or FRP is still on
 
@@ -30,7 +30,7 @@ Apple turns on Activation Lock automatically when Find My is on, and it needs th
 
 ### The IMEI is blacklisted or still financed
 
-CTIA's Stolen Phone Checker shows a red result for a device reported lost or stolen and says it is likely blocked on other networks too. A financed phone can look clean today and get blocked later if payments stop. Swappa requires every listed device to be fully paid off for this reason. See [clean vs bad ESN](/learn/blacklisted-phone-clean-vs-bad-esn) and financed phones and buyback risk.
+CTIA's Stolen Phone Checker shows a red result for a device reported lost or stolen and says it is likely blocked on other networks too. A financed phone can look clean today and get blocked later if payments stop. Swappa requires every listed device to be fully paid off for this reason. See [clean vs bad ESN](/learn/blacklisted-phone-clean-vs-bad-esn) and [financed phones and buyback risk](/blog/financed-phones-buyback-risk).
 
 ### The model or storage was wrong
 
@@ -38,11 +38,11 @@ Customers pick the wrong model from a dropdown more often than you would think, 
 
 ### Parts are non-genuine or unknown
 
-On iPhone 12 and later, Settings > General > About shows Parts and Service History for the battery, display, logic board and cameras. Apple says "Unknown" can mean a part is not genuine, was previously used or was not installed correctly. A screen swap the customer forgot to mention will change the value. Our guide to iPhone Parts and Service History lists what each label means.
+On iPhone 12 and later, Settings > General > About shows Parts and Service History for the battery, display, logic board and cameras. Apple says "Unknown" can mean a part is not genuine, was previously used or was not installed correctly. A screen swap the customer forgot to mention will change the value. Our guide to [iPhone Parts and Service History](/learn/iphone-parts-and-service-history) lists what each label means.
 
 ### The battery is below the buyer's threshold
 
-Apple designs iPhone 14 and earlier batteries to keep 80 percent of their original capacity at 500 complete cycles under ideal conditions, and iPhone 15 and later at 1,000 cycles. Resale channels set their own floors. Back Market, for example, asks for at least 80 percent capacity on its Fair, Good and Excellent grades and at least 90 percent on Premium. A buyer who resells there will price a 78 percent battery very differently. See battery health and resale.
+Apple designs iPhone 14 and earlier batteries to keep 80 percent of their original capacity at 500 complete cycles under ideal conditions, and iPhone 15 and later at 1,000 cycles. Resale channels set their own floors. Back Market, for example, asks for at least 80 percent capacity on its Fair, Good and Excellent grades and at least 90 percent on Premium. A buyer who resells there will price a 78 percent battery very differently. See [battery health and resale](/learn/battery-health-resale).
 
 ### A function test failed
 
@@ -65,10 +65,10 @@ The fix is to move the checks forward. If the IMEI, lock status, model, storage,
 1. **Run the IMEI check before you quote.** Check blacklist status, carrier lock, Activation Lock and FRP in one pass. A locked or blacklisted device should get a different offer, or no offer, at the start.
 2. **Read the model and storage from the device, not the form.** On iPhone, Settings > General > About shows the model and capacity. Apple also lets you tap the Info button on the "Hello" screen to see the IMEI before setup.
 3. **Read battery health and parts history.** Write down the battery percentage and any part that shows Unknown, Used or Unverified.
-4. **Photograph six sides at the counter.** Front with the screen off, front with the screen on, back, and each edge. Use even light so scratches show. Our guide on how to take grading photos covers angles and lighting.
+4. **Photograph six sides at the counter.** Front with the screen off, front with the screen on, back, and each edge. Use even light so scratches show. Our guide on [how to take grading photos](/learn/how-to-take-grading-photos) covers angles and lighting.
 5. **Give the grade from the photos and show it to the customer.** If they can see the chip on the frame before they accept, the grade is not a surprise later.
 6. **Write the conditions into the quote.** Say what the quote assumes, such as "Find My off, no cracks, battery 80 percent or higher," so a later change has a clear reason.
-7. **If you do requote, send the evidence.** Attach the intake photos next to the inspection photos and mark the defect. This is the step most programs skip and it is the one customers ask for. See resolving grade disputes with photos.
+7. **If you do requote, send the evidence.** Attach the intake photos next to the inspection photos and mark the defect. This is the step most programs skip and it is the one customers ask for. See [resolving grade disputes with photos](/learn/resolve-grade-disputes-with-photos).
 
 For the full counter flow, from ID to paperwork, see our [trade-in counter checklist](/learn/trade-in-counter-checklist). For mail-in programs, ask the customer to upload photos before you send a shipping label. It adds a minute to the flow and takes a lot of guesswork out of the inspection.
 

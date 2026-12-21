@@ -39,7 +39,7 @@ This is where photo grading differs most from a quick human look. Instead of "so
 
 ### 6. Scoring
 
-The measurements are combined into a result. Some systems output a letter directly. Others output a numeric condition score and then band it into letters. Scoring rules usually weight the screen more than the back, and the back more than the frame, and some flaws (such as a crack) can override everything else. We explain why a number first is useful in condition score vs letter grade.
+The measurements are combined into a result. Some systems output a letter directly. Others output a numeric condition score and then band it into letters. Scoring rules usually weight the screen more than the back, and the back more than the frame, and some flaws (such as a crack) can override everything else. We explain why a number first is useful in [condition score vs letter grade](/blog/condition-score-vs-letter-grade).
 
 ### 7. Banding to your grade
 
@@ -83,7 +83,7 @@ Basically, AI grading is the cosmetic part of a full device record, next to diag
 Do not take any AI grade on trust, ours included. These are the checks we suggest.
 
 1. **Open the evidence.** Look at the photos and the flaws the system marked. Does each marked flaw exist on the phone in your hand? Did it miss anything you can see?
-2. **Check the photos first.** If a photo has glare, blur or a cropped edge, the grade for that side is weak. Retake it and grade again. Our photo guide covers capture.
+2. **Check the photos first.** If a photo has glare, blur or a cropped edge, the grade for that side is weak. Retake it and grade again. Our [photo guide](/learn/how-to-take-grading-photos) covers capture.
 3. **Check the cutoffs.** Make sure the grade bands match your written standard. A correct score banded with the wrong cutoffs gives the wrong letter.
 4. **Test repeatability.** Photograph the same phone twice, at different times, and grade both. The result should be the same or very close. If it jumps a grade, the capture setup is probably inconsistent.
 5. **Compare with your best grader on a reference set.** Pick 30 to 50 phones across all grades. Have your most careful grader grade them blind and compare. Look at where they disagree and why.
@@ -98,7 +98,7 @@ For the cost and consistency tradeoffs against bench and robotic grading, see [p
 
 The biggest practical benefit of AI grading may be trust, not speed. In an Apkudo recap of a 2026 industry panel, B-Stock's VP of Mobility is reported as saying wholesale buyers "frequently retest lots because they don't trust the original triage data." A grade that comes with photos and measured flaws gives the other side something to check, which is very different from a letter on a spreadsheet.
 
-That also makes disputes shorter. If a buyer says a phone was graded wrong, you can show the photos and the measured flaws from the time it was graded. We cover that process in resolving grade disputes with photos.
+That also makes disputes shorter. If a buyer says a phone was graded wrong, you can show the photos and the measured flaws from the time it was graded. We cover that process in [resolving grade disputes with photos](/learn/resolve-grade-disputes-with-photos).
 
 
 To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
