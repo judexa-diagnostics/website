@@ -45,7 +45,7 @@ Keep the list short enough that staff use it correctly. This set covers most buy
 | RMA | Returned by a buyer or going back to a supplier | Return arrives or leaves |
 | For parts / recycle | Not resellable as a device | Decision is made |
 
-Two rules help. A unit only moves forward when someone scans it, and every status change saves who did it and when. That history is what lets you answer a buyer, a supplier or a police request later. Erasure records belong on the same record, which our certificate of erasure guide explains. Hold periods depend on your state, see secondhand dealer laws by state.
+Two rules help. A unit only moves forward when someone scans it, and every status change saves who did it and when. That history is what lets you answer a buyer, a supplier or a police request later. Erasure records belong on the same record, which our [certificate of erasure](/learn/certificate-of-erasure) guide explains. Hold periods depend on your state, see secondhand dealer laws by state.
 
 ## Bins and locations
 
@@ -60,7 +60,7 @@ A status says what state the phone is in and a bin says where it is, so you need
 
 Used phones lose value while they sit. Counterpoint Research reported that the global average selling price of refurbished smartphones fell from $445 in 2023 to $394 in 2024. Swappa says a drop in marketplace prices can lower trade-in offers within a week or two. So the received date on each record is worth as much as the cost.
 
-Track age in days from received, and look at it in buckets such as 0 to 30, 31 to 60, 61 to 90 and over 90 days. Review the oldest bucket every week. Units usually get stuck for a reason: a lock, a missing part, a grade nobody wants on the channel you list on. Fixing that reason, or moving the unit to another channel, is usually better than waiting. Our marketplace condition rules guide covers what each channel accepts.
+Track age in days from received, and look at it in buckets such as 0 to 30, 31 to 60, 61 to 90 and over 90 days. Review the oldest bucket every week. Units usually get stuck for a reason: a lock, a missing part, a grade nobody wants on the channel you list on. Fixing that reason, or moving the unit to another channel, is usually better than waiting. Our [marketplace condition rules](/learn/marketplace-condition-rules) guide covers what each channel accepts.
 
 ## The spreadsheet traps
 

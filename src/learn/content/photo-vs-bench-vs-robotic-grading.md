@@ -41,7 +41,7 @@ There is one number that gets repeated a lot. In a recap of a Mobile Disrupt 202
 
 ### Automated grading is consistent with itself, if the input is consistent
 
-Software applies the same rules every time, so the same photos in should give the same grade out. The variable is the input. Robotic systems control the input with fixed lights and positions which is their main advantage. Photo-based grading depends on the person taking the photos, which is why capture guidance matters so much. Our guide to taking grading photos covers it.
+Software applies the same rules every time, so the same photos in should give the same grade out. The variable is the input. Robotic systems control the input with fixed lights and positions which is their main advantage. Photo-based grading depends on the person taking the photos, which is why capture guidance matters so much. Our [guide to taking grading photos](/learn/how-to-take-grading-photos) covers it.
 
 Automated grading depends on the rules and training behind it. Apkudo describes training AI on human-graded examples, comparing AI grades with human grades and refining the model where they disagree, which it calls "agreement calibration." That is a sensible approach, and it also means an AI model can inherit the bias of the people who labeled its training data. Our guide on [how AI cosmetic grading works](/learn/how-ai-cosmetic-grading-works) explains how to audit one.
 
@@ -93,7 +93,7 @@ These counts come from your own phones so they tell you more than any number a v
 | Very high, steady volume in one facility | Robotic grading, if the cost per phone works at your real volume |
 | Any of the above | Separate functional diagnostics and lock checks on every phone |
 
-A lot of operations end up with a mix. An automated method grades every phone, and a person reviews the borderline ones and anything flagged. We go deeper on the hardware question in do you need robotics to grade phones, and compare tools in best phone grading software.
+A lot of operations end up with a mix. An automated method grades every phone, and a person reviews the borderline ones and anything flagged. We go deeper on the hardware question in [do you need robotics to grade phones](/blog/do-you-need-robotics-to-grade-phones), and compare tools in best phone grading software.
 
 
 To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.

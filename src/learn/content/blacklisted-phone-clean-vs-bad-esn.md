@@ -35,7 +35,7 @@ Second, read the device details as well as the color. GSMA says that if the repo
 
 GSMA's FAQ names lost and stolen devices, then says devices can also be flagged for other reasons that make them unsuitable for use on cellular networks.
 
-In trade slang, "bad ESN" also gets used for phones blocked over unpaid accounts. CTIA's Stolen Phone Checker site says a carrier may block a device because of billing issues with the owner, and that such a device would not appear on the GSMA Block List. So a green result does not rule it out. Carrier unlock policies add to this. Verizon's prepaid policy, effective February 18, 2026, says the lock is removed after 365 days unless the device is deemed stolen or fraudulently purchased. We cover the financing side in financed phones and buyback risk.
+In trade slang, "bad ESN" also gets used for phones blocked over unpaid accounts. CTIA's Stolen Phone Checker site says a carrier may block a device because of billing issues with the owner, and that such a device would not appear on the GSMA Block List. So a green result does not rule it out. Carrier unlock policies add to this. Verizon's prepaid policy, effective February 18, 2026, says the lock is removed after 365 days unless the device is deemed stolen or fraudulently purchased. We cover the financing side in [financed phones and buyback risk](/blog/financed-phones-buyback-risk).
 
 ## How to check a phone's ESN status
 
