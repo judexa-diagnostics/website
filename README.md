@@ -13,6 +13,14 @@ npm run preview    # serve the built bundle
 npm test           # tests (Node's built-in runner, no extra dependencies)
 ```
 
+## After a deploy
+
+`.github/workflows/after-deploy.yml` runs when Vercel reports a successful Production deploy, once a day, and by hand:
+
+- `node scripts/url-monitor.mjs`: every URL in the live sitemap answers 200, names itself as canonical, is indexable and has a title and description.
+- `node scripts/indexnow.mjs --changed <previous production commit> --send`: tells IndexNow the pages whose words changed (from `src/lastmod.json`, so run `node scripts/lastmod.mjs --write` after a build and commit it with the change). Each URL is checked live first. The key is public by design.
+- `node scripts/gsc-report.mjs` (daily and by hand, only when the repository secret `GSC_SERVICE_ACCOUNT_JSON` is set): reads Search Console, read-only, for each sitemap URL's index status and its clicks and impressions. Google's Indexing API is not used: it is only for job postings and livestreams.
+
 ## Where things live
 
 - `src/SiteLogic.js`: page state, copy lists and the values every page renders.
