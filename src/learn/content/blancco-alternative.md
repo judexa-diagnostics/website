@@ -10,7 +10,7 @@ Blancco's home page says it has done more than 500 million certified erasures, s
 
 inphox Diagnostics erases phones to NIST SP 800-88 Rev 2 using cryptographic erase and produces a PDF certificate per IMEI. The same run checks IMEI, carrier, blacklist, iCloud and FRP lock status, and the device then stays in one record through grading, inventory and sale. Plans start free and every price is on our pricing page.
 
-If erasure is the whole job and an auditor is going to read every line of your certificates, Blancco is hard to beat. If erasure is one step in buying and reselling phones, inphox may fit better.
+inphox is a smaller, newer company and we do not match Blancco on certifications. If erasure is the whole job and an auditor is going to read every line of your certificates, Blancco is hard to beat. If erasure is one step in buying and reselling phones and you want it all in one system, inphox may fit better.
 
 ## What Blancco does well
 

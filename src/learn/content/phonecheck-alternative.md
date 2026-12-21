@@ -1,4 +1,4 @@
-Phonecheck is a strong diagnostics and erasure product, and it is the better fit if you need its certification program, its Device History Report or one tool that also covers Macs, Windows PCs, Chromebooks and AirPods. inphox is the alternative for shops that want to see every price before a sales call, start on a free plan and grade phones from photos with no extra hardware.
+Phonecheck is a strong diagnostics and erasure product, and it is the better fit if you need its certification program, its Device History Report or one tool that also covers Macs, Windows PCs, Chromebooks and AirPods. inphox is the alternative for shops that want testing, erasure, grading, inventory and selling in one system, with every price public and a free plan to start.
 
 *Last checked: December 2026. Products and prices change, so check each vendor's site.*
 
@@ -8,9 +8,9 @@ We read Phonecheck's own product pages on December 21, 2026 for every Phonecheck
 
 Phonecheck is one of the best known names in phone diagnostics. Its home page says more than 1 billion checks have run through it, and it shows logos of large companies such as Best Buy, Assurant and Ingram Micro. It sells through a demo request and we found no prices on its site.
 
-inphox is a smaller company. We publish every plan on our pricing page, and you can start free with 25 device checks a month. Our paid plans are $30, $150 and $500 a month. We also make inphox Autograding, which grades cosmetic condition from photos taken with any phone camera.
+inphox is a smaller, newer company, and we are not trying to match Phonecheck feature for feature. What we offer is one system that follows a phone from intake to sale. We publish every plan on our pricing page, and you can start free with 25 device checks a month. Our paid plans are $30, $150 and $500 a month. We also make inphox Autograding, which grades cosmetic condition from photos taken with any phone camera.
 
-So the choice usually comes down to how much you need the Phonecheck name and its certification with marketplaces, and how much you care about a known price and a quick start.
+So the choice usually comes down to this. If you need the Phonecheck name, its test depth and its certification with marketplaces, pick Phonecheck. If you want one system for the whole job at a known price, look at inphox.
 
 ## What Phonecheck does well
 
@@ -49,10 +49,10 @@ Pick Phonecheck if one or more of these is true for you:
 
 Pick inphox if these sound more like your shop:
 
+- **You want the whole device record in one place.** inphox keeps one record per device from intake to sale, with bin-level inventory, live secondary market pricing, an offers queue, repair tickets with automatic retest, shipping labels and invoices.
 - **You want the price first.** Every inphox plan is on our [pricing page](/pricing). The free plan has 25 device checks a month and paid plans are $30, $150 and $500 a month.
 - **You want cosmetic grading now, without buying a machine.** Autograding returns a 0 to 100 condition score and an A to D grade in a few seconds from photos taken with any phone camera. Phonecheck's own AI grading product, Loupe, is a bench unit that its page says is running with a first group of customers, with new customers on a waitlist.
 - **You want your own grading standard.** You set where each Autograding grade starts and ends on the 0 to 100 score, and when another seller shares an Autograding result with you, grade normalization converts it to your standard.
-- **You want the whole device record in one place.** inphox keeps one record per device from intake to sale, with bin-level inventory, live secondary market pricing, an offers queue, repair tickets with automatic retest, shipping labels and invoices.
 - **You run a counter that has to report purchases.** The Growth plan includes a driver's license scan and a compliance file for secondhand dealer reporting.
 
 ## Side-by-side facts
