@@ -13,6 +13,18 @@ export const GUIDES = [
     "source": "pages/grading/G01-phone-grading-scale.md"
   },
   {
+    "slug": "how-ai-cosmetic-grading-works",
+    "path": "/learn/how-ai-cosmetic-grading-works",
+    "section": "learn",
+    "id": "G06",
+    "topic": "Grading",
+    "title": "How AI Cosmetic Grading Works: What It Sees and Misses",
+    "h1": "How AI cosmetic grading works: what computer vision sees, what it misses and how to audit it",
+    "description": "How AI cosmetic grading of used phones works, what computer vision can and cannot see from photos, and how to audit an AI grade before you trust it.",
+    "author": "Iniyan Kannappan",
+    "source": "pages/grading/G06-how-ai-cosmetic-grading-works.md"
+  },
+  {
     "slug": "imei-explained",
     "path": "/learn/imei-explained",
     "section": "learn",

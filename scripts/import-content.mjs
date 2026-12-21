@@ -14,6 +14,7 @@ fs.mkdirSync(out, { recursive: true });
 // file in the content repo -> where it lives here, and which call to action it ends with
 const PICK = [
   ['pages/grading/G01-phone-grading-scale.md', '/learn/phone-grading-scale', 'ag', 'Grading'],
+  ['pages/grading/G06-how-ai-cosmetic-grading-works.md', '/learn/how-ai-cosmetic-grading-works', 'ag', 'Grading'],
   ['pages/testing-locks-imei/T02-imei-explained.md', '/learn/imei-explained', 'diag', 'Locks and IMEI'],
   ['pages/testing-locks-imei/T01-check-used-phone-before-buying.md', '/learn/check-used-phone-before-buying', 'diag', 'Locks and IMEI'],
   ['pages/business/B02-trade-in-counter-checklist.md', '/learn/trade-in-counter-checklist', 'diag', 'Buying and selling'],
