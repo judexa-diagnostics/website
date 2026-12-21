@@ -59,7 +59,7 @@ test('the shape check names a Status line whose words are longer than the hub re
 // The sign-in service's Status line is "an internal mark" (inphox-id app/consent.py) with no fixed words; the answer to
 // FLAGS b28 was to keep the texts marked until the lawyer signs, when the Status line is removed at the source. So any
 // Status line marks a draft (review b48 #4: "Status: In legal review" must not read as in force).
-test('a text with a Status line on line 3 is a draft, whatever the Status says (the Terms and Privacy today)', () => {
+test('a text with a Status line on line 3 is a draft, whatever the Status says (the Terms and Privacy until 2026-12-21)', () => {
   assert.equal(isDraftLegal('Version: 2026-11-21\nTitle: T\nStatus: Draft, needs a lawyer\n\nOne.\n'), true);
   assert.equal(isDraftLegal('Version: 2026-11-21\r\nTitle: T\r\nStatus: draft\r\n\r\nOne.\r\n'), true, 'CRLF and lower case');
   assert.equal(isDraftLegal('Version: 2026-11-21\nTitle: T\nStatus: In legal review\n\nOne.\n'), true, 'other words');
@@ -140,7 +140,7 @@ describe('the legal pages as rendered', () => {
   after(async () => { await server.close(); rmSync(envDir, { recursive: true, force: true }); });
 
   // Each page against its own English text (review b48 #2: once the lawyer signs and the Status line goes, the synced
-  // text must pass here unchanged). Today the Terms and Privacy are the drafts.
+  // text must pass here unchanged). The Terms and Privacy are final since 2026-12-21 (inphox-id ba07887: no Status line).
   const LEGAL_DOCS = ['terms', 'privacy', 'refunds', 'copyright', 'law-enforcement', 'subprocessors', 'erasure', 'cookies', 'accessibility'];
   test('every legal text, English and Spanish, has the shape both sites parse (review b48-2 #1)', () => {
     // The hub (inphox-id app/consent.py) and legalDoc.js both read line 1 Version, line 2 Title and an optional line-3
