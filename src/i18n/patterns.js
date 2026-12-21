@@ -3,7 +3,16 @@
 const PLAN = '(Always Free|Basics|Growth|Max|Enterprise)';
 const planEs = p => (p === 'Always Free' ? 'Siempre gratis' : p);
 export const ES_PATTERNS = [
+  // A draft legal page's Version line (ledger b28-9: versionLine in legalDoc.js adds "(Draft)"; b48-2: or the text's own Version says
+  // Draft; the date may be missing); before the plain Version line.
+  [/^Version (?:(.+) )?\(Draft\)$/, (m, date) => (date ? `Versión ${date} (borrador)` : 'Versión (borrador)')],
+  [/^Version (?:(.+) )?Draft$/i, (m, date) => (date ? `Versión ${date} (borrador)` : 'Versión (borrador)')],
   [/^Version (.+)$/, 'Versión $1'],
+  // The Contact form's note after a send that did not work (src/lead.js leadFailureNote): the email and phone are filled in.
+  [/^That didn't go through\. Please try again in a moment, or email (\S+) or call (.+)\.$/, 'No se pudo enviar. Inténtalo de nuevo en un momento, o escribe a $1 o llama al $2.'],
+  // The note under the Contact form while Send is still off (src/lead.js pageNotReadyNote).
+  [/^Sending needs this page's script\. If the request button stays greyed out, email (\S+) or call (.+)\.$/, 'Para enviar, esta página necesita su script. Si el botón de solicitud sigue desactivado, escribe a $1 o llama al $2.'],
+  [/^We could not accept this request\. Please email (\S+) or call (.+)\.$/, 'No pudimos aceptar esta solicitud. Escribe a $1 o llama al $2.'],
   [/^\$([\d,]+) \/ month$/, (m, n) => `$${n} / mes`],
   [/^([\d,]+) device checks included a month$/, '$1 revisiones de dispositivos incluidas al mes'],
   [/^([\d,]+) device checks a month$/, '$1 revisiones de dispositivos al mes'],

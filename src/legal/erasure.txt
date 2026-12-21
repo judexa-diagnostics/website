@@ -1,11 +1,11 @@
-Version: 2026-11-14
-Title: Erasure Claims
+Version: 2026-12-14
+Title: Erasure Certificates
 
-This page explains what backs the words "Certified erasure" and "NIST 800-88" where inphox uses them.
+This page explains what backs inphox erasure certificates and references to NIST SP 800-88 Rev. 2.
 
-1. What a certificate means. When inphox erases a device, it records the device identifier (IMEI or serial number), the erase method, the standard it follows, the result and the date and time, and keeps a signed record of it. The certificate is attached to the device's record in the shop and can be shared with the buyer.
+1. What a certificate means. When inphox erases a device, it records the device identifier (IMEI or serial number), the erase method, the standard it follows, the verification result and the date and time, and keeps a signed record of it. The certificate is attached to the device's record in the shop and can be shared with the buyer.
 
-2. NIST SP 800-88. NIST Special Publication 800-88, Guidelines for Media Sanitization (Revision 2, September 2025), describes three levels: clear, purge and destroy. inphox erases supported devices by cryptographic erase, which the guideline treats as a purge method: the device's storage is encrypted and erasing destroys the key, so the data cannot be read back. The certificate names the method used. NIST publishes the guideline; it does not certify products, and we do not claim NIST certification.
+2. NIST SP 800-88 Rev. 2. NIST Special Publication 800-88, Guidelines for Media Sanitization (Revision 2, final September 2025), describes three levels: clear, purge and destroy, and expects a sanitization program with verification and validation. Supported devices are sanitized by cryptographic erase (purge) per NIST SP 800-88 Rev. 2, verified and logged: the device's storage is encrypted and erasing destroys the key, and sanitization is verified before the record is logged. The certificate names the method used. NIST publishes the guideline; it does not certify products, and we do not claim NIST certification.
 
 3. Limits. Erasure only works on a device that supports the operation. If a device is locked, faulty or cannot be verified after the erase, inphox does not issue a certificate, and the device's record says the erase was not completed.
 

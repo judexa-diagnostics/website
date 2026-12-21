@@ -13,7 +13,7 @@ export const INDUSTRIES = {
     en: {
       kicker: 'Autograding for buyback and trade-in',
       h1: ['Know the visible condition', 'before the device reaches your desk.'],
-      intro: 'A seller’s description and your receiving team’s inspection do not always describe the same device. inphox autograde grades the cosmetic condition from photos, on your own grading standard, so you can see the scratches, chips and dents before the box is opened.',
+      intro: 'A seller’s description and your receiving team’s inspection do not always describe the same device. inphox Autograding grades the cosmetic condition from photos, on your own grading standard, so you can see the scratches, chips and dents before the box is opened.',
       cta: { primary: { label: 'Grade a device', to: 'start' }, secondary: { label: 'Discuss a buyback integration', to: 'contact' } },
       flow: { k: 'Where it fits', h: 'A photo record between the quote and the receiving bench.', steps: [
         ['Seller or staff take photos', 'Front, back and edges, with a phone. One photo per side, cropped to the device.'],
@@ -25,7 +25,7 @@ export const INDUSTRIES = {
         { k: '01', h: 'Where the differences begin', p: 'Trade-in forms ask sellers to pick a word: excellent, good, fair. Two people read those words differently, and the difference only shows up after shipping, at the receiving bench. A photo grade does not make that gap disappear. It gives both sides the same evidence to look at.' },
         { k: '02', h: 'Evidence, not an adjective', p: 'Each photo is graded side by side. The result names what was seen on every side and how severe it is (scratches, scuffs, dents, cracks, chips, discoloration, structural damage), with a score and a grade for the side and for the device. The device takes its worst side.', list: ['Front A 93: light scratches on the glass', 'Back B 84: noticeable wear on the housing', 'Device: B, 84, worst side back'] },
         { k: '03', h: 'Your grading standard, not ours', p: 'Start from the inphox Standard (A from 90, B from 80, C from 70) or duplicate it and set your own points per condition, the most a cracked back can score, and where each grade starts. Every save is a new version, and every grade names the version that made it, so a quote from March still reads the same in June.' },
-        { k: '04', h: 'Before shipping, or at intake', p: 'Today the grade is made in the inphox autograde app or through the API, by your staff or anyone you give access. A seller-facing step inside your own trade-in flow is an integration you build on the API: your form collects the photos, sends them, and shows your quote. We can help you plan it; we do not yet ship a ready-made seller widget.' },
+        { k: '04', h: 'Before shipping, or at intake', p: 'Today the grade is made in the inphox Autograding app or through the API, by your staff or anyone you give access. A seller-facing step inside your own trade-in flow is an integration you build on the API: your form collects the photos, sends them, and shows your quote. We can help you plan it; we do not yet ship a ready-made seller widget.' },
         { k: '05', h: 'When the grades differ', p: 'Photos can miss what only hands find: a swollen battery, a bent frame, a screen lifting. Those are reported by a person, and until the battery question is answered the grade is marked provisional. When receiving disagrees, both records are there to compare, with the photos and the reasons.' }
       ],
       example: { k: 'Example', h: 'One trade-in, three records.', note: 'Illustrative example. The photo grade is the documented example result from our API docs; the seller and receiving columns show where your own process fits.',
@@ -41,14 +41,14 @@ export const INDUSTRIES = {
       faq: [
         { q: 'Can sellers grade their own device before shipping?', a: 'Through the API, yes: your trade-in flow collects the photos and sends them. There is no ready-made seller page yet; talk to us if you want to plan that integration.' },
         { q: 'Will this reduce requotes?', a: 'We have not measured that for any buyback business yet. That is the question a pilot on your own devices answers.' },
-        { q: 'Does the grade include functional checks?', a: 'No. inphox autograde grades cosmetic condition only. Diagnostics and erasure are separate tools.' }
+        { q: 'Does the grade include functional checks?', a: 'No. inphox Autograding grades cosmetic condition only. Diagnostics and erasure are separate tools.' }
       ],
       close: { h: 'Grade one of your trade-ins now.', p: 'Sign up, photograph a device and see the grade, the findings and the standard behind it.' }
     },
     es: {
       kicker: 'Autograding para recompra y canje',
       h1: ['Conoce el estado estético del dispositivo', 'antes de recibirlo.'],
-      intro: 'La descripción del vendedor y la inspección de tu equipo de recepción no siempre describen el mismo dispositivo. inphox autograde califica el estado estético a partir de fotos, con tu propio estándar, para que veas rayones, despostilladuras y abolladuras antes de abrir la caja.',
+      intro: 'La descripción del vendedor y la inspección de tu equipo de recepción no siempre describen el mismo dispositivo. inphox Autograding califica el estado estético a partir de fotos, con tu propio estándar, para que veas rayones, despostilladuras y abolladuras antes de abrir la caja.',
       cta: { primary: { label: 'Califica un dispositivo', to: 'start' }, secondary: { label: 'Habla de una integración de recompra', to: 'contact' } },
       flow: { k: 'Dónde encaja', h: 'Un registro con fotos entre la cotización y la mesa de recepción.', steps: [
         ['El vendedor o tu personal toma fotos', 'Frente, reverso y bordes, con un teléfono. Una foto por lado, recortada al dispositivo.'],
@@ -60,7 +60,7 @@ export const INDUSTRIES = {
         { k: '01', h: 'Dónde empiezan las diferencias', p: 'Los formularios de canje piden al vendedor elegir una palabra: excelente, bueno, regular. Dos personas leen esas palabras de forma distinta, y la diferencia solo aparece después del envío, en recepción. Una calificación con fotos no elimina esa brecha. Da a ambas partes la misma evidencia para revisar.' },
         { k: '02', h: 'Evidencia, no un adjetivo', p: 'Cada foto se califica por lado. El resultado nombra lo que se vio en cada lado y su severidad (rayones, roces, abolladuras, grietas, despostilladuras, decoloración, daño estructural), con una puntuación y una calificación por lado y para el dispositivo. El dispositivo toma su peor lado.', list: ['Frente A 93: rayones leves en el vidrio', 'Reverso B 84: desgaste notable en la carcasa', 'Dispositivo: B, 84, peor lado el reverso'] },
         { k: '03', h: 'Tu estándar de calificación, no el nuestro', p: 'Parte del inphox Standard (A desde 90, B desde 80, C desde 70) o duplícalo y define tus puntos por condición, la puntuación máxima de un reverso roto y dónde empieza cada calificación. Cada cambio crea una versión nueva y cada calificación nombra la versión que la produjo, así que una cotización de marzo se lee igual en junio.' },
-        { k: '04', h: 'Antes del envío o en la recepción', p: 'Hoy la calificación se hace en la app de inphox autograde o con la API, por tu personal o por quien tenga acceso. Un paso para el vendedor dentro de tu propio flujo de canje es una integración que construyes con la API: tu formulario recoge las fotos, las envía y muestra tu cotización. Podemos ayudarte a planearla; todavía no ofrecemos un widget listo para vendedores.' },
+        { k: '04', h: 'Antes del envío o en la recepción', p: 'Hoy la calificación se hace en la app de inphox Autograding o con la API, por tu personal o por quien tenga acceso. Un paso para el vendedor dentro de tu propio flujo de canje es una integración que construyes con la API: tu formulario recoge las fotos, las envía y muestra tu cotización. Podemos ayudarte a planearla; todavía no ofrecemos un widget listo para vendedores.' },
         { k: '05', h: 'Cuando las calificaciones no coinciden', p: 'Las fotos pueden no mostrar lo que solo se detecta en mano: una batería inflada, un marco doblado, una pantalla que se levanta. Eso lo reporta una persona, y mientras la pregunta de la batería no tenga respuesta, la calificación queda como provisional. Si recepción no está de acuerdo, ambos registros están ahí para comparar, con las fotos y los motivos.' }
       ],
       example: { k: 'Ejemplo', h: 'Un canje, tres registros.', note: 'Ejemplo ilustrativo. La calificación por fotos es el resultado de ejemplo documentado en nuestra API; las columnas del vendedor y de recepción muestran dónde encaja tu proceso.',
@@ -76,7 +76,7 @@ export const INDUSTRIES = {
       faq: [
         { q: '¿Los vendedores pueden calificar su propio dispositivo antes de enviarlo?', a: 'Con la API, sí: tu flujo de canje recoge las fotos y las envía. Todavía no hay una página lista para vendedores; escríbenos si quieres planear esa integración.' },
         { q: '¿Esto reduce las recotizaciones?', a: 'Aún no lo hemos medido en ningún negocio de recompra. Esa es la pregunta que responde una prueba con tus propios dispositivos.' },
-        { q: '¿La calificación incluye pruebas funcionales?', a: 'No. inphox autograde califica solo el estado estético. El diagnóstico y el borrado son herramientas aparte.' }
+        { q: '¿La calificación incluye pruebas funcionales?', a: 'No. inphox Autograding califica solo el estado estético. El diagnóstico y el borrado son herramientas aparte.' }
       ],
       close: { h: 'Califica uno de tus canjes ahora.', p: 'Regístrate, fotografía un dispositivo y ve la calificación, los hallazgos y el estándar que la respalda.' }
     }
@@ -87,7 +87,7 @@ export const INDUSTRIES = {
     en: {
       kicker: 'Autograding for ITAD and asset recovery',
       h1: ['Add cosmetic grading to your ITAD workflow,', 'not another system to replace it.'],
-      intro: 'Devices arrive from many clients and pass through many hands. inphox autograde adds a documented cosmetic grade to each one from photos, carries your asset ID on the result, and hands it to the systems you already run. It does not erase data, run diagnostics or certify disposition.',
+      intro: 'Devices arrive from many clients and pass through many hands. inphox Autograding adds a documented cosmetic grade to each one from photos, carries your asset ID on the result, and hands it to the systems you already run. It does not erase data, run diagnostics or certify disposition.',
       cta: { primary: { label: 'Evaluate with your grading standard', to: 'contact' }, secondary: { label: 'Explore the API', to: 'docs' } },
       flow: { k: 'Where it fits', h: 'One step in your process, with your IDs on both sides.', steps: [
         ['Intake', 'Your system creates the asset record and its ID, as today.'],
@@ -96,7 +96,7 @@ export const INDUSTRIES = {
         ['Exceptions to people', 'Refused photos, provisional grades and disagreements go to a person to review.']
       ] },
       sections: [
-        { k: '01', h: 'Consistency across operators and sites', p: 'Two graders reading the same scuff, or one grader on Monday and Friday, can land on different grades. The inspection step in inphox autograde is the same for every device and every account: it finds which conditions are on each side and how severe. Your standard then turns that into points and a grade, the same way every time.' },
+        { k: '01', h: 'Consistency across operators and sites', p: 'Two graders reading the same scuff, or one grader on Monday and Friday, can land on different grades. The inspection step in inphox Autograding is the same for every device and every account: it finds which conditions are on each side and how severe. Your standard then turns that into points and a grade, the same way every time.' },
         { k: '02', h: 'A record you can audit', p: 'Each grade keeps the photos (unless you turn retention off), the findings for every side, the score, and the exact standard and version that made it. An inspection version tells you when we changed how photos are inspected. Account changes (keys, webhooks, share links, data settings) are in an audit log.' },
         { k: '03', h: 'Your asset IDs, your fields', p: 'Send your asset or lot ID as external_id, and serial, IMEI, SKU or a client reference as metadata. They come back exactly as sent and never change the grade. A configuration can make your own label fields required for every device, so a missing asset tag is refused at the door.', list: ['external_id: LOT52-ITEM392', 'metadata: serial, imei, sku, customer_ref', 'labels per photo, checked against your fields'] },
         { k: '04', h: 'Volume without new screens', p: 'Send a whole lot as one batch through the API, or drop folders of photos on the Upload page (a folder per device, or files named like LOT52-392_front.jpg). Follow progress per batch, then export results as CSV or JSON. Every account is served in turn, so one large batch never holds up anyone else.' },
@@ -124,7 +124,7 @@ export const INDUSTRIES = {
     es: {
       kicker: 'Autograding para ITAD y recuperación de activos',
       h1: ['Incorpora la evaluación estética a tu proceso de gestión de activos,', 'sin reemplazar tus sistemas.'],
-      intro: 'Los dispositivos llegan de muchos clientes y pasan por muchas manos. inphox autograde suma a cada uno una calificación estética documentada a partir de fotos, lleva tu ID de activo en el resultado y lo entrega a los sistemas que ya usas. No borra datos, no hace diagnósticos ni certifica la disposición final.',
+      intro: 'Los dispositivos llegan de muchos clientes y pasan por muchas manos. inphox Autograding suma a cada uno una calificación estética documentada a partir de fotos, lleva tu ID de activo en el resultado y lo entrega a los sistemas que ya usas. No borra datos, no hace diagnósticos ni certifica la disposición final.',
       cta: { primary: { label: 'Evalúalo con tu estándar', to: 'contact' }, secondary: { label: 'Explora la API', to: 'docs' } },
       flow: { k: 'Dónde encaja', h: 'Un paso de tu proceso, con tus ID de principio a fin.', steps: [
         ['Recepción', 'Tu sistema crea el registro del activo y su ID, como hoy.'],
@@ -133,7 +133,7 @@ export const INDUSTRIES = {
         ['Excepciones a personas', 'Fotos rechazadas, calificaciones provisionales y desacuerdos pasan a revisión humana.']
       ] },
       sections: [
-        { k: '01', h: 'Consistencia entre operadores y sedes', p: 'Dos evaluadores ante el mismo roce, o el mismo evaluador un lunes y un viernes, pueden llegar a calificaciones distintas. La inspección de inphox autograde es igual para cada dispositivo y cada cuenta: encuentra qué condiciones hay en cada lado y su severidad. Después tu estándar las convierte en puntos y una calificación, siempre de la misma forma.' },
+        { k: '01', h: 'Consistencia entre operadores y sedes', p: 'Dos evaluadores ante el mismo roce, o el mismo evaluador un lunes y un viernes, pueden llegar a calificaciones distintas. La inspección de inphox Autograding es igual para cada dispositivo y cada cuenta: encuentra qué condiciones hay en cada lado y su severidad. Después tu estándar las convierte en puntos y una calificación, siempre de la misma forma.' },
         { k: '02', h: 'Un registro auditable', p: 'Cada calificación guarda las fotos (salvo que desactives la retención), los hallazgos de cada lado, la puntuación y el estándar y la versión exactos que la produjeron. Una versión de inspección indica cuándo cambiamos la forma de inspeccionar las fotos. Los cambios de la cuenta (claves, webhooks, enlaces compartidos, ajustes de datos) quedan en un registro de auditoría.' },
         { k: '03', h: 'Tus ID de activo, tus campos', p: 'Envía tu ID de activo o de lote como external_id, y el número de serie, IMEI, SKU o una referencia del cliente como metadata. Regresan tal como los enviaste y nunca cambian la calificación. Una configuración puede volver obligatorios tus propios campos de etiqueta, así un dispositivo sin etiqueta de activo se rechaza de entrada.', list: ['external_id: LOT52-ITEM392', 'metadata: serial, imei, sku, customer_ref', 'etiquetas por foto, revisadas contra tus campos'] },
         { k: '04', h: 'Volumen sin pantallas nuevas', p: 'Envía un lote completo como un solo batch por la API, o arrastra carpetas de fotos a la página Upload (una carpeta por dispositivo, o archivos como LOT52-392_front.jpg). Sigue el avance de cada lote y exporta los resultados en CSV o JSON. Las cuentas se atienden por turnos, así que un lote grande nunca detiene a nadie más.' },
@@ -176,8 +176,8 @@ export const INDUSTRIES = {
         { k: '01', h: 'The tools you already have', p: 'A recent phone camera is enough. Wipe the device, take the case off, find soft even light without flash glare, and fill the frame with one side at a time. If a photo is too dark or blurry, it is refused with the reason, and you are not charged for it.' },
         { k: '02', h: 'Something a customer can look at', p: 'Instead of “it’s in fair shape”, show the grade and the findings: light scratches on the glass, a dent on the bottom edge. A share link shows the grade, what was seen and the photos, and you can turn it off at any time.' },
         { k: '03', h: 'The same rules on every bench', p: 'Your grading standard is a short list of settings: how many points a scratch or a dent takes off, and where A, B, C and D start. Set it once and everyone in the shop grades the same way, including the new hire.' },
-        { k: '04', h: 'Prices you can see before you start', p: 'Prepaid credits, starting from free credits when you sign up. On the starting tier a device costs at most $0.10, and the price goes down as you add more over a year. A device that fails to grade is never charged. The current numbers are always on the pricing page.' },
-        { k: '05', h: 'Use it on its own', p: 'inphox autograde does not ask you to move your tickets, inventory or sales into it. It works next to whatever you use today, and it is separate from inphox Inventory unless you want both.' }
+        { k: '04', h: 'Prices you can see before you start', p: 'Prepaid credits, starting with $2.00 in Autograding credit, added when you create your account. On the starting tier a device costs at most $0.10, and the price goes down as you add more over a year. A device that fails to grade is never charged. The current numbers are always on the pricing page.' },
+        { k: '05', h: 'Use it on its own', p: 'inphox Autograding does not ask you to move your tickets, inventory or sales into it. It works next to whatever you use today, and it is separate from inphox Inventory unless you want both.' }
       ],
       example: { k: 'Example', h: 'What a result looks like.', note: 'Illustrative: this is the documented example result from our API docs, shown the way the app lays it out.',
         result: { grade: 'B', score: '84', standard: 'inphox Standard, version 1', sides: [['Front', 'A', '93', 'Light scratches on the glass'], ['Back', 'B', '84', 'Noticeable wear on the housing']] } },
@@ -206,8 +206,8 @@ export const INDUSTRIES = {
         { k: '01', h: 'Las herramientas que ya tienes', p: 'Basta con la cámara de un teléfono reciente. Limpia el dispositivo, quítale la funda, busca luz suave y pareja sin reflejos de flash y llena el cuadro con un lado a la vez. Si una foto sale oscura o borrosa, se rechaza con el motivo y no se cobra.' },
         { k: '02', h: 'Algo que el cliente puede ver', p: 'En lugar de “está en buen estado”, muestra la calificación y los hallazgos: rayones leves en el vidrio, una abolladura en el borde inferior. Un enlace compartido muestra la calificación, lo que se vio y las fotos, y puedes desactivarlo cuando quieras.' },
         { k: '03', h: 'Las mismas reglas en cada mesa', p: 'Tu estándar de calificación es una lista corta de ajustes: cuántos puntos resta un rayón o una abolladura y dónde empiezan A, B, C y D. Lo defines una vez y todo el taller califica igual, incluido quien acaba de llegar.' },
-        { k: '04', h: 'Precios a la vista antes de empezar', p: 'Créditos prepagados, empezando con créditos gratis al registrarte. En el nivel inicial un dispositivo cuesta como máximo $0.10, y el precio baja conforme agregas más en el año. Un dispositivo que no se puede calificar nunca se cobra. Los números actuales siempre están en la página de precios.' },
-        { k: '05', h: 'Úsalo por separado', p: 'inphox autograde no te pide mover tus órdenes, inventario o ventas. Funciona junto a lo que ya usas y es independiente de inphox Inventory, salvo que quieras ambos.' }
+        { k: '04', h: 'Precios a la vista antes de empezar', p: 'Créditos prepagados, empezando con $2.00 de crédito de Autograding, que se suman al crear tu cuenta. En el nivel inicial un dispositivo cuesta como máximo $0.10, y el precio baja conforme agregas más en el año. Un dispositivo que no se puede calificar nunca se cobra. Los números actuales siempre están en la página de precios.' },
+        { k: '05', h: 'Úsalo por separado', p: 'inphox Autograding no te pide mover tus órdenes, inventario o ventas. Funciona junto a lo que ya usas y es independiente de inphox Inventory, salvo que quieras ambos.' }
       ],
       example: { k: 'Ejemplo', h: 'Así se ve un resultado.', note: 'Ilustrativo: es el resultado de ejemplo documentado en nuestra API, presentado como lo muestra la app.',
         result: { grade: 'B', score: '84', standard: 'inphox Standard, versión 1', sides: [['Frente', 'A', '93', 'Rayones leves en el vidrio'], ['Reverso', 'B', '84', 'Desgaste notable en la carcasa']] } },
@@ -229,7 +229,7 @@ export const INDUSTRIES = {
     en: {
       kicker: 'Autograding for developers',
       h1: ['Add cosmetic device grading to your software', 'through an open API.'],
-      intro: 'Building image analysis and a grading rulebook is a project of its own. The inphox autograde API takes photos of a phone, tablet, laptop or smartwatch and returns a score, a grade and the findings on each side, graded with a profile your users choose. The documentation and the OpenAPI file are public; you can read all of it before you sign up.',
+      intro: 'Building image analysis and a grading rulebook is a project of its own. The inphox Autograding API takes photos of a phone, tablet, laptop or smartwatch and returns a score, a grade and the findings on each side, graded with a profile your users choose. The documentation and the OpenAPI file are public; you can read all of it before you sign up.',
       cta: { primary: { label: 'Read the API docs', to: 'docs' }, secondary: { label: 'Create an API key', to: 'developers' } },
       flow: { k: 'The sequence', h: 'Upload, submit, get told, fetch.', steps: [
         ['POST /v1/uploads', 'One request per photo. Keep each upload_id.'],
@@ -253,7 +253,7 @@ export const INDUSTRIES = {
         doesnt: ['No official SDKs yet: call the REST API from any language.', 'No functional, IMEI or blacklist checks.', 'No published SLA or throughput guarantee.'] },
       evaluate: { k: 'Get started', h: 'From reading to a first result.', steps: ['Read the docs, especially the photo rules: they decide whether grades succeed.', 'Sign up and create a key in the app: Account, API, Create key. It is shown once.', 'Grade one device by hand with curl, then wire up a webhook and an Idempotency-Key before you send volume.'] },
       faq: [
-        { q: 'Is there a sandbox?', a: 'Not a separate one. New accounts start with free credits, and failed devices are never charged, so you can test against the live API.' },
+        { q: 'Is there a sandbox?', a: 'Not a separate one. New accounts get $2.00 in Autograding credit, added when you create the account, and failed devices are never charged, so you can test against the live API.' },
         { q: 'How do we verify webhooks?', a: 'Each delivery is signed with HMAC-SHA256 per Standard Webhooks; the docs include a Python verifier and the retry schedule.' },
         { q: 'Can our users bring their own grading standard?', a: 'Yes. Create a profile per standard through /v1/profiles and pass its profile_id, or set it as the default.' }
       ],
@@ -262,7 +262,7 @@ export const INDUSTRIES = {
     es: {
       kicker: 'Autograding para desarrolladores',
       h1: ['Integra la evaluación estética de dispositivos en tu software', 'mediante una API abierta.'],
-      intro: 'Construir análisis de imágenes y un reglamento de calificación es un proyecto en sí mismo. La API de inphox autograde recibe fotos de un teléfono, tableta, laptop o reloj inteligente y devuelve una puntuación, una calificación y los hallazgos de cada lado, calificados con un perfil que eligen tus usuarios. La documentación y el archivo OpenAPI son públicos; puedes leerlos completos antes de registrarte.',
+      intro: 'Construir análisis de imágenes y un reglamento de calificación es un proyecto en sí mismo. La API de inphox Autograding recibe fotos de un teléfono, tableta, laptop o reloj inteligente y devuelve una puntuación, una calificación y los hallazgos de cada lado, calificados con un perfil que eligen tus usuarios. La documentación y el archivo OpenAPI son públicos; puedes leerlos completos antes de registrarte.',
       cta: { primary: { label: 'Lee la documentación de la API', to: 'docs' }, secondary: { label: 'Crea una clave de API', to: 'developers' } },
       flow: { k: 'La secuencia', h: 'Sube, envía, recibe el aviso y consulta.', steps: [
         ['POST /v1/uploads', 'Una solicitud por foto. Guarda cada upload_id.'],
@@ -285,7 +285,7 @@ export const INDUSTRIES = {
         doesnt: ['Todavía no hay SDK oficiales: llama a la API REST desde cualquier lenguaje.', 'No hace revisiones funcionales, de IMEI ni de lista negra.', 'No hay SLA ni garantía de rendimiento publicados.'] },
       evaluate: { k: 'Primeros pasos', h: 'De la lectura al primer resultado.', steps: ['Lee la documentación, sobre todo las reglas de fotos: deciden si una calificación sale bien.', 'Regístrate y crea una clave en la app: Account, API, Create key. Se muestra una sola vez.', 'Califica un dispositivo a mano con curl y después configura un webhook y un Idempotency-Key antes de enviar volumen.'] },
       faq: [
-        { q: '¿Hay un entorno de pruebas?', a: 'No uno aparte. Las cuentas nuevas empiezan con créditos gratis y los dispositivos fallidos nunca se cobran, así que puedes probar contra la API real.' },
+        { q: '¿Hay un entorno de pruebas?', a: 'No uno aparte. Las cuentas nuevas reciben $2.00 de crédito de Autograding al crear la cuenta, y los dispositivos fallidos nunca se cobran, así que puedes probar contra la API real.' },
         { q: '¿Cómo verificamos los webhooks?', a: 'Cada entrega va firmada con HMAC-SHA256 según Standard Webhooks; la documentación incluye un verificador en Python y el calendario de reintentos.' },
         { q: '¿Nuestros usuarios pueden usar su propio estándar?', a: 'Sí. Crea un perfil por estándar con /v1/profiles y pasa su profile_id, o márcalo como predeterminado.' }
       ],
@@ -298,7 +298,7 @@ export const INDUSTRIES = {
     en: {
       kicker: 'Autograding for wholesale and liquidation',
       h1: ['Read a supplier’s grade', 'under your own buying standard.'],
-      intro: 'A “B” on a supplier’s manifest is their B, not yours. With inphox autograde, a supplier who grades a device can share it with you, and you read the same inspection under your own grading standard before the lot changes hands. Neither side sees the other’s rules.',
+      intro: 'A “B” on a supplier’s manifest is their B, not yours. With inphox Autograding, a supplier who grades a device can share it with you, and you read the same inspection under your own grading standard before the lot changes hands. Neither side sees the other’s rules.',
       cta: { primary: { label: 'Grade a sample lot', to: 'start' }, secondary: { label: 'Talk about supplier evaluation', to: 'contact' } },
       flow: { k: 'Where it fits', h: 'Between the manifest and the purchase order.', steps: [
         ['Supplier grades', 'Photos of the devices, graded on the supplier’s own standard.'],
@@ -307,7 +307,7 @@ export const INDUSTRIES = {
         ['You decide', 'Price the lot on your grades, or ask for more photos.']
       ] },
       sections: [
-        { k: '01', h: 'Two companies, two meanings of B', p: 'Wholesale grades are labels each seller defines. The comparison in inphox autograde starts from what the inspection found on each side (the same for every account) and applies your standard to it. You get the supplier’s letter and your own grade and score, side by side.' },
+        { k: '01', h: 'Two companies, two meanings of B', p: 'Wholesale grades are labels each seller defines. The comparison in inphox Autograding starts from what the inspection found on each side (the same for every account) and applies your standard to it. You get the supplier’s letter and your own grade and score, side by side.' },
         { k: '02', h: 'What each side sees', p: 'You see the supplier’s grade letter, your grade and score, what was seen on each side and small photos where photos are kept. You never see the supplier’s score, scale, standard, labels or account. They see how many times the link was opened, not who opened it or what you graded.', list: ['Comparing is free: nothing is graded again', 'One answer for every bad link, so links cannot be probed', 'The owner can turn a link off at any time'] },
         { k: '03', h: 'Lots, not single phones', p: 'Grade your own sample of a lot as a batch: drop a folder per device on the Upload page or send it through the API, follow progress, then export grades, scores and your references as CSV. Read the same results under a second standard with View as, free.' },
         { k: '04', h: 'Supplier history you can keep', p: 'Tag devices with the supplier, lot and manifest grade as labels, and export them with your grades. Over a few lots you can see where a supplier’s B and your B part ways, from your own data rather than memory.' }
@@ -328,7 +328,7 @@ export const INDUSTRIES = {
     es: {
       kicker: 'Autograding para mayoreo y liquidación',
       h1: ['Lee la calificación de un proveedor', 'con tu propio estándar de compra.'],
-      intro: 'Una “B” en el manifiesto de un proveedor es su B, no la tuya. Con inphox autograde, un proveedor que califica un dispositivo puede compartirlo contigo, y tú lees la misma inspección con tu propio estándar antes de cerrar el lote. Ninguna de las partes ve las reglas de la otra.',
+      intro: 'Una “B” en el manifiesto de un proveedor es su B, no la tuya. Con inphox Autograding, un proveedor que califica un dispositivo puede compartirlo contigo, y tú lees la misma inspección con tu propio estándar antes de cerrar el lote. Ninguna de las partes ve las reglas de la otra.',
       cta: { primary: { label: 'Califica un lote de muestra', to: 'start' }, secondary: { label: 'Habla de evaluar proveedores', to: 'contact' } },
       flow: { k: 'Dónde encaja', h: 'Entre el manifiesto y la orden de compra.', steps: [
         ['El proveedor califica', 'Fotos de los dispositivos, calificadas con el estándar del proveedor.'],
@@ -337,7 +337,7 @@ export const INDUSTRIES = {
         ['Tú decides', 'Pon precio al lote con tus calificaciones, o pide más fotos.']
       ] },
       sections: [
-        { k: '01', h: 'Dos empresas, dos significados de B', p: 'Las calificaciones de mayoreo son etiquetas que define cada vendedor. La comparación en inphox autograde parte de lo que la inspección encontró en cada lado (igual para todas las cuentas) y le aplica tu estándar. Recibes la letra del proveedor y tu propia calificación y puntuación, lado a lado.' },
+        { k: '01', h: 'Dos empresas, dos significados de B', p: 'Las calificaciones de mayoreo son etiquetas que define cada vendedor. La comparación en inphox Autograding parte de lo que la inspección encontró en cada lado (igual para todas las cuentas) y le aplica tu estándar. Recibes la letra del proveedor y tu propia calificación y puntuación, lado a lado.' },
         { k: '02', h: 'Qué ve cada parte', p: 'Tú ves la letra del proveedor, tu calificación y puntuación, lo que se vio en cada lado y fotos pequeñas cuando se conservan. Nunca ves la puntuación, escala, estándar, etiquetas ni cuenta del proveedor. El proveedor ve cuántas veces se abrió el enlace, no quién lo abrió ni qué calificaste.', list: ['Comparar es gratis: nada se vuelve a calificar', 'Una sola respuesta para cualquier enlace inválido, para que no se puedan sondear', 'El dueño puede desactivar un enlace en cualquier momento'] },
         { k: '03', h: 'Lotes, no teléfonos sueltos', p: 'Califica tu propia muestra de un lote como batch: arrastra una carpeta por dispositivo a la página Upload o envíala por la API, sigue el avance y exporta calificaciones, puntuaciones y tus referencias en CSV. Lee los mismos resultados con un segundo estándar usando View as, sin costo.' },
         { k: '04', h: 'Un historial de proveedores que puedes conservar', p: 'Etiqueta los dispositivos con el proveedor, el lote y la calificación del manifiesto, y expórtalos con tus calificaciones. En pocos lotes verás dónde se separan la B del proveedor y la tuya, con tus propios datos y no de memoria.' }
@@ -362,7 +362,7 @@ export const INDUSTRIES = {
     en: {
       kicker: 'Autograding for refurbishers and remarketers',
       h1: ['Document the condition at intake,', 'after the work, and before resale.'],
-      intro: 'A refurbished device has more than one condition: the one it arrived in, the one it left the bench in, and the one the buyer receives. inphox autograde grades each from photos under one reference, so you can show what the work changed and what the buyer gets.',
+      intro: 'A refurbished device has more than one condition: the one it arrived in, the one it left the bench in, and the one the buyer receives. inphox Autograding grades each from photos under one reference, so you can show what the work changed and what the buyer gets.',
       cta: { primary: { label: 'Grade your next intake', to: 'start' }, secondary: { label: 'Plan a workflow with us', to: 'contact' } },
       flow: { k: 'Where it fits', h: 'Three grades, one reference.', steps: [
         ['Intake grade', 'Photos as the device arrives. The grade decides what work it needs.'],
@@ -392,7 +392,7 @@ export const INDUSTRIES = {
     es: {
       kicker: 'Autograding para reacondicionadores y revendedores',
       h1: ['Documenta el estado al recibir,', 'después del trabajo y antes de vender.'],
-      intro: 'Un dispositivo reacondicionado tiene más de un estado: el que tenía al llegar, el que tiene al salir de la mesa y el que recibe el comprador. inphox autograde califica cada uno a partir de fotos con una sola referencia, para mostrar qué cambió el trabajo y qué recibe el comprador.',
+      intro: 'Un dispositivo reacondicionado tiene más de un estado: el que tenía al llegar, el que tiene al salir de la mesa y el que recibe el comprador. inphox Autograding califica cada uno a partir de fotos con una sola referencia, para mostrar qué cambió el trabajo y qué recibe el comprador.',
       cta: { primary: { label: 'Califica tu próxima recepción', to: 'start' }, secondary: { label: 'Planea un flujo con nosotros', to: 'contact' } },
       flow: { k: 'Dónde encaja', h: 'Tres calificaciones, una referencia.', steps: [
         ['Calificación de recepción', 'Fotos al llegar el dispositivo. La calificación decide qué trabajo necesita.'],
@@ -426,7 +426,7 @@ export const INDUSTRIES = {
     en: {
       kicker: 'Autograding for marketplaces and auctions',
       h1: ['Give buyers condition evidence,', 'not only a grade label.'],
-      intro: 'A listing that says “Grade B” asks the buyer to trust the seller’s B. A listing with an inphox autograde report shows the grade with what was found on every side and the photos, and a business buyer can read the same device under their own grading standard.',
+      intro: 'A listing that says “Grade B” asks the buyer to trust the seller’s B. A listing with an inphox Autograding report shows the grade with what was found on every side and the photos, and a business buyer can read the same device under their own grading standard.',
       cta: { primary: { label: 'Talk about a marketplace integration', to: 'contact' }, secondary: { label: 'Read the share and compare API', to: 'docs', anchor: 'comparing-a-device-across-accounts' } },
       flow: { k: 'Where it fits', h: 'From the seller’s photos to the buyer’s decision.', steps: [
         ['Seller photographs', 'In your listing flow, through the API, one photo per side.'],
@@ -457,7 +457,7 @@ export const INDUSTRIES = {
     es: {
       kicker: 'Autograding para marketplaces y subastas',
       h1: ['Da a los compradores evidencia del estado,', 'no solo una etiqueta.'],
-      intro: 'Una publicación que dice “Calificación B” le pide al comprador confiar en la B del vendedor. Una publicación con un reporte de inphox autograde muestra la calificación con lo que se encontró en cada lado y las fotos, y un comprador empresarial puede leer el mismo dispositivo con su propio estándar.',
+      intro: 'Una publicación que dice “Calificación B” le pide al comprador confiar en la B del vendedor. Una publicación con un reporte de inphox Autograding muestra la calificación con lo que se encontró en cada lado y las fotos, y un comprador empresarial puede leer el mismo dispositivo con su propio estándar.',
       cta: { primary: { label: 'Habla de una integración para marketplace', to: 'contact' }, secondary: { label: 'Lee la API de compartir y comparar', to: 'docs', anchor: 'comparing-a-device-across-accounts' } },
       flow: { k: 'Dónde encaja', h: 'De las fotos del vendedor a la decisión del comprador.', steps: [
         ['El vendedor fotografía', 'En tu flujo de publicación, por la API, una foto por lado.'],

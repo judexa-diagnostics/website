@@ -1,6 +1,6 @@
 // Industries tab 02: an independent repair shop.
 // One 40 s loop: drop-off at the counter (ticket RT-2207 on the tablet), the
-// technician carries the phone to the bench, the station runs 42 checks, the
+// technician carries the phone to the bench, the station runs 36 checks, the
 // display is swapped (part serial scanned into the ticket), retest goes 42/42,
 // the customer gets a ready text, pickup + payment at the counter.
 // Units are centimetres. Everything is stateless in t so the loop and the
@@ -174,10 +174,10 @@ function drawMonitor(g, W, H, S) {
     g.globalAlpha = 1;
   }
 
-  // ---- column 2: 42-point test
+  // ---- column 2: 36-point test
   const c2 = 388, cw2 = 500;
   g.strokeStyle = RULE; g.lineWidth = 2; rr(g, c2, top, cw2, 520, 6); g.stroke();
-  g.fillStyle = M3; g.font = mono(14, 600); g.fillText(S.retest ? 'RETEST · 42 CHECKS' : '42-POINT TEST', c2 + 20, top + 32);
+  g.fillStyle = M3; g.font = mono(14, 600); g.fillText(S.retest ? 'RETEST · 36 CHECKS' : '36-POINT TEST', c2 + 20, top + 32);
   const done = S.count, fails = S.fails;
   const failed = fails.filter(i => i < done).length;
   const passN = done - failed;
@@ -410,7 +410,7 @@ function drawPhone(g, w, h, S) {
     g.fillStyle = gr; g.fillRect(0, 0, w, h);
     g.fillStyle = 'rgba(246,242,234,0.92)'; g.textAlign = 'center'; g.font = sans(84, 300); g.fillText(S.tm || '10:41', w / 2, 210);
     g.font = sans(20, 500); g.fillText('Monday, Oct 12', w / 2, 120);
-    if (S.ready) { g.fillStyle = 'rgba(246,242,234,0.9)'; rr(g, 24, 280, w - 48, 92, 18); g.fill(); g.textAlign = 'left'; g.fillStyle = GR; g.font = sans(17, 700); g.fillText('Repair complete', 44, 316); g.fillStyle = INK; g.font = sans(16, 500); g.fillText('42/42 checks passed', 44, 346); }
+    if (S.ready) { g.fillStyle = 'rgba(246,242,234,0.9)'; rr(g, 24, 280, w - 48, 92, 18); g.fill(); g.textAlign = 'left'; g.fillStyle = GR; g.font = sans(17, 700); g.fillText('Repair complete', 44, 316); g.fillStyle = INK; g.font = sans(16, 500); g.fillText('42/36 checks passed', 44, 346); }
     g.textAlign = 'left';
   } else if (S.mode === 'boot') {
     logo(g, w / 2 - 50, h / 2 - 120, 100);
@@ -1469,7 +1469,7 @@ export default async function create(ctx) {
     scene, camera, duration: DUR,
     captions: [
       { at: 0, title: 'Drop-off at the counter', body: 'Ticket RT-2207 opens on the counter tablet: cracked screen, quoted $129.' },
-      { at: 8.6, title: 'Diagnose on the bench', body: 'Plug in. The station reads the IMEI and runs 42 checks.' },
+      { at: 8.6, title: 'Diagnose on the bench', body: 'Plug in. The station reads the IMEI and runs 36 checks.' },
       { at: 13.4, title: 'Scan the part in', body: 'The display comes from the drawer and its serial attaches to the ticket.' },
       { at: 22.8, title: 'Retest: 42 of 42', body: 'Same checks as intake. All green, so the ticket moves to Ready.' },
       { at: 27.4, title: 'Customer texted automatically', body: 'Ready for pickup, with the ticket number and total. No phone tag.' },

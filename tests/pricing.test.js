@@ -110,6 +110,18 @@ describe('plan data', async () => {
     assert.equal(by['Listing'], undefined);
   });
 
+  test('Chris 2026-12-18: the assistant is advertised as "inphox AI (Experimental)" on Growth (same tag word as the apps, steering 12-18 08:25Z) (it ships off; the owner turns it on)', () => {
+    // Chris 2026-12-18 ~08:00Z: "Keep assistant, but rename it all the inphox AI instead."
+    const growth = pricing.plans.find(p => p.code === 'growth' || /growth/i.test(p.name || ''));
+    const labels = (growth.adds || []).map(a => a.label);
+    assert.ok(labels.includes('inphox AI (Experimental)'), labels.join(', '));
+    assert.ok(P.compareRows().some(r => r[0] === 'inphox AI (Experimental)'));
+    // nothing sold is unlisted any more: central_sync --website finds the ai flag on the site
+    assert.equal(P.WEBSITE_UNLISTED.ai, undefined);
+    // the old name is gone from the plan rows
+    assert.ok(!labels.some(l => /assistant/i.test(l)), labels.join(', '));
+  });
+
   test('Chris 2026-11-23 "growth and up for phone-intake": no page says every plan has intake; the station says Growth', () => {
     const src = ['src/redesign/Station.jsx', 'src/SiteLogic.js', 'index.html'].map(f => [f, readFileSync(new URL('../' + f, import.meta.url), 'utf8')]);
     for (const [f, text] of src) assert.doesNotMatch(text, /every plan (includes|has)[^.]*\bintake\b/i, f);
@@ -149,6 +161,9 @@ async function renderWith(envFile) {
   // Like the build prerender: hand the lazy Autograding page in directly, so it renders synchronously.
   const { default: Autograding } = await server.ssrLoadModule('/src/pages/Autograding.jsx');
   (await server.ssrLoadModule('/src/pages/autogradingSlot.js')).setEagerAutograding(Autograding);
+  // Features, Platform, Careers and the legal pages are their own chunks in the browser (pageSlots.js); hand them in.
+  const slots = await server.ssrLoadModule('/src/pages/pageSlots.js');
+  for (const [name, file] of [['features', 'Features'], ['platform', 'Platform'], ['careers', 'Careers'], ['legal', 'Legal']]) slots.setEagerPage(name, (await server.ssrLoadModule(`/src/pages/${file}.jsx`)).default);
   /** A SiteLogic whose setState applies directly, for driving handlers without a browser. */
   const logicWith = state => {
     const logic = new SiteLogic({ showPromo: false });
@@ -202,8 +217,8 @@ describe('rendered', () => {
   });
 
   // Chris 10-26: the site names no overage rate. Only the Terms state it (the legal text binds the price).
-  test('no page but the Terms names the overage rate', () => {
-    for (const page of PAGES.filter(p => p !== 'terms')) {
+  test('none of these pages names the overage rate (only the Terms do)', () => {
+    for (const page of PAGES) {   // the Terms are not among these pages (they are the legal text), so nothing needs leaving out
       const html = text(r.render({ page }));
       assert.ok(!html.includes('$0.50') && !/a check after that|a check past/.test(html), page);
     }
@@ -220,15 +235,16 @@ describe('rendered', () => {
     assert.ok(!html.includes('/ year') && !html.includes('Annual'), 'no annual billing');
   });
 
-  // Tax handling 2026-12-03: every price shows that taxes are added on top (Terms 7A), on the Plans page and the
-  // home page's plan cards alike (one PlanCard), and no price changed.
-  test('every plan card says prices exclude applicable taxes', () => {
-    for (const page of ['pricing', 'home']) {
-      const html = text(r.render({ page }));
-      const cards = html.match(/<article.*?<\/article>/gs);
-      assert.ok(cards.length >= 3, page);
-      for (const card of cards) assert.match(card, /class="pl-tax">Prices exclude applicable taxes\.</, page);
-    }
+  // Tax handling 2026-12-03: every price shows that taxes are added on top (Terms 7A), and no price changed. The Plans
+  // page's cards (one PlanCard) and the home page's price row (PriceTeaser, since the new home) both read TAX_NOTE.
+  test('every plan card, the home price row and the sign-up plan list say prices exclude applicable taxes', () => {
+    const cards = text(r.render({ page: 'pricing' })).match(/<article.*?<\/article>/gs);
+    assert.equal(cards.length, 5);
+    for (const card of cards) assert.match(card, /class="pl-tax">Prices exclude applicable taxes\.</);
+    const home = text(r.render({ page: 'home' }));
+    assert.match(home, /class="nx-prices"/, 'the home page shows prices');
+    assert.match(home, /class="nx-p nx-tax">Prices exclude applicable taxes\.</);
+    assert.match(text(r.render({ page: 'start' })), /class="pl-note pl-tax">Prices exclude applicable taxes\.</, 'the sign-up plan list');
   });
 
   test('pricing: Free, Basics, Growth and Max buttons are links to the hub with their code; Enterprise goes to sales', () => {
@@ -336,7 +352,7 @@ describe('rendered', () => {
     assert.ok(!/>Sign in<\/a>/.test(head) && !/>Pricing<\/a>/.test(head), 'no bare Sign in or Pricing in the Autograding header or menu');
     assert.match(head, /aria-current="page"[^>]*>Autograding</, 'the product switch shows Autograding as current');
     const home = r.render({ page: 'home' });
-    assert.match(home.slice(0, home.indexOf('<main')), /aria-current="page"[^>]*>Inventory</);
+    assert.match(home.slice(0, home.indexOf('<main')), /aria-current="page"[^>]*>Device Operations</);
   });
 
   test('Sign in to your shop: asks for the shop name on inphox.net; remembers the last one', () => {

@@ -9,7 +9,7 @@
 01 · Internship	01 · Prácticas
 02 · Open application	02 · Solicitud abierta
 1 location	1 ubicación
-42-point functional test	Prueba funcional de 42 puntos
+36-point functional test	Prueba funcional de 36 puntos
 5 plans	5 planes
 8 of 8 scanned in	8 de 8 escaneados
 98% graded	98% calificados
@@ -81,8 +81,7 @@ Book and sit in on demos, then follow up	Agenda y acompaña demostraciones, y lu
 Box it	Empácalo
 Box it · today's lot	Empácalo · el lote de hoy
 Built for every business that buys, fixes or resells devices.	Hecho para todo negocio que compra, repara o revende dispositivos.
-Built in house	Hecho en casa
-Built in house, end to end. One record per device.	Hecho en casa, de principio a fin. Un registro por dispositivo.
+Because every module writes to that same record, an accepted offer reserves the device, the sales order prints the label and invoice, and a return goes straight back into testing with its history intact.	Como cada módulo escribe en ese mismo registro, una oferta aceptada aparta el dispositivo, el pedido de venta imprime la etiqueta y la factura, y una devolución vuelve directo a pruebas con su historial intacto.
 Bulk port diagnostics	Diagnóstico masivo por puertos
 Bulk-diagnose on stations	Diagnóstico masivo en estaciones
 Buy and print labels from the order	Compra e imprime etiquetas desde el pedido
@@ -104,7 +103,7 @@ Careers	Empleo
 Careers · 2 openings	Empleo · 2 vacantes
 Carrier	Operador
 Carrier labels	Etiquetas de paquetería
-Certified erasure	Borrado certificado
+Cryptographic erase (purge)	Borrado criptográfico (purga)
 Change	Cambiar
 Check in customer devices, log the fault, pull the part with its serial and retest before handing it back. The customer history stays with the device.	Recibe los dispositivos de los clientes, registra la falla, toma la pieza con su número de serie y vuelve a probar antes de entregarlo. El historial del cliente se queda con el dispositivo.
 Check in the customer device	Recibe el dispositivo del cliente
@@ -154,7 +153,6 @@ Create account	Crear cuenta
 Create your account	Crea tu cuenta
 Create your account. One account works in every shop you use.	Crea tu cuenta. Una sola cuenta funciona en todas las tiendas que usas.
 Create your inphox account.	Crea tu cuenta de inphox.
-Cryptographic erase following NIST SP 800-88, with a certificate per device	Borrado criptográfico conforme a NIST SP 800-88, con un certificado por dispositivo
 Curious, organised and comfortable picking up the phone	Curioso, organizado y cómodo al tomar el teléfono
 Custom contract	Contrato a la medida
 Custom roles	Roles personalizados

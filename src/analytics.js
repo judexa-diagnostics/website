@@ -1,7 +1,9 @@
 // First-party, anonymous visit statistics (2026-11-27): which pages people read and which buttons they press, so we know
 // which industry page turns visitors into customers. Sent only to inphox's own app (autograding.inphox.net), never to
-// another company and never to the CRM. No cookies, no IP or personal details: a random visit id kept in sessionStorage
-// (gone when the tab closes). Do Not Track or Global Privacy Control: nothing is sent at all (cookies policy, section 2).
+// another company. The website sets no cookie and sends no personal details: a random visit id kept in sessionStorage
+// (gone when the tab closes). The receiver sees the request's IP address, and sendBeacon carries autograding.inphox.net's
+// own cookies if the visitor has any (Opus review R5: the policy says so). Do Not Track or Global Privacy Control: no
+// statistics and no visit id; links into the app still carry utm/ref/via/lang (chrome.js agQuery; cookies policy, section 2).
 // The visit id also rides on links into the app (sid=), so the app can join a page view to the sign-up it led to.
 import { AG_APP, visitId } from './chrome.js';
 export { optedOut, visitId } from './chrome.js';
@@ -12,16 +14,17 @@ const clean = (v, n = 80) => (typeof v === 'string' && /^[A-Za-z0-9_.:/#?=&%-]{1
 /** The body the app accepts: a visit id and up to 10 events, only the names and keys it knows. */
 export function payload(sid, events) {
   return JSON.stringify({ sid, events: events.slice(0, 10).map(e => ({ name: e.name, props: Object.fromEntries(
-    Object.entries(e.props || {}).map(([k, v]) => [k, clean(String(v))]).filter(([, v]) => v !== undefined)) })) });
+    Object.entries(e.props || {}).filter(([, v]) => v != null).map(([k, v]) => [k, clean(String(v))]).filter(([, v]) => v !== undefined)) })) });
 }
 
 function send(events) {
   const sid = visitId();
   if (!sid) return;
   const body = payload(sid, events);
-  // text/plain: a "simple" request, so no CORS preflight and the beacon survives the page unloading
+  // Never navigator.sendBeacon: it always sends cookies, and autograding.inphox.net is the same site as this one, so the
+  // app's cookies would ride on every count (the cookie policy says counts are stored without cookies). keepalive lets
+  // the request outlive the page; text/plain keeps it a "simple" request with no CORS preflight.
   try {
-    if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, new Blob([body], { type: 'text/plain' }))) return;
     fetch(ENDPOINT, { method: 'POST', body, keepalive: true, credentials: 'omit', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
   } catch (e) { /* statistics never get in the way */ }
 }

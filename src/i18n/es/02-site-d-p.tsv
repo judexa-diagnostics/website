@@ -17,7 +17,7 @@ Enter your shop's name.	Escribe el nombre de tu tienda.
 Erase	Borrar
 Erasure	Borrado
 Erasure certificates	Certificados de borrado
-Erasure certified · NIST 800-88	Borrado certificado · NIST 800-88
+Erasure Certificates	Certificados de borrado
 Erasure claims	Certificados de borrado
 Event	Evento
 Event log	Registro de eventos
@@ -40,7 +40,7 @@ Flag discrepancies to the vendor	Señala diferencias al proveedor
 Flagged	Marcado
 Floor prices	Precios mínimos
 For your customers and your vendors.	Para tus clientes y tus proveedores.
-Founded inphox LLC and leads the company. inphox is built in house, end to end, for shops that buy, fix and resell used electronics.	Fundó inphox LLC y dirige la empresa. inphox está hecho en casa, de principio a fin, para tiendas que compran, reparan y revenden electrónicos usados.
+Founded inphox LLC and leads the company. Builds software for shops that buy, fix and resell used electronics.	Fundó inphox LLC y dirige la empresa. Crea software para tiendas que compran, reparan y revenden electrónicos usados.
 Founder	Fundador
 Founder & CEO	Fundador y CEO
 Founders	Fundadores
@@ -72,7 +72,7 @@ Handle returns	Gestiona devoluciones
 Help build the system used electronics run on.	Ayuda a construir el sistema con el que funciona la electrónica usada.
 Help new shops get set up and make sure their first week goes well	Ayuda a las tiendas nuevas a configurarse y asegúrate de que su primera semana salga bien
 Help used-phone shops find out what inphox can do for them, and learn how a software company sells from the inside.	Ayuda a las tiendas de teléfonos usados a descubrir lo que inphox puede hacer por ellas y aprende desde dentro cómo vende una empresa de software.
-High volume in, certified stock out.	Mucho volumen de entrada, inventario certificado de salida.
+High volume in, verified stock out.	Mucho volumen de entrada, inventario verificado de salida.
 History, terms and contacts	Historial, condiciones y contactos
 Hold the phone still. It can tell.	Mantén quieto el teléfono. Se da cuenta.
 Home	Inicio
@@ -185,6 +185,8 @@ Offers · Northgate Wireless	Ofertas · Northgate Wireless
 Office	Oficina
 On hold	En espera
 One bench	Un banco de trabajo
+One device record	Un registro por dispositivo
+One workflow, end to end. One record per device.	Un flujo continuo, de principio a fin. Un registro por dispositivo.
 One floor, every device tracked	Un piso, cada dispositivo rastreado
 One lookup of a device’s IMEI, blacklist, carrier and manufacturer data. Each lookup counts once, and a check that fails before the lookup runs is not counted.	Una consulta del IMEI, la lista negra, el operador y los datos del fabricante de un dispositivo. Cada consulta cuenta una vez, y una revisión que falla antes de hacer la consulta no se cuenta.
 One queue, with your floor prices enforced	Una sola fila, con tus precios mínimos aplicados

@@ -54,3 +54,10 @@ test('security.txt is served from /.well-known with a contact and expiry', () =>
   assert.ok(exp - Date.parse('2026-11-14') < 365 * 864e5, 'expires within a year of the review');
   assert.doesNotMatch(txt, /^Policy:.*subprocessors/m, 'no Policy link to an unrelated page');
 });
+
+test('security.txt names the canonical www host among its Canonical lines (b28-12; every page is canonical on www)', async () => {
+  const { SITE } = await import('../src/routes.js');
+  const canonical = read('public/.well-known/security.txt').match(/^Canonical:\s*(\S+)/gm).map(line => line.split(/\s+/)[1]);
+  assert.ok(canonical.includes(`${SITE}/.well-known/security.txt`), `Canonical lines ${canonical} include ${SITE}`);
+  for (const url of canonical) assert.match(url, /^https:\/\/(www\.)?inphox\.net\/\.well-known\/security\.txt$/);
+});

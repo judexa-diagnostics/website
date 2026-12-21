@@ -12,6 +12,8 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const out = path.resolve(process.argv[2] || path.join(here, '..', 'dist-guide'));
+// Optional second argument: read the pages from this folder instead of guide/pages (tests use a copy, never the tracked files).
+const pagesDir = path.resolve(process.argv[3] || path.join(here, 'pages'));
 const nav = JSON.parse(fs.readFileSync(path.join(here, 'nav.json'), 'utf8'));
 const SITE = 'https://guide.inphox.net';
 const SUPPORT = 'support@inphox.net';
@@ -64,15 +66,15 @@ const order = [];
 for (const g of nav.groups) for (const slug of g.pages) order.push({ slug, group: g.title });
 const pages = new Map();
 for (const { slug, group } of order) {
-  const file = path.join(here, 'pages', `${slug}.html`);
+  const file = path.join(pagesDir, `${slug}.html`);
   if (!fs.existsSync(file)) { problems.push(`nav lists ${slug} but guide/pages/${slug}.html is missing`); continue; }
   pages.set(slug, { slug, group, ...parsePage(fs.readFileSync(file, 'utf8'), slug) });
 }
-for (const f of fs.readdirSync(path.join(here, 'pages'))) {
+for (const f of fs.readdirSync(pagesDir)) {
   const slug = f.replace(/\.html$/, '');
   if (f.endsWith('.html') && !pages.has(slug) && slug !== 'index') problems.push(`guide/pages/${f} is not in nav.json`);
 }
-const home = parsePage(fs.readFileSync(path.join(here, 'pages', 'index.html'), 'utf8'), 'index');
+const home = parsePage(fs.readFileSync(path.join(pagesDir, 'index.html'), 'utf8'), 'index');
 
 // links between pages must land on a page (and, with #id, on a section of it)
 for (const p of [...pages.values(), { slug: 'index', body: home.body }]) {

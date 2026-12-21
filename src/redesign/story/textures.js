@@ -142,7 +142,7 @@ export function screenTexture(kind, extra = {}) {
       g.textAlign = 'center'; g.fillStyle = CREAM; g.font = sans(44);
       g.fillText(extra.title || (kind === 'pass' ? 'PASS' : kind === 'fail' ? 'FLAGGED' : 'LOCKED'), w / 2, 460);
       g.font = mono(18, 500); g.fillStyle = MUTED;
-      g.fillText(extra.sub || (kind === 'pass' ? '42 / 42 checks' : 'Face ID'), w / 2, 500);
+      g.fillText(extra.sub || (kind === 'pass' ? '42 / 36 checks' : 'Face ID'), w / 2, 500);
       g.font = sans(120, 800); g.fillStyle = col; g.globalAlpha = 0.18;
       g.fillText(extra.grade || 'A', w / 2, 680); g.globalAlpha = 1;
       g.textAlign = 'left';

@@ -1,0 +1,72 @@
+name: After a production deploy
+
+# Vercel reports each deploy to GitHub as a deployment. When the Production one succeeds, this checks the live site and
+# then tells IndexNow which pages changed since the production deploy before it (scripts/indexnow.mjs --changed). The
+# IndexNow key is public by design (public/<key>.txt), so no secret is needed for that. Nothing here uses Google's
+# Indexing API: it is only for job postings and livestreams. The daily run checks the live URLs again, and reads Search
+# Console when the read-only GSC_SERVICE_ACCOUNT_JSON secret is set (scripts/gsc-report.mjs).
+on:
+  deployment_status:
+  schedule:
+    - cron: "43 7 * * *"
+  workflow_dispatch:
+    inputs:
+      changed_from:
+        description: "Send IndexNow for pages changed since this commit (empty: only check the live site)"
+        required: false
+
+permissions:
+  contents: read
+  deployments: read
+
+concurrency:
+  group: after-deploy
+  cancel-in-progress: false
+
+jobs:
+  live-site:
+    if: >-
+      github.event_name != 'deployment_status' ||
+      (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha || github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Every sitemap URL is live, canonical and indexable
+        run: node scripts/url-monitor.mjs --json url-status.json
+      - name: The production commit before this one
+        id: before
+        if: github.event_name == 'deployment_status'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          THIS_SHA: ${{ github.event.deployment.sha }}
+        run: |
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=Production&per_page=20" --jq "[.[].sha | select(. != \"$THIS_SHA\")][0] // empty")
+          echo "sha=${sha:-$THIS_SHA^}" >> "$GITHUB_OUTPUT"
+      - name: Tell IndexNow which pages changed
+        if: github.event_name == 'deployment_status' || inputs.changed_from != ''
+        env:
+          CHANGED_FROM: ${{ steps.before.outputs.sha || inputs.changed_from }}
+        run: node scripts/indexnow.mjs --changed "$CHANGED_FROM" --send | tee indexnow.txt
+      - name: Search Console (read-only), when its secret is set
+        if: github.event_name != 'deployment_status'
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -z "$GSC_SERVICE_ACCOUNT_JSON" ]; then echo "::notice::GSC_SERVICE_ACCOUNT_JSON is not set: Search Console not read"; exit 0; fi
+          node scripts/gsc-report.mjs --json gsc-status.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-status
+          path: |
+            url-status.json
+            gsc-status.json
+            indexnow.txt
+          if-no-files-found: ignore

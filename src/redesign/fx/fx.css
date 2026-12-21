@@ -107,8 +107,8 @@
 
 /* ---- Fields: border and ring ease in; label tints while you type ---- */
 .fc-9 { transition: border-color 220ms ease, box-shadow 220ms ease; }
-.fx-form label:focus-within { color: #C2470A; }
-.fx-form label { transition: color 220ms ease; }
+.fx-form label:focus-within, .fx-form [role="group"]:focus-within { color: #C2470A; }
+.fx-form label, .fx-form [role="group"] { transition: color 220ms ease; }
 
 /* Home 04: the paper ledger gets struck through row by row, then pushed aside. */
 .fx-strike { position: absolute; left: 0; right: 0; top: 52%; height: 1.5px; background: var(--pmm-danger); transform-origin: left center; border-radius: 1px; transform: scaleX(0); transition: transform 380ms cubic-bezier(.6,0,.3,1); pointer-events: none; }

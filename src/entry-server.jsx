@@ -7,17 +7,40 @@ import Layout from './Layout.jsx';
 import Autograding from './pages/Autograding.jsx';
 import AgIndustry from './pages/AgIndustry.jsx';
 import { setEagerAutograding, setEagerIndustry } from './pages/autogradingSlot.js';
+import { putGuides, putGlossary } from './learn/store.js';
+import Features from './pages/Features.jsx';
+import Platform from './pages/Platform.jsx';
+import Careers from './pages/Careers.jsx';
+import Legal from './pages/Legal.jsx';
+import * as T from './i18n/translate.js';
+import { setEagerPage, setTranslator } from './pages/pageSlots.js';
+setEagerPage('features', Features); setEagerPage('platform', Platform); setEagerPage('careers', Careers); setEagerPage('legal', Legal);
+setTranslator(T);
+import glossary from './learn/content/glossary.json';
 
 // The prerender writes the whole Autograding page into /autograding.html (crawlers get the words, not a loader).
 setEagerAutograding(Autograding);
 setEagerIndustry(AgIndustry);
+// Every guide's words and the glossary are in the prerendered HTML (the browser fetches them per page).
+putGuides(import.meta.glob('./learn/content/*.md', { query: '?raw', import: 'default', eager: true }));
+putGlossary(glossary);
 
-export { ROUTES, SITE, SITE_NAME, canonicalFor } from './routes.js';
+export { ROUTES, SITE, SITE_NAME, canonicalFor, routeFor, parentOf } from './routes.js';
+export { renderMarkdown } from './learn/md.js';
+export { cachedGuide } from './learn/store.js';
+export { GUIDES } from './learn/guides.js';
+export { HOME_FAQ } from './site/home.js';
+export { PRODUCTS } from './site/products.js';
+export { INDUSTRY_PAGES } from './site/industries.js';
+export { TOOLS } from './site/tools.js';
+export { OFFER, SOLUTION, POSITIONING } from './site/facts.js';
+export { guideUpdated } from './learn/Learn.jsx';
 export { industryMeta } from './autograding/industryMeta.js';
 export { pricing } from './pricing.js';
 export { translateHtml } from './i18n/translate.js';
 export { TEAM, personAlt, COMPANY_LEGAL_NAME, COMPANY_POSTAL_ADDRESS, COMPANY_PHONE, COMPANY_LINKEDIN } from './config.js';
 
 export function render(page, lang = 'en') {
-  return renderToString(<LogicHost logic={SiteLogic} view={Layout} startMode="Scroll animation" initialPage={page} initialLang={lang} />);
+  return renderToString(<LogicHost logic={SiteLogic} view={Layout} initialPage={page} initialLang={lang} />);
 }
+export const glossaryTerms = () => glossary;

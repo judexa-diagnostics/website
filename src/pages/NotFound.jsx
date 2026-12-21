@@ -1,16 +1,27 @@
 // Shown for any path the site does not have. The server answers it with a real 404 (dist/404.html).
+// A small joke for the people who land here: the page "fails its device check".
+import '../site/site.css';
+
 export default function NotFound() {
   return (
-    <section style={{ maxWidth: '40rem', margin: '0 auto', padding: 'clamp(3rem,8vw,6rem) 1rem', minWidth: 0 }}>
-      <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: '0.6875rem', letterSpacing: '.06em', textTransform: 'uppercase', color: '#6B6257' }}>404</div>
-      <h1 style={{ margin: '0.5rem 0 1rem', fontSize: 'clamp(2rem,5vw,3rem)', lineHeight: 1.05, fontWeight: 600 }}>This page does not exist</h1>
-      <p style={{ margin: '0 0 1.5rem', fontSize: '1.0625rem', lineHeight: 1.6, color: '#3A342D' }}>The link may be old or mistyped.</p>
+    <section className="nx nx-404" style={{ maxWidth: '40rem', margin: '0 auto', padding: 'clamp(3rem,8vw,6rem) 1rem', minWidth: 0 }}>
+      <div className="nx-k">Error 404</div>
+      <h1 className="nx-h1" style={{ fontSize: 'clamp(2rem,5vw,3rem)' }}>This page failed its device check.</h1>
+      <ul className="nx-checks" aria-label="Device check for this page">
+        <li>{'IMEI ......... '}<b>not found</b></li>
+        <li>{'Find My ...... '}<em>off (we looked everywhere)</em></li>
+        <li>{'Blacklist .... '}<em>clean</em></li>
+        <li>{'Grade ........ '}<b>404 · for parts only</b></li>
+      </ul>
+      <p className="nx-p" style={{ marginBottom: '1.5rem' }}>The link may be old or mistyped. These pages passed every test:</p>
       <p style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem 1.25rem', margin: 0 }}>
-        <a href="/" style={{ color: '#C2470A', fontWeight: 600 }}>Home</a>
-        <a href="/features" style={{ color: '#C2470A' }}>Features</a>
-        <a href="/pricing" style={{ color: '#C2470A' }}>Pricing</a>
-        <a href="/about" style={{ color: '#C2470A' }}>About</a>
-        <a href="/contact" style={{ color: '#C2470A' }}>Contact</a>
+        <a className="nx-link" href="/">Home</a>
+        <a className="nx-link" href="/diagnostics">Diagnostics</a>
+        <a className="nx-link" href="/autograding">Autograding</a>
+        <a className="nx-link" href="/industries">Industries</a>
+        <a className="nx-link" href="/pricing">Pricing</a>
+        <a className="nx-link" href="/learn">Guides</a>
+        <a className="nx-link" href="/contact">Contact</a>
       </p>
     </section>
   );

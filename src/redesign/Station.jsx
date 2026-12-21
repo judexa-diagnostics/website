@@ -499,7 +499,7 @@ function Bench({ goTrial }) {
 
   const popActions = (i) => (
     <div className="st-pop-acts">
-      <button type="button" disabled={!sts[i].conn} onClick={() => { retest(i); setPop(null); say('info', `Retesting ${CATALOG[i].model}`, 'Full 42-point check'); }}>Retest</button>
+      <button type="button" disabled={!sts[i].conn} onClick={() => { retest(i); setPop(null); say('info', `Retesting ${CATALOG[i].model}`, 'Full 36-point check'); }}>Retest</button>
       <button type="button" disabled={!sts[i].done} onClick={() => {
         const s = CATALOG[i];
         setPop(null);

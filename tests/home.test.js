@@ -44,7 +44,7 @@ describe('home data', async () => {
     }
   });
 
-  test('every how-it-works still exists in public/', () => {
+  test('every how-it-works still exists in public/ (old home data, kept for the stills)', () => {
     for (const s of H.HOW_STEPS) assert.ok(statSync(join(root, 'public', s.img)).size > 10000, s.img);
   });
 });
@@ -68,44 +68,42 @@ describe('home rendered', () => {
   });
   after(async () => { await server.close(); rmSync(server.__envDir, { recursive: true, force: true }); });
 
-  test('hero: the phone holds a real H1, Start free first, See plans second, the trust line under it', () => {
+  // The Dec 2026 redesign (founder brief): positioning line as the H1, the $2.00 offer and Book a demo, real app
+  // screens instead of 3D, problems, how it works, industries, pricing, FAQ, close.
+  test('hero: the positioning line is the one H1, then Start free and Book a demo, then both offers as separate sentences', async () => {
+    const { FREE_OFFER, OFFER, FREE_CTA, OFFER_CTA } = await import('../src/site/facts.js');
     const html = render({ page: 'home' });
     const main = html.slice(html.indexOf('<main'));
-    assert.match(main, /<h1 class="hp-h1">The all-in-one platform for used electronics/);
+    assert.match(main, /<h1[^>]*>The all-in-one device operations platform for used-electronics businesses\.<\/h1>/);
     assert.equal((main.match(/<h1[ >]/g) || []).length, 1, 'one H1 on the page');
-    // Chris 10-27: the phone and its easter eggs (swipe up: home screen, Box it game) stay on the home page.
-    assert.match(main, /hp-phone/);
-    assert.match(main, /class="hp-home/);
-    const hero = main.slice(0, main.indexOf('hm-proof'));
-    assert.match(hero, /class="hv-2 hp-join"[^>]*>Start free</);
-    assert.ok(hero.indexOf('>Start free<') < hero.indexOf('>See plans<') && hero.indexOf('>See plans<') < hero.indexOf('Free plan: 25 device checks a month'));
+    const hero = main.slice(0, main.indexOf('id="probs-h"'));
+    assert.ok(hero.indexOf('>' + FREE_CTA + '<') > 0 && hero.indexOf('>' + FREE_CTA + '<') < hero.indexOf('>Book a demo<'));
+    assert.ok(hero.includes(FREE_OFFER) && hero.includes(OFFER), 'both offers are stated, each on its own');
+    assert.ok(!hero.includes('>' + OFFER_CTA + '<'), 'the hero button is Start free, not the Autograding credit');
+    assert.doesNotMatch(hero, /start free (with|and|plus)[^.<]{0,30}\$2/i, 'the two offers are never joined');
+    assert.ok(hero.includes('src="/assets/ui/stock-list.webp"'), 'a real app screen, not a 3D scene');
+    assert.ok(!html.includes('sx-root') && !html.includes('st-root') && !html.includes('hp-phone'), 'no 3D walkthrough, station or phone game on the home page');
   });
 
-  test('order: hero, proof, how it works, after the sale, station, plans, close', () => {
+  test('order: hero, problems, how it works, industries, pricing, FAQ, close', () => {
     const html = render({ page: 'home' });
     const at = s => { const i = html.indexOf(s); assert.ok(i > 0, s); return i; };
-    const order = ['hm-hero', 'hm-proof', 'id="how"', 'id="hm-after"', 'st-root', 'id="hm-plans"', 'id="hm-close"'].map(at);
+    const order = ['id="hero-h"', 'id="probs-h"', 'id="how-h"', 'id="ind-h"', 'id="home-plans-h"', 'id="home-faq"', 'id="cta-home-close"'].map(at);
     assert.deepEqual(order, [...order].sort((a, b) => a - b));
   });
 
-  test('the 3D walkthrough plays in the browser; the server page (and animation off) shows the stills', () => {
+  test('problems pair a shop pain with the feature that fixes it, and every industry page is linked', async () => {
+    const { HOME_PROBLEMS } = await import('../src/site/home.js');
+    const { INDUSTRY_PAGES } = await import('../src/site/industries.js');
+    assert.ok(HOME_PROBLEMS.length >= 4 && HOME_PROBLEMS.length <= 6);
     const html = render({ page: 'home' });
-    assert.ok(html.includes('Play the walkthrough'));
-    assert.ok(!html.includes('sx-root'));
-    assert.ok(render({ page: 'home', walk: true }).includes('Turn the animation off'));
+    for (const i of INDUSTRY_PAGES) assert.ok(html.includes(`href="/industries/${i.slug}"`), i.slug);
   });
 
-  test('plan cards: Free, Basics and Growth from pricing.js, linking to the hub (Contact while sign-up is closed), then Compare all plans', async () => {
-    const { signupOpen } = await import('../src/config.js');
+  test('pricing teaser: Always Free and Growth from pricing.js, the Autograding credit and Enterprise', () => {
     const html = render({ page: 'home' });
-    const plans = html.slice(html.indexOf('id="hm-plans"'), html.indexOf('id="hm-close"'));
-    assert.deepEqual([...plans.matchAll(/class="pl-name">([^<]+)</g)].map(m => m[1]), ['Always Free', 'Basics', 'Growth']);
-    for (const [code, price] of [['free', '$0'], ['basics', '$30'], ['growth', '$150']]) {
-      assert.ok(plans.includes(signupOpen ? `href="https://home.inphox.net/signup?plan=${code}"` : 'href="/contact"'), code);
-      assert.ok(plans.includes(`<b>${price}</b>`), price);
-    }
-    assert.ok(plans.includes('Compare all plans'));
-    assert.ok(!plans.includes('Max'));
+    const plans = html.slice(html.indexOf('id="home-plans-h"'), html.indexOf('id="home-faq"'));
+    for (const s of ['Always Free', '$0 / month', '25 device checks a month', 'Growth', '$150 / month', '$2.00 credit', 'Enterprise', 'Compare all plans']) assert.ok(plans.includes(s), s);
   });
 
   test('testimonials stay hidden while there are no verified quotes', () => {

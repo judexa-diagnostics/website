@@ -29,9 +29,20 @@ export function keepVisitorTags(search = '') {
 // or Global Privacy Control, never on the server render.
 const SID_KEY = 'inphox_sid';
 
-/** True when this browser asked not to be tracked (or there is no browser). Then nothing is ever sent. */
-export const optedOut = (nav = typeof navigator === 'undefined' ? null : navigator) =>
-  !nav || nav.doNotTrack === '1' || nav.globalPrivacyControl === true || (typeof window !== 'undefined' && window.doNotTrack === '1');
+// A browser tab, not just a runtime with browser-like globals: Node 21+ has `navigator` and Node 25+ has
+// `sessionStorage`, so on its own neither tells the build's prerender from a visitor's tab (b17-19).
+// Never define a global `window` in scripts/prerender.mjs (a common shim for three.js or matchMedia): the prerender
+// would then make one visit id and bake it into every page again.
+const inBrowserTab = () => typeof window !== 'undefined' && typeof navigator !== 'undefined';
+
+// Browsers spell "do not track me" as '1' (current) or 'yes' (older Firefox); anything else is not a request.
+const saysDoNotTrack = v => v === '1' || v === 'yes';
+
+/** True when this browser asked not to be tracked (or there is no browser). Then no statistics are sent and no visit id
+ *  is made; links into the app still carry the visitor's tags, the button (via) and the language (agQuery). */
+export const optedOut = (nav = inBrowserTab() ? navigator : null) =>
+  !nav || saysDoNotTrack(nav.doNotTrack) || saysDoNotTrack(nav.msDoNotTrack) || nav.globalPrivacyControl === true
+  || (typeof window !== 'undefined' && saysDoNotTrack(window.doNotTrack));
 
 /** This visit's random id, or '' when opted out or storage is unavailable. */
 export function visitId() {
@@ -85,8 +96,8 @@ export const agStartUrl = (content, lang = 'en', ref = '') => `${AG_APP}/?${agQu
 
 export const CHROME = {
   en: {
-    inv: 'Inventory', ag: 'Autograding', products: 'inphox products',
-    invLong: 'inphox Inventory', agLong: 'inphox Autograding',
+    inv: 'Device Operations', ag: 'Autograding', products: 'inphox products',
+    invLong: 'inphox Device Operations', agLong: 'inphox Autograding',
     about: 'About', pricing: 'Pricing', signin: 'Sign in',
     agPricing: 'Autograding pricing', agDocs: 'API docs', agSignin: 'Sign in to Autograding', agStart: 'Start free',
     menu: 'Menu', close: 'Close', language: 'Language',
@@ -102,7 +113,7 @@ export const CHROME = {
     ],
     foot: {
       blurb: 'Diagnostics, inventory, repair and sales for businesses that buy, fix and resell electronics.',
-      inventory: 'inphox Inventory', features: 'Features', industries: 'Industries', pricing: 'Pricing', built: "How it's built",
+      inventory: 'inphox Device Operations', features: 'Features', industries: 'Industries', pricing: 'Pricing', built: "How it's built",
       autograding: 'inphox Autograding', agOverview: 'Overview', agIndustries: 'By industry', agDocs: 'API docs', agPricing: 'Pricing', agSignin: 'Sign in to Autograding',
       start: 'Start', signin: 'Sign in to inphox Inventory', sales: 'Contact sales',
       company: 'Company', aboutUs: 'About us', security: 'Security & compliance', careers: 'Careers', contact: 'Contact',
@@ -112,8 +123,8 @@ export const CHROME = {
     }
   },
   es: {
-    inv: 'Inventory', ag: 'Autograding', products: 'Productos de inphox',
-    invLong: 'inphox Inventory', agLong: 'inphox Autograding',
+    inv: 'Device Operations', ag: 'Autograding', products: 'Productos de inphox',
+    invLong: 'inphox Device Operations', agLong: 'inphox Autograding',
     about: 'Nosotros', pricing: 'Precios', signin: 'Entrar',
     agPricing: 'Precios de Autograding', agDocs: 'Documentación de la API', agSignin: 'Entrar a Autograding', agStart: 'Empieza gratis',
     menu: 'Menú', close: 'Cerrar', language: 'Idioma',
@@ -129,7 +140,7 @@ export const CHROME = {
     ],
     foot: {
       blurb: 'Diagnóstico, inventario, reparación y ventas para negocios que compran, reparan y revenden electrónicos.',
-      inventory: 'inphox Inventory', features: 'Funciones', industries: 'Industrias', pricing: 'Precios', built: 'Cómo está hecho',
+      inventory: 'inphox Device Operations', features: 'Funciones', industries: 'Industrias', pricing: 'Precios', built: 'Cómo está hecho',
       autograding: 'inphox Autograding', agOverview: 'Resumen', agIndustries: 'Por industria', agDocs: 'Documentación de la API', agPricing: 'Precios', agSignin: 'Entrar a Autograding',
       start: 'Empezar', signin: 'Entrar a inphox Inventory', sales: 'Hablar con ventas',
       company: 'Empresa', aboutUs: 'Nosotros', security: 'Seguridad y cumplimiento', careers: 'Empleo', contact: 'Contacto',
