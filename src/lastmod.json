@@ -173,7 +173,7 @@
  },
  "/learn": {
   "date": "2026-12-21",
-  "hash": "743e8b42cb086682"
+  "hash": "3246f5761dd92758"
  },
  "/learn/glossary": {
   "date": "2026-12-21",
@@ -181,7 +181,7 @@
  },
  "/blog": {
   "date": "2026-12-21",
-  "hash": "ea7910aea1e85bd4"
+  "hash": "bb0d36cdc0dcb4db"
  },
  "/learn/phone-grading-scale": {
   "date": "2026-12-21",
@@ -225,7 +225,7 @@
  },
  "/blog/photo-vs-bench-vs-robotic-grading": {
   "date": "2026-12-21",
-  "hash": "1b0284e96479b800"
+  "hash": "c72bb2d5dfcd29cc"
  },
  "/learn/repair-intake-condition-documentation": {
   "date": "2026-12-21",
@@ -249,7 +249,31 @@
  },
  "/blog/do-you-need-robotics-to-grade-phones": {
   "date": "2026-12-21",
-  "hash": "1c2c69853ee8896e"
+  "hash": "4f8aac8f462bf796"
+ },
+ "/learn/phonecheck-alternative": {
+  "date": "2026-12-21",
+  "hash": "3c4391de9b6a756c"
+ },
+ "/learn/nsys-alternative": {
+  "date": "2026-12-21",
+  "hash": "da6c32df3af6672a"
+ },
+ "/learn/blancco-alternative": {
+  "date": "2026-12-21",
+  "hash": "bfdeba8e9f550c03"
+ },
+ "/learn/phone-diagnostics-software-pricing": {
+  "date": "2026-12-21",
+  "hash": "17a33d17ad92542b"
+ },
+ "/blog/best-phone-grading-software": {
+  "date": "2026-12-21",
+  "hash": "fe3bdfeb8242086a"
+ },
+ "/learn/phonecheck-vs-nsys": {
+  "date": "2026-12-21",
+  "hash": "0fd9a6119d72c6f9"
  },
  "/learn/phone-defect-library": {
   "date": "2026-12-21",

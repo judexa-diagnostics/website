@@ -24,7 +24,7 @@ Our post on [photo vs bench vs robotic grading](/blog/photo-vs-bench-vs-robotic-
 | FutureDial grading robots | 360 degree visual AI cosmetic inspection within its processing platform | Not stated on the pages we read | Buyers and sellers of used phones and tablets |
 | NSYS Reeva Nova | CTIA cosmetic grading, 60+ tests, pricing, erasure | Not stated | Retailers and wholesalers |
 
-The fastest system with a stated figure is built for a site handling 100,000 or more returns a month. None of these vendors shows a price for its robot or station on the pages we read either, so the cost only comes out in a sales meeting. Our price table has the details.
+The fastest system with a stated figure is built for a site handling 100,000 or more returns a month. None of these vendors shows a price for its robot or station on the pages we read either, so the cost only comes out in a sales meeting. Our [price table](/learn/phone-diagnostics-software-pricing) has the details.
 
 ## Do the volume math first
 
@@ -88,7 +88,7 @@ If your sites use different methods or you buy from suppliers who grade their ow
 
 These are rough bands built from the vendor figures above, not hard rules. Run a test on your own phones before you buy anything.
 
-For a list of specific tools in each group, read the best phone grading software in 2027, picked by use case.
+For a list of specific tools in each group, read [the best phone grading software in 2027, picked by use case](/blog/best-phone-grading-software).
 
 To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
 
