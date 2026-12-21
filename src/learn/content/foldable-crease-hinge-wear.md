@@ -35,7 +35,7 @@ The first Galaxy Fold showed why. Before its 2019 launch, several reviewers dama
 
 Grade foldables on three lines: cover screen and body, inner screen, and hinge. On most A to D scales, a normal crease with a clean protector and a smooth hinge can still be A or B, judged on the outer surfaces. A worn or lifting inner protector usually means B or C, since it can be replaced but buyers see it right away. Dents along the crease, display faults on the inner screen, or a gritty or loose hinge usually mean C or D, and inner display faults are usually a functional fail.
 
-Scales are still catching up with foldables, so a lot of sellers write extra rules for them. Write yours down, and see our model grading guides for per-model notes as we add foldables.
+Scales are still catching up with foldables, so a lot of sellers write extra rules for them. Write yours down, and see our [model grading guides](/learn/grading-guides-by-model) for per-model notes as we add foldables.
 
 ## Repairing the inner screen and hinge
 

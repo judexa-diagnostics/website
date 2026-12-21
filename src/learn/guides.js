@@ -649,6 +649,18 @@ export const GUIDES = [
     "source": "pages/grading/G10-resolve-grade-disputes-with-photos.md"
   },
   {
+    "slug": "grading-guides-by-model",
+    "path": "/learn/grading-guides-by-model",
+    "section": "learn",
+    "id": "M00",
+    "topic": "Grading by model",
+    "title": "Used Phone, Tablet, Watch and Laptop Grading Guides by Model",
+    "h1": "Model-by-model grading guides for used iPhone, Galaxy, Pixel, iPad, Apple Watch and MacBook",
+    "description": "Grading guides for each used iPhone, Galaxy, Pixel, iPad, Apple Watch and MacBook: how to identify the model, check locks and parts, test it and grade it.",
+    "author": "Christopher Luk",
+    "source": "pages/model-guides/M00-grade.md"
+  },
+  {
     "slug": "grade-iphone-11",
     "path": "/learn/grade-iphone-11",
     "section": "learn",
@@ -791,6 +803,78 @@ export const GUIDES = [
     "description": "Inspect and grade a used Galaxy S24, S24+ or S24 Ultra: model numbers, the Ultra's titanium frame and Gorilla Armor glass, dual eSIM, tests and grading.",
     "author": "Iniyan Kannappan",
     "source": "pages/model-guides/M12-galaxy-s24.md"
+  },
+  {
+    "slug": "grade-galaxy-s25",
+    "path": "/learn/grade-galaxy-s25",
+    "section": "learn",
+    "id": "M13",
+    "topic": "Grading by model",
+    "title": "How to Grade a Used Galaxy S25 and Galaxy S25 Ultra",
+    "h1": "How to inspect and grade a used Samsung Galaxy S25 and Galaxy S25 Ultra",
+    "description": "Inspect and grade a used Galaxy S25 or S25 Ultra: SM-S931 and SM-S938 model numbers, grade 5 titanium, mixed front and back glass, tests and grading notes.",
+    "author": "Christopher Luk",
+    "source": "pages/model-guides/M13-galaxy-s25.md"
+  },
+  {
+    "slug": "grade-galaxy-z-fold",
+    "path": "/learn/grade-galaxy-z-fold",
+    "section": "learn",
+    "id": "M14",
+    "topic": "Grading by model",
+    "title": "How to Grade a Used Galaxy Z Fold4, Z Fold5 and Z Fold6",
+    "h1": "How to inspect and grade a used Samsung Galaxy Z Fold4, Z Fold5 and Z Fold6",
+    "description": "Inspect and grade a used Galaxy Z Fold4, Fold5 or Fold6: model numbers, the plastic inner screen, IPX8 vs IP48, hinge checks, weights and grading notes.",
+    "author": "Iniyan Kannappan",
+    "source": "pages/model-guides/M14-galaxy-z-fold.md"
+  },
+  {
+    "slug": "grade-galaxy-z-flip",
+    "path": "/learn/grade-galaxy-z-flip",
+    "section": "learn",
+    "id": "M15",
+    "topic": "Grading by model",
+    "title": "How to Grade a Used Galaxy Z Flip4, Z Flip5 and Z Flip6",
+    "h1": "How to inspect and grade a used Samsung Galaxy Z Flip4, Z Flip5 and Z Flip6",
+    "description": "Inspect and grade a used Galaxy Z Flip4, Flip5 or Flip6: model numbers, cover screen sizes, the plastic inner screen, IPX8 vs IP48 and hinge checks.",
+    "author": "Christopher Luk",
+    "source": "pages/model-guides/M15-galaxy-z-flip.md"
+  },
+  {
+    "slug": "grade-pixel-6",
+    "path": "/learn/grade-pixel-6",
+    "section": "learn",
+    "id": "M16",
+    "topic": "Grading by model",
+    "title": "How to Grade a Used Google Pixel 6, Pixel 6 Pro and Pixel 6a",
+    "h1": "How to inspect and grade a used Google Pixel 6, Pixel 6 Pro and Pixel 6a",
+    "description": "Inspect and grade a used Pixel 6, 6 Pro or 6a: model codes, the 6a battery program and 400-cycle limit, FRP checks, tests and grading notes per side.",
+    "author": "Iniyan Kannappan",
+    "source": "pages/model-guides/M16-pixel-6.md"
+  },
+  {
+    "slug": "grade-pixel-7",
+    "path": "/learn/grade-pixel-7",
+    "section": "learn",
+    "id": "M17",
+    "topic": "Grading by model",
+    "title": "How to Grade a Used Google Pixel 7, Pixel 7 Pro and Pixel 7a",
+    "h1": "How to inspect and grade a used Google Pixel 7, Pixel 7 Pro and Pixel 7a",
+    "description": "Inspect and grade a used Pixel 7, 7 Pro or 7a: model codes, the 7a battery swelling repair program, safe handling, FRP checks and grading notes.",
+    "author": "Christopher Luk",
+    "source": "pages/model-guides/M17-pixel-7.md"
+  },
+  {
+    "slug": "grade-pixel-8",
+    "path": "/learn/grade-pixel-8",
+    "section": "learn",
+    "id": "M18",
+    "topic": "Grading by model",
+    "title": "How to Grade a Used Google Pixel 8, Pixel 8 Pro and Pixel 8a",
+    "h1": "How to inspect and grade a used Google Pixel 8, Pixel 8 Pro and Pixel 8a",
+    "description": "Inspect and grade a used Pixel 8, 8 Pro or 8a: model codes, why the 8a has a different battery rating and health screen, and the 8 Pro thermometer test.",
+    "author": "Iniyan Kannappan",
+    "source": "pages/model-guides/M18-pixel-8.md"
   },
   {
     "slug": "grade-pixel-9",

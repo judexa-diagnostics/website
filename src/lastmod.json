@@ -173,7 +173,7 @@
  },
  "/learn": {
   "date": "2026-12-21",
-  "hash": "2535f8be87cf91bf"
+  "hash": "743e8b42cb086682"
  },
  "/learn/glossary": {
   "date": "2026-12-21",
@@ -399,77 +399,105 @@
   "date": "2026-12-21",
   "hash": "b5a7ddd0bbd0419a"
  },
+ "/learn/grading-guides-by-model": {
+  "date": "2026-12-21",
+  "hash": "91bd1101e4d46956"
+ },
  "/learn/grade-iphone-11": {
   "date": "2026-12-21",
-  "hash": "74204cffd23ee4f5"
+  "hash": "f82eb05a39a26c36"
  },
  "/learn/grade-iphone-se": {
   "date": "2026-12-21",
-  "hash": "50e29ab5f52f8ae2"
+  "hash": "1e65e19d6083a446"
  },
  "/learn/grade-iphone-12": {
   "date": "2026-12-21",
-  "hash": "eadb1958053c9111"
+  "hash": "8ef73aaeb00dd884"
  },
  "/learn/grade-iphone-13": {
   "date": "2026-12-21",
-  "hash": "d5c1d358128cd1af"
+  "hash": "e949d0fa4a15f55b"
  },
  "/learn/grade-iphone-14": {
   "date": "2026-12-21",
-  "hash": "dc6e1dbe2f9a18a6"
+  "hash": "58bbfc89086d4707"
  },
  "/learn/grade-iphone-15": {
   "date": "2026-12-21",
-  "hash": "dd87bbce09dc6e6d"
+  "hash": "0510f756f1b65a98"
  },
  "/learn/grade-iphone-16": {
   "date": "2026-12-21",
-  "hash": "e76afa14d4e5f549"
+  "hash": "12bc751117aa64b5"
  },
  "/learn/grade-iphone-17": {
   "date": "2026-12-21",
-  "hash": "84663b9eae3484a5"
+  "hash": "744c50a0586777d3"
  },
  "/learn/grade-galaxy-s21": {
   "date": "2026-12-21",
-  "hash": "b206380a745fbaa2"
+  "hash": "1d5cce6994eb0a32"
  },
  "/learn/grade-galaxy-s22": {
   "date": "2026-12-21",
-  "hash": "f1b26522c8a89c81"
+  "hash": "82cf39f1eb660a57"
  },
  "/learn/grade-galaxy-s23": {
   "date": "2026-12-21",
-  "hash": "cd94c27865ca8599"
+  "hash": "d991b7748ee86076"
  },
  "/learn/grade-galaxy-s24": {
   "date": "2026-12-21",
-  "hash": "99eb075e6d600a43"
+  "hash": "b09d42b3628ca865"
+ },
+ "/learn/grade-galaxy-s25": {
+  "date": "2026-12-21",
+  "hash": "418d775bd01bac43"
+ },
+ "/learn/grade-galaxy-z-fold": {
+  "date": "2026-12-21",
+  "hash": "336b69f5aa9f7e79"
+ },
+ "/learn/grade-galaxy-z-flip": {
+  "date": "2026-12-21",
+  "hash": "e296dd84e3d57a8c"
+ },
+ "/learn/grade-pixel-6": {
+  "date": "2026-12-21",
+  "hash": "1a1dcd8ac1445cca"
+ },
+ "/learn/grade-pixel-7": {
+  "date": "2026-12-21",
+  "hash": "c9c06105f3c88256"
+ },
+ "/learn/grade-pixel-8": {
+  "date": "2026-12-21",
+  "hash": "61f34e02c948a549"
  },
  "/learn/grade-pixel-9": {
   "date": "2026-12-21",
-  "hash": "917363f74c7cd645"
+  "hash": "9ef6c226ad8d33d2"
  },
  "/learn/grade-pixel-10": {
   "date": "2026-12-21",
-  "hash": "1b7a0b30780eeff9"
+  "hash": "bf1602549de54f3c"
  },
  "/learn/grade-ipad": {
   "date": "2026-12-21",
-  "hash": "abd8f0b892538940"
+  "hash": "aa23f4480018c5fc"
  },
  "/learn/grade-ipad-pro": {
   "date": "2026-12-21",
-  "hash": "1ed4b0a5c705fa9c"
+  "hash": "13987460f341f684"
  },
  "/learn/grade-apple-watch": {
   "date": "2026-12-21",
-  "hash": "f885b9440c053fed"
+  "hash": "7de9b1242f1e9b09"
  },
  "/learn/grade-macbook": {
   "date": "2026-12-21",
-  "hash": "7a1fd1adcc619fa8"
+  "hash": "322a84a20f4d2a84"
  },
  "/learn/carrier-unlock-rules": {
   "date": "2026-12-21",

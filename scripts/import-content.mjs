@@ -99,9 +99,6 @@ const PICK = [
   ['pages/testing-locks-imei/T08-iphone-parts-and-service-history.md', '/learn/iphone-parts-and-service-history', 'diag', 'Testing'],
   ['pages/testing-locks-imei/T09-mdm-remote-management-lock.md', '/learn/mdm-remote-management-lock', 'diag', 'Locks and IMEI']
 ];
-// pages whose source check is not finished yet: not imported until it is
-const HOLD = /\/(M1[3-8]|M00)-/;
-for (let i = PICK.length - 1; i >= 0; i--) if (HOLD.test(PICK[i][0])) PICK.splice(i, 1);
 const CTA = {
   ag: 'To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.',
   diag: 'inphox Diagnostics runs the IMEI, carrier, blacklist, Find My and MDM checks in one pass and keeps them on one record per device. [See inphox Diagnostics](/diagnostics); the Always Free plan includes 25 device checks a month.'
