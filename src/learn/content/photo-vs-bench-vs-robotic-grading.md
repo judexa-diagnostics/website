@@ -93,7 +93,7 @@ These counts come from your own phones so they tell you more than any number a v
 | Very high, steady volume in one facility | Robotic grading, if the cost per phone works at your real volume |
 | Any of the above | Separate functional diagnostics and lock checks on every phone |
 
-A lot of operations end up with a mix. An automated method grades every phone, and a person reviews the borderline ones and anything flagged. We go deeper on the hardware question in [do you need robotics to grade phones](/blog/do-you-need-robotics-to-grade-phones), and compare tools in best phone grading software.
+A lot of operations end up with a mix. An automated method grades every phone, and a person reviews the borderline ones and anything flagged. We go deeper on the hardware question in [do you need robotics to grade phones](/blog/do-you-need-robotics-to-grade-phones), and compare tools in [best phone grading software](/blog/best-phone-grading-software).
 
 
 To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.

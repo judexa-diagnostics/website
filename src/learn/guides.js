@@ -205,6 +205,78 @@ export const GUIDES = [
     "source": "pages/comparisons/X06-do-you-need-robotics-to-grade-phones.md"
   },
   {
+    "slug": "phonecheck-alternative",
+    "path": "/learn/phonecheck-alternative",
+    "section": "learn",
+    "id": "X01",
+    "topic": "Comparisons",
+    "title": "Phonecheck Alternative: Public Prices and Photo Grading",
+    "h1": "Phonecheck alternative: when to pick Phonecheck and when to pick inphox",
+    "description": "An honest Phonecheck alternative page. What Phonecheck does well, who should pick it, where inphox differs on price, photo grading and setup, with sources.",
+    "author": "Christopher Luk",
+    "source": "pages/comparisons/X01-phonecheck-alternative.md"
+  },
+  {
+    "slug": "nsys-alternative",
+    "path": "/learn/nsys-alternative",
+    "section": "learn",
+    "id": "X02",
+    "topic": "Comparisons",
+    "title": "NSYS Alternative: Per-Photo Grading With an Open API",
+    "h1": "NSYS alternative: how NSYS and inphox compare on grading, testing and price",
+    "description": "A fair NSYS alternative page. What NSYS does well, who should pick it, and how inphox differs on public pricing, open API and per-photo grading cost.",
+    "author": "Iniyan Kannappan",
+    "source": "pages/comparisons/X02-nsys-alternative.md"
+  },
+  {
+    "slug": "blancco-alternative",
+    "path": "/learn/blancco-alternative",
+    "section": "learn",
+    "id": "X03",
+    "topic": "Comparisons",
+    "title": "Blancco Mobile Alternative for Phone Shops and Resellers",
+    "h1": "Blancco mobile alternative: phone erasure for shops that also test, grade and sell",
+    "description": "A fair Blancco mobile alternative. Where Blancco leads on erasure and certifications, who should pick it, and how inphox differs for phone resellers.",
+    "author": "Christopher Luk",
+    "source": "pages/comparisons/X03-blancco-alternative.md"
+  },
+  {
+    "slug": "phone-diagnostics-software-pricing",
+    "path": "/learn/phone-diagnostics-software-pricing",
+    "section": "learn",
+    "id": "X04",
+    "topic": "Comparisons",
+    "title": "Phone Diagnostics, Erasure and Grading Software Prices",
+    "h1": "Phone diagnostics, erasure and grading software prices compared (December 2026)",
+    "description": "What 14 phone diagnostics, erasure and grading vendors list for prices on their own sites, including Phonecheck, NSYS and Blancco, with sources.",
+    "author": "Iniyan Kannappan",
+    "source": "pages/comparisons/X04-pricing.md"
+  },
+  {
+    "slug": "best-phone-grading-software",
+    "path": "/blog/best-phone-grading-software",
+    "section": "blog",
+    "id": "X05",
+    "topic": "Comparisons",
+    "title": "Best Phone Grading Software in 2027, Picked by Use Case",
+    "h1": "The best phone grading software in 2027, picked by use case",
+    "description": "Phone grading software for 2027 sorted by use case: robotic lines, grading stations, photo AI with no hardware and grading in diagnostics, with sources.",
+    "author": "Christopher Luk",
+    "source": "pages/comparisons/X05-best-phone-grading-software.md"
+  },
+  {
+    "slug": "phonecheck-vs-nsys",
+    "path": "/learn/phonecheck-vs-nsys",
+    "section": "learn",
+    "id": "X07",
+    "topic": "Comparisons",
+    "title": "Phonecheck vs NSYS: Features, Grading and Pricing Compared",
+    "h1": "Phonecheck vs NSYS: an honest comparison, with inphox as a third option",
+    "description": "Phonecheck vs NSYS compared on tests, locks, erasure, AI grading, robotics and pricing, using each vendor's own pages. Plus inphox as a third column.",
+    "author": "Christopher Luk",
+    "source": "pages/comparisons/X07-phonecheck-vs-nsys.md"
+  },
+  {
     "slug": "phone-defect-library",
     "path": "/learn/phone-defect-library",
     "section": "learn",
