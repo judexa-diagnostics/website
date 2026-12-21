@@ -30,7 +30,7 @@ Apple turns on Activation Lock automatically when Find My is on, and it needs th
 
 ### The IMEI is blacklisted or still financed
 
-CTIA's Stolen Phone Checker shows a red result for a device reported lost or stolen and says it is likely blocked on other networks too. A financed phone can look clean today and get blocked later if payments stop. Swappa requires every listed device to be fully paid off for this reason. See clean vs bad ESN and financed phones and buyback risk.
+CTIA's Stolen Phone Checker shows a red result for a device reported lost or stolen and says it is likely blocked on other networks too. A financed phone can look clean today and get blocked later if payments stop. Swappa requires every listed device to be fully paid off for this reason. See [clean vs bad ESN](/learn/blacklisted-phone-clean-vs-bad-esn) and financed phones and buyback risk.
 
 ### The model or storage was wrong
 

@@ -83,5 +83,53 @@ export const GUIDES = [
     "description": "Why trade-in values get revised after inspection: condition, locks, blacklist, wrong model, parts and battery. What requotes cost and how to prevent them.",
     "author": "Christopher Luk",
     "source": "pages/business/B01-why-trade-in-requotes-happen.md"
+  },
+  {
+    "slug": "blacklisted-phone-clean-vs-bad-esn",
+    "path": "/learn/blacklisted-phone-clean-vs-bad-esn",
+    "section": "learn",
+    "id": "T03",
+    "topic": "Locks and IMEI",
+    "title": "Clean vs Bad ESN: What a Blacklisted Phone Really Means",
+    "h1": "Clean vs bad ESN: what a blacklisted phone is, how to check one and what to do if you bought one",
+    "description": "What clean and bad ESN mean, how the CTIA Stolen Phone Checker works, what a blacklisted phone is good for, and what to do if you bought one.",
+    "author": "Christopher Luk",
+    "source": "pages/testing-locks-imei/T03-blacklisted-phone-clean-vs-bad-esn.md"
+  },
+  {
+    "slug": "buy-wholesale-phone-lots",
+    "path": "/learn/buy-wholesale-phone-lots",
+    "section": "learn",
+    "id": "B03",
+    "topic": "Buying and selling",
+    "title": "How to Buy Wholesale Phone Lots Without Getting Burned",
+    "h1": "How to buy a wholesale phone lot without getting burned on grades",
+    "description": "How to buy wholesale used phone lots safely: manifests, IMEI logs, written grade definitions, sampling on arrival, RMA terms and the scams to watch for.",
+    "author": "Christopher Luk",
+    "source": "pages/business/B03-buy-wholesale-phone-lots.md"
+  },
+  {
+    "slug": "track-used-phone-inventory-by-imei",
+    "path": "/learn/track-used-phone-inventory-by-imei",
+    "section": "learn",
+    "id": "B04",
+    "topic": "Buying and selling",
+    "title": "How to Track Used Phone Inventory by IMEI (and Fix Excel)",
+    "h1": "How to track used phone inventory by IMEI, from receiving to sold",
+    "description": "Track used phone inventory by IMEI: scanning, bins, statuses, aging, and the Excel traps that turn IMEIs into scientific notation or drop leading zeros.",
+    "author": "Iniyan Kannappan",
+    "source": "pages/business/B04-track-used-phone-inventory-by-imei.md"
+  },
+  {
+    "slug": "photo-vs-bench-vs-robotic-grading",
+    "path": "/blog/photo-vs-bench-vs-robotic-grading",
+    "section": "blog",
+    "id": "G05",
+    "topic": "Grading",
+    "title": "Photo vs Bench vs Robotic Phone Grading: Cost, Consistency",
+    "h1": "Photo grading vs bench grading vs robotic grading: cost and consistency tradeoffs for used phones",
+    "description": "Compare manual bench grading, photo-based AI grading and robotic grading for used phones: what each costs, how consistent it is and which volume it suits.",
+    "author": "Christopher Luk",
+    "source": "pages/grading/G05-photo-vs-bench-vs-robotic-grading.md"
   }
 ];

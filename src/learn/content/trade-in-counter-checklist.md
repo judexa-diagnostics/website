@@ -74,7 +74,7 @@ A carrier-locked phone is worth less to most buyers. Carrier unlock rules differ
 
 Run the IMEI against blacklist data before you quote. CTIA's free Stolen Phone Checker says its data comes from over 170 contributors in more than 45 countries, mostly mobile operators. A red result means the phone was reported lost or stolen and is likely blocked on other networks too. Some states put this into law for kiosks. Washington requires automated kiosks to check the IMEI or MEID against stolen-item databases (RCW 19.60.105).
 
-Save the result with the date and time. A phone can be clean today and blocked next month. See clean vs bad ESN.
+Save the result with the date and time. A phone can be clean today and blocked next month. See [clean vs bad ESN](/learn/blacklisted-phone-clean-vs-bad-esn).
 
 ## Step 7: Run the function test
 
