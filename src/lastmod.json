@@ -173,7 +173,7 @@
  },
  "/learn": {
   "date": "2026-12-21",
-  "hash": "618988d55696baa0"
+  "hash": "b080190839079fa9"
  },
  "/learn/glossary": {
   "date": "2026-12-21",
@@ -181,35 +181,51 @@
  },
  "/blog": {
   "date": "2026-12-21",
-  "hash": "9a8f35cd063368de"
+  "hash": "15596dfe32a187ce"
  },
  "/learn/phone-grading-scale": {
   "date": "2026-12-21",
-  "hash": "27ecdb186beeb6b6"
+  "hash": "9a44ca0c39e1bc8d"
  },
  "/learn/how-ai-cosmetic-grading-works": {
   "date": "2026-12-21",
-  "hash": "61df935231085c0f"
+  "hash": "cbf457e37b9f869e"
  },
  "/learn/imei-explained": {
   "date": "2026-12-21",
-  "hash": "49c10ed7d2e37276"
+  "hash": "5021ff7b41f452ad"
  },
  "/learn/check-used-phone-before-buying": {
   "date": "2026-12-21",
-  "hash": "6d646bb6d6d9f5db"
+  "hash": "a9893ab35363f464"
  },
  "/learn/trade-in-counter-checklist": {
   "date": "2026-12-21",
-  "hash": "323bfdf45d928645"
+  "hash": "7bd91319fb023e18"
  },
  "/blog/factory-reset-vs-data-erasure": {
   "date": "2026-12-21",
-  "hash": "912a8f4d4b31752d"
+  "hash": "804f4f044324c48b"
  },
  "/blog/why-trade-in-requotes-happen": {
   "date": "2026-12-21",
-  "hash": "f0806a7be882f32d"
+  "hash": "72e6be08e78f8fdb"
+ },
+ "/learn/blacklisted-phone-clean-vs-bad-esn": {
+  "date": "2026-12-21",
+  "hash": "50ac75db058e7306"
+ },
+ "/learn/buy-wholesale-phone-lots": {
+  "date": "2026-12-21",
+  "hash": "83287c7a2bf5c747"
+ },
+ "/learn/track-used-phone-inventory-by-imei": {
+  "date": "2026-12-21",
+  "hash": "1c7709e0bf5fbdbc"
+ },
+ "/blog/photo-vs-bench-vs-robotic-grading": {
+  "date": "2026-12-21",
+  "hash": "3cd80045501f8894"
  },
  "/es": {
   "date": "2026-12-21",

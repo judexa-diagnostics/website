@@ -57,7 +57,7 @@ These three get mixed up all the time, partly because the trade still says "ESN 
 | MEID | 14 digits | CDMA | Older CDMA phones, older carrier records |
 | ESN | 8 or 11 digits | CDMA | Very old CDMA phones, and trade slang |
 
-So "clean ESN" on a listing almost always means the IMEI was checked and came back clean. CTIA also notes that Wi-Fi only devices have no IMEI, MEID or ESN at all, so a Wi-Fi iPad will not have one to check. We cover what clean and bad mean in clean vs bad ESN.
+So "clean ESN" on a listing almost always means the IMEI was checked and came back clean. CTIA also notes that Wi-Fi only devices have no IMEI, MEID or ESN at all, so a Wi-Fi iPad will not have one to check. We cover what clean and bad mean in [clean vs bad ESN](/learn/blacklisted-phone-clean-vs-bad-esn).
 
 ## Why some phones have two IMEIs
 
@@ -97,7 +97,7 @@ To check a number someone gives you, run the same steps on the first 14 digits a
 
 - **Blacklist and lock checks.** The CTIA Stolen Phone Checker and GSMA Device Check take the IMEI as input. See [how to check a used phone before buying](/learn/check-used-phone-before-buying).
 - **Secondhand dealer reports.** California lets a dealer use the IMEI or MEID as the serial number for a handheld electronic device on its CAPSS reports. Florida says the IMEI can serve as the serial number for automated kiosk purchases. The state law guide has the details.
-- **Inventory and returns.** The IMEI is the one number that follows the unit from intake to sale. It is how you catch a buyer who returns a different phone. Our guide to tracking inventory by IMEI goes into the record keeping.
+- **Inventory and returns.** The IMEI is the one number that follows the unit from intake to sale. It is how you catch a buyer who returns a different phone. Our guide to [tracking inventory by IMEI](/learn/track-used-phone-inventory-by-imei) goes into the record keeping.
 
 A practical tip for spreadsheets: format the IMEI column as text before you paste. A lot of spreadsheet apps turn a 15-digit number into scientific notation and you lose digits you cannot get back.
 

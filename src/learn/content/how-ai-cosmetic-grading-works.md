@@ -92,7 +92,7 @@ Do not take any AI grade on trust, ours included. These are the checks we sugges
 8. **Track outcomes.** Record returns and "not as described" claims by grade. If one grade comes back more than the others, your cutoffs or capture need work.
 9. **Ask about data.** Find out whether the vendor keeps your photos and whether they use them for training. Photos can show reflections, labels or screen content.
 
-For the cost and consistency tradeoffs against bench and robotic grading, see photo vs bench vs robotic grading.
+For the cost and consistency tradeoffs against bench and robotic grading, see [photo vs bench vs robotic grading](/blog/photo-vs-bench-vs-robotic-grading).
 
 ## Using AI grades with buyers and sellers
 
@@ -133,7 +133,7 @@ Some systems use robotic enclosures, while others work from photos taken with an
 
 - "What's the difference between Shake to Trade-in, Scan to Trade-in, and AI Grading?," Back Market Help Center, 2026-09-25. https://help.backmarket.com/hc/en-us/articles/16581114209820-How-does-Shake-to-Trade-in-work
 - "Decoding the Cosmetic Grading Process for Used Mobile Phones," Asa Gismervik, Apkudo, 2024-12-06 (updated 2026-11-25). https://apkudo.com/post/decoding-cosmetic-grading-process-used-mobile-phones
-- "Lack of trust costing secondary device market billions," Kristen Barry, Apkudo, 2026-07-14 (updated 2026-11-25). https://www.apkudo.com/post/lack-of-trust-costing-secondary-device-market-billions
+- "The Confusion Tax: Why Lack of Trust is Costing the Secondary Device Market Billions," Kristen Barry, Apkudo, 2026-07-14 (updated 2026-11-25). https://www.apkudo.com/post/lack-of-trust-costing-secondary-device-market-billions
 - eBay Refurbished Grading Criteria (PDF), eBay, retrieved December 2026. https://ir.ebaystatic.com/cr/v/c01/Refurb_Grading_Criteria_Q2-2025_05.23.24_US.pdf
 - "If you want to buy a preowned iPhone," Apple Support, 2026-03-16. https://support.apple.com/en-us/104999
 - "iPhone Parts and Service History," Apple Support, 2026-10-22. https://support.apple.com/en-us/102658

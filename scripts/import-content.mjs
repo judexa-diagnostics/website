@@ -19,7 +19,11 @@ const PICK = [
   ['pages/testing-locks-imei/T01-check-used-phone-before-buying.md', '/learn/check-used-phone-before-buying', 'diag', 'Locks and IMEI'],
   ['pages/business/B02-trade-in-counter-checklist.md', '/learn/trade-in-counter-checklist', 'diag', 'Buying and selling'],
   ['pages/erasure-compliance/C03-factory-reset-vs-data-erasure.md', '/blog/factory-reset-vs-data-erasure', 'diag', 'Erasure'],
-  ['pages/business/B01-why-trade-in-requotes-happen.md', '/blog/why-trade-in-requotes-happen', 'ag', 'Buying and selling']
+  ['pages/business/B01-why-trade-in-requotes-happen.md', '/blog/why-trade-in-requotes-happen', 'ag', 'Buying and selling'],
+  ['pages/testing-locks-imei/T03-blacklisted-phone-clean-vs-bad-esn.md', '/learn/blacklisted-phone-clean-vs-bad-esn', 'diag', 'Locks and IMEI'],
+  ['pages/business/B03-buy-wholesale-phone-lots.md', '/learn/buy-wholesale-phone-lots', 'ag', 'Buying and selling'],
+  ['pages/business/B04-track-used-phone-inventory-by-imei.md', '/learn/track-used-phone-inventory-by-imei', 'diag', 'Buying and selling'],
+  ['pages/grading/G05-photo-vs-bench-vs-robotic-grading.md', '/blog/photo-vs-bench-vs-robotic-grading', 'ag', 'Grading']
 ];
 const CTA = {
   ag: 'To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.',
@@ -60,6 +64,7 @@ for (const [file, to, cta, topic] of PICK) {
   body = body.replace(/inphox Autograde\b/g, 'inphox Autograding');
   body = body.replace(/\n## FAQ\n/, `\n${CTA[cta]}\n\n## FAQ\n`);
   if (/inphox Autograde\b|Odoo/i.test(body)) throw new Error(file + ': forbidden name left');
+  if (/\[VERIFY|Ask us/.test(body)) throw new Error(file + ': an unconfirmed cell is left');
   const slug = to.split('/').pop();
   fs.writeFileSync(path.join(out, slug + '.md'), body.trim() + '\n');
   meta.push({ slug, path: to, section: to.split('/')[1], id: m.id, topic, title: m.title, h1: m.h1, description: m.meta_description, author: m.author, source: file });

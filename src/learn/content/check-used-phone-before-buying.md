@@ -81,7 +81,7 @@ Get the IMEI by dialing *#06#, from Settings, or from the SIM tray on iPhone 11 
 
 The free public option in the US is the CTIA Stolen Phone Checker, powered by GSMA Device Check. CTIA says it exists to limit the resale of lost and stolen devices, and its data comes from more than 170 contributors in more than 45 countries, mainly mobile operators. A red result means "Reported Lost or Stolen" and the device is likely blocked on other networks too. A green result only means it was not on the block list when you checked.
 
-Read the device details the check returns. GSMA says a report that does not match the device in your hand could mean a counterfeit or a tampered identity. That is a reason to walk away even when the status is clean. For more on what clean and bad ESN mean, see clean vs bad ESN.
+Read the device details the check returns. GSMA says a report that does not match the device in your hand could mean a counterfeit or a tampered identity. That is a reason to walk away even when the status is clean. For more on what clean and bad ESN mean, see [clean vs bad ESN](/learn/blacklisted-phone-clean-vs-bad-esn).
 
 ## Step 7: Check carrier lock status
 
