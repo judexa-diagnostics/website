@@ -210,9 +210,9 @@ export const GUIDES = [
     "section": "learn",
     "id": "X01",
     "topic": "Comparisons",
-    "title": "Phonecheck Alternative: Public Prices and Photo Grading",
+    "title": "Phonecheck Alternative for Shops That Want All in One",
     "h1": "Phonecheck alternative: when to pick Phonecheck and when to pick inphox",
-    "description": "An honest Phonecheck alternative page. What Phonecheck does well, who should pick it, where inphox differs on price, photo grading and setup, with sources.",
+    "description": "An honest Phonecheck alternative page. What Phonecheck does well, who should pick it, and where inphox fits as one system from intake to sale.",
     "author": "Christopher Luk",
     "source": "pages/comparisons/X01-phonecheck-alternative.md"
   },
