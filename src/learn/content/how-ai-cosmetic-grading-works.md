@@ -67,7 +67,7 @@ Two things follow from that. First, an AI grader can be very consistent, because
 
 For resale, this list is the more important one.
 
-- **Function.** A photo cannot test the touchscreen, buttons, speakers, microphones, cameras, Face ID, charging or connectivity. Use a diagnostic run for those. Our used phone test checklist covers the tests.
+- **Function.** A photo cannot test the touchscreen, buttons, speakers, microphones, cameras, Face ID, charging or connectivity. Use a diagnostic run for those. Our [used phone test checklist](/learn/used-phone-test-checklist) covers the tests.
 - **Battery health.** It has to be read from the device. Apple shows battery health on iPhone under Settings > Battery > Battery Health, and Google shows it on Pixel 8a and later.
 - **Locks and IMEI status.** Activation Lock, Google FRP, MDM enrollment, carrier locks and blacklist status are invisible in a photo. Apple's buyer guidance says "If the iPhone is Activation Locked, don't buy it." See [what to check before buying a used phone](/learn/check-used-phone-before-buying).
 - **Parts history.** On iPhone 12 and later, Parts and Service History under Settings > General > About shows whether the battery, display, logic board and cameras are genuine, used or unknown. A photo of a screen cannot tell you if it is genuine.

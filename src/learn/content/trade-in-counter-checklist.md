@@ -89,7 +89,7 @@ Apple's own checklist for buying a used iPhone covers battery health, carrier lo
 - Face ID or fingerprint sensor
 - Proximity and other sensors
 
-Our used phone test checklist has the full list by brand.
+Our [used phone test checklist](/learn/used-phone-test-checklist) has the full list by brand.
 
 ## Step 8: Read battery health and parts history
 

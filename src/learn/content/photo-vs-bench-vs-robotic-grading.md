@@ -1,6 +1,6 @@
 Manual bench grading costs the least to start but is the least consistent, robotic grading is the most controlled but needs real capital and floor space, and photo-based AI grading sits in between with low setup cost and the same rules applied to every phone. Which one fits depends on your volume, your space and whether your phones arrive at your bench or stay with the customer.
 
-None of the three tests function. Cosmetic grading of any kind tells you how a phone looks. You still need diagnostics, battery checks and lock checks, which we cover in our used phone test checklist.
+None of the three tests function. Cosmetic grading of any kind tells you how a phone looks. You still need diagnostics, battery checks and lock checks, which we cover in our [used phone test checklist](/learn/used-phone-test-checklist).
 
 ## The three methods in plain terms
 

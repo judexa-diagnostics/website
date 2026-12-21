@@ -82,3 +82,10 @@ test('the About Us page lists the founder and team, and the footer and menu link
   assert.match(read('src/chrome.js'), /aboutUs: 'About us'/);
   assert.ok(!/christoper@/.test(footer + read('src/config.js') + read('src/pages/Contact.jsx')), 'founder email is spelled christopher@');
 });
+
+test('the footer and the Organization JSON-LD list every company profile from one list', () => {
+  const c = read('src/config.js');
+  for (const url of ['https://www.linkedin.com/company/inphox/', 'https://www.facebook.com/inphoxhq', 'https://www.instagram.com/inphoxhq/', 'https://www.youtube.com/@inphoxhq', 'https://www.tiktok.com/@inphoxhq', 'https://x.com/inphoxhq']) assert.ok(c.includes(url), url);
+  assert.match(read('src/components/Footer.jsx'), /COMPANY_SOCIALS\.map/);
+  assert.match(read('scripts/prerender.mjs'), /sameAs: COMPANY_SOCIALS\.map/);
+});

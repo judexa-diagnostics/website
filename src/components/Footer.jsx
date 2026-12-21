@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { useReveal } from '../redesign/fx/index.jsx';
-import { COMPANY_POSTAL_ADDRESS, COMPANY_PHONE, COMPANY_LINKEDIN } from '../config.js';
+import { COMPANY_POSTAL_ADDRESS, COMPANY_PHONE, COMPANY_SOCIALS } from '../config.js';
 import { AG_APP, AG_DOCS, AG_PRICING } from '../chrome.js';
 
 export default function Footer({ v }) {
@@ -61,7 +61,7 @@ export default function Footer({ v }) {
           <a className="fx-ul fx-ul-tight" href="/about" style={{ color: "var(--pmm-text)", textDecoration: "none", alignSelf: "flex-start" }}>{f.aboutUs}</a>
           <a className="fx-ul fx-ul-tight" href="/security" style={L}>{f.security}</a>
           <a className="fx-ul fx-ul-tight" href="/careers" style={{ color: "var(--pmm-text)", textDecoration: "none", alignSelf: "flex-start" }}>{f.careers}</a>
-          <a className="fx-ul fx-ul-tight" href={COMPANY_LINKEDIN} rel="me noopener" target="_blank" style={L}>LinkedIn</a>
+          {COMPANY_SOCIALS.map(p => <a key={p.name} className="fx-ul fx-ul-tight" href={p.url} rel="me noopener" target="_blank" style={L}>{p.name}</a>)}
           <a className="fx-ul fx-ul-tight" href="/contact" style={{ color: "var(--pmm-text)", textDecoration: "none", alignSelf: "flex-start" }}>{f.contact}</a>
           <a className="fx-ul fx-ul-tight" href="/privacy" style={{ color: "var(--pmm-text)", textDecoration: "none", alignSelf: "flex-start" }}>{f.privacy}</a>
           <a className="fx-ul fx-ul-tight" href="/terms" style={{ color: "var(--pmm-text)", textDecoration: "none", alignSelf: "flex-start" }}>{f.terms}</a>

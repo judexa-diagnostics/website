@@ -38,7 +38,7 @@ For battery, Samsung's own route is the Samsung Members app's battery status che
 5. **USB-C** charge and data.
 6. **FRP state** after a Settings reset.
 
-Our used phone test checklist and [trade-in counter checklist](/learn/trade-in-counter-checklist) cover the steps that apply to every phone.
+Our [used phone test checklist](/learn/used-phone-test-checklist) and [trade-in counter checklist](/learn/trade-in-counter-checklist) cover the steps that apply to every phone.
 
 ## Grading notes by side
 

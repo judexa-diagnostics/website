@@ -22,7 +22,7 @@ On iOS 15.1 or earlier, Apple shows "Important Display Message", "Important Batt
 
 Apple's part-specific pages add two details. The display check covers iPhone 11 and later, but not the iPhone SE (2nd and 3rd generation). The camera check covers iPhone 12 and later.
 
-So on an iPhone SE, a third-party screen will not show up here at all. On an iPhone 11, a replaced camera will not either. Those phones still need a hands-on display and camera test, which is in the used phone test checklist.
+So on an iPhone SE, a third-party screen will not show up here at all. On an iPhone 11, a replaced camera will not either. Those phones still need a hands-on display and camera test, which is in the [used phone test checklist](/learn/used-phone-test-checklist).
 
 ## What each label means
 

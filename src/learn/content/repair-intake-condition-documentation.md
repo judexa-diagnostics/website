@@ -42,7 +42,7 @@ Test the functions the repair could affect and the ones a customer is most likel
 - Proximity sensor (screen turns off during a call)
 - Vibration
 
-Our used phone test checklist has a longer list by brand. Do the test in front of the customer if you can. When they see the earpiece fail before the repair, the conversation after the repair is short.
+Our [used phone test checklist](/learn/used-phone-test-checklist) has a longer list by brand. Do the test in front of the customer if you can. When they see the earpiece fail before the repair, the conversation after the repair is short.
 
 ### Ask for the passcode only when you need it
 

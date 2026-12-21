@@ -173,7 +173,7 @@
  },
  "/learn": {
   "date": "2026-12-21",
-  "hash": "05ec1c8420f9b4c9"
+  "hash": "2535f8be87cf91bf"
  },
  "/learn/glossary": {
   "date": "2026-12-21",
@@ -225,7 +225,7 @@
  },
  "/blog/photo-vs-bench-vs-robotic-grading": {
   "date": "2026-12-21",
-  "hash": "4a0068e16336da3e"
+  "hash": "1b0284e96479b800"
  },
  "/learn/repair-intake-condition-documentation": {
   "date": "2026-12-21",
@@ -479,13 +479,17 @@
   "date": "2026-12-21",
   "hash": "402fb85f7b20f51c"
  },
+ "/learn/used-phone-test-checklist": {
+  "date": "2026-12-21",
+  "hash": "504dca7d2a429da6"
+ },
  "/learn/battery-health-resale": {
   "date": "2026-12-21",
-  "hash": "bc03a408f57ba4f8"
+  "hash": "b27ced84509ad549"
  },
  "/learn/iphone-parts-and-service-history": {
   "date": "2026-12-21",
-  "hash": "dca37c22564b0859"
+  "hash": "3a8027ccf2d855fb"
  },
  "/learn/mdm-remote-management-lock": {
   "date": "2026-12-21",
