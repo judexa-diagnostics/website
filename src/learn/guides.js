@@ -1301,5 +1301,19 @@ export const GUIDES = [
     "author": "inphox editorial",
     "source": "pages/grading/G12-phone-trade-in-inspection-record.md",
     "was": "/guides/phone-trade-in-inspection-record"
+  },
+  {
+    "slug": "used-phone-condition-description-examples",
+    "path": "/learn/used-phone-condition-description-examples",
+    "section": "learn",
+    "id": "G13",
+    "topic": "Grading",
+    "cta": "ag",
+    "title": "Used phone condition description examples for sellers",
+    "h1": "Used phone condition description examples for sellers",
+    "description": "Write accurate used phone condition descriptions with sample wording for scratches, dents and cracks, plus a checklist for matching listing photos.",
+    "author": "inphox editorial",
+    "source": "pages/grading/G13-used-phone-condition-description-examples.md",
+    "was": "/guides/used-phone-condition-description-examples"
   }
 ];

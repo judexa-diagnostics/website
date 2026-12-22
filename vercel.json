@@ -466,6 +466,11 @@
       "permanent": true
     },
     {
+      "source": "/guides/used-phone-condition-description-examples",
+      "destination": "/learn/used-phone-condition-description-examples",
+      "permanent": true
+    },
+    {
       "source": "/guides/used-phone-test-checklist",
       "destination": "/learn/used-phone-test-checklist",
       "permanent": true
