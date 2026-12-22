@@ -11,7 +11,7 @@ export function mainVals(lang = 'en', ref = '') {
         ctaStart: 'Start free', ctaStartLong: 'Start free today', ctaContact: 'Contact us',
         eyebrow: 'inphox Autograding',
         h1a: 'Grade used phones', h1b: 'from photos.',
-        lead: 'A camera finds scratches, chips and dents with high accuracy. Our rules turn them into a grade you can show a buyer, line by line.',
+        lead: 'A camera finds scratches, chips and dents. Our rules turn them into a grade you can show a buyer, line by line.',
         separate: 'Its own product. Use it on its own, or inside your inphox Inventory workflow. Business or enterprise? Contact us.',
         pitch: [
           { big: 'All sides', small: 'per device, every side graded: front, back and edges.' },
@@ -75,7 +75,7 @@ export function mainVals(lang = 'en', ref = '') {
         ctaStart: 'Empieza gratis', ctaStartLong: 'Empieza gratis hoy', ctaContact: 'Contáctanos',
         eyebrow: 'inphox Autograding',
         h1a: 'Califica teléfonos usados', h1b: 'con fotos.',
-        lead: 'Una cámara encuentra rayones, despostilladuras y abolladuras con gran precisión. Nuestras reglas los convierten en una calificación que puedes mostrarle al comprador, punto por punto.',
+        lead: 'Una cámara encuentra rayones, despostilladuras y abolladuras. Nuestras reglas los convierten en una calificación que puedes mostrarle al comprador, punto por punto.',
         separate: 'Un producto propio. Úsalo por separado o dentro de tu flujo de inphox Inventory. ¿Empresa o corporativo? Contáctanos.',
         pitch: [
           { big: 'Completo', small: 'por dispositivo, todos los lados: frente, reverso y bordes.' },
@@ -208,12 +208,12 @@ export function mainVals(lang = 'en', ref = '') {
 
 export function heroVals(lang = 'en', ref = '') {
     const T = {
-      en: { film: 'The life of one device', meta: '7 chapters · graded from photos', grade: 'GRADE', std: 'inphox Standard', yrs: 'yrs', start: 'Start free today', contact: 'Contact us', eyebrow: 'inphox Autograding', h1a: 'Grade used phones', h1b: 'from photos.', lead: 'A camera finds scratches, chips and dents with high accuracy. Our rules turn them into a grade you can show a buyer, line by line.', separate: 'Its own product. Use it on its own, or inside your inphox Inventory workflow. Business or enterprise? Contact us.',
+      en: { film: 'The life of one device', meta: '7 chapters · graded from photos', grade: 'GRADE', std: 'inphox Standard', yrs: 'yrs', start: 'Start free today', contact: 'Contact us', eyebrow: 'inphox Autograding', h1a: 'Grade used phones', h1b: 'from photos.', lead: 'A camera finds scratches, chips and dents. Our rules turn them into a grade you can show a buyer, line by line.', separate: 'Its own product. Use it on its own, or inside your inphox Inventory workflow. Business or enterprise? Contact us.',
         alt: 'A short film following one device: made on a line of millions, boxed and shipped, sold, used for two years, traded in at a counter, autograded as grade B, and sold again.',
-        ch: [['MADE', 'Made', 'Day one. I was made, one of millions.'], ['SHIPPED', 'Shipped', 'Boxed, stacked, shipped across an ocean.'], ['SOLD', 'Sold', 'Somebody picked me out of the box.'], ['LIVED', 'Lived', 'Two years. Pockets, keys, one bad drop.'], ['TRADED IN', 'Traded in', 'Then I was handed over a counter.'], ['AUTOGRADED · PHOTOS', 'Autograded', 'My scratches, found and measured.'], ['SOLD AGAIN', 'Sold again', 'Graded B, priced fair, off to someone new.']] },
-      es: { film: 'La vida de un dispositivo', meta: '7 capítulos · calificado con fotos', grade: 'CALIFICACIÓN', std: 'inphox Standard', yrs: 'años', start: 'Empieza gratis hoy', contact: 'Contáctanos', eyebrow: 'inphox Autograding', h1a: 'Califica teléfonos usados', h1b: 'con fotos.', lead: 'Una cámara encuentra rayones, despostilladuras y abolladuras con gran precisión. Nuestras reglas los convierten en una calificación que puedes mostrarle al comprador, punto por punto.', separate: 'Un producto propio. Úsalo por separado o dentro de tu flujo de inphox Inventory. ¿Empresa o corporativo? Contáctanos.',
+        ch: [['MADE', 'Made', 'Day one. I was made, one of millions.'], ['SHIPPED', 'Shipped', 'Boxed, stacked, shipped across an ocean.'], ['SOLD', 'Sold', 'Somebody picked me out of the box.'], ['LIVED', 'Lived', 'Two years. Pockets, keys, one bad drop.'], ['TRADED IN', 'Traded in', 'Then I was handed over a counter.'], ['AUTOGRADED · PHOTOS', 'Autograded', 'My scratches, found and rated.'], ['SOLD AGAIN', 'Sold again', 'Graded B, priced fair, off to someone new.']] },
+      es: { film: 'La vida de un dispositivo', meta: '7 capítulos · calificado con fotos', grade: 'CALIFICACIÓN', std: 'inphox Standard', yrs: 'años', start: 'Empieza gratis hoy', contact: 'Contáctanos', eyebrow: 'inphox Autograding', h1a: 'Califica teléfonos usados', h1b: 'con fotos.', lead: 'Una cámara encuentra rayones, despostilladuras y abolladuras. Nuestras reglas los convierten en una calificación que puedes mostrarle al comprador, punto por punto.', separate: 'Un producto propio. Úsalo por separado o dentro de tu flujo de inphox Inventory. ¿Empresa o corporativo? Contáctanos.',
         alt: 'Un video corto que sigue a un dispositivo: fabricado entre millones, empacado y enviado, vendido, usado dos años, entregado en un mostrador, calificado B y vendido de nuevo.',
-        ch: [['FABRICADO', 'Fabricado', 'Día uno. Me fabricaron, uno entre millones.'], ['ENVIADO', 'Enviado', 'Empacado, apilado y enviado al otro lado del mar.'], ['VENDIDO', 'Vendido', 'Alguien me sacó de la caja.'], ['EN USO', 'En uso', 'Dos años. Bolsillos, llaves y una mala caída.'], ['ENTREGADO', 'Entregado', 'Luego me entregaron en un mostrador.'], ['AUTOGRADING · FOTOS', 'Autograding', 'Mis rayones, encontrados y medidos.'], ['VENDIDO DE NUEVO', 'Otra venta', 'Calificado B, a precio justo, rumbo a alguien nuevo.']] }
+        ch: [['FABRICADO', 'Fabricado', 'Día uno. Me fabricaron, uno entre millones.'], ['ENVIADO', 'Enviado', 'Empacado, apilado y enviado al otro lado del mar.'], ['VENDIDO', 'Vendido', 'Alguien me sacó de la caja.'], ['EN USO', 'En uso', 'Dos años. Bolsillos, llaves y una mala caída.'], ['ENTREGADO', 'Entregado', 'Luego me entregaron en un mostrador.'], ['AUTOGRADING · FOTOS', 'Autograding', 'Mis rayones, encontrados y evaluados.'], ['VENDIDO DE NUEVO', 'Otra venta', 'Calificado B, a precio justo, rumbo a alguien nuevo.']] }
     };
     const t = T[lang];
     const chapters = t.ch.map(([k, short, say], i) => ({ n: String(i + 1).padStart(2, '0'), k, short, say, sd: (i * 5 - 35.6).toFixed(1) + 's' }));

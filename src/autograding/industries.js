@@ -3,8 +3,8 @@
 // photos in, a 0-100 score, an A-D grade and findings per side; grading standards (profiles) with versions; View as;
 // compare across accounts through a share link; external_id and metadata; batches and CSV export; webhooks;
 // idempotency; drafts and retakes; the battery swelling check; prepaid credits. Anything else is a question for a
-// pilot, and is worded as one. Examples are marked as examples. Founder rules (2026-11-27; speed 2026-12-22: no statement of how long a grade takes until a benchmark exists): "high
-// accuracy" on scratches, never "every" flaw, never "millions"; no Spanish-language support is promised.
+// pilot, and is worded as one. Examples are marked as examples. Founder rules (2026-11-27; speed 2026-12-22: no statement of how long a grade takes until a benchmark exists): no accuracy
+// claim until a published study backs one (2026-12-22), never "every" flaw, never "millions"; no Spanish-language support is promised.
 // cta.to: start (sign up in the app), contact, docs, developers (API keys), pricing, example (#example on the page).
 
 export const INDUSTRIES = {
