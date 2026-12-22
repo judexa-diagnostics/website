@@ -9,9 +9,24 @@ import { TOOLS } from '../site/tools.js';
 import { renderMarkdown, wordCount } from './md.js';
 import { cachedGuide, loadGuide, cachedGlossary, loadGlossary } from './store.js';
 import { TEAM } from '../config.js';
+import DATES from './dates.json';
 import '../site/site.css';
 
-export const guideUpdated = '2026-12-18';
+// When a guide was published and last changed: scripts/lastmod.mjs records both (src/lastmod.json) and writes them to
+// dates.json. Published is the day the page was first added; updated moves only when its words change. No date on
+// record: no date shown, never a constant and never today's. The span is marked so the dates do not count as a change.
+export const guideDates = path => { const d = DATES[path]; return d ? { published: d[0], updated: d[1] } : null; };
+function Dates({ path }) {
+  const d = guideDates(path);
+  if (!d) return null;
+  const day = v => <time dateTime={v}>{v}</time>;
+  return (
+    <span data-dates="">
+      {d.published ? <>{'Published '}{day(d.published)}</> : null}
+      {d.updated && d.updated !== d.published ? <>{(d.published ? ', updated ' : 'Updated ')}{day(d.updated)}</> : null}
+    </span>
+  );
+}
 const personOf = name => TEAM.find(p => p.name === name) || null;
 
 // the topics of a list of guides, in the order they first appear
@@ -94,7 +109,7 @@ export function GuidePage({ page }) {
             <h1 className="nx-h1" style={{ fontSize: 'clamp(1.875rem,4vw,3rem)' }}>{g.h1}</h1>
             <div className="lx-meta">
               {author ? <span>{'By '}<a href="/about">{author.name}</a>{', ' + author.title}</span> : <span>{'By ' + g.author}</span>}
-              <span>{'Updated ' + guideUpdated}</span>
+              <Dates path={g.path} />
               {minutes ? <span>{minutes + ' min read'}</span> : null}
             </div>
           </div>
