@@ -199,3 +199,9 @@ test('the publish workflow draws a share image only for a guide that has none, a
   assert.equal((y.match(/git add -A src public vercel\.json/g) || []).length, 2, 'the redirect list is committed with the pages');
   assert.ok(fs.readFileSync('scripts/og-images.py', 'utf8').includes("'missing' in sys.argv and os.path.exists"));
 });
+
+test('a byline that is not a team member is the organisation in the structured data, never an invented person', () => {
+  const s = fs.readFileSync('scripts/prerender.mjs', 'utf8');
+  assert.ok(s.includes('const personFor = name => people.find(p => p.name === name) || orgRef;'));
+  assert.ok(!/\|\| \{ '@type': 'Person', name \}/.test(s));
+});
