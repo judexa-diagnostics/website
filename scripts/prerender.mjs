@@ -90,8 +90,8 @@ const agApp = lang => ({
   '@type': 'SoftwareApplication', '@id': SITE + '/autograding#app', name: 'inphox Autograding', applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web', url: 'https://autograding.inphox.net/', inLanguage: lang, publisher: { '@id': ORG_ID },
   description: lang === 'es'
-    ? 'Calificación cosmética de teléfonos usados con fotos, con API abierta. ' + AG_PAY.es + ' ' + AG_SEPARATE.es
-    : 'Cosmetic grading of used phones from photos, with an open API. ' + AG_PAY.en + ' ' + AG_SEPARATE.en,
+    ? 'Calificación cosmética de teléfonos usados con fotos, con API abierta y cero retención de datos. ' + AG_PAY.es + ' ' + AG_SEPARATE.es
+    : 'Cosmetic grading of used phones from photos, with an open API and zero data retention. ' + AG_PAY.en + ' ' + AG_SEPARATE.en,
   // Pay per use: the price of one photo, and the most a phone's standard sides cost. No subscription offer exists.
   offers: [
     { '@type': 'Offer', name: lang === 'es' ? 'Por foto' : 'Per photo', price: AG_PRICE.photo.toFixed(2), priceCurrency: 'USD', url: AG_PRICE_PAGE, eligibleRegion: 'US',

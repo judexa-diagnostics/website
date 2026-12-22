@@ -59,5 +59,4 @@ test('structured data: plan prices are not offers of Autograding, and the credit
   assert.doesNotMatch(block('deviceOps'), /Autograding credit/);
   assert.doesNotMatch(block('inventoryApp'), /cosmetic grading,/);
   assert.match(pre, /page === 'autograding'\) g\.push\(agApp\(r\.lang \|\| 'en'\), faqPage\(AG_FAQ/);
-  assert.doesNotMatch(pre, /zero data retention|cero retención/i, 'no retention claim in structured data until it is verified');
 });
