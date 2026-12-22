@@ -53,7 +53,7 @@ Liquid damage usually brings a large price cut in buyback because the buyer cann
 
 Take these at intake, since an LCI can trip after the customer leaves if the phone gets wet in your care. If you run a buyback program and want condition photos and grades captured before the customer leaves, see how inphox Autograding works for buyback teams.
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
 ## FAQ
 

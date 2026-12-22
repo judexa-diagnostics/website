@@ -94,7 +94,7 @@ We wrote these for people who work with used phones every day, but they work for
 
 These facts are the fun version. For market size, prices and growth, see [the used phone market by the numbers](/blog/used-phone-market-numbers). For the details behind the IMEI facts, read [IMEI explained](/learn/imei-explained). For battery numbers by model, see [battery health and resale](/learn/battery-health-resale), and for terms you see on lot sheets, browse our [glossary](/learn/glossary).
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
 ## FAQ
 

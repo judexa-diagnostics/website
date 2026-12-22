@@ -140,7 +140,7 @@ Tag the phone with its hold end date and put it in a hold bin. Do not sell it or
 11. Customer signs out and erases, you erase again and keep the record
 12. File the report, tag the hold date, store in a hold bin
 
-inphox Diagnostics runs the IMEI, carrier, blacklist, Find My and MDM checks in one pass and keeps them on one record per device. [See inphox Diagnostics](/diagnostics); the Always Free plan includes 25 device checks a month.
+For lock, IMEI and functional checks, see [inphox Diagnostics](/diagnostics). The Always Free plan includes 25 device checks a month. A credit or debit card is required to open it.
 
 ## FAQ
 

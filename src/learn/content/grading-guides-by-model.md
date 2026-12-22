@@ -61,10 +61,10 @@ The guides give no defect rates and no claims about which models fail most.
 
 Models differ, but the grade scale should not. Write down what each grade allows per side, then apply it the same way to a glass-backed iPhone, a matte-glass Pixel and an aluminum MacBook lid. Take the same set of photos for every device, following our [grading photo guide](/learn/how-to-take-grading-photos), so a buyer or a second grader can check your call later.
 
-inphox Autograding grades six sides of a phone from photos, scores 15 kinds of condition and returns a 0 to 100 score that you band into your own A to D grades. It works on phones, tablets, laptops and watches.
+inphox Autograding grades six sides of a phone from photos, scores 15 kinds of condition and returns a 0 to 100 score that you band into your own A to D grades.
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
 ## FAQ
 

@@ -55,7 +55,7 @@ A lot of people ask about this part. Both products grade cosmetic condition from
 
 NSYS Autograding photographs each phone from 6 sides and grades it A to D in "less than 1 minute", according to its page. You can adjust how grades are assigned and how many there are. One public link can share the photos of a whole batch. The page mentions phones and does not name other device types.
 
-inphox Autograding also looks at six sides. It checks for 15 kinds of cosmetic condition, measures each flaw and returns a 0 to 100 condition score banded into A to D grades in a few seconds. You set the cutoffs. It works on phones, tablets, laptops and watches.
+inphox Autograding also looks at six sides. It checks for 15 kinds of cosmetic condition, measures each flaw and returns a 0 to 100 condition score banded into A to D grades. You set the cutoffs. It works on phones, tablets, laptops and watches.
 
 Both are fair approaches. If you prefer a monthly price, NSYS lists one. If you want per-device billing and an API, Autograding fits better.
 
@@ -73,7 +73,7 @@ NSYS cells come from NSYS's own pages, checked December 21, 2026. "Not listed on
 | Lock and status checks | SIM lock, MDM and finance status through IMEI checks | IMEI, carrier, blacklist, iCloud (Activation Lock) and FRP lock |
 | Erasure standard | NIST SP 800-88 (revision not named) | NIST SP 800-88 Rev 2 with cryptographic erase |
 | Third-party erasure certification | ADISA certified for iPhone, iPad and Android | Not yet tested or certified by a third party |
-| Photo grading speed | Under 1 minute | A few seconds |
+| Photo grading speed | Under 1 minute | No published benchmark |
 | Grading scale | A to D, adjustable | 0 to 100 score banded A to D, you set the cutoffs |
 | Grading API | Not mentioned on the Autograding page | Open API, webhooks, openapi.json |
 | Robotics | Reeva Nova testing robot | None |
@@ -88,7 +88,7 @@ NSYS cells come from NSYS's own pages, checked December 21, 2026. "Not listed on
 
 If you are also looking at Phonecheck, read our [Phonecheck alternative](/learn/phonecheck-alternative) page. Our [three-way comparison](/learn/phonecheck-vs-nsys) puts all three in one table. If robots are on your list, read [do you need robotics to grade phones](/blog/do-you-need-robotics-to-grade-phones) first.
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
 ## FAQ
 
@@ -99,7 +99,7 @@ The NSYS Autograding page lists $133 a month, and it does not say what that incl
 The NSYS Autograding page we read does not mention an API. It may still be available, so ask the NSYS team directly if you need to send photos and get grades back from your own software.
 
 ### What is the difference between NSYS Autograding and inphox Autograding?
-Both grade from photos with no special hardware. NSYS lists a monthly price, six-side photos and under a minute per phone. inphox Autograding is billed per photo, returns a 0 to 100 score and an A to D grade in a few seconds, and has an open API with webhooks.
+Both grade from photos with no special hardware. NSYS lists a monthly price, six-side photos and under a minute per phone. inphox Autograding is billed per photo, returns a 0 to 100 score and an A to D grade, and has an open API with webhooks.
 
 ### Does NSYS make a grading robot?
 Yes. NSYS sells Reeva Nova, a robot that its page says grades cosmetics to the CTIA scales, runs 60+ functional tests, calculates trade-in price and erases data. We found no throughput figure or price on that page.

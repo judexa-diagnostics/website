@@ -78,7 +78,7 @@ NSYS Autograding grades a phone from photos in "less than 1 minute", according t
 
 ### inphox Autograding
 
-This is our product, so read this part knowing that. Autograding grades from photos taken with any phone camera in a few seconds. It looks at six sides and 15 kinds of cosmetic condition, measures each flaw and returns a 0 to 100 condition score banded into A to D grades, with cutoffs you set. When another seller shares an Autograding result with you, grade normalization converts it to your standard. It has an open API with webhooks and a published openapi.json, and it works on phones, tablets, laptops and watches. Pricing is 6 cents a photo and at most 10 cents a device on the starting tier.
+This is our product, so read this part knowing that. Autograding grades from photos taken with any phone camera. It looks at six sides and 15 kinds of cosmetic condition, measures each flaw and returns a 0 to 100 condition score banded into A to D grades, with cutoffs you set. When another seller shares an Autograding result with you, grade normalization converts it to your standard. It has an open API with webhooks and a published openapi.json, and it works on phones, tablets, laptops and watches. Pricing is 6 cents a photo and at most 10 cents a device on the starting tier.
 
 **Pick it if** your volume changes month to month, you want an API or you grade more than phones. Details are on the [Autograding page](/autograding). We have not published an accuracy figure yet, so test it on your own phones before you rely on it.
 
@@ -104,7 +104,7 @@ The problem is consistency. Apkudo puts it simply in a 2024 post: "An 'A' device
 4. **Test on your own phones.** Grade the same 20 phones twice in each tool and compare with your best grader.
 5. **Work out cost per device.** Our [price table](/learn/phone-diagnostics-software-pricing) lists what each vendor publishes.
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
 ## FAQ
 

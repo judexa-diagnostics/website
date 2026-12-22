@@ -131,7 +131,7 @@ All of them care about records. Expect an auditor to pick a device and ask to se
 
 If you are getting ready for R2 or a corporate customer's audit, look at [inphox for refurbishers](/autograding/refurbishers). It keeps the test, the erase and the certificate in one record per device, so you can pull up any IMEI when an auditor asks.
 
-inphox Diagnostics runs the IMEI, carrier, blacklist, Find My and MDM checks in one pass and keeps them on one record per device. [See inphox Diagnostics](/diagnostics); the Always Free plan includes 25 device checks a month.
+For lock, IMEI and functional checks, see [inphox Diagnostics](/diagnostics). The Always Free plan includes 25 device checks a month. A credit or debit card is required to open it.
 
 ## FAQ
 

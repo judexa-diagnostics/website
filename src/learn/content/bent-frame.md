@@ -57,7 +57,7 @@ A bent phone usually sells as a parts or repair unit. The bend matters less to a
 
 Store the photos and the functional test results on the same record, since a bend and a failed sensor usually go together. If you want bend checks, test results and photos stored on one record per IMEI, see how inphox Diagnostics keeps every check together.
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
 ## FAQ
 

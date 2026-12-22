@@ -59,7 +59,7 @@ The Pixel 8 and 8a weigh almost the same (187 g and 188 g) and are close in size
 The Pixel 9 is 6.3" against 6.2" on the 8, weighs 198 g against 187 g, and has Victus 2 glass where the 8 has Victus. The Pixel 9 also uses an ultrasonic fingerprint sensor, while the Pixel 8 uses an optical one. See our [Pixel 9 guide](/learn/grade-pixel-9), or the [Pixel 7 guide](/learn/grade-pixel-7) for the generation before.
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
 ## FAQ
 

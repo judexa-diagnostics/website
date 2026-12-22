@@ -58,7 +58,7 @@ Both are 6.3" with Victus 2 glass and an ultrasonic sensor. The 9 Pro has an LTP
 The Pixel 10 is 204 g against 198 g for the Pixel 9, and GSMArena lists the US Pixel 10 as dual eSIM with no nano-SIM, while the US Pixel 9 has a nano-SIM slot. The Pixel 10 also has magnetic Qi2 charging. See our [Pixel 10 guide](/learn/grade-pixel-10).
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
 ## FAQ
 

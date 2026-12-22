@@ -116,7 +116,7 @@ If you take phones as a business, your state may also want an ID record and the 
 - **Carrier locked.** Price it as locked, or confirm the account qualifies for an unlock first.
 
 
-inphox Diagnostics runs the IMEI, carrier, blacklist, Find My and MDM checks in one pass and keeps them on one record per device. [See inphox Diagnostics](/diagnostics); the Always Free plan includes 25 device checks a month.
+For lock, IMEI and functional checks, see [inphox Diagnostics](/diagnostics). The Always Free plan includes 25 device checks a month. A credit or debit card is required to open it.
 
 ## FAQ
 

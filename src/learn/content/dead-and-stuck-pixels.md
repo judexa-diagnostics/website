@@ -56,7 +56,7 @@ One stuck pixel at the edge is a small price hit on most phones. A dead pixel in
 
 Pixel faults are tiny, so a photo of each color plus a written position settles most disputes. Our guide on [resolving grade disputes with photos](/learn/resolve-grade-disputes-with-photos) covers what makes photo evidence hold up. If you want pixel checks and every other display test saved to one record per IMEI, see how inphox Diagnostics runs and stores phone tests.
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
 ## FAQ
 

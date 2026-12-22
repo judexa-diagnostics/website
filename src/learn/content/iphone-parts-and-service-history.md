@@ -88,7 +88,7 @@ Back Market's Premium grade requires a genuine Apple or Samsung battery with at 
 Some US states now limit how manufacturers can use parts pairing. Oregon's SB 1596 defines parts pairing as using software to identify component parts through a unique identifier, and restricts it for equipment first manufactured, and first sold or used in Oregon, after January 1, 2025. Colorado's HB24-1121 bans parts pairing that blocks replacement parts or triggers misleading alerts for equipment first manufactured and sold or used in Colorado after January 1, 2026, while still allowing pairing for repair-history display. That carve-out is about showing repair information, which is what Parts and Service History does. Our [parts pairing laws guide](/learn/right-to-repair-parts-pairing-laws) has the details. This is a summary, not legal advice.
 
 
-inphox Diagnostics runs the IMEI, carrier, blacklist, Find My and MDM checks in one pass and keeps them on one record per device. [See inphox Diagnostics](/diagnostics); the Always Free plan includes 25 device checks a month.
+For lock, IMEI and functional checks, see [inphox Diagnostics](/diagnostics). The Always Free plan includes 25 device checks a month. A credit or debit card is required to open it.
 
 ## FAQ
 

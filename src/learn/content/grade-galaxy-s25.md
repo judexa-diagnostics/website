@@ -56,7 +56,7 @@ If you list on marketplaces, their condition words are not the same as your A to
 Size will not help, since both are 6.2". The S25 is 162 g against 167 to 168 g for the S24, which is too close to rely on. The model number is the answer: SM-S931 for the S25 and SM-S921 for the S24. For the Ultras, the S25 Ultra is 6.9" and the S24 Ultra is 6.8". See our [Galaxy S24 guide](/learn/grade-galaxy-s24).
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
 ## FAQ
 

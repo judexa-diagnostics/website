@@ -102,7 +102,7 @@ To check a number someone gives you, run the same steps on the first 14 digits a
 A practical tip for spreadsheets: format the IMEI column as text before you paste. A lot of spreadsheet apps turn a 15-digit number into scientific notation and you lose digits you cannot get back.
 
 
-inphox Diagnostics runs the IMEI, carrier, blacklist, Find My and MDM checks in one pass and keeps them on one record per device. [See inphox Diagnostics](/diagnostics); the Always Free plan includes 25 device checks a month.
+For lock, IMEI and functional checks, see [inphox Diagnostics](/diagnostics). The Always Free plan includes 25 device checks a month. A credit or debit card is required to open it.
 
 ## FAQ
 

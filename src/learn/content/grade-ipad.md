@@ -49,8 +49,6 @@ We did not confirm the connector type or any water rating for these models from 
 - **Edges and buttons.** Top button with Touch ID, volume buttons and any accessory connector.
 - **Camera.** Lens cover for scratches or cracks.
 
-inphox Autograding works on tablets as well as phones, with the same six sides and the same 0 to 100 score banded into your own A to D grades.
-
 ## How to tell the 10th generation iPad from the A16
 
 Both have Touch ID in the top button. The A-number is the reliable check: A2696 and A2757 for the 10th generation, A3354 and A3355 for the A16. The A16's cellular model is eSIM only.
@@ -59,9 +57,9 @@ Both have Touch ID in the top button. The A-number is the reliable check: A2696 
 
 Both come in 11" and 13" sizes with Touch ID in the top button and eSIM-only cellular models. Only the A-number separates them: A2902, A2903, A2898 and A2899 for M2, against A3266, A3267, A3268 and A3269 for M3. For the Pro line, see our [iPad Pro guide](/learn/grade-ipad-pro).
 
+inphox Autograding is a photo grading service for used phones. It does not grade tablets yet.
 
-
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+inphox Autograding is a photo grading service for used phones. [See inphox Autograding](/autograding). inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 

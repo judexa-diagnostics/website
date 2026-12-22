@@ -64,7 +64,7 @@ A number looks precise so it needs some care.
 A cosmetic score should describe appearance only. Battery health, functional test results and lock status belong in their own fields next to it. If you fold battery into the score, a cosmetically perfect phone with a 79% battery and a scratched phone with a new battery can end up with the same number, and you lose the reason for each. Marketplaces treat them separately too. Back Market Premium needs a genuine battery at 90% or more, while its other grades need 80%.
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
 ## FAQ
 

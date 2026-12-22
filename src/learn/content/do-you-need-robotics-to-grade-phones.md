@@ -51,12 +51,12 @@ Robots and stations are the better choice when a few things are true together:
 - **Your volume is in the hundreds or low thousands a month.** The math above shows how much of the time a machine would sit idle.
 - **You grade at many small locations.** A trade-in counter in each store cannot each have a robot. Photos taken at the counter can be graded the same way in every store.
 - **The customer is standing there.** At a buyback counter the grade has to happen while the seller waits, on the phone in front of you, often before you have agreed to buy it.
-- **You handle many device types.** The robot pages we read focus on phones, tablets and foldables. If you also buy laptops and watches, you need another method for those anyway. inphox Autograding, for one, grades phones, tablets, laptops and watches from photos.
+- **You handle many device types.** The robot pages we read focus on phones, tablets and foldables. If you also buy laptops and watches, you need another method for those anyway.
 - **You need to know the cost up front.** None of the robot vendors publishes a price, so you cannot budget without a sales process.
 
 ## Where photo AI fits
 
-Photo grading sits between hand grading and robots. It gives every phone the same rules without new hardware, and it works anywhere someone has a phone camera. NSYS says its Autograding takes under a minute per phone. inphox Autograding returns a grade a few seconds after the photos are sent. Both times leave out how long it takes a person to take the photos, so measure that on your own floor.
+Photo grading sits between hand grading and robots. It gives every phone the same rules without new hardware, and it works anywhere someone has a phone camera. NSYS says its Autograding takes under a minute per phone. inphox has not published a speed benchmark for Autograding. A vendor's figure also leaves out how long it takes a person to take the photos, so measure that on your own floor.
 
 The weak spot is the photos. Bad lighting, glare and missed angles hide flaws. A fixed cell controls that for you and a phone camera does not. If you go with photo grading, set up a simple photo spot with even light and a plain background and train everyone to shoot the same six sides. Our guide on [how to take grading photos](/learn/how-to-take-grading-photos) walks through it, and [how AI cosmetic grading works](/learn/how-ai-cosmetic-grading-works) explains what the software does with them.
 
@@ -90,7 +90,7 @@ These are rough bands built from the vendor figures above, not hard rules. Run a
 
 For a list of specific tools in each group, read [the best phone grading software in 2027, picked by use case](/blog/best-phone-grading-software).
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
 ## FAQ
 

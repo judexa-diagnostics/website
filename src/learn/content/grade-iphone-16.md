@@ -61,7 +61,7 @@ Turn the phone over. The 16e has one rear camera and the 16 has two stacked vert
 The 16 Pro has a titanium band. The 17 Pro has an aluminum unibody and a camera plateau that runs across the back. Cosmic orange and deep blue are 17 Pro colors. See our [iPhone 17 guide](/learn/grade-iphone-17).
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
 ## FAQ
 

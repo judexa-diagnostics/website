@@ -63,7 +63,7 @@ On flat-edge models the corners decide the grade, and inphox Autograding measure
 Apple says the iPhone 13 moved to a diagonal rear camera layout, and the 13 starts at 128 GB while the 12 starts at 64 GB. Colors also differ: pacific blue is a 12 Pro color, while the 13 Pro came in sierra blue and alpine green. The 13 Pro and 13 Pro Max add ProMotion and a 1 TB option that the 12 Pro never had. The A-number is the final answer. Our [iPhone 13 guide](/learn/grade-iphone-13) covers that family.
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
 ## FAQ
 

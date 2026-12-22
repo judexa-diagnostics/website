@@ -58,7 +58,7 @@ inphox Autograding gives each of these sides a measured score and bands the resu
 Colors will not settle it, since both families come in midnight, starlight, blue and (PRODUCT)RED. In the US the 14 has no SIM tray, while the 13 does. The 14 Plus (6.7", aluminum) has no 13 equivalent, since the only 6.7" 13 is the stainless steel 13 Pro Max. Of the two families, only the 14 Pro models have the Dynamic Island. Check the A-number to be sure. There are real complaints of trade-ins being revalued as a 13 after the customer sent a newer phone, so record the A-number and photos at intake. See our [iPhone 14 guide](/learn/grade-iphone-14).
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
 ## FAQ
 

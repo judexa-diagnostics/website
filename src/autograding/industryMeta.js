@@ -26,19 +26,19 @@ export const INDUSTRY_META = [
     slug: 'repair-shops',
     en: { nav: 'Repair shops', blurb: 'Grade a device from your phone. Pay per device, no contract.',
       title: 'Simple cosmetic grading for repair shops | inphox',
-      description: 'Grade a used phone, tablet, laptop or watch from photos taken with your own phone. Prepaid per device, no contract, no new hardware, a report to share.' },
+      description: 'Grade a used phone from photos taken with your own phone. Prepaid per device, no contract, no new hardware, a report to share.' },
     es: { nav: 'Talleres de reparación', blurb: 'Califica con tu teléfono. Pagas por dispositivo, sin contrato.',
       title: 'Evaluación estética sencilla para talleres | inphox',
-      description: 'Califica un teléfono, tableta, laptop o reloj usado con fotos de tu propio teléfono. Prepago por equipo, sin contrato ni equipo nuevo, con un reporte.' }
+      description: 'Califica un teléfono usado con fotos de tu propio teléfono. Prepago por equipo, sin contrato ni equipo nuevo, con un reporte.' }
   },
   {
     slug: 'api',
     en: { nav: 'Developers and API', blurb: 'Cosmetic grading in your own software, through an open API.',
-      title: 'Cosmetic device grading API for phones and laptops | inphox',
-      description: 'A REST API for cosmetic grading of phones, tablets, laptops and watches: photos in; score, grade and findings out. Webhooks, batches and profiles.' },
+      title: 'Cosmetic phone grading API | inphox',
+      description: 'A REST API for cosmetic grading of phones: photos in; score, grade and findings out. Webhooks, batches, profiles and public docs.' },
     es: { nav: 'Desarrolladores y API', blurb: 'Evaluación estética en tu propio software, con una API abierta.',
       title: 'API de evaluación estética de dispositivos | inphox',
-      description: 'API REST de evaluación estética para teléfonos, tabletas, laptops y relojes: fotos de entrada; puntuación, calificación y hallazgos. Webhooks y lotes.' }
+      description: 'API REST de evaluación estética para teléfonos: fotos de entrada; puntuación, calificación y hallazgos. Webhooks y lotes.' }
   },
   {
     slug: 'wholesale',

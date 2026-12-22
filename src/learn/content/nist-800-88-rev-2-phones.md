@@ -125,7 +125,7 @@ If you hold R2v3, your Data Sanitization Plan already covers a lot of this. Chec
 inphox Diagnostics erases phones to NIST SP 800-88 Rev 2 using cryptographic erase and produces a PDF certificate for each IMEI. The lock checks for iCloud Activation Lock and FRP run in the same pass as the test, so a locked phone is flagged before you try to erase it.
 
 
-inphox Diagnostics runs the IMEI, carrier, blacklist, Find My and MDM checks in one pass and keeps them on one record per device. [See inphox Diagnostics](/diagnostics); the Always Free plan includes 25 device checks a month.
+For lock, IMEI and functional checks, see [inphox Diagnostics](/diagnostics). The Always Free plan includes 25 device checks a month. A credit or debit card is required to open it.
 
 ## FAQ
 

@@ -6,13 +6,17 @@
 // it points at a page this site has (other links keep their words, without the link).
 import fs from 'node:fs';
 import path from 'node:path';
+import { CTAS as CTA, allowed } from '../src/learn/cta.js';
 
+// Nothing is written until every page has passed every check: a run that fails leaves the last good import untouched.
+// IMPORT_ROOT (where src/learn is written) and IMPORT_PICK (a JSON file of rows like PICK below) are for the tests.
 const src = path.resolve(process.argv[2] || '../website-content');
-const out = path.resolve('src/learn/content');
-fs.mkdirSync(out, { recursive: true });
+const root = path.resolve(process.env.IMPORT_ROOT || '.');
+const out = path.join(root, 'src/learn/content');
+const writes = new Map();
 
 // file in the content repo -> where it lives here, and which call to action it ends with
-const PICK = [
+const BUILT_IN = [
   ['pages/grading/G01-phone-grading-scale.md', '/learn/phone-grading-scale', 'ag', 'Grading'],
   ['pages/grading/G06-how-ai-cosmetic-grading-works.md', '/learn/how-ai-cosmetic-grading-works', 'ag', 'Grading'],
   ['pages/testing-locks-imei/T02-imei-explained.md', '/learn/imei-explained', 'diag', 'Locks and IMEI'],
@@ -30,12 +34,12 @@ const PICK = [
   ['pages/business/B08-used-phone-market-numbers.md', '/blog/used-phone-market-numbers', 'diag', 'Buying and selling'],
   ['pages/business/B09-used-phone-industry-trivia.md', '/blog/used-phone-industry-trivia', 'ag', 'Buying and selling'],
   ['pages/comparisons/X06-do-you-need-robotics-to-grade-phones.md', '/blog/do-you-need-robotics-to-grade-phones', 'ag', 'Comparisons'],
-  ['pages/comparisons/X01-phonecheck-alternative.md', '/learn/phonecheck-alternative', 'diag', 'Comparisons'],
+  ['pages/comparisons/X01-phonecheck-alternative.md', '/learn/phonecheck-alternative', 'diag-demo', 'Comparisons'],
   ['pages/comparisons/X02-nsys-alternative.md', '/learn/nsys-alternative', 'ag', 'Comparisons'],
-  ['pages/comparisons/X03-blancco-alternative.md', '/learn/blancco-alternative', 'diag', 'Comparisons'],
-  ['pages/comparisons/X04-pricing.md', '/learn/phone-diagnostics-software-pricing', 'diag', 'Comparisons'],
+  ['pages/comparisons/X03-blancco-alternative.md', '/learn/blancco-alternative', 'diag-demo', 'Comparisons'],
+  ['pages/comparisons/X04-pricing.md', '/learn/phone-diagnostics-software-pricing', 'diag-demo', 'Comparisons'],
   ['pages/comparisons/X05-best-phone-grading-software.md', '/blog/best-phone-grading-software', 'ag', 'Comparisons'],
-  ['pages/comparisons/X07-phonecheck-vs-nsys.md', '/learn/phonecheck-vs-nsys', 'diag', 'Comparisons'],
+  ['pages/comparisons/X07-phonecheck-vs-nsys.md', '/learn/phonecheck-vs-nsys', 'diag-demo', 'Comparisons'],
   ['pages/defects/D00-defects.md', '/learn/phone-defect-library', 'ag', 'Defects'],
   ['pages/defects/D01-screen-scratches-micro-vs-deep.md', '/learn/screen-scratches-micro-vs-deep', 'ag', 'Defects'],
   ['pages/defects/D02-hairline-crack.md', '/learn/hairline-crack', 'ag', 'Defects'],
@@ -94,10 +98,10 @@ const PICK = [
   ['pages/model-guides/M18-pixel-8.md', '/learn/grade-pixel-8', 'ag', 'Grading by model'],
   ['pages/model-guides/M19-pixel-9.md', '/learn/grade-pixel-9', 'ag', 'Grading by model'],
   ['pages/model-guides/M20-pixel-10.md', '/learn/grade-pixel-10', 'ag', 'Grading by model'],
-  ['pages/model-guides/M21-ipad.md', '/learn/grade-ipad', 'ag', 'Grading by model'],
-  ['pages/model-guides/M22-ipad-pro.md', '/learn/grade-ipad-pro', 'ag', 'Grading by model'],
-  ['pages/model-guides/M23-apple-watch.md', '/learn/grade-apple-watch', 'ag', 'Grading by model'],
-  ['pages/model-guides/M24-macbook.md', '/learn/grade-macbook', 'ag', 'Grading by model'],
+  ['pages/model-guides/M21-ipad.md', '/learn/grade-ipad', 'ag-phones', 'Grading by model'],
+  ['pages/model-guides/M22-ipad-pro.md', '/learn/grade-ipad-pro', 'ag-phones', 'Grading by model'],
+  ['pages/model-guides/M23-apple-watch.md', '/learn/grade-apple-watch', 'ag-phones', 'Grading by model'],
+  ['pages/model-guides/M24-macbook.md', '/learn/grade-macbook', 'ag-phones', 'Grading by model'],
   ['pages/testing-locks-imei/T04-carrier-unlock-rules.md', '/learn/carrier-unlock-rules', 'diag', 'Locks and IMEI'],
   ['pages/testing-locks-imei/T05-financed-phones-buyback-risk.md', '/blog/financed-phones-buyback-risk', 'diag', 'Locks and IMEI'],
   ['pages/testing-locks-imei/T06-used-phone-test-checklist.md', '/learn/used-phone-test-checklist', 'diag', 'Testing'],
@@ -105,10 +109,14 @@ const PICK = [
   ['pages/testing-locks-imei/T08-iphone-parts-and-service-history.md', '/learn/iphone-parts-and-service-history', 'diag', 'Testing'],
   ['pages/testing-locks-imei/T09-mdm-remote-management-lock.md', '/learn/mdm-remote-management-lock', 'diag', 'Locks and IMEI']
 ];
-const CTA = {
-  ag: 'To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.',
-  diag: 'inphox Diagnostics runs the IMEI, carrier, blacklist, Find My and MDM checks in one pass and keeps them on one record per device. [See inphox Diagnostics](/diagnostics); the Always Free plan includes 25 device checks a month.'
-};
+const PICK = process.env.IMPORT_PICK ? JSON.parse(fs.readFileSync(process.env.IMPORT_PICK, 'utf8')) : BUILT_IN;
+// the same file, address or page name twice would let one page silently replace another
+for (const i of [0, 1]) {
+  const seen = new Set();
+  for (const row of PICK) { if (seen.has(row[i])) throw new Error('listed twice: ' + row[i]); seen.add(row[i]); }
+}
+const names = PICK.map(r => r[1].split('/').pop());
+for (const n of names) if (names.indexOf(n) !== names.lastIndexOf(n)) throw new Error('two pages would be saved under the name ' + n);
 // content-repo address -> this site's address
 const MOVED = new Map(PICK.map(([f, to]) => [fm(read(f)).slug, to]));
 const SITE_PAGES = new Set(['/', '/pricing', '/autograding', '/autograding/buyback', '/autograding/itad', '/autograding/repair-shops', '/autograding/wholesale',
@@ -135,6 +143,7 @@ function link(href) {
 const meta = [];
 for (const [file, to, cta, topic] of PICK) {
   const m = fm(read(file));
+  if (!allowed(topic, cta)) throw new Error(file + ': the call to action "' + cta + '" does not fit the topic ' + topic);
   let body = m.body.replace(/\n## Social posts[\s\S]*$/, '\n');
   body = body.replace(/^\s*# .*\n+/, '');                      // the page renders the H1 itself
   body = body.replace(/\n## Get started\n+[^\n]*\n/, '\n');  // replaced by the CTA below
@@ -145,13 +154,13 @@ for (const [file, to, cta, topic] of PICK) {
   body = body.replace(/[ \t]*(?:If you|Once your)[^.\n]*grade one device free[^.\n]*\.(?:[ \t]+[^.\n]*(?:8 seconds|account|sign[- ]up)[^.\n]*\.)?/g, '');
   body = body.replace(/\bAutograde\b/g, 'Autograding');
   body = body.replace(/\n## FAQ\n/, `\n${CTA[cta]}\n\n## FAQ\n`);
-  if (/\bAutograde\b|Odoo|one device free/i.test(body)) throw new Error(file + ': forbidden name left');
+  if (/\bAutograde\b|Odoo/i.test(body)) throw new Error(file + ': forbidden name left');
   if (/\[VERIFY|Ask us/.test(body)) throw new Error(file + ': an unconfirmed cell is left');
   const slug = to.split('/').pop();
-  fs.writeFileSync(path.join(out, slug + '.md'), body.trim() + '\n');
-  meta.push({ slug, path: to, section: to.split('/')[1], id: m.id, topic, title: m.title, h1: m.h1, description: m.meta_description, author: m.author, source: file });
+  writes.set(path.join(out, slug + '.md'), body.trim() + '\n');
+  meta.push({ slug, path: to, section: to.split('/')[1], id: m.id, topic, cta, title: m.title, h1: m.h1, description: m.meta_description, author: m.author, source: file, was: m.slug });
 }
-fs.writeFileSync(path.resolve('src/learn/guides.js'), '// GENERATED by scripts/import-content.mjs from judexa-diagnostics/website-content. Edit there, then re-run it.\nexport const GUIDES = ' + JSON.stringify(meta, null, 2) + ';\n');
+writes.set(path.join(root, 'src/learn/guides.js'), '// GENERATED by scripts/import-content.mjs from judexa-diagnostics/website-content. Edit there, then re-run it.\nexport const GUIDES = ' + JSON.stringify(meta, null, 2) + ';\n');
 
 // The glossary: every term with its short definition and its longer note (the source link kept as a link).
 const g = read('glossary/glossary.md');
@@ -163,5 +172,22 @@ for (const block of g.split(/\n### /).slice(1)) {
   if (!t.slug || !t.short_definition) continue;
   terms.push({ id: t.slug.replace('/glossary/', ''), name: t.name, also: t.also_called || '', category: t.category || '', short: t.short_definition, body: (t.body || '').replace(/inphox Autograde\b/g, 'inphox Autograding') });
 }
-fs.writeFileSync(path.join(out, 'glossary.json'), JSON.stringify(terms) + '\n');
+writes.set(path.join(out, 'glossary.json'), JSON.stringify(terms) + '\n');
+// An address the content repository gives a page (its slug) that is not the page's address here is sent on to the page:
+// writers and research tools read that repository and link to what it says. The list in vercel.json is generated here.
+const vercel = path.join(root, 'vercel.json');
+if (fs.existsSync(vercel)) {
+  const v = JSON.parse(fs.readFileSync(vercel, 'utf8'));
+  const moved = [...MOVED].filter(([from, to]) => from && from !== to).sort(([a], [b]) => a < b ? -1 : 1);
+  const ours = new Set(moved.map(([from]) => from));
+  const live = new Set(meta.map(m => m.path));
+  const clash = moved.filter(([from]) => live.has(from)).map(([from]) => from);
+  if (clash.length) throw new Error('an old address is also a live page: ' + clash.join(', '));
+  v.redirects = [...(v.redirects || []).filter(r => !ours.has(r.source)), ...moved.map(([source, destination]) => ({ source, destination, permanent: true }))];
+  writes.set(vercel, JSON.stringify(v, null, 2) + '\n');
+}
+// every check has passed: write, and take away a page that is no longer listed
+fs.mkdirSync(out, { recursive: true });
+for (const f of fs.readdirSync(out)) if (f.endsWith('.md') && !writes.has(path.join(out, f))) fs.rmSync(path.join(out, f));
+for (const [f, text] of writes) if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== text) fs.writeFileSync(f, text);
 console.log(`imported ${meta.length} guides and ${terms.length} glossary terms; links left as text: ${[...dropped].sort().join(', ')}`);

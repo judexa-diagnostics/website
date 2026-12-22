@@ -97,7 +97,7 @@ You cannot make every shop in the market agree. You can make your own grades con
 Software can take a lot of the drift out of steps 2, 5 and 6. Photo-based grading tools such as inphox Autograding apply the same rules to every phone, measure each flaw and attach the photos to the grade, so the result does not depend on who was at the station that day. Whatever you use, the goal is for the same phone to get the same grade every time it is graded.
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
 ## FAQ
 

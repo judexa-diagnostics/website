@@ -11,9 +11,9 @@ import '../autograding/industry.css';
 // eagerly so crawlers get the whole page. data-no-tr: the Spanish copy is written, not machine-swapped.
 
 const UI = {
-  en: { home: 'Autograding', ex: 'Example', does: 'What it does', doesnt: 'What it does not do', faq: 'Questions', meta: ['Phones, tablets, laptops and smartwatches', 'Cosmetic grading from photos', 'Prepaid, no contract'],
+  en: { home: 'Autograding', ex: 'Example', does: 'What it does', doesnt: 'What it does not do', faq: 'Questions', meta: ['Phones', 'Cosmetic grading from photos', 'Prepaid, no contract'],
     illus: 'Illustrative', docs: 'API docs', pricing: 'Pricing', grade: 'Grade', real: 'See a real graded device' },
-  es: { home: 'Autograding', ex: 'Ejemplo', does: 'Qué hace', doesnt: 'Qué no hace', faq: 'Preguntas', meta: ['Teléfonos, tabletas, laptops y relojes', 'Evaluación estética con fotos', 'Prepago, sin contrato'],
+  es: { home: 'Autograding', ex: 'Ejemplo', does: 'Qué hace', doesnt: 'Qué no hace', faq: 'Preguntas', meta: ['Teléfonos', 'Evaluación estética con fotos', 'Prepago, sin contrato'],
     illus: 'Ilustrativo', docs: 'Documentación de la API', pricing: 'Precios', grade: 'Calificación', real: 'Ve un dispositivo calificado real' }
 };
 

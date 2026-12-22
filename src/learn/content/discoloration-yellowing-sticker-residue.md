@@ -61,7 +61,7 @@ Cleaning is one of the cheapest ways to move a phone up a grade, because a dirty
 
 Our guide on [taking grading photos](/learn/how-to-take-grading-photos) covers lighting so color looks true.
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
 ## FAQ
 

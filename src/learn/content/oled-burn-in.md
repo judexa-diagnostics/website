@@ -51,7 +51,7 @@ A phone with visible burn-in sells as a display-repair unit, so the value drops 
 
 Set your camera exposure so the photo looks like what your eye sees. A bright camera can hide faint burn-in and a dark one can exaggerate it. If you want display checks and photos saved on the same record as the rest of the phone's tests, see how inphox Diagnostics keeps one record per device.
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
 ## FAQ
 
