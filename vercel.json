@@ -426,6 +426,11 @@
       "permanent": true
     },
     {
+      "source": "/guides/phone-grading-software-pilot",
+      "destination": "/learn/phone-grading-software-pilot",
+      "permanent": true
+    },
+    {
       "source": "/guides/r2-e-stewards-naid-adisa",
       "destination": "/learn/r2-e-stewards-naid-adisa",
       "permanent": true
