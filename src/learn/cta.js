@@ -9,8 +9,10 @@ export const CTAS = {
   // cosmetic condition: the free grade first, with when it is not available and who can use it; the sign-up credit second
   // (owner, 2026-12-22). tests/site.test.js allows the free-grade sentence only with those two conditions beside it.
   ag: 'You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.',
-  // cosmetic condition, for a reader who builds their own system
-  'ag-api': 'To send photos from your own system and get the grade back, read the [inphox Autograding API docs](https://autograding.inphox.net/api/docs). inphox Autograding is available to customers in the United States only.',
+  // cosmetic condition, for a reader who builds their own system: approved sentences only, the link's own words included
+  // (2026-12-22: "To send photos from your own system and get the grade back" matched no approved claim, and neither does
+  // a label like "Evaluate the API"). A test key returns simulated results, so nothing here promises a real grade.
+  'ag-api': 'inphox Autograding has an API for uploads, grades, batches and webhooks. Test API keys are free and return simulated results. [The API documentation is public.](https://autograding.inphox.net/api/docs) inphox Autograding is available to customers in the United States only.',
   // locks, IMEI, functional tests, erasure
   diag: `For lock, IMEI and functional checks, see [inphox Diagnostics](/diagnostics). The Always Free plan includes ${FREE_CHECKS} device checks a month. A credit or debit card is required to open it.`,
   // a reader comparing tools: show it on their own devices
