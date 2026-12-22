@@ -1,5 +1,6 @@
 // Brings the reviewed pages of judexa-diagnostics/website-content into this site: gets the content, runs the importer
-// (scripts/import-content.mjs) and moves the sitemap dates of the pages whose words changed (scripts/lastmod.mjs).
+// (scripts/import-content.mjs). It does not move the sitemap dates: those are read from the built site, so they are
+// moved after a build of the imported pages (npm run build:site, then node scripts/lastmod.mjs --write, then build again).
 // It only changes files in this checkout. It never commits, pushes or deploys: a person reads the diff in a pull request.
 //
 // Where the content comes from, first match:
@@ -52,7 +53,6 @@ function main() {
       process.exit(2);
     }
     execFileSync(process.execPath, [path.join(here, 'import-content.mjs'), dir], { stdio: 'inherit' });
-    if (!process.env.IMPORT_ROOT) execFileSync(process.execPath, [path.join(here, 'lastmod.mjs'), '--write'], { stdio: 'inherit' });
   } finally {
     if (tmp) fs.rmSync(tmp, { recursive: true, force: true });
   }
