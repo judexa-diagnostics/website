@@ -94,6 +94,8 @@ export function agQuery(content, lang = 'en', ref = '', visitor = visitorTags())
 }
 /** The Autograding sign-up, with the visitor's ?ref= (kept by the page) and tags passed on. */
 export const agStartUrl = (content, lang = 'en', ref = '') => `${AG_APP}/?${agQuery(content, lang, ref)}`;
+/** The free grade without an account, in the app (its /try page), with the same tags. */
+export const agTryUrl = (content, lang = 'en', ref = '') => `${AG_APP}/try?${agQuery(content, lang, ref)}`;
 
 export const CHROME = {
   en: {

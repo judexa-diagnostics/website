@@ -201,6 +201,11 @@ html.nx-js [data-rv]:not(.nx-in) { opacity: 0; transform: translateY(18px); }
 .lx-toc { position: sticky; top: 5.5rem; align-self: start; font-size: .9375rem; }
 .lx-toc ol { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .375rem; }
 .lx-toc a { color: var(--pmm-text-2); text-decoration: none; } .lx-toc a:hover { color: var(--pmm-brand-fill); }
+/* the free grade, above an article about cosmetic condition (learn/cta.js TRY_FREE) */
+.lx-try { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; justify-content: space-between; max-width: 46rem; margin-bottom: 2rem; padding: 1rem 1.25rem; border-radius: var(--pmm-radius-card); background: var(--pmm-surface-2); }
+.lx-try div { flex: 1 1 18rem; min-width: 0; }
+.lx-try b { display: block; color: var(--pmm-text); }
+.lx-try small { display: block; margin-top: .25rem; font-size: .8125rem; line-height: 1.45; color: var(--pmm-text-2); }
 .lx-layout { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: clamp(2rem, 5vw, 4rem); }
 .lx-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
 .lx-card { display: flex; flex-direction: column; gap: .5rem; height: 100%; box-sizing: border-box; padding: 1.375rem; border: 1px solid var(--nx-line); border-radius: var(--pmm-radius-card); text-decoration: none; color: inherit; background: var(--pmm-surface); transition: border-color .2s, transform .2s; }
