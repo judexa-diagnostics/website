@@ -1,8 +1,6 @@
 A trade-in inspection record should separate three things: the phone's observed condition, its functional and eligibility checks, and the offer decision. Keep the inspection attempt and grading-standard revision with the result, so a revised offer never silently rewrites the underlying evidence.
 
-inphox Autograding grades the cosmetic condition of a phone from photos. Each device gets a score from 0 to 100, a grade and a written condition summary. inphox Autograding has an API for uploads, grades, batches and webhooks. Test API keys are free and return simulated results. inphox Autograding is available to customers in the United States only.
-
-[The API documentation is public.](https://autograding.inphox.net/api/docs)
+inphox Autograding grades the cosmetic condition of a phone from photos.
 
 ## Separate the observations from the decision
 
