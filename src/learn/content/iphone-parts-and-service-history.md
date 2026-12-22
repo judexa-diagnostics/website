@@ -29,12 +29,12 @@ So on an iPhone SE, a third-party screen will not show up here at all. On an iPh
 | Label | Apple's meaning | What it means at intake |
 |---|---|---|
 | Genuine | The repair was done using genuine Apple parts and processes | A properly repaired phone. Record it and move on |
-| Unknown | For example, the part is nongenuine, is not working as expected, has not been verified and linked to the iPhone after the repair, or has been modified | The phone works but has a disclosed defect in its history. Price and grade for it |
+| Unknown | For example, the part is nongenuine, is not working as expected, has not been verified and linked to the iPhone after the repair, or has been modified | Apple could not verify the part, or the part may not be working as expected. The label says nothing more by itself. Record it, test that function, and price on what the test shows |
 | Used | The part was already used or installed in another iPhone | A genuine part from a donor phone. Shown on iPhone 15 and later with iOS 18 or later |
 | Unverified | The Logic Board was previously replaced as part of a repair | Certain features, such as Apple Pay, might be affected. Test them |
 | Finish Repair | The repair is not complete until it is finished with Repair Assistant | Face ID or Touch ID for that part cannot be used to unlock or sign in until finished |
 
-An Unknown label does not stop the phone from working, but it does change what you can honestly say about it.
+An Unknown label does not tell you whether the part works. Apple lists a part that isn't functioning as expected as one of the reasons for it, next to a nongenuine part, one not verified after the repair and one that has been modified. So record the label, test the affected function separately (the display, the battery, the camera, Face ID or Touch ID), and describe the phone by what you actually found.
 
 ## What a nongenuine part does to the phone
 
@@ -93,7 +93,7 @@ For lock, IMEI and functional checks, see [inphox Diagnostics](/diagnostics). Th
 ## FAQ
 
 ### What does "Unknown Part" mean on an iPhone?
-It means iOS could not confirm the part as genuine and properly installed. Apple says this can happen if the part is nongenuine, not working as expected, not verified after the repair or modified. The phone still works, but Apple says it might affect trade-in value.
+It means iOS could not confirm the part as genuine and properly installed. Apple says this can happen if the part is nongenuine, not working as expected, not verified after the repair or modified. The label does not show whether the part works or whether it is counterfeit, so test that function separately. Apple says an Unknown part might affect trade-in value.
 
 ### Why does my iPhone say Unknown Part after a screen replacement?
 Apple says this can happen if the display is nongenuine, is not working as expected, has not been verified and linked to the iPhone after the repair, or has been modified. If it is a genuine part, updating iOS and running Repair Assistant from Settings > General > About > Parts & Service History may complete the calibration. A nongenuine display will keep showing Unknown.
