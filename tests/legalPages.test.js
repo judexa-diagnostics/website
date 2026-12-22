@@ -17,7 +17,20 @@ test('each legal page exists, is dated and shows nothing internal', () => {
     assert.match(txt, /^Version:/m, `${slug}: has a Version line`);
     assert.match(txt, /^Title:/m, `${slug}: has a Title line`);
     assert.match(txt, /^Version: \d{4}-\d{2}-\d{2}$/m, `${slug}: a plain dated version`);
-    assert.doesNotMatch(txt, /Chris|lawyer|pending|TODO|\[[^\]]*\]/i, `${slug}: no internal names or placeholders`);
+    // The copyright page must name the registered DMCA agent as filed (17 U.S.C. 512(c)(2)); that one name is not internal.
+    const shown = slug === 'copyright' ? txt.split(REGISTERED_AGENT).join('') : txt;
+    assert.doesNotMatch(shown, /Chris|lawyer|pending|TODO|\[[^\]]*\]/i, `${slug}: no internal names or placeholders`);
+  }
+});
+
+const REGISTERED_AGENT = 'Christopher Luk, inphox LLC, 375 South 9th Street, San Jose, CA 95112; phone (916) 582-9140; email christopher@inphox.net';
+
+test('the copyright page names the registered DMCA agent exactly as filed (DMCA-1090527), in both languages', () => {
+  for (const f of ['src/legal/copyright.txt', 'src/legal/es/copyright.txt']) {
+    const txt = read(f);
+    assert.ok(txt.includes('DMCA-1090527'), `${f}: registration number`);
+    assert.ok(txt.includes(REGISTERED_AGENT.replace('phone', f.includes('/es/') ? 'teléfono' : 'phone')
+      .replace('email', f.includes('/es/') ? 'correo electrónico' : 'email')), `${f}: agent as filed`);
   }
 });
 
