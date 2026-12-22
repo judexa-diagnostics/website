@@ -70,15 +70,66 @@ test('a page recorded before published dates existed shows only when it was upda
   assert.deepEqual(dates[a], [null, '2026-03-02']);
 });
 
-test('every guide has its own dates on record, and what the page shows is exactly what is recorded', () => {
-  const lastmod = JSON.parse(read('src/lastmod.json')), dates = JSON.parse(read('src/learn/dates.json'));
-  assert.deepEqual(Object.keys(dates).sort(), [...guides].sort(), 'every guide, and nothing else');
-  for (const p of guides) {
+/** The rule for the dates on record. A guide is either recorded (in both files, with the same dates) or new: imported
+ * a moment ago and in neither file, so it shows no date at all until scripts/lastmod.mjs --write records it. The
+ * publishing workflow runs the tests on exactly that state, before the build that the dates are read from. */
+function checkRecords(guides, lastmod, dates) {
+  const unrecorded = guides.filter(p => !(p in dates));
+  assert.deepEqual(Object.keys(dates).filter(p => !guides.includes(p)), [], 'no dates for a page that is not a guide');
+  for (const p of unrecorded) assert.ok(!(p in lastmod), p + ' is on record in src/lastmod.json, so it must keep its dates: run node scripts/lastmod.mjs --write after a build');
+  for (const p of guides.filter(p => p in dates)) {
+    assert.ok(lastmod[p], p + ' shows dates that are not on record');
     assert.deepEqual(dates[p], [lastmod[p].published, lastmod[p].date], p);
     assert.match(lastmod[p].published, /^\d{4}-\d{2}-\d{2}$/, p + ' has a published date');
     assert.ok(lastmod[p].published <= lastmod[p].date, p + ' was not updated before it was published');
   }
+  return unrecorded;
+}
+
+test('every guide has its own dates on record, and what the page shows is exactly what is recorded', () => {
+  const lastmod = JSON.parse(read('src/lastmod.json')), dates = JSON.parse(read('src/learn/dates.json'));
+  checkRecords(guides, lastmod, dates);
   assert.deepEqual(dates['/learn/phone-trade-in-inspection-record'], ['2026-12-22', '2026-12-22'], 'the page that showed the wrong date');
+});
+
+// Publish content run 8 (2026-12-22) failed here: the test demanded dates for an article imported seconds before, and
+// the step that records them comes after the tests. No new article could have been published.
+test('a freshly imported guide passes the tests, shows no date, and is dated today by the next step of the workflow', () => {
+  const flow = read('.github/workflows/publish-content.yml');
+  const at = x => { const i = flow.indexOf(x); assert.ok(i > 0, 'the workflow has: ' + x); return i; };
+  assert.ok(at('run: node scripts/content-sync.mjs') < at('run: npm test') && at('run: npm test') < at('node scripts/lastmod.mjs --write'),
+    'the order this test follows: import, tests, then the build and the dates');
+  assert.ok(at('node scripts/lastmod.mjs --write') < flow.lastIndexOf('npm run build:site'), 'and a build with the new dates after them');
+  // 1. the import: a guide the site has, and nothing on record for it yet
+  const lastmod = JSON.parse(read('src/lastmod.json')), dates = JSON.parse(read('src/learn/dates.json'));
+  const fresh = guides.find(p => p in dates), was = { ...lastmod };
+  delete was[fresh];
+  const datesWas = Object.fromEntries(Object.entries(dates).filter(([p]) => p !== fresh));
+  // 2. the tests step
+  assert.deepEqual(checkRecords(guides, was, datesWas).sort(), [...guides.filter(p => !(p in dates)), fresh].sort(), 'the new guide has no dates yet, and that passes');
+  const page = read('src/learn/Learn.jsx'), pre = read('scripts/prerender.mjs');
+  assert.match(page, /const d = DATES\[path\]; return d \? \{[^}]*\} : null;/, 'nothing on record: no dates');
+  assert.match(page, /const d = guideDates\(path\);\s*if \(!d\) return null;/, 'so the page shows no date line, never a made-up one');
+  assert.match(pre, /const d = guideDates\(p\); return d \? \{[^}]*\} : \{\};/, 'and its structured data states none');
+  // 3. the build, then lastmod --write
+  const old = guides.filter(p => p !== fresh && p in dates).slice(0, 3), site = [fresh, ...old];   // a small site: the new guide and three older ones
+  const built = Object.fromEntries(site.map(p => [p, html('the words of ' + p)]));
+  const start = Object.fromEntries(old.map(p => [p, { ...was[p], hash: hashOf(p, built[p]) }]));
+  const after = write(built, start);
+  assert.deepEqual(after.dates[fresh], [today, today], 'published today, the day it was first recorded');
+  for (const p of old) assert.deepEqual(after.dates[p], [was[p].published, was[p].date], p + ' keeps its dates');
+  // 4. the tests as they run on the commit the workflow makes
+  assert.deepEqual(checkRecords(site, after.lastmod, after.dates), [], 'every guide is recorded');
+});
+
+test('a guide that was on record cannot lose its dates', () => {
+  const lastmod = JSON.parse(read('src/lastmod.json')), dates = JSON.parse(read('src/learn/dates.json'));
+  const one = guides.find(p => p in dates);
+  assert.throws(() => checkRecords(guides, lastmod, Object.fromEntries(Object.entries(dates).filter(([p]) => p !== one))), /must keep its dates/);
+  assert.throws(() => checkRecords(guides, lastmod, { ...dates, '/not-a-guide': ['2026-01-01', '2026-01-01'] }), /not a guide/);
+  assert.throws(() => checkRecords(guides, lastmod, { ...dates, [one]: ['2020-01-01', '2020-01-01'] }));
+  const { [one]: gone, ...rest } = lastmod;
+  assert.throws(() => checkRecords(guides, rest, dates), /not on record/);
 });
 
 test('no date is written into the guide page or its structured data by hand', () => {
