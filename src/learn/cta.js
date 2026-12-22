@@ -6,6 +6,8 @@ export const CTAS = {
   // cosmetic condition: try a grade. The site has one offer line (the $2.00 credit, tests/site.test.js); the free grade
   // without an account is not offered here until the owner settles that wording (website-content issue 3).
   ag: 'To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.',
+  // a guide to a tablet, watch or laptop: grading is offered for phones only (owner, 2026-12-22), so no offer to try it
+  'ag-phones': 'inphox Autograding is a photo grading service for used phones. [See inphox Autograding](/autograding). inphox Autograding is available to customers in the United States only.',
   // cosmetic condition, for a reader who builds their own system
   'ag-api': 'To send photos from your own system and get the grade back, read the [inphox Autograding API docs](https://autograding.inphox.net/api/docs). inphox Autograding is available to customers in the United States only.',
   // locks, IMEI, functional tests, erasure
