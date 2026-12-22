@@ -50,7 +50,7 @@ export const INDUSTRY_PAGES = [
     pains: [
       { q: 'We paid $300 for a phone that turned out to be blacklisted.', h: 'Checks before the offer', a: 'The grading window runs the IMEI check for carrier, Find My and blacklist, and the MDM line fills in by itself. Saving without the check warns your staff. A lock found means you do not buy it as a working phone.', link: '/diagnostics' },
       { q: 'Two of my staff quote the same phone $60 apart.', h: 'The same price for the same grade', a: 'Pick the cosmetic grade and the suggested buy price for that grade fills in, from your own price list. Staff can type over it, but they start from the same number. inphox Autograding takes the guesswork out of the grade itself.', link: '/autograding' },
-      { q: 'The police asked for the seller’s details from last March.', h: 'Seller records you can find', a: 'Driver’s licence scan, the customer record and a signed bill of sale are part of the lot. On Growth, the CAPSS compliance file covers California’s secondhand dealer reporting. Check your own state and city rules; requirements differ.', link: '/learn/trade-in-counter-checklist' },
+      { q: 'The police asked for the seller’s details from last March.', h: 'Seller records you can find', a: 'Driver’s licence scan, the customer record and a signed bill of sale are part of the lot. A CAPSS compliance file for California’s secondhand dealer reporting is coming soon on Growth; until then you report from the records yourself. Check your own state and city rules; requirements differ.', link: '/learn/trade-in-counter-checklist' },
       { q: 'The paperwork takes longer than the phone.', h: 'One flow per lot', a: 'Open a lot, plug in the phones, grade and price each one, erase if you want, add the customer and sign. Sync to Cloud and the phones are in your inventory. Labels print as you save each phone.', link: '/inventory' },
       { q: 'Stock walks out the door and nobody notices for weeks.', h: 'Every device on a shelf', a: 'Each device has a location and a scan history with who and when. Days in stock show on every card, so slow movers and missing phones stand out.', link: '/inventory' }
     ],
@@ -65,12 +65,12 @@ export const INDUSTRY_PAGES = [
     detail: [
       { h: 'Why the order of the counter steps matters', p: 'A phone that fails a lock check does not need a twenty-minute function test. inphox puts the IMEI check first in the grading window for that reason, and warns if someone tries to save a phone without it. The customer either signs out of their account in front of you or the deal stops there, before anyone has spent time or money on it.' },
       { h: 'Pricing that survives a busy Saturday', p: 'Each grade tile in the grading window shows what you would pay for that grade. Load your price list on Basics and up and every person at the counter starts from the same number. The quote screen also shows the estimated profit at the price you type, so a counter offer is a decision, not a guess.' },
-      { h: 'State rules, not legal advice', p: 'Secondhand dealer and pawn laws vary by state and city: ID records, hold periods and reporting to police. inphox stores the seller’s ID, the signed bill of sale and the device identifiers together, and the CAPSS file on Growth serves California reporting. This is a summary, not legal advice; check your own statute.' }
+      { h: 'State rules, not legal advice', p: 'Secondhand dealer and pawn laws vary by state and city: ID records, hold periods and reporting to police. inphox stores the seller’s ID, the signed bill of sale and the device identifiers together, and a CAPSS file for California reporting is coming soon on Growth. This is a summary, not legal advice; check your own statute.' }
     ],
     features: ['diagnostics', 'inventory', 'resale', 'autograding'],
     faq: [
       { q: 'Does inphox tell me what to pay for a phone?', a: 'It suggests a buy price for each grade from your price list, and shows the estimated profit on a quote. You always set the final price.' },
-      { q: 'Which plan has the driver’s licence scan?', a: 'Growth, together with the CRM, the CAPSS compliance file, Phone Intake, the station app and secure erasure.' },
+      { q: 'Which plan has the driver’s licence scan?', a: 'Growth, together with the CRM, Phone Intake, the station app and secure erasure. The CAPSS compliance file is coming soon on the same plan.' },
       { q: 'Can I see a phone’s condition before the customer comes in?', a: 'Yes, with inphox Autograding a seller can photograph a device so you see a score and the visible damage before it reaches the counter.' }
     ]
   },
@@ -172,7 +172,7 @@ export const INDUSTRY_PAGES = [
       { h: 'Margin by model and grade', p: 'Cost, repair and sale sit on the same record, so profit is a property of each unit rather than an estimate at month end. Analytics show revenue, profit, margin and units sold, and call out units with an unknown cost so the margin is not silently overstated.' },
       { h: 'Battery and parts history buyers ask about', p: 'The station records battery health and whether parts are original or replaced. A battery under 80% or not genuine is flagged as needing service and caps the suggested grade at B, which keeps a weak battery from being sold as a top-grade unit by accident.' },
       { h: 'Routing by result, not by guesswork', p: 'Each unit’s results decide its next stop. A lock found sends it back to the supplier or to parts; a failed functional test sends it to a repair ticket; a clean, erased unit with a B grade goes to a shelf and a listing. Because the route comes from the record, a new technician sends units to the same place your most experienced one would.' },
-      { h: 'Scaling the line', p: 'Growth adds the station app, automated diagnostics, secure erasure and label printing with up to five locations; Max adds warehouse management, workflow automations, custom roles and API access with no location limit. Multi-site refurbishers can move to an Enterprise contract.' }
+      { h: 'Scaling the line', p: 'Growth adds the station app, automated diagnostics, secure erasure and label printing with up to five locations; Max adds custom roles with no location limit; warehouse management, workflow automations and API access are coming soon on Max. Multi-site refurbishers can move to an Enterprise contract.' }
     ],
     features: ['diagnostics', 'autograding', 'repair', 'inventory', 'resale'],
     faq: [
@@ -230,7 +230,7 @@ export const INDUSTRY_PAGES = [
       { q: 'Half the phones from this client are still enrolled in MDM.', h: 'MDM status on every device', a: 'The device check looks up MDM alongside Find My, carrier and blacklist. Enrolled devices are flagged at receiving, so you can send the client a list to release before erasure.', link: '/diagnostics' },
       { q: 'The client’s auditor wants a certificate for every serial.', h: 'A certificate per IMEI', a: 'Phones are sanitized by cryptographic erase (purge) per NIST SP 800-88 Rev. 2, verified and logged. Each certificate is signed and carries the MDM and Find My answers.', link: '/erasure' },
       { q: 'Our valuation depends on who graded the device.', h: 'Documented cosmetic grades', a: 'inphox Autograding adds a documented grade to each device from photos and carries your asset IDs on every result, with batches exported as CSV.', link: '/autograding' },
-      { q: 'Reporting back to the client is a manual spreadsheet.', h: 'Exports and an API', a: 'Any list or report comes out as CSV or PDF, and API access on Max and Enterprise puts device data into the systems you already use.', link: '/enterprise' }
+      { q: 'Reporting back to the client is a manual spreadsheet.', h: 'Exports and an API', a: 'Any list or report comes out as CSV or PDF. API access on Max and Enterprise, to put device data into the systems you already use, is coming soon.', link: '/enterprise' }
     ],
     workflow: [
       { t: 'Receive', d: 'Scan each device against the client’s asset list.' },
