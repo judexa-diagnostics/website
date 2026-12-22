@@ -69,7 +69,8 @@ const crumbs = r => {
 };
 const orgRef = { '@id': ORG_ID };
 const faqPage = items => ({ '@type': 'FAQPage', mainEntity: items.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
-const personFor = name => people.find(p => p.name === name) || { '@type': 'Person', name };
+// A byline that is not one of the team ("inphox editorial", on pages nobody signed) is the organisation, never an invented person.
+const personFor = name => people.find(p => p.name === name) || orgRef;
 // inphox Device Operations as one piece of software, with its plans as offers. Autograding's credit and prices are
 // Autograding's own offers (agApp): a plan price next to a grading feature reads as "grading needs that plan".
 const deviceOps = {

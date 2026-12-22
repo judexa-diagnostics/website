@@ -110,7 +110,24 @@ const BUILT_IN = [
   ['pages/testing-locks-imei/T08-iphone-parts-and-service-history.md', '/learn/iphone-parts-and-service-history', 'diag', 'Testing'],
   ['pages/testing-locks-imei/T09-mdm-remote-management-lock.md', '/learn/mdm-remote-management-lock', 'diag', 'Locks and IMEI']
 ];
-const PICK = process.env.IMPORT_PICK ? JSON.parse(fs.readFileSync(process.env.IMPORT_PICK, 'utf8')) : BUILT_IN;
+// Pages the content repository lists itself (pages/site-pages.json, written by its build/articles.py when the owner's
+// article policy is on): a new low-risk article is published without a change here. Each row is checked as strictly as
+// the rows above, and a row that is wrong stops the whole import, so a bad list never publishes half of itself.
+function listedByContent() {
+  const f = path.join(src, 'pages/site-pages.json');
+  if (!fs.existsSync(f)) return [];
+  const rows = JSON.parse(fs.readFileSync(f, 'utf8'));
+  if (!Array.isArray(rows)) throw new Error('pages/site-pages.json is not a list');
+  return rows.map((r, i) => {
+    const at = 'pages/site-pages.json row ' + (i + 1);
+    for (const k of ['file', 'path', 'cta', 'topic']) if (typeof r[k] !== 'string') throw new Error(at + ': no ' + k);
+    if (!/^pages\/[a-z0-9-]+\/[A-Z]+\d+-[a-z0-9-]+\.md$/.test(r.file)) throw new Error(at + ': the file is not a page in pages/: ' + r.file);
+    if (!/^\/learn\/[a-z0-9]+(-[a-z0-9]+)*$/.test(r.path)) throw new Error(at + ': the address must be /learn/lower-case-words: ' + r.path);
+    if (!fs.existsSync(path.join(src, r.file))) throw new Error(at + ': the file is not in the content repository: ' + r.file);
+    return [r.file, r.path, r.cta, r.topic];
+  });
+}
+const PICK = [...(process.env.IMPORT_PICK ? JSON.parse(fs.readFileSync(process.env.IMPORT_PICK, 'utf8')) : BUILT_IN), ...listedByContent()];
 // the same file, address or page name twice would let one page silently replace another
 for (const i of [0, 1]) {
   const seen = new Set();

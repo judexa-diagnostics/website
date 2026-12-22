@@ -48,6 +48,8 @@ if 'guides' in sys.argv:
     guides=json.loads(re.search(r'export const GUIDES = (\[[\s\S]*\]);',open(root+'/src/learn/guides.js').read()).group(1))
     os.makedirs(out+'/guides',exist_ok=True)
     for g in guides:
+        # 'missing': draw only a guide that has no image yet (the publish workflow: another machine draws the same card with other bytes)
+        if 'missing' in sys.argv and os.path.exists(f"{out}/guides/{g['slug']}.jpg"): continue
         card(g['topic'], g['title'].split(':')[0] if len(g['title'])>52 else g['title'], SCREEN[g['topic']], size=50).save(f"{out}/guides/{g['slug']}.jpg",quality=82,optimize=True,progressive=True)
     keep={g['slug']+'.jpg' for g in guides}
     for f in os.listdir(out+'/guides'):
