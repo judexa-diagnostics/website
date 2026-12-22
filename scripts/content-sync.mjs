@@ -8,6 +8,10 @@
 //   CONTENT_READ_TOKEN   a token that can only read website-content (a fine-grained token, Contents: read, that one
 //                        repository). The repository is cloned to a temporary folder that is deleted afterwards. The
 //                        token is passed to git in a header through the environment: never in the address, never printed.
+// It also copies the social card pictures (social/cards/*.jpg there) to public/assets/social/ here, so that each has a
+// public address: Instagram and TikTok take a picture only from one. Only plainly named JPEG files under 8 MB are copied,
+// nothing is ever removed (a published post keeps pointing at its picture), and a file that is already here with other
+// bytes stops the sync: a card's name holds its content version, so one name never means two pictures.
 // With neither it stops with exit code 2 and changes nothing: a sync that guesses its source would publish old pages.
 import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -28,6 +32,28 @@ export function chooseSource(env) {
 export function cloneEnv(env, token) {
   return { ...env, GIT_TERMINAL_PROMPT: '0', GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: 'http.https://github.com/.extraheader',
     GIT_CONFIG_VALUE_0: 'Authorization: Basic ' + Buffer.from('x-access-token:' + token).toString('base64') };
+}
+
+/** Copies the card pictures. Returns the names newly written; throws when a name would change its picture. */
+export function copyCards(contentDir, siteRoot) {
+  const from = path.join(contentDir, 'social', 'cards'), to = path.join(siteRoot, 'public', 'assets', 'social');
+  if (!fs.existsSync(from)) return [];
+  const made = [];
+  for (const name of fs.readdirSync(from).sort()) {
+    const file = path.join(from, name), st = fs.lstatSync(file);
+    if (!/^[A-Za-z0-9][A-Za-z0-9-]{0,80}\.jpg$/.test(name) || !st.isFile() || st.size > 8e6) continue;
+    const bytes = fs.readFileSync(file);
+    if (bytes[0] !== 0xff || bytes[1] !== 0xd8) continue;   // not a JPEG, whatever its name says
+    const there = path.join(to, name);
+    if (fs.existsSync(there)) {
+      if (!fs.readFileSync(there).equals(bytes)) throw new Error('content-sync: ' + name + ' is already published as another picture. Nothing was copied over it.');
+      continue;
+    }
+    fs.mkdirSync(to, { recursive: true });
+    fs.writeFileSync(there, bytes);
+    made.push(name);
+  }
+  return made;
 }
 
 function main() {
@@ -53,6 +79,8 @@ function main() {
       process.exit(2);
     }
     execFileSync(process.execPath, [path.join(here, 'import-content.mjs'), dir], { stdio: 'inherit' });
+    const cards = copyCards(dir, path.resolve(process.env.IMPORT_ROOT || '.'));
+    if (cards.length) console.log('content-sync: ' + cards.length + ' social card picture(s) copied to public/assets/social/');
   } finally {
     if (tmp) fs.rmSync(tmp, { recursive: true, force: true });
   }
