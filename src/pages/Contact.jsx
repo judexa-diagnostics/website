@@ -1,6 +1,6 @@
 import { FxScope } from '../redesign/fx/index.jsx';
 import ObfuscatedEmail from '../components/ObfuscatedEmail.jsx';
-import { FOUNDER_NAME, FOUNDER_TITLE, FOUNDER_EMAIL, COMPANY_POSTAL_ADDRESS, COMPANY_PHONE } from '../config.js';
+import { FOUNDER_NAME, FOUNDER_TITLE, SUPPORT_EMAIL, COMPANY_POSTAL_ADDRESS, COMPANY_PHONE } from '../config.js';
 
 // T3-10 (iPhone): the Locations list and the two answer-button rows sit between the person and this box, and the phone's
 // next/previous arrows skip buttons, so the box could stay under the keyboard. On focus, bring the whole box to the middle.
@@ -35,7 +35,7 @@ export default function Contact({ v }) {
           </div>
           <div data-fx="" data-fx-gap="80" style={{ display: "grid", gridTemplateColumns: "7.5rem 1fr", gap: "0.75rem", padding: "0.75rem 0", borderBottom: "1px solid #D9D0C2", fontSize: "0.875rem" }}>
             <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: "0.6875rem", letterSpacing: ".06em", textTransform: "uppercase", color: "#6B6257", paddingTop: "2px" }}>Founder</span>
-            <span>{FOUNDER_NAME}, {FOUNDER_TITLE} · <a href={`mailto:${FOUNDER_EMAIL}`} style={{ color: "#16130F", textDecoration: "underline" }}>{FOUNDER_EMAIL}</a></span>
+            <span>{FOUNDER_NAME}, {FOUNDER_TITLE} · <a href={`mailto:${SUPPORT_EMAIL}`} style={{ color: "#16130F", textDecoration: "underline" }}>{SUPPORT_EMAIL}</a></span>
           </div>
           <div data-fx="" data-fx-gap="80" style={{ display: "grid", gridTemplateColumns: "7.5rem 1fr", gap: "0.75rem", padding: "0.75rem 0", borderBottom: "1px solid #D9D0C2", fontSize: "0.875rem" }}>
             <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: "0.6875rem", letterSpacing: ".06em", textTransform: "uppercase", color: "#6B6257", paddingTop: "2px" }}>Office</span>
@@ -141,7 +141,7 @@ export default function Contact({ v }) {
               say so and give the other ways in. */}
           <noscript style={{ gridColumn: "1 / -1" }}>
             <p style={{ margin: "0", fontSize: "0.875rem", lineHeight: 1.5, color: "#B3261E" }}>
-              This form needs JavaScript to send. Email <a href={`mailto:${FOUNDER_EMAIL}`} style={{ color: "#B3261E", textDecoration: "underline" }}>{FOUNDER_EMAIL}</a> or call {COMPANY_PHONE}.
+              This form needs JavaScript to send. Email <a href={`mailto:${SUPPORT_EMAIL}`} style={{ color: "#B3261E", textDecoration: "underline" }}>{SUPPORT_EMAIL}</a> or call {COMPANY_PHONE}.
             </p>
           </noscript>
           <div style={{ gridColumn: "1 / -1", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.75rem", flexWrap: "wrap", paddingTop: "0.25rem" }}>
