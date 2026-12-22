@@ -13,8 +13,8 @@ const dist = path.resolve('dist');
 const ssrEntry = ['entry-server.js', 'entry-server.mjs'].map(f => path.resolve('dist-ssr', f)).find(f => fs.existsSync(f));
 if (!ssrEntry) throw new Error('prerender: dist-ssr/entry-server.js missing; run vite build --ssr src/entry-server.jsx --outDir dist-ssr first');
 const ssr = await import(pathToFileURL(ssrEntry).href);
-const { ROUTES, SITE, SITE_NAME, canonicalFor, routeFor, parentOf, industryMeta, TEAM, personAlt, COMPANY_LEGAL_NAME, COMPANY_POSTAL_ADDRESS, COMPANY_PHONE, COMPANY_LINKEDIN, pricing,
-  renderMarkdown, cachedGuide, GUIDES, HOME_FAQ, PRODUCTS, INDUSTRY_PAGES, TOOLS, OFFER, SOLUTION, POSITIONING, guideUpdated } = ssr;
+const { ROUTES, SITE, SITE_NAME, canonicalFor, routeFor, parentOf, industryMeta, TEAM, personAlt, COMPANY_LEGAL_NAME, COMPANY_POSTAL_ADDRESS, COMPANY_PHONE, COMPANY_SOCIALS, pricing,
+  renderMarkdown, cachedGuide, GUIDES, HOME_FAQ, PRODUCTS, INDUSTRY_PAGES, TOOLS, OFFER, SOLUTION, POSITIONING, guideUpdated, AG_FAQ, AG_PRICE, AG_PAY, AG_SEPARATE, AG_PRICE_PAGE } = ssr;
 // Per-page last-modified dates (scripts/lastmod.mjs keeps them; a page with no entry gets no <lastmod>).
 const LASTMOD = fs.existsSync(path.resolve('src/lastmod.json')) ? JSON.parse(fs.readFileSync(path.resolve('src/lastmod.json'), 'utf8')) : {};
 
@@ -54,7 +54,7 @@ const organization = {
   ...(COMPANY_PHONE ? { telephone: '+1-' + COMPANY_PHONE } : {}),
   contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', url: SITE + '/contact', ...(COMPANY_PHONE ? { telephone: '+1-' + COMPANY_PHONE } : {}), areaServed: 'US', availableLanguage: ['English', 'Spanish'] }],
   // The company's profiles elsewhere (search engines tie them to this organization).
-  ...(COMPANY_LINKEDIN ? { sameAs: [COMPANY_LINKEDIN] } : {}),
+  sameAs: COMPANY_SOCIALS.map(p => p.url),
   founder: founders.map(p => ({ '@id': p['@id'] }))
 };
 const website = { '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: SITE_NAME, inLanguage: ['en', 'es'], publisher: { '@id': ORG_ID } };
@@ -70,12 +70,12 @@ const crumbs = r => {
 const orgRef = { '@id': ORG_ID };
 const faqPage = items => ({ '@type': 'FAQPage', mainEntity: items.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 const personFor = name => people.find(p => p.name === name) || { '@type': 'Person', name };
-// inphox Device Operations as one piece of software: the Always Free plan and the sign-up credit as its free offers.
+// inphox Device Operations as one piece of software, with its plans as offers. Autograding's credit and prices are
+// Autograding's own offers (agApp): a plan price next to a grading feature reads as "grading needs that plan".
 const deviceOps = {
   '@type': 'SoftwareApplication', '@id': SITE + '/#device-operations', name: SOLUTION, applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web, Windows, macOS, iOS, Android', url: SITE + '/', publisher: orgRef, description: POSITIONING,
   offers: [
-    { '@type': 'Offer', name: '$2.00 Autograding credit', price: '0', priceCurrency: 'USD', description: OFFER, url: 'https://autograding.inphox.net/' },
     ...pricing.plans.filter(p => p.price != null).map(p => ({ '@type': 'Offer', name: p.name, price: String(p.price), priceCurrency: 'USD', url: SITE + '/pricing', category: 'subscription' }))
   ]
 };
@@ -83,16 +83,23 @@ const deviceOps = {
 const inventoryApp = {
   '@type': 'SoftwareApplication', '@id': SITE + '/#inventory', name: 'inphox Inventory', applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web, Windows, macOS, iOS, Android', url: SITE + '/', publisher: { '@id': ORG_ID },
-  description: 'Device testing, verified cryptographic data erasure, cosmetic grading, inventory by location, repairs and sales for businesses that buy and resell used electronics.',
+  description: 'Device testing, verified cryptographic data erasure, inventory by location, repairs and sales for businesses that buy and resell used electronics. inphox Autograding is a separate product with its own prices.',
   offers: pricing.plans.filter(p => p.price != null).map(p => ({ '@type': 'Offer', name: p.name, price: String(p.price), priceCurrency: 'USD', url: SITE + '/pricing', category: 'subscription' }))
 };
 const agApp = lang => ({
   '@type': 'SoftwareApplication', '@id': SITE + '/autograding#app', name: 'inphox Autograding', applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web', url: 'https://autograding.inphox.net/', inLanguage: lang, publisher: { '@id': ORG_ID },
   description: lang === 'es'
-    ? 'Calificación cosmética automática con IA para teléfonos, tabletas, laptops y relojes usados, con API abierta y cero retención de datos.'
-    : 'AI cosmetic grading for used phones, tablets, laptops and watches from photos, with an open API and zero data retention.',
-  offers: { '@type': 'Offer', price: '0.10', priceCurrency: 'USD', description: lang === 'es' ? 'Máximo por dispositivo calificado, con créditos prepagados' : 'At most per graded device, from prepaid credits', url: 'https://autograding.inphox.net/api/docs#pricing' }
+    ? 'Calificación cosmética de teléfonos, tabletas, laptops y relojes usados con fotos, con API abierta y cero retención de datos. ' + AG_PAY.es + ' ' + AG_SEPARATE.es
+    : 'Cosmetic grading of used phones, tablets, laptops and watches from photos, with an open API and zero data retention. ' + AG_PAY.en + ' ' + AG_SEPARATE.en,
+  // Pay per use: the price of one photo, and the most a device's standard sides cost. No subscription offer exists.
+  offers: [
+    { '@type': 'Offer', name: lang === 'es' ? 'Por foto' : 'Per photo', price: AG_PRICE.photo.toFixed(2), priceCurrency: 'USD', url: AG_PRICE_PAGE, eligibleRegion: 'US',
+      priceSpecification: { '@type': 'UnitPriceSpecification', price: AG_PRICE.photo.toFixed(2), priceCurrency: 'USD', unitText: lang === 'es' ? 'foto' : 'photo' } },
+    { '@type': 'Offer', name: lang === 'es' ? 'Máximo por dispositivo (lados estándar)' : 'At most per device (standard sides)', price: AG_PRICE.device.toFixed(2), priceCurrency: 'USD', url: AG_PRICE_PAGE, eligibleRegion: 'US',
+      priceSpecification: { '@type': 'UnitPriceSpecification', price: AG_PRICE.device.toFixed(2), priceCurrency: 'USD', unitText: lang === 'es' ? 'dispositivo' : 'device' } },
+    { '@type': 'Offer', name: lang === 'es' ? 'Crédito único de $2.00 para cuentas nuevas' : 'One-time $2.00 credit for a new account', price: '0', priceCurrency: 'USD', description: OFFER, url: 'https://autograding.inphox.net/', eligibleRegion: 'US' }
+  ]
 });
 const graphFor = r => {
   const page = r.page, g = [];
@@ -115,11 +122,13 @@ const graphFor = r => {
   }
   if (page === 'home') g.push(organization, website, deviceOps, inventoryApp, faqPage(HOME_FAQ));
   else if (page === 'about') g.push({ '@type': 'AboutPage', '@id': SITE + '/about', url: SITE + '/about', name: 'About inphox', about: { '@id': ORG_ID } }, organization, ...people);
-  else if (page === 'autograding') g.push(agApp(r.lang || 'en'));
+  else if (page === 'autograding') g.push(agApp(r.lang || 'en'), faqPage(AG_FAQ[r.lang || 'en']));
   else if (industryMeta(page)) {
     // An industry page: the page itself, about the Autograding product, under inphox > Autograding > <industry>.
     const lang = r.lang || 'en', m = industryMeta(page)[lang];
     g.push({ '@type': 'WebPage', '@id': canonicalFor(page, lang), url: canonicalFor(page, lang), name: r.title, description: r.description, inLanguage: lang, about: { '@id': SITE + '/autograding#app' }, publisher: { '@id': ORG_ID } },
+      // The questions shown on the page, marked up as they are shown.
+      ...(ssr.INDUSTRIES && ssr.INDUSTRIES[page.slice(3)]?.[lang]?.faq?.length ? [faqPage(ssr.INDUSTRIES[page.slice(3)][lang].faq)] : []),
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: SITE_NAME, item: SITE + '/' },
         { '@type': 'ListItem', position: 2, name: 'Autograding', item: canonicalFor('autograding', lang) },

@@ -8,8 +8,12 @@
 // goes to the inphox hub's sign-up with the plan's code (`signupUrl`); the hub checks
 // the code, takes the card and shows "You picked <Plan>".
 
+import { AG_FAQ, AG_PAY, AG_SEPARATE, AG_US_ONLY, AG_PRICE_PAGE } from './autograding/faq.js';
+
 /** Every device check past a plan's included amount costs this, on every plan. */
 export const OVERAGE_PER_CHECK = 0.5;
+/** The pricing page's note on Autograding: it is not on these plans. */
+export const AG_NOTE = { h: 'Looking for Autograding prices?', p: `${AG_SEPARATE.en} ${AG_PAY.en} ${AG_US_ONLY.en}`, href: AG_PRICE_PAGE, cta: 'See Autograding prices', about: 'About Autograding' };
 
 /** The inphox hub, where sign-up lives. VITE_HUB_URL (config.js) overrides it for previews. */
 export const DEFAULT_HUB_URL = 'https://home.inphox.net';
@@ -98,6 +102,8 @@ export const CARD_PROMISE = `A credit or debit card is required. We will NEVER c
 
 /** Enterprise's price line: a contract, not a list price (redesign brief 2026-11-09 §5). */
 export const CONTRACT_PRICE = 'Custom contract';
+/** Shown with every price (tax handling 2026-12-03): taxes are calculated at checkout from the billing address and added on top. */
+export const TAX_NOTE = 'Prices exclude applicable taxes.';
 
 export const pricing = {
   plans: [
@@ -154,7 +160,10 @@ export const pricing = {
     {
       q: 'Where do I pay?',
       a: 'Not on this website. Pick a plan and you continue to inphox sign-up, where you add your card.'
-    }
+    },
+    { q: 'Do I need one of these plans to use Autograding?', a: AG_FAQ.en[0].a.replace(/^No\. /, 'No. These are inphox Device Operations plans. ') },
+    { q: AG_FAQ.en[1].q, a: AG_FAQ.en[1].a },
+    { q: AG_FAQ.en[4].q, a: AG_FAQ.en[4].a }
   ]
 };
 
@@ -185,6 +194,7 @@ export function planCard(plan) {
     per: plan.price == null ? '' : '/ month',
     checks: plan.checksIncluded == null ? 'Checks included are set in your contract' : `${count(plan.checksIncluded)} device checks included a month`,
     overage: overageLine(plan),
+    tax: TAX_NOTE,
     limits: plan.talkToSales ? ['Unlimited staff and locations'] : [
       plan.staff === 0 ? 'Owner only, no staff accounts' : `${plan.staff == null ? 'Unlimited' : 'Up to ' + count(plan.staff)} staff`,
       plan.locations == null ? 'Unlimited locations' : plan.locations === 1 ? '1 location' : `Up to ${count(plan.locations)} locations`
@@ -242,6 +252,6 @@ export function compareRows() {
 export function plainPlans() {
   return pricing.plans.map(p => {
     const c = planCard(p);
-    return { name: c.name, price: c.priceStr + (c.per ? ' ' + c.per : ''), checks: c.checks, overage: c.overage, note: c.cardNote };
+    return { name: c.name, price: c.priceStr + (c.per ? ' ' + c.per : ''), checks: c.checks, overage: c.overage, tax: c.tax, note: c.cardNote };
   });
 }

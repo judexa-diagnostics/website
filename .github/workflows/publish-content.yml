@@ -1,0 +1,73 @@
+name: Publish content
+
+# Brings the reviewed pages of judexa-diagnostics/website-content into the site without a person copying anything
+# (scripts/content-sync.mjs), then runs the tests and the site build on the result.
+# - Nothing changed: the run ends green and says so. That is a normal outcome.
+# - Something changed and the repository variable PUBLISHING_ENABLED is "true": the change is committed to main, which
+#   deploys it. The deploy is then checked and announced by "After a production deploy".
+# - Something changed and the variable is anything else: nothing is committed; the run lists what would change.
+# A failed test or build commits nothing and fails the run (GitHub emails whoever owns the schedule).
+# Needs the repository secret CONTENT_READ_TOKEN: a fine-grained token with Contents: read on website-content only.
+on:
+  schedule:
+    - cron: "23 16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: publish-content
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PUBLISHING_ENABLED: ${{ vars.PUBLISHING_ENABLED }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm ci --no-audit --no-fund
+      - name: Import the content
+        env:
+          CONTENT_READ_TOKEN: ${{ secrets.CONTENT_READ_TOKEN }}
+        run: node scripts/content-sync.mjs
+      - name: What changed
+        id: diff
+        run: |
+          git add -A src public
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "### Nothing to publish: the site already matches the content repository." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            { echo "### Pages that change"; echo '```'; git diff --cached --stat | tail -40; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Tests
+        if: steps.diff.outputs.changed == 'true'
+        run: npm test
+      # The sitemap dates are read from the built pages, so: build, move the dates of the pages whose words changed, build
+      # again with those dates. lastmod.mjs fails, changing nothing, when the build is missing or has lost many pages.
+      - name: The site build, the sitemap dates, and the build with them
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          npm run build:site
+          node scripts/lastmod.mjs --write
+          npm run build:site
+          git add -A src public
+          { echo "### What is committed"; echo '```'; git diff --cached --stat | tail -40; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish, or say what would be published
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          if [ "$PUBLISHING_ENABLED" != "true" ]; then
+            echo "Not committed: PUBLISHING_ENABLED is not true. The tests and the build passed on this change." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Content: pages from website-content"
+          git push
+          echo "Committed to main: $(git rev-parse --short HEAD). The deploy follows." >> "$GITHUB_STEP_SUMMARY"

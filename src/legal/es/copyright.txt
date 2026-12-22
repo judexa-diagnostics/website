@@ -1,4 +1,4 @@
-Version: 2026-11-14
+Version: 2026-12-22
 Title: Derechos de autor y abuso
 
 Esta es una traducción al español para tu comodidad. La versión en inglés es la que rige; si hay alguna diferencia entre ambas, prevalece la versión en inglés.
@@ -13,6 +13,6 @@ inphox respeta los derechos de autor y espera que sus usuarios hagan lo mismo. E
 
 4. Infractores reincidentes. Suspendemos o cerramos las cuentas de los usuarios que infringen repetidamente. Enviar avisos o contranotificaciones falsos puede hacerte responsable de daños (17 U.S.C. 512(f)).
 
-5. Agente de derechos de autor. Envía los avisos por correo electrónico a support@inphox.net con "Copyright" en el asunto, o por correo postal a inphox LLC, Attn: Copyright Agent, a la dirección postal que aparece al final de cada página.
+5. Agente de derechos de autor. Nuestro agente designado está registrado en la Oficina de Derechos de Autor de EE. UU. (registro DMCA-1090527): Christopher Luk, inphox LLC, 375 South 9th Street, San Jose, CA 95112; teléfono (916) 582-9140; correo electrónico christopher@inphox.net. Pon "Copyright" en el asunto de un aviso por correo electrónico.
 
 6. Otros abusos. Para reportar un fraude, un dispositivo robado, acoso u otro mal uso de inphox, escribe a support@inphox.net con los detalles. Revisamos cada reporte y podemos quitar contenido o suspender cuentas conforme a nuestros Términos del servicio.

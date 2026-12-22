@@ -72,6 +72,23 @@ test('a page view and a click go to inphox\'s own app only, with the page, the b
   });
 });
 
+test('from an article, a link to a product page is counted as the article\'s call to action; from any other page it is not', async () => {
+  const { linkClicked } = await import('../src/analytics.js');
+  await withBrowser({}, async (sent) => {
+    globalThis.location.origin = 'https://www.inphox.net';
+    linkClicked(link('/autograding'), 'learn/phone-grading-scale');
+    linkClicked(link('/es/diagnostics'), 'blog/factory-reset-vs-data-erasure');
+    linkClicked(link('/contact'), 'learn/phonecheck-alternative');
+    linkClicked(link('/learn/imei-explained'), 'learn/phone-grading-scale');   // another article: not a call to action
+    linkClicked(link('/autograding'), 'home');                                 // not from an article
+    linkClicked(link('https://example.com/autograding'), 'learn/phone-grading-scale');   // not our site
+    assert.deepEqual(sent.map(s => JSON.parse(s.options.body).events[0]), [
+      { name: 'site_cta_clicked', props: { page: 'learn/phone-grading-scale', dest: 'autograding', via: 'article' } },
+      { name: 'site_cta_clicked', props: { page: 'blog/factory-reset-vs-data-erasure', dest: 'diagnostics', via: 'article' } },
+      { name: 'site_cta_clicked', props: { page: 'learn/phonecheck-alternative', dest: 'contact', via: 'article' } }]);
+  });
+});
+
 test('only clean values of the named keys leave the browser', async () => {
   const { payload } = await import('../src/analytics.js');
   const p = JSON.parse(payload('x', [{ name: 'site_page_viewed', props: { page: 'home', utm_source: '<script>', ref: 'w3-acme', email: 'a@b.c d' } }]));
@@ -128,5 +145,24 @@ test('statistics never get in the way: a browser without fetch, or one whose fet
       linkClicked(link('/contact?via=itad-close'), 'ag-itad');
     }
     await new Promise(done => setImmediate(done));
+  });
+});
+
+test('a page reached by a click inside the site still carries the tags the visitor arrived with', async () => {
+  await withBrowser({}, async (sent) => {
+    const { pageViewed } = await import('../src/analytics.js');
+    const { keepVisitorTags } = await import('../src/chrome.js');
+    globalThis.location = { href: 'https://www.inphox.net/learn/a?utm_source=linkedin&utm_campaign=g07&ref=w3-acme', pathname: '/learn/a', search: '?utm_source=linkedin&utm_campaign=g07&ref=w3-acme' };
+    keepVisitorTags(location.search);   // main.jsx does this once, on landing
+    globalThis.location = { href: 'https://www.inphox.net/autograding', pathname: '/autograding', search: '' };
+    pageViewed('autograding', 'en');
+    const props = JSON.parse(sent.at(-1).options.body).events[0].props;
+    assert.deepEqual([props.utm_source, props.utm_campaign, props.ref], ['linkedin', 'g07', 'w3-acme']);
+    // a visitor who brought no tags sends none: the website's own tags are for links into the app, not for page views
+    sessionStorage.setItem('inphox_ag_utm', 'null'); sessionStorage.setItem('inphox_ag_ref', '');
+    globalThis.location = { href: 'https://www.inphox.net/pricing', pathname: '/pricing', search: '' };
+    pageViewed('pricing', 'en');
+    const plain = JSON.parse(sent.at(-1).options.body).events[0].props;
+    assert.deepEqual([plain.utm_source, plain.utm_campaign, plain.ref], [undefined, undefined, undefined]);
   });
 });

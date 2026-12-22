@@ -3,8 +3,8 @@
 // photos in, a 0-100 score, an A-D grade and findings per side; grading standards (profiles) with versions; View as;
 // compare across accounts through a share link; external_id and metadata; batches and CSV export; webhooks;
 // idempotency; drafts and retakes; the battery swelling check; prepaid credits. Anything else is a question for a
-// pilot, and is worded as one. Examples are marked as examples. Founder rules (2026-11-27): "7–8 seconds", "high
-// accuracy" on scratches, never "every" flaw, never "millions"; no Spanish-language support is promised.
+// pilot, and is worded as one. Examples are marked as examples. Founder rules (2026-11-27; speed 2026-12-22: no statement of how long a grade takes until a benchmark exists): no accuracy
+// claim until a published study backs one (2026-12-22), never "every" flaw, never "millions"; no Spanish-language support is promised.
 // cta.to: start (sign up in the app), contact, docs, developers (API keys), pricing, example (#example on the page).
 
 export const INDUSTRIES = {
@@ -17,7 +17,7 @@ export const INDUSTRIES = {
       cta: { primary: { label: 'Grade a device', to: 'start' }, secondary: { label: 'Discuss a buyback integration', to: 'contact' } },
       flow: { k: 'Where it fits', h: 'A photo record between the quote and the receiving bench.', steps: [
         ['Seller or staff take photos', 'Front, back and edges, with a phone. One photo per side, cropped to the device.'],
-        ['A grade in about 7–8 seconds', 'For the whole device, every side: a 0-100 score, an A to D grade and the findings on each side.'],
+        ['A grade from photos', 'For the whole device, every side: a 0-100 score, an A to D grade and the findings on each side.'],
         ['Your standard decides the grade', 'Your points per scratch, dent and crack, your grade cut-offs.'],
         ['Receiving compares', 'The device in hand is checked against the photo record, side by side.']
       ] },
@@ -52,7 +52,7 @@ export const INDUSTRIES = {
       cta: { primary: { label: 'Califica un dispositivo', to: 'start' }, secondary: { label: 'Habla de una integración de recompra', to: 'contact' } },
       flow: { k: 'Dónde encaja', h: 'Un registro con fotos entre la cotización y la mesa de recepción.', steps: [
         ['El vendedor o tu personal toma fotos', 'Frente, reverso y bordes, con un teléfono. Una foto por lado, recortada al dispositivo.'],
-        ['Una calificación en 7–8 segundos', 'Para todo el dispositivo, todos sus lados: una puntuación de 0 a 100, una calificación de la A a la D y los hallazgos de cada lado.'],
+        ['Una calificación con fotos', 'Para todo el dispositivo, todos sus lados: una puntuación de 0 a 100, una calificación de la A a la D y los hallazgos de cada lado.'],
         ['Tu estándar decide la calificación', 'Tus puntos por rayón, abolladura y grieta, y tus límites entre calificaciones.'],
         ['Recepción compara', 'El dispositivo en mano se revisa contra el registro con fotos, lado por lado.']
       ] },
@@ -117,7 +117,9 @@ export const INDUSTRIES = {
       faq: [
         { q: 'Does this replace our ITAD platform?', a: 'No. It adds a cosmetic grade to the records you already keep, through the API, webhooks or CSV export.' },
         { q: 'Can we keep photos out of storage?', a: 'Yes. Turn on zero data retention and photos are deleted as soon as each device is graded; the findings and the grade remain. It is an account setting, and a grade made with it can still be compared, but it has no public share page.' },
-        { q: 'What does a pilot measure?', a: 'Grade variation against your graders, capture time per device, operator workload and rework. We do not promise a result before it is measured on your devices.' }
+        { q: 'What does a pilot measure?', a: 'Grade variation against your graders, capture time per device, operator workload and rework. We do not promise a result before it is measured on your devices.' },
+        { q: 'How do prices change with volume?', a: 'The price per photo falls with what the account has bought in the last 12 months: $0.06 to start, $0.05 after $100 and $0.04 after $500, with the most a device’s standard sides can cost falling from $0.10 to $0.08 and $0.06. It is prepaid, with no subscription. An annual agreement is available for programs that need invoices or larger purchases.' },
+        { q: 'What should we plan for when sending thousands of assets?', a: 'The API takes about 10 requests a second per network address and answers 429 with a Retry-After header past that. Up to 20,000 devices can wait per account, and every account is served in turn. No throughput figure is published; a pilot on your own devices is how to measure it.' }
       ],
       close: { h: 'Bring a sample of your inventory.', p: 'Tell us your grading standard and volume, and we will set up a side-by-side evaluation.' }
     },
@@ -154,7 +156,9 @@ export const INDUSTRIES = {
       faq: [
         { q: '¿Esto reemplaza nuestra plataforma ITAD?', a: 'No. Suma una calificación estética a los registros que ya llevas, por API, webhooks o exportación CSV.' },
         { q: '¿Podemos evitar que se guarden las fotos?', a: 'Sí. Activa la retención cero y las fotos se borran en cuanto se califica cada dispositivo; los hallazgos y la calificación se conservan. Es un ajuste de la cuenta, y una calificación hecha así se puede comparar, pero no tiene página pública.' },
-        { q: '¿Qué mide una prueba piloto?', a: 'La variación frente a tus evaluadores, el tiempo de captura por dispositivo, la carga de los operadores y el retrabajo. No prometemos un resultado antes de medirlo con tus dispositivos.' }
+        { q: '¿Qué mide una prueba piloto?', a: 'La variación frente a tus evaluadores, el tiempo de captura por dispositivo, la carga de los operadores y el retrabajo. No prometemos un resultado antes de medirlo con tus dispositivos.' },
+        { q: '¿Cómo cambian los precios con el volumen?', a: 'El precio por foto baja según lo que la cuenta compró en los últimos 12 meses: $0.06 al inicio, $0.05 después de $100 y $0.04 después de $500; el máximo por los lados estándar de un dispositivo baja de $0.10 a $0.08 y $0.06. Es prepago, sin suscripción. Hay un acuerdo anual para programas que necesitan facturas o compras mayores.' },
+        { q: '¿Qué debemos prever al enviar miles de activos?', a: 'La API acepta unas 10 solicitudes por segundo por dirección de red y, pasado eso, responde 429 con un encabezado Retry-After. Hasta 20,000 dispositivos pueden esperar por cuenta, y cada cuenta se atiende por turnos. No hay una cifra de rendimiento publicada; un piloto con tus propios dispositivos es la forma de medirla.' }
       ],
       close: { h: 'Trae una muestra de tu inventario.', p: 'Cuéntanos tu estándar de calificación y tu volumen, y preparamos una evaluación lado a lado.' }
     }
@@ -169,7 +173,7 @@ export const INDUSTRIES = {
       cta: { primary: { label: 'Start grading free', to: 'start' }, secondary: { label: 'See a real graded device', to: 'sample' } },
       flow: { k: 'How it works', h: 'Three steps, the first time and every time.', steps: [
         ['Photograph', 'The app’s camera walks you round the device: front, back and edges.'],
-        ['Read the grade', 'A score, a grade and what was found on each side, in about 7–8 seconds for the whole device.'],
+        ['Read the grade', 'A score, a grade and what was found on each side, for the whole device.'],
         ['Use it', 'Show the customer, send a share link, or note the grade on your ticket.']
       ] },
       sections: [
@@ -190,7 +194,7 @@ export const INDUSTRIES = {
         { q: 'Is there a monthly fee?', a: 'No subscription is required: you add prepaid credits and each graded device uses some. See the pricing page for today’s numbers.' },
         { q: 'Can my staff use it?', a: 'Yes. Everyone grades with the same standard, so the result does not depend on who took the photos.' }
       ],
-      close: { h: 'Grade your next device with us.', p: 'Sign up free and see the result in seconds.' }
+      close: { h: 'Grade your next device with us.', p: 'Sign up free and see the result.' }
     },
     es: {
       kicker: 'Autograding para talleres de reparación',
@@ -199,7 +203,7 @@ export const INDUSTRIES = {
       cta: { primary: { label: 'Empieza a calificar gratis', to: 'start' }, secondary: { label: 'Ve un dispositivo calificado real', to: 'sample' } },
       flow: { k: 'Cómo funciona', h: 'Tres pasos, la primera vez y siempre.', steps: [
         ['Fotografía', 'La cámara de la app te guía alrededor del dispositivo: frente, reverso y bordes.'],
-        ['Lee la calificación', 'Una puntuación, una calificación y lo que se encontró en cada lado, en 7–8 segundos por dispositivo completo.'],
+        ['Lee la calificación', 'Una puntuación, una calificación y lo que se encontró en cada lado, por dispositivo completo.'],
         ['Úsala', 'Muéstrala al cliente, envía un enlace o anótala en tu orden de servicio.']
       ] },
       sections: [
@@ -220,7 +224,7 @@ export const INDUSTRIES = {
         { q: '¿Hay una cuota mensual?', a: 'No se requiere suscripción: agregas créditos prepagados y cada dispositivo calificado usa una parte. Consulta la página de precios para los números de hoy.' },
         { q: '¿Mi personal puede usarlo?', a: 'Sí. Todos califican con el mismo estándar, así que el resultado no depende de quién tomó las fotos.' }
       ],
-      close: { h: 'Califica tu próximo dispositivo con nosotros.', p: 'Regístrate gratis y ve el resultado en segundos.' }
+      close: { h: 'Califica tu próximo dispositivo con nosotros.', p: 'Regístrate gratis y ve el resultado.' }
     }
   },
 
@@ -255,7 +259,9 @@ export const INDUSTRIES = {
       faq: [
         { q: 'Is there a sandbox?', a: 'Not a separate one. New accounts get $2.00 in Autograding credit, added when you create the account, and failed devices are never charged, so you can test against the live API.' },
         { q: 'How do we verify webhooks?', a: 'Each delivery is signed with HMAC-SHA256 per Standard Webhooks; the docs include a Python verifier and the retry schedule.' },
-        { q: 'Can our users bring their own grading standard?', a: 'Yes. Create a profile per standard through /v1/profiles and pass its profile_id, or set it as the default.' }
+        { q: 'Can our users bring their own grading standard?', a: 'Yes. Create a profile per standard through /v1/profiles and pass its profile_id, or set it as the default.' },
+        { q: 'What are the rate limits?', a: 'About 10 requests a second per network address, with bursts allowed; past that the API answers 429 and a Retry-After header says when to try again. Up to 20,000 devices can wait in one account’s queue. Beyond that, your credit balance is the only limit on how much you grade.' },
+        { q: 'How is high volume priced?', a: 'By what the account has bought in the last 12 months: $0.06 a photo, then $0.05 after $100 and $0.04 after $500. The same prices apply in the app and the API, with no plan. Annual agreements cover larger volumes.' }
       ],
       close: { h: 'Read the docs, then grade your first device.', p: 'Public documentation, an OpenAPI file and prepaid usage. No sales call required.' }
     },
@@ -287,7 +293,9 @@ export const INDUSTRIES = {
       faq: [
         { q: '¿Hay un entorno de pruebas?', a: 'No uno aparte. Las cuentas nuevas reciben $2.00 de crédito de Autograding al crear la cuenta, y los dispositivos fallidos nunca se cobran, así que puedes probar contra la API real.' },
         { q: '¿Cómo verificamos los webhooks?', a: 'Cada entrega va firmada con HMAC-SHA256 según Standard Webhooks; la documentación incluye un verificador en Python y el calendario de reintentos.' },
-        { q: '¿Nuestros usuarios pueden usar su propio estándar?', a: 'Sí. Crea un perfil por estándar con /v1/profiles y pasa su profile_id, o márcalo como predeterminado.' }
+        { q: '¿Nuestros usuarios pueden usar su propio estándar?', a: 'Sí. Crea un perfil por estándar con /v1/profiles y pasa su profile_id, o márcalo como predeterminado.' },
+        { q: '¿Cuáles son los límites de solicitudes?', a: 'Unas 10 solicitudes por segundo por dirección de red, con ráfagas permitidas; pasado eso la API responde 429 y un encabezado Retry-After indica cuándo reintentar. Hasta 20,000 dispositivos pueden esperar en la cola de una cuenta. Fuera de eso, tu saldo de créditos es el único límite de cuánto calificas.' },
+        { q: '¿Cómo se cobra el volumen alto?', a: 'Según lo que la cuenta compró en los últimos 12 meses: $0.06 por foto, luego $0.05 después de $100 y $0.04 después de $500. Los mismos precios valen en la app y en la API, sin plan. Los acuerdos anuales cubren volúmenes mayores.' }
       ],
       close: { h: 'Lee la documentación y califica tu primer dispositivo.', p: 'Documentación pública, un archivo OpenAPI y uso prepagado. Sin llamada de ventas.' }
     }
@@ -321,7 +329,9 @@ export const INDUSTRIES = {
       faq: [
         { q: 'Does the supplier need an account?', a: 'Yes, to grade and share. You need one to compare: a comparison requires an API key or a signed-in session.' },
         { q: 'Can a supplier fake a grade with this?', a: 'A share link names one stored inspection made from the supplier’s photos. It cannot prove those photos show the unit you receive; spot-check on arrival.' },
-        { q: 'What does comparing cost?', a: 'Nothing. Comparing and View as re-read an existing inspection; nothing is graded again.' }
+        { q: 'What does comparing cost?', a: 'Nothing. Comparing and View as re-read an existing inspection; nothing is graded again.' },
+        { q: 'What does grading a large lot cost?', a: 'You pay per graded device from prepaid credits: $0.06 a photo and at most $0.10 for a device’s standard sides. After $100 of purchases in 12 months that becomes $0.05 and $0.08, and after $500 it becomes $0.04 and $0.06. There is no plan or monthly fee. Larger volumes can be priced under an annual agreement: contact us.' },
+        { q: 'Is there a cap on lot size?', a: 'A batch can hold any number of devices, and up to 20,000 devices can wait in one account’s queue at a time. We have not published a throughput figure, so time a sample lot before you plan a large one.' }
       ],
       close: { h: 'Grade a sample of your next lot.', p: 'Sign up, set your buying standard and grade a handful of devices.' }
     },
@@ -351,7 +361,9 @@ export const INDUSTRIES = {
       faq: [
         { q: '¿El proveedor necesita una cuenta?', a: 'Sí, para calificar y compartir. Tú necesitas una para comparar: una comparación requiere una clave de API o una sesión iniciada.' },
         { q: '¿Un proveedor podría falsear una calificación?', a: 'Un enlace compartido nombra una inspección guardada, hecha con las fotos del proveedor. No puede probar que esas fotos muestren la unidad que recibes; revisa muestras al llegar.' },
-        { q: '¿Cuánto cuesta comparar?', a: 'Nada. Comparar y View as releen una inspección existente; nada se vuelve a calificar.' }
+        { q: '¿Cuánto cuesta comparar?', a: 'Nada. Comparar y View as releen una inspección existente; nada se vuelve a calificar.' },
+        { q: '¿Cuánto cuesta calificar un lote grande?', a: 'Pagas por dispositivo calificado con créditos prepagados: $0.06 por foto y como máximo $0.10 por los lados estándar de un dispositivo. Después de $100 en compras en 12 meses pasa a $0.05 y $0.08, y después de $500 a $0.04 y $0.06. No hay plan ni cuota mensual. Los volúmenes mayores pueden tener precio con un acuerdo anual: contáctanos.' },
+        { q: '¿Hay un tope para el tamaño del lote?', a: 'Un lote puede tener cualquier número de dispositivos, y hasta 20,000 dispositivos pueden esperar a la vez en la cola de una cuenta. No hemos publicado una cifra de rendimiento, así que mide un lote de muestra antes de planear uno grande.' }
       ],
       close: { h: 'Califica una muestra de tu próximo lote.', p: 'Regístrate, define tu estándar de compra y califica algunos dispositivos.' }
     }
@@ -385,7 +397,8 @@ export const INDUSTRIES = {
       faq: [
         { q: 'Do I pay for each stage?', a: 'Yes, each grade is a separate graded device. Re-reading an existing grade under another standard (View as) is free.' },
         { q: 'Can buyers see the intake grade?', a: 'Only what you share. A share link names one grade; share the final one.' },
-        { q: 'Does it grade laptops?', a: 'Yes: phones, tablets, laptops (lid, bottom, keyboard, screen and edges) and smartwatches.' }
+        { q: 'Does it grade laptops?', a: 'Yes: phones, tablets, laptops (lid, bottom, keyboard, screen and edges) and smartwatches.' },
+        { q: 'Do we need a plan or a contract as volume grows?', a: 'No. Grading stays pay per device from prepaid credits, and the price drops as you buy more: $0.06 a photo at first, $0.05 once you have bought $100 in 12 months and $0.04 once you have bought $500. If you want invoices or larger purchases, ask us about an annual agreement.' }
       ],
       close: { h: 'Grade your next intake.', p: 'Sign up and see the findings that route the work.' }
     },
@@ -415,7 +428,8 @@ export const INDUSTRIES = {
       faq: [
         { q: '¿Pago cada etapa?', a: 'Sí, cada calificación es un dispositivo calificado aparte. Releer una calificación existente con otro estándar (View as) es gratis.' },
         { q: '¿Los compradores pueden ver la calificación de recepción?', a: 'Solo lo que compartas. Un enlace nombra una calificación; comparte la final.' },
-        { q: '¿Califica laptops?', a: 'Sí: teléfonos, tabletas, laptops (tapa, base, teclado, pantalla y bordes) y relojes inteligentes.' }
+        { q: '¿Califica laptops?', a: 'Sí: teléfonos, tabletas, laptops (tapa, base, teclado, pantalla y bordes) y relojes inteligentes.' },
+        { q: '¿Necesitamos un plan o un contrato al crecer el volumen?', a: 'No. La calificación sigue siendo de pago por dispositivo con créditos prepagados, y el precio baja al comprar más: $0.06 por foto al principio, $0.05 cuando compraste $100 en 12 meses y $0.04 cuando compraste $500. Si quieres facturas o compras mayores, pregúntanos por un acuerdo anual.' }
       ],
       close: { h: 'Califica tu próxima recepción.', p: 'Regístrate y ve los hallazgos que dirigen el trabajo.' }
     }

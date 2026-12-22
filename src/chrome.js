@@ -63,7 +63,8 @@ export const visitorRef = () => {
   if (typeof window === 'undefined') return '';
   try { return cleanRef(sessionStorage.getItem(REF_KEY)); } catch (e) { return ''; }
 };
-const visitorTags = () => {
+/** The utm_* tags the visitor arrived with, kept for the visit, or null. */
+export const visitorTags = () => {
   if (typeof window === 'undefined') return null;
   try { return JSON.parse(sessionStorage.getItem(TAGS_KEY) || 'null'); } catch (e) { return null; }
 };
@@ -93,6 +94,8 @@ export function agQuery(content, lang = 'en', ref = '', visitor = visitorTags())
 }
 /** The Autograding sign-up, with the visitor's ?ref= (kept by the page) and tags passed on. */
 export const agStartUrl = (content, lang = 'en', ref = '') => `${AG_APP}/?${agQuery(content, lang, ref)}`;
+/** The free grade without an account, in the app (its /try page), with the same tags. */
+export const agTryUrl = (content, lang = 'en', ref = '') => `${AG_APP}/try?${agQuery(content, lang, ref)}`;
 
 export const CHROME = {
   en: {
@@ -103,7 +106,7 @@ export const CHROME = {
     menu: 'Menu', close: 'Close', language: 'Language',
     switchTo: 'Switch product',
     invDesc: 'Testing, erasure, inventory, repairs and sales for your shop',
-    agDesc: 'Grade any device from photos in 7–8 seconds',
+    agDesc: 'Grade used devices from photos',
     agMenu: [
       ['Autograding overview', '/autograding', 'What it grades, how, and what it costs'],
       ['Autograding pricing', AG_PRICING, 'Prepaid credits: 6¢ a photo, at most 10¢ a device'],
@@ -130,7 +133,7 @@ export const CHROME = {
     menu: 'Menú', close: 'Cerrar', language: 'Idioma',
     switchTo: 'Cambiar de producto',
     invDesc: 'Pruebas, borrado, inventario, reparaciones y ventas para tu negocio',
-    agDesc: 'Califica cualquier dispositivo con fotos en 7–8 segundos',
+    agDesc: 'Califica dispositivos usados con fotos',
     agMenu: [
       ['Autograding: resumen', '/es/autograding', 'Qué califica, cómo y cuánto cuesta'],
       ['Precios de Autograding', AG_PRICING, 'Créditos prepagados: 6¢ por foto, máximo 10¢ por dispositivo'],

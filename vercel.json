@@ -56,18 +56,193 @@
       "permanent": true
     },
     {
+      "source": "/glossary/:term",
+      "destination": "/learn/glossary",
+      "permanent": true
+    },
+    {
       "source": "/guides",
       "destination": "/learn",
       "permanent": true
     },
     {
-      "source": "/guides/phone-grading-scale",
-      "destination": "/learn/phone-grading-scale",
+      "source": "/tools/imei-check",
+      "destination": "/tools/imei-checker",
       "permanent": true
     },
     {
-      "source": "/guides/imei-explained",
-      "destination": "/learn/imei-explained",
+      "source": "/alternatives/blancco",
+      "destination": "/learn/blancco-alternative",
+      "permanent": true
+    },
+    {
+      "source": "/alternatives/nsys",
+      "destination": "/learn/nsys-alternative",
+      "permanent": true
+    },
+    {
+      "source": "/alternatives/phonecheck",
+      "destination": "/learn/phonecheck-alternative",
+      "permanent": true
+    },
+    {
+      "source": "/compare/phonecheck-vs-nsys",
+      "destination": "/learn/phonecheck-vs-nsys",
+      "permanent": true
+    },
+    {
+      "source": "/compare/pricing",
+      "destination": "/learn/phone-diagnostics-software-pricing",
+      "permanent": true
+    },
+    {
+      "source": "/defects",
+      "destination": "/learn/phone-defect-library",
+      "permanent": true
+    },
+    {
+      "source": "/defects/bent-frame",
+      "destination": "/learn/bent-frame",
+      "permanent": true
+    },
+    {
+      "source": "/defects/camera-lens-scratches-and-cracks",
+      "destination": "/learn/camera-lens-scratches-and-cracks",
+      "permanent": true
+    },
+    {
+      "source": "/defects/charging-port-wear-lint-corrosion",
+      "destination": "/learn/charging-port-wear-lint-corrosion",
+      "permanent": true
+    },
+    {
+      "source": "/defects/cracked-back-glass",
+      "destination": "/learn/cracked-back-glass",
+      "permanent": true
+    },
+    {
+      "source": "/defects/dead-and-stuck-pixels",
+      "destination": "/learn/dead-and-stuck-pixels",
+      "permanent": true
+    },
+    {
+      "source": "/defects/discoloration-yellowing-sticker-residue",
+      "destination": "/learn/discoloration-yellowing-sticker-residue",
+      "permanent": true
+    },
+    {
+      "source": "/defects/engraving-personalization",
+      "destination": "/learn/engraving-personalization",
+      "permanent": true
+    },
+    {
+      "source": "/defects/face-id-touch-id-failure",
+      "destination": "/learn/face-id-touch-id-failure",
+      "permanent": true
+    },
+    {
+      "source": "/defects/foldable-crease-hinge-wear",
+      "destination": "/learn/foldable-crease-hinge-wear",
+      "permanent": true
+    },
+    {
+      "source": "/defects/frame-dents-and-chips",
+      "destination": "/learn/frame-dents-and-chips",
+      "permanent": true
+    },
+    {
+      "source": "/defects/ghost-touch",
+      "destination": "/learn/ghost-touch",
+      "permanent": true
+    },
+    {
+      "source": "/defects/hairline-crack",
+      "destination": "/learn/hairline-crack",
+      "permanent": true
+    },
+    {
+      "source": "/defects/lcd-backlight-bleed-and-clouding",
+      "destination": "/learn/lcd-backlight-bleed-and-clouding",
+      "permanent": true
+    },
+    {
+      "source": "/defects/liquid-damage-lci",
+      "destination": "/learn/liquid-damage-lci",
+      "permanent": true
+    },
+    {
+      "source": "/defects/mura-uneven-tint",
+      "destination": "/learn/mura-uneven-tint",
+      "permanent": true
+    },
+    {
+      "source": "/defects/non-genuine-part-message",
+      "destination": "/learn/non-genuine-part-message",
+      "permanent": true
+    },
+    {
+      "source": "/defects/oled-burn-in",
+      "destination": "/learn/oled-burn-in",
+      "permanent": true
+    },
+    {
+      "source": "/defects/oled-green-pink-lines",
+      "destination": "/learn/oled-green-pink-lines",
+      "permanent": true
+    },
+    {
+      "source": "/defects/pressure-marks-white-spots",
+      "destination": "/learn/pressure-marks-white-spots",
+      "permanent": true
+    },
+    {
+      "source": "/defects/prior-repair-signs",
+      "destination": "/learn/prior-repair-signs",
+      "permanent": true
+    },
+    {
+      "source": "/defects/screen-delamination-coating-wear",
+      "destination": "/learn/screen-delamination-coating-wear",
+      "permanent": true
+    },
+    {
+      "source": "/defects/screen-scratches-micro-vs-deep",
+      "destination": "/learn/screen-scratches-micro-vs-deep",
+      "permanent": true
+    },
+    {
+      "source": "/defects/swollen-battery",
+      "destination": "/learn/swollen-battery",
+      "permanent": true
+    },
+    {
+      "source": "/defects/true-tone-missing",
+      "destination": "/learn/true-tone-missing",
+      "permanent": true
+    },
+    {
+      "source": "/guides/battery-health-resale",
+      "destination": "/learn/battery-health-resale",
+      "permanent": true
+    },
+    {
+      "source": "/guides/blacklisted-phone-clean-vs-bad-esn",
+      "destination": "/learn/blacklisted-phone-clean-vs-bad-esn",
+      "permanent": true
+    },
+    {
+      "source": "/guides/buy-wholesale-phone-lots",
+      "destination": "/learn/buy-wholesale-phone-lots",
+      "permanent": true
+    },
+    {
+      "source": "/guides/carrier-unlock-rules",
+      "destination": "/learn/carrier-unlock-rules",
+      "permanent": true
+    },
+    {
+      "source": "/guides/certificate-of-erasure",
+      "destination": "/learn/certificate-of-erasure",
       "permanent": true
     },
     {
@@ -76,13 +251,218 @@
       "permanent": true
     },
     {
+      "source": "/guides/grade",
+      "destination": "/learn/grading-guides-by-model",
+      "permanent": true
+    },
+    {
+      "source": "/guides/grade-normalization",
+      "destination": "/learn/grade-normalization",
+      "permanent": true
+    },
+    {
+      "source": "/guides/grade/apple-watch",
+      "destination": "/learn/grade-apple-watch",
+      "permanent": true
+    },
+    {
+      "source": "/guides/grade/galaxy-s21",
+      "destination": "/learn/grade-galaxy-s21",
+      "permanent": true
+    },
+    {
+      "source": "/guides/grade/galaxy-s22",
+      "destination": "/learn/grade-galaxy-s22",
+      "permanent": true
+    },
+    {
+      "source": "/guides/grade/galaxy-s23",
+      "destination": "/learn/grade-galaxy-s23",
+      "permanent": true
+    },
+    {
+      "source": "/guides/grade/galaxy-s24",
+      "destination": "/learn/grade-galaxy-s24",
+      "permanent": true
+    },
+    {
+      "source": "/guides/grade/galaxy-s25",
+      "destination": "/learn/grade-galaxy-s25",
+      "permanent": true
+    },
+    {
+      "source": "/guides/grade/galaxy-z-flip",
+      "destination": "/learn/grade-galaxy-z-flip",
+      "permanent": true
+    },
+    {
+      "source": "/guides/grade/galaxy-z-fold",
+      "destination": "/learn/grade-galaxy-z-fold",
+      "permanent": true
+    },
+    {
+      "source": "/guides/grade/ipad",
+      "destination": "/learn/grade-ipad",
+      "permanent": true
+    },
+    {
+      "source": "/guides/grade/ipad-pro",
+      "destination": "/learn/grade-ipad-pro",
+      "permanent": true
+    },
+    {
+      "source": "/guides/grade/iphone-11",
+      "destination": "/learn/grade-iphone-11",
+      "permanent": true
+    },
+    {
+      "source": "/guides/grade/iphone-12",
+      "destination": "/learn/grade-iphone-12",
+      "permanent": true
+    },
+    {
+      "source": "/guides/grade/iphone-13",
+      "destination": "/learn/grade-iphone-13",
+      "permanent": true
+    },
+    {
+      "source": "/guides/grade/iphone-14",
+      "destination": "/learn/grade-iphone-14",
+      "permanent": true
+    },
+    {
+      "source": "/guides/grade/iphone-15",
+      "destination": "/learn/grade-iphone-15",
+      "permanent": true
+    },
+    {
+      "source": "/guides/grade/iphone-16",
+      "destination": "/learn/grade-iphone-16",
+      "permanent": true
+    },
+    {
+      "source": "/guides/grade/iphone-17",
+      "destination": "/learn/grade-iphone-17",
+      "permanent": true
+    },
+    {
+      "source": "/guides/grade/iphone-se",
+      "destination": "/learn/grade-iphone-se",
+      "permanent": true
+    },
+    {
+      "source": "/guides/grade/macbook",
+      "destination": "/learn/grade-macbook",
+      "permanent": true
+    },
+    {
+      "source": "/guides/grade/pixel-10",
+      "destination": "/learn/grade-pixel-10",
+      "permanent": true
+    },
+    {
+      "source": "/guides/grade/pixel-6",
+      "destination": "/learn/grade-pixel-6",
+      "permanent": true
+    },
+    {
+      "source": "/guides/grade/pixel-7",
+      "destination": "/learn/grade-pixel-7",
+      "permanent": true
+    },
+    {
+      "source": "/guides/grade/pixel-8",
+      "destination": "/learn/grade-pixel-8",
+      "permanent": true
+    },
+    {
+      "source": "/guides/grade/pixel-9",
+      "destination": "/learn/grade-pixel-9",
+      "permanent": true
+    },
+    {
+      "source": "/guides/grading-scales-compared",
+      "destination": "/learn/grading-scales-compared",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-ai-cosmetic-grading-works",
+      "destination": "/learn/how-ai-cosmetic-grading-works",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-take-grading-photos",
+      "destination": "/learn/how-to-take-grading-photos",
+      "permanent": true
+    },
+    {
+      "source": "/guides/imei-explained",
+      "destination": "/learn/imei-explained",
+      "permanent": true
+    },
+    {
+      "source": "/guides/iphone-parts-and-service-history",
+      "destination": "/learn/iphone-parts-and-service-history",
+      "permanent": true
+    },
+    {
+      "source": "/guides/marketplace-condition-rules",
+      "destination": "/learn/marketplace-condition-rules",
+      "permanent": true
+    },
+    {
+      "source": "/guides/mdm-remote-management-lock",
+      "destination": "/learn/mdm-remote-management-lock",
+      "permanent": true
+    },
+    {
+      "source": "/guides/nist-800-88-rev-2-phones",
+      "destination": "/learn/nist-800-88-rev-2-phones",
+      "permanent": true
+    },
+    {
+      "source": "/guides/phone-grading-scale",
+      "destination": "/learn/phone-grading-scale",
+      "permanent": true
+    },
+    {
+      "source": "/guides/phone-grading-software-pilot",
+      "destination": "/learn/phone-grading-software-pilot",
+      "permanent": true
+    },
+    {
+      "source": "/guides/r2-e-stewards-naid-adisa",
+      "destination": "/learn/r2-e-stewards-naid-adisa",
+      "permanent": true
+    },
+    {
+      "source": "/guides/repair-intake-condition-documentation",
+      "destination": "/learn/repair-intake-condition-documentation",
+      "permanent": true
+    },
+    {
+      "source": "/guides/resolve-grade-disputes-with-photos",
+      "destination": "/learn/resolve-grade-disputes-with-photos",
+      "permanent": true
+    },
+    {
+      "source": "/guides/right-to-repair-parts-pairing-laws",
+      "destination": "/learn/right-to-repair-parts-pairing-laws",
+      "permanent": true
+    },
+    {
+      "source": "/guides/track-used-phone-inventory-by-imei",
+      "destination": "/learn/track-used-phone-inventory-by-imei",
+      "permanent": true
+    },
+    {
       "source": "/guides/trade-in-counter-checklist",
       "destination": "/learn/trade-in-counter-checklist",
       "permanent": true
     },
     {
-      "source": "/tools/imei-check",
-      "destination": "/tools/imei-checker",
+      "source": "/guides/used-phone-test-checklist",
+      "destination": "/learn/used-phone-test-checklist",
       "permanent": true
     }
   ],

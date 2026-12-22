@@ -17,6 +17,7 @@ export default function PlanCard({ t, compact = false, headingLevel = 2 }) {
         <div className="pl-price"><b>{t.priceStr}</b>{t.per ? <span>{t.per}</span> : null}</div>
         <p className="pl-checks">{t.checks}</p>
         <p className="pl-over">{t.overage}</p>
+        <p className="pl-tax">{t.tax}</p>
       </div>
       <div className="pl-card-btn-wrap">
         <PlanButton a={t.act} className={'pl-btn ix-btn' + (t.hi ? ' is-primary' : '')}><span>{t.cta}</span></PlanButton>

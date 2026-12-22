@@ -1,11 +1,11 @@
-Version: 2026-11-14
+Version: 2026-12-03
 Title: Subprocessors
 
 inphox uses a small number of service providers ("subprocessors") to run the Service. Each one may handle personal information only to do its work for us, and only under a written contract that requires it to protect that information to the standard in our Terms of Service (section 20) and Privacy Policy. We stay responsible for their work.
 
 1. Hosting and databases. Cloud hosting and database providers in the United States that store and serve the Service and its backups.
 
-2. Payments. A card payment processor that handles subscription charges, card checks and Marketplace payments. We never see or store your full card number.
+2. Payments and tax. Stripe, our card payment processor, which handles subscription charges, card checks and Marketplace payments and calculates the sales tax and similar taxes on our charges (Stripe Tax). It receives your billing name and address, business name and any tax ID or exemption details needed for that. We never see or store your full card number.
 
 3. Email and text messages. Providers that deliver sign-in links, one-time codes, receipts and service messages.
 

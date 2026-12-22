@@ -6,7 +6,7 @@ export default function Pricing({ v }) {
   return (
     <div className="pl">
       <section className="pl-wrap pl-head">
-        <h1>Plans</h1>
+        <h1>inphox Device Operations plans</h1>
         <p>{pr.intro}</p>
       </section>
 
@@ -15,6 +15,15 @@ export default function Pricing({ v }) {
           {pr.tiers.map(t => <PlanCard key={t.code} t={t} />)}
         </div>
         {pr.packs ? <p className="pl-packs">{pr.packs}</p> : null}
+      </section>
+
+      <section className="pl-wrap" aria-label="Autograding">
+        <div className="pl-sales" style={{ display: 'block' }}>
+          <h2 style={{ margin: 0, fontSize: '20px' }}>{pr.agNote.h}</h2>
+          <p style={{ margin: '8px 0 12px' }}>{pr.agNote.p}</p>
+          <a className="ix-btn" href={pr.agNote.href}>{pr.agNote.cta}</a>{' '}
+          <a href="/autograding" style={{ marginLeft: '12px' }}>{pr.agNote.about}</a>
+        </div>
       </section>
 
       <section className="pl-wrap pl-section">

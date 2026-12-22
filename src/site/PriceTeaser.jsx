@@ -1,6 +1,6 @@
 // Pricing in one row: Always Free, Basics, Growth and Max from src/pricing.js (Diagnostics pricing unchanged), Autograding's
 // sign-up credit, and Enterprise. The full table stays on /pricing.
-import { findPlan, money, count } from '../pricing.js';
+import { findPlan, money, count, TAX_NOTE } from '../pricing.js';
 import { OFFER_CTA, offerHref } from './facts.js';
 
 export function PriceTeaser({ v, via }) {
@@ -49,7 +49,7 @@ export function PriceTeaser({ v, via }) {
           <ul>
             <li>{`${count(max.checksIncluded)} device checks a month`}</li>
             <li>No location or staff limit</li>
-            <li>Reverse logistics and workflow automations</li>
+            <li>Custom roles, and outside repairers with the Repairs add-on</li>
           </ul>
           <a className="ix-btn" href="/pricing">Compare all plans</a>
         </div>
@@ -74,6 +74,7 @@ export function PriceTeaser({ v, via }) {
           <a className="ix-btn" href="/enterprise">Talk to sales</a>
         </div>
       </div>
+      <p className="nx-p nx-tax">{TAX_NOTE}</p>
     </section>
   );
 }

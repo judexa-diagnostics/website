@@ -36,7 +36,7 @@ You cannot prove ownership of a phone perfectly, but you can make it hard to fak
 
 1. Ask the customer to unlock the phone with their passcode, Face ID or fingerprint while you watch.
 2. Ask for a receipt, a carrier account screen or an order email if they have one.
-3. Ask whether the phone is paid off. A financed phone can be blocked later if payments stop. See financed phones and buyback risk.
+3. Ask whether the phone is paid off. A financed phone can be blocked later if payments stop. See [financed phones and buyback risk](/blog/financed-phones-buyback-risk).
 4. Have the seller sign an ownership statement. Florida requires a signed statement that the seller owns the goods (538.04).
 
 Washington also bars buying property with altered or removed serial numbers (RCW 19.60.066 and 19.60.067). A phone with a scratched-off label or a missing IMEI in Settings is a hard stop.
@@ -64,17 +64,17 @@ Google says a protected device needs the screen lock or the Google Account passw
 
 ### Remote Management (MDM)
 
-Company phones can be enrolled in device management that comes back after a reset. Look for a Remote Management message during setup or a management profile in Settings. See MDM and Remote Management locks.
+Company phones can be enrolled in device management that comes back after a reset. Look for a Remote Management message during setup or a management profile in Settings. See [MDM and Remote Management locks](/learn/mdm-remote-management-lock).
 
 ### Carrier lock
 
-A carrier-locked phone is worth less to most buyers. Carrier unlock rules differ. For example, AT&T says a postpaid device must have been bought more than 60 days ago with a zero installment balance, T-Mobile asks for at least 40 days of active service on postpaid, and Verizon keeps prepaid devices locked until 365 days of paid, active service. Read the details in carrier unlock rules.
+A carrier-locked phone is worth less to most buyers. Carrier unlock rules differ. For example, AT&T says a postpaid device must have been bought more than 60 days ago with a zero installment balance, T-Mobile asks for at least 40 days of active service on postpaid, and Verizon keeps prepaid devices locked until 365 days of paid, active service. Read the details in [carrier unlock rules](/learn/carrier-unlock-rules).
 
 ## Step 6: Check the blacklist
 
 Run the IMEI against blacklist data before you quote. CTIA's free Stolen Phone Checker says its data comes from over 170 contributors in more than 45 countries, mostly mobile operators. A red result means the phone was reported lost or stolen and is likely blocked on other networks too. Some states put this into law for kiosks. Washington requires automated kiosks to check the IMEI or MEID against stolen-item databases (RCW 19.60.105).
 
-Save the result with the date and time. A phone can be clean today and blocked next month. See clean vs bad ESN.
+Save the result with the date and time. A phone can be clean today and blocked next month. See [clean vs bad ESN](/learn/blacklisted-phone-clean-vs-bad-esn).
 
 ## Step 7: Run the function test
 
@@ -89,7 +89,7 @@ Apple's own checklist for buying a used iPhone covers battery health, carrier lo
 - Face ID or fingerprint sensor
 - Proximity and other sensors
 
-Our used phone test checklist has the full list by brand.
+Our [used phone test checklist](/learn/used-phone-test-checklist) has the full list by brand.
 
 ## Step 8: Read battery health and parts history
 
@@ -97,7 +97,7 @@ On iPhone, Settings > Battery > Battery Health shows maximum capacity. On iPhone
 
 ## Step 9: Photograph the phone
 
-Take photos of all six sides in even light: front with the screen off, front with the screen on, back, and each edge. Florida requires digital photographs of the goods as part of the transaction record (538.04). Even where it is not required, photos protect you if the customer later says the phone was in better shape, or if police ask about the item. Our guide on how to take grading photos covers lighting and angles.
+Take photos of all six sides in even light: front with the screen off, front with the screen on, back, and each edge. Florida requires digital photographs of the goods as part of the transaction record (538.04). Even where it is not required, photos protect you if the customer later says the phone was in better shape, or if police ask about the item. Our guide on [how to take grading photos](/learn/how-to-take-grading-photos) covers lighting and angles.
 
 ## Step 10: Grade and price
 
@@ -105,7 +105,7 @@ Grade from the photos and the test results, not from a quick look. Then price fr
 
 ## Step 11: Handle the data
 
-Ask the customer to back up, sign out and erase the phone before you pay. Apple says erasing does not delete content from iCloud, so the customer keeps their data there. After you own the phone, run your own erasure and keep a record per IMEI. A factory reset alone is not the same as a documented erasure. See certificate of erasure.
+Ask the customer to back up, sign out and erase the phone before you pay. Apple says erasing does not delete content from iCloud, so the customer keeps their data there. After you own the phone, run your own erasure and keep a record per IMEI. A factory reset alone is not the same as a documented erasure. See [certificate of erasure](/learn/certificate-of-erasure).
 
 ## Step 12: Paperwork, reporting and the hold
 
@@ -140,7 +140,7 @@ Tag the phone with its hold end date and put it in a hold bin. Do not sell it or
 11. Customer signs out and erases, you erase again and keep the record
 12. File the report, tag the hold date, store in a hold bin
 
-inphox Diagnostics runs the IMEI, carrier, blacklist, Find My and MDM checks in one pass and keeps them on one record per device. [See inphox Diagnostics](/diagnostics); the Always Free plan includes 25 device checks a month.
+For lock, IMEI and functional checks, see [inphox Diagnostics](/diagnostics). The Always Free plan includes 25 device checks a month. A credit or debit card is required to open it.
 
 ## FAQ
 

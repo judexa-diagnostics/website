@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import { Crumbs, CtaBand, useReveal } from '../site/ui.jsx';
 import { GUIDES } from './guides.js';
+import { TRY_FREE } from './cta.js';
+import { agTryUrl } from '../chrome.js';
 import { TOOLS } from '../site/tools.js';
 import { renderMarkdown, wordCount } from './md.js';
 import { cachedGuide, loadGuide, cachedGlossary, loadGlossary } from './store.js';
@@ -11,6 +13,12 @@ import '../site/site.css';
 
 export const guideUpdated = '2026-12-18';
 const personOf = name => TEAM.find(p => p.name === name) || null;
+
+// the topics of a list of guides, in the order they first appear
+const topicsOf = items => [...new Set(items.map(g => g.topic))];
+
+// what a guide links to at its end: its own topic first, then the rest, twelve at most
+export const related = g => [...GUIDES.filter(x => x.slug !== g.slug && x.topic === g.topic), ...GUIDES.filter(x => x.topic !== g.topic)].slice(0, 12);
 
 function Hub({ page, kicker, h1, lead, items, extra }) {
   const ref = useReveal();
@@ -27,9 +35,14 @@ function Hub({ page, kicker, h1, lead, items, extra }) {
         </div>
       </header>
       <section className="nx-wrap nx-sec" aria-label="Articles">
-        <ul className="lx-cards">
-          {items.map(g => <li key={g.path} data-rv=""><a className="lx-card" href={g.path}><small>{g.topic}</small><b>{g.title}</b><span>{g.description}</span></a></li>)}
-        </ul>
+        {topicsOf(items).map(t => (
+          <div key={t} style={{ marginBottom: '2.5rem' }}>
+            {topicsOf(items).length > 1 ? <h2 className="nx-h3" id={'t-' + t.toLowerCase().replace(/[^a-z]+/g, '-')}>{t}</h2> : null}
+            <ul className="lx-cards">
+              {items.filter(g => g.topic === t).map(g => <li key={g.path} data-rv=""><a className="lx-card" href={g.path}><img className="lx-card-pic" src={'/assets/og/guides/' + g.slug + '.jpg'} alt={g.title} width="1200" height="630" loading="lazy" decoding="async" /><small>{g.topic}</small><b>{g.title}</b><span>{g.description}</span></a></li>)}
+            </ul>
+          </div>
+        ))}
       </section>
       {extra}
       <CtaBand via={page + '-close'} />
@@ -88,6 +101,15 @@ export function GuidePage({ page }) {
         </div>
       </header>
       <div className="nx-wrap nx-sec" style={{ paddingTop: '2.5rem' }}>
+        {g.cta === 'ag' ? (
+          <aside className="lx-try" aria-label="Try inphox Autograding">
+            <div>
+              <b>{TRY_FREE.offer}</b>
+              <small>{TRY_FREE.terms}</small>
+            </div>
+            <a className="ix-btn is-primary" href={agTryUrl('guide-top')}>{TRY_FREE.button}</a>
+          </aside>
+        ) : null}
         <div className="lx-layout">
           {r ? <div className="lx-article lx-body" dangerouslySetInnerHTML={{ __html: r.html }} /> : <div className="lx-article lx-body" style={{ minHeight: '100vh' }} />}
           <aside className="lx-toc" aria-label="On this page">
@@ -99,7 +121,7 @@ export function GuidePage({ page }) {
       <section className="nx-wrap nx-sec" aria-labelledby="more-h">
         <h2 id="more-h" className="nx-h3">Keep reading</h2>
         <ul className="nx-chips">
-          {GUIDES.filter(x => x.slug !== g.slug).map(x => <li key={x.slug}><a href={x.path}>{x.title.split(':')[0]}</a></li>)}
+          {related(g).map(x => <li key={x.slug}><a href={x.path}>{x.title.split(':')[0]}</a></li>)}
           <li><a href="/learn/glossary">Glossary</a></li>
           <li><a href="/tools">Free tools</a></li>
         </ul>

@@ -1,4 +1,4 @@
-Version: 2026-11-14
+Version: 2026-12-22
 Title: Copyright and Abuse
 
 inphox respects copyright and expects its users to do the same. This page explains how to report content on inphox, such as a Marketplace listing or photo, that you believe infringes your copyright, under the Digital Millennium Copyright Act (17 U.S.C. 512).
@@ -11,6 +11,6 @@ inphox respects copyright and expects its users to do the same. This page explai
 
 4. Repeat infringers. We suspend or close the accounts of users who repeatedly infringe. Sending false notices or counter-notices can make you liable for damages (17 U.S.C. 512(f)).
 
-5. Copyright agent. Send notices by email to support@inphox.net with "Copyright" in the subject line, or by post to inphox LLC, Attn: Copyright Agent, at the postal address shown at the bottom of every page.
+5. Copyright agent. Our designated agent is registered with the U.S. Copyright Office (registration DMCA-1090527): Christopher Luk, inphox LLC, 375 South 9th Street, San Jose, CA 95112; phone (916) 582-9140; email christopher@inphox.net. Put "Copyright" in the subject line of an email notice.
 
 6. Other abuse. To report fraud, a stolen device, harassment or other misuse of inphox, email support@inphox.net with the details. We review every report and may remove content or suspend accounts under our Terms of Service.

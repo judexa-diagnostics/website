@@ -235,6 +235,18 @@ describe('rendered', () => {
     assert.ok(!html.includes('/ year') && !html.includes('Annual'), 'no annual billing');
   });
 
+  // Tax handling 2026-12-03: every price shows that taxes are added on top (Terms 7A), and no price changed. The Plans
+  // page's cards (one PlanCard) and the home page's price row (PriceTeaser, since the new home) both read TAX_NOTE.
+  test('every plan card, the home price row and the sign-up plan list say prices exclude applicable taxes', () => {
+    const cards = text(r.render({ page: 'pricing' })).match(/<article.*?<\/article>/gs);
+    assert.equal(cards.length, 5);
+    for (const card of cards) assert.match(card, /class="pl-tax">Prices exclude applicable taxes\.</);
+    const home = text(r.render({ page: 'home' }));
+    assert.match(home, /class="nx-prices"/, 'the home page shows prices');
+    assert.match(home, /class="nx-p nx-tax">Prices exclude applicable taxes\.</);
+    assert.match(text(r.render({ page: 'start' })), /class="pl-note pl-tax">Prices exclude applicable taxes\.</, 'the sign-up plan list');
+  });
+
   test('pricing: Free, Basics, Growth and Max buttons are links to the hub with their code; Enterprise goes to sales', () => {
     const html = r.render({ page: 'pricing' });
     const cards = html.match(/<article.*?<\/article>/gs);

@@ -38,9 +38,11 @@ export { guideUpdated } from './learn/Learn.jsx';
 export { industryMeta } from './autograding/industryMeta.js';
 export { pricing } from './pricing.js';
 export { translateHtml } from './i18n/translate.js';
-export { TEAM, personAlt, COMPANY_LEGAL_NAME, COMPANY_POSTAL_ADDRESS, COMPANY_PHONE, COMPANY_LINKEDIN } from './config.js';
+export { TEAM, personAlt, COMPANY_LEGAL_NAME, COMPANY_POSTAL_ADDRESS, COMPANY_PHONE, COMPANY_LINKEDIN, COMPANY_SOCIALS } from './config.js';
 
 export function render(page, lang = 'en') {
   return renderToString(<LogicHost logic={SiteLogic} view={Layout} initialPage={page} initialLang={lang} />);
 }
 export const glossaryTerms = () => glossary;
+export { AG_FAQ, AG_PRICE, AG_PAY, AG_SEPARATE, AG_PRICE_PAGE } from './autograding/faq.js';
+export { INDUSTRIES } from './autograding/industries.js';

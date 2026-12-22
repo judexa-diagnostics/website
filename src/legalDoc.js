@@ -26,7 +26,7 @@ export function parseLegal(text) {
  *  Ledger b28-9: the Terms and Privacy copies carry "Status: Draft, needs ..." until the lawyer signs, and the website
  *  may not edit them (they are byte copies of inphox-id's texts), so the Status line is what marks them. Its words are
  *  free text (inphox-id app/consent.py: "an internal mark"), so any words count (review b48 #4): the answer to FLAGS
- *  b28 is that the Status line is removed at the source when the lawyer has signed. */
+ *  b28 is that the Status line is removed at the source when the lawyer has signed (done 2026-12-21, inphox-id ba07887). */
 export function isDraftLegal(text) {
   const lines = textLines(text);
   return isDraftVersion(field(lines[0], 'Version')) || (statusWords(lines) || '') !== '';
