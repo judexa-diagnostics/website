@@ -147,3 +147,22 @@ test('statistics never get in the way: a browser without fetch, or one whose fet
     await new Promise(done => setImmediate(done));
   });
 });
+
+test('a page reached by a click inside the site still carries the tags the visitor arrived with', async () => {
+  await withBrowser({}, async (sent) => {
+    const { pageViewed } = await import('../src/analytics.js');
+    const { keepVisitorTags } = await import('../src/chrome.js');
+    globalThis.location = { href: 'https://www.inphox.net/learn/a?utm_source=linkedin&utm_campaign=g07&ref=w3-acme', pathname: '/learn/a', search: '?utm_source=linkedin&utm_campaign=g07&ref=w3-acme' };
+    keepVisitorTags(location.search);   // main.jsx does this once, on landing
+    globalThis.location = { href: 'https://www.inphox.net/autograding', pathname: '/autograding', search: '' };
+    pageViewed('autograding', 'en');
+    const props = JSON.parse(sent.at(-1).options.body).events[0].props;
+    assert.deepEqual([props.utm_source, props.utm_campaign, props.ref], ['linkedin', 'g07', 'w3-acme']);
+    // a visitor who brought no tags sends none: the website's own tags are for links into the app, not for page views
+    sessionStorage.setItem('inphox_ag_utm', 'null'); sessionStorage.setItem('inphox_ag_ref', '');
+    globalThis.location = { href: 'https://www.inphox.net/pricing', pathname: '/pricing', search: '' };
+    pageViewed('pricing', 'en');
+    const plain = JSON.parse(sent.at(-1).options.body).events[0].props;
+    assert.deepEqual([plain.utm_source, plain.utm_campaign, plain.ref], [undefined, undefined, undefined]);
+  });
+});

@@ -5,7 +5,7 @@
 // own cookies if the visitor has any (Opus review R5: the policy says so). Do Not Track or Global Privacy Control: no
 // statistics and no visit id; links into the app still carry utm/ref/via/lang (chrome.js agQuery; cookies policy, section 2).
 // The visit id also rides on links into the app (sid=), so the app can join a page view to the sign-up it led to.
-import { AG_APP, visitId } from './chrome.js';
+import { AG_APP, visitId, visitorTags, visitorRef } from './chrome.js';
 export { optedOut, visitId } from './chrome.js';
 
 const ENDPOINT = AG_APP + '/api/site-events';
@@ -34,9 +34,11 @@ let lastView = '';
 export function pageViewed(page, lang) {
   if (typeof location === 'undefined' || location.pathname === lastView) return;
   lastView = location.pathname;
-  const q = new URLSearchParams(location.search);
-  send([{ name: 'site_page_viewed', props: { page, lang, path: location.pathname, utm_source: q.get('utm_source'),
-    utm_campaign: q.get('utm_campaign'), ref: q.get('ref') } }]);
+  // the tags of the link the visitor arrived from, on every page of the visit: a page reached by a click inside the site
+  // has none in its own address, and the page view that precedes a sign-up is usually that one (chrome.js keeps them)
+  const q = new URLSearchParams(location.search), kept = visitorTags() || {};
+  send([{ name: 'site_page_viewed', props: { page, lang, path: location.pathname, utm_source: q.get('utm_source') || kept.utm_source,
+    utm_campaign: q.get('utm_campaign') || kept.utm_campaign, ref: q.get('ref') || visitorRef() } }]);
 }
 
 /** A click on a link into the app, the API docs or the contact page, or from an article to a product page: which page,

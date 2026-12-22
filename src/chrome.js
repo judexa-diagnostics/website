@@ -63,7 +63,8 @@ export const visitorRef = () => {
   if (typeof window === 'undefined') return '';
   try { return cleanRef(sessionStorage.getItem(REF_KEY)); } catch (e) { return ''; }
 };
-const visitorTags = () => {
+/** The utm_* tags the visitor arrived with, kept for the visit, or null. */
+export const visitorTags = () => {
   if (typeof window === 'undefined') return null;
   try { return JSON.parse(sessionStorage.getItem(TAGS_KEY) || 'null'); } catch (e) { return null; }
 };
