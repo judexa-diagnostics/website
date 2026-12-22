@@ -60,7 +60,7 @@ Matte glass and brushed finishes make light marks hard to see at a glance. Autog
 On the 16 and 16 Plus the two rear cameras are stacked vertically, and the iPhone 16, 16 Plus, 16 Pro and 16 Pro Max have a Camera Control button on the lower right side. The 15 and 15 Plus have neither. Teal and ultramarine are 16 colors. For the Pros, the 16 Pro is 6.3" and the 16 Pro Max is 6.9", against 6.1" and 6.7" on the 15 Pro family, and desert titanium is a 16 Pro color. See our [iPhone 16 guide](/learn/grade-iphone-16).
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
+You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
 ## FAQ
 

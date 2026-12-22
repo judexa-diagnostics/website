@@ -24,13 +24,17 @@ test('the positioning line and the offer are the founder’s words', () => {
   assert.equal(OFFER, 'Autograding is billed separately: new Autograding accounts get a one-time $2.00 credit.');
 });
 
-test('no "inphox Autograde", no station or device-capacity number, no other free offer anywhere in src/', () => {
+test('no "inphox Autograde", no station or device-capacity number, the free grade only with its conditions, anywhere in src/', () => {
   const files = walk(join(root, 'src')).filter(f => /\.(jsx?|json|tsv|md)$/.test(f) && !f.includes('i18n/es.js') && !f.endsWith('strings-en.json') && !/i18n\/es\/0[1-4]-/.test(f));
   for (const f of files) {
     const s = readFileSync(f, 'utf8');
     assert.doesNotMatch(s, /inphox autograde(?!ing)/i, f);
     assert.doesNotMatch(s, /up to 40|40 devices|twelve phones|a dozen at a time|40-store/i, f);
-    assert.doesNotMatch(s, /free credits?\b(?! card)|about 20 devices|grade one device free/i, f);
+    assert.doesNotMatch(s, /free credits?\b(?! card)|about 20 devices/i, f);
+    // the free grade (owner, 2026-12-22): only as the approved sentence, and only with when it is paused and who can use it
+    const free = s.match(/grade one device free/gi) || [];
+    assert.equal(free.length, (s.match(/You can grade one device free without an account\./g) || []).length, f + ': the free grade in other words');
+    if (free.length) assert.ok(s.includes('The free grade without an account can be paused when the daily trial budget is used up.') && s.includes('inphox Autograding is available to customers in the United States only.'), f + ': the free grade without its conditions');
   }
 });
 

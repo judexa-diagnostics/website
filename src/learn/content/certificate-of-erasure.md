@@ -134,7 +134,7 @@ Our guide to [R2v3, e-Stewards, NAID AAA and ADISA](/learn/r2-e-stewards-naid-ad
 People in IT forums ask whether a certificate should come from software that is independent of the company doing the wipe. Neither NIST Rev 2 nor the SERI interpretation we cite says the tool must come from a third party. SERI says hand-built spreadsheet records are not acceptable for software sanitization. NIST asks for the tool version and the names and signatures of the people who verified and validated. A certificate that meets those points is much harder to fake than a typed one.
 
 
-inphox Diagnostics runs the IMEI, carrier, blacklist, Find My and MDM checks in one pass and keeps them on one record per device. [See inphox Diagnostics](/diagnostics); the Always Free plan includes 25 device checks a month.
+For lock, IMEI and functional checks, see [inphox Diagnostics](/diagnostics). The Always Free plan includes 25 device checks a month. A credit or debit card is required to open it.
 
 ## FAQ
 

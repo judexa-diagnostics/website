@@ -110,7 +110,7 @@ The EPA also says special safety protocols apply when managing and shipping dama
 
 If you swap batteries before resale, it helps to have the test from intake and the retest after the repair on the same record. [See how inphox Diagnostics handles repair tickets and automatic retests](/diagnostics).
 
-inphox Diagnostics runs the IMEI, carrier, blacklist, Find My and MDM checks in one pass and keeps them on one record per device. [See inphox Diagnostics](/diagnostics); the Always Free plan includes 25 device checks a month.
+For lock, IMEI and functional checks, see [inphox Diagnostics](/diagnostics). The Always Free plan includes 25 device checks a month. A credit or debit card is required to open it.
 
 ## FAQ
 

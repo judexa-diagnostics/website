@@ -25,5 +25,8 @@ test('no article about locks, IMEI, tests or erasure sends the reader to grading
 });
 
 test('every grading offer says who can buy', () => {
+  assert.ok(CTAS.ag.startsWith('You can grade one device free without an account.'), 'the free grade comes first');
+  assert.match(CTAS.ag, /can be paused when the daily trial budget is used up\./);
+  assert.doesNotMatch(Object.values(CTAS).join(' '), /every visible flaw|in one pass/);
   for (const k of Object.keys(CTAS).filter(k => k.startsWith('ag'))) assert.match(CTAS[k], /available to customers in the United States only\./, k);
 });
