@@ -49,9 +49,16 @@ jobs:
       - name: Tests
         if: steps.diff.outputs.changed == 'true'
         run: npm test
-      - name: The site build
+      # The sitemap dates are read from the built pages, so: build, move the dates of the pages whose words changed, build
+      # again with those dates. lastmod.mjs fails, changing nothing, when the build is missing or has lost many pages.
+      - name: The site build, the sitemap dates, and the build with them
         if: steps.diff.outputs.changed == 'true'
-        run: npm run build:site
+        run: |
+          npm run build:site
+          node scripts/lastmod.mjs --write
+          npm run build:site
+          git add -A src public
+          { echo "### What is committed"; echo '```'; git diff --cached --stat | tail -40; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Publish, or say what would be published
         if: steps.diff.outputs.changed == 'true'
         run: |
