@@ -3,7 +3,7 @@
 // photos in, a 0-100 score, an A-D grade and findings per side; grading standards (profiles) with versions; View as;
 // compare across accounts through a share link; external_id and metadata; batches and CSV export; webhooks;
 // idempotency; drafts and retakes; the battery swelling check; prepaid credits. Anything else is a question for a
-// pilot, and is worded as one. Examples are marked as examples. Founder rules (2026-11-27; speed 2026-12-22: "in seconds", no number until a benchmark exists): "high
+// pilot, and is worded as one. Examples are marked as examples. Founder rules (2026-11-27; speed 2026-12-22: no statement of how long a grade takes until a benchmark exists): "high
 // accuracy" on scratches, never "every" flaw, never "millions"; no Spanish-language support is promised.
 // cta.to: start (sign up in the app), contact, docs, developers (API keys), pricing, example (#example on the page).
 
@@ -17,7 +17,7 @@ export const INDUSTRIES = {
       cta: { primary: { label: 'Grade a device', to: 'start' }, secondary: { label: 'Discuss a buyback integration', to: 'contact' } },
       flow: { k: 'Where it fits', h: 'A photo record between the quote and the receiving bench.', steps: [
         ['Seller or staff take photos', 'Front, back and edges, with a phone. One photo per side, cropped to the device.'],
-        ['A grade in seconds', 'For the whole device, every side: a 0-100 score, an A to D grade and the findings on each side.'],
+        ['A grade from photos', 'For the whole device, every side: a 0-100 score, an A to D grade and the findings on each side.'],
         ['Your standard decides the grade', 'Your points per scratch, dent and crack, your grade cut-offs.'],
         ['Receiving compares', 'The device in hand is checked against the photo record, side by side.']
       ] },
@@ -52,7 +52,7 @@ export const INDUSTRIES = {
       cta: { primary: { label: 'Califica un dispositivo', to: 'start' }, secondary: { label: 'Habla de una integración de recompra', to: 'contact' } },
       flow: { k: 'Dónde encaja', h: 'Un registro con fotos entre la cotización y la mesa de recepción.', steps: [
         ['El vendedor o tu personal toma fotos', 'Frente, reverso y bordes, con un teléfono. Una foto por lado, recortada al dispositivo.'],
-        ['Una calificación en segundos', 'Para todo el dispositivo, todos sus lados: una puntuación de 0 a 100, una calificación de la A a la D y los hallazgos de cada lado.'],
+        ['Una calificación con fotos', 'Para todo el dispositivo, todos sus lados: una puntuación de 0 a 100, una calificación de la A a la D y los hallazgos de cada lado.'],
         ['Tu estándar decide la calificación', 'Tus puntos por rayón, abolladura y grieta, y tus límites entre calificaciones.'],
         ['Recepción compara', 'El dispositivo en mano se revisa contra el registro con fotos, lado por lado.']
       ] },
@@ -169,7 +169,7 @@ export const INDUSTRIES = {
       cta: { primary: { label: 'Start grading free', to: 'start' }, secondary: { label: 'See a real graded device', to: 'sample' } },
       flow: { k: 'How it works', h: 'Three steps, the first time and every time.', steps: [
         ['Photograph', 'The app’s camera walks you round the device: front, back and edges.'],
-        ['Read the grade', 'A score, a grade and what was found on each side, in seconds for the whole device.'],
+        ['Read the grade', 'A score, a grade and what was found on each side, for the whole device.'],
         ['Use it', 'Show the customer, send a share link, or note the grade on your ticket.']
       ] },
       sections: [
@@ -190,7 +190,7 @@ export const INDUSTRIES = {
         { q: 'Is there a monthly fee?', a: 'No subscription is required: you add prepaid credits and each graded device uses some. See the pricing page for today’s numbers.' },
         { q: 'Can my staff use it?', a: 'Yes. Everyone grades with the same standard, so the result does not depend on who took the photos.' }
       ],
-      close: { h: 'Grade your next device with us.', p: 'Sign up free and see the result in seconds.' }
+      close: { h: 'Grade your next device with us.', p: 'Sign up free and see the result.' }
     },
     es: {
       kicker: 'Autograding para talleres de reparación',
@@ -199,7 +199,7 @@ export const INDUSTRIES = {
       cta: { primary: { label: 'Empieza a calificar gratis', to: 'start' }, secondary: { label: 'Ve un dispositivo calificado real', to: 'sample' } },
       flow: { k: 'Cómo funciona', h: 'Tres pasos, la primera vez y siempre.', steps: [
         ['Fotografía', 'La cámara de la app te guía alrededor del dispositivo: frente, reverso y bordes.'],
-        ['Lee la calificación', 'Una puntuación, una calificación y lo que se encontró en cada lado, en segundos por dispositivo completo.'],
+        ['Lee la calificación', 'Una puntuación, una calificación y lo que se encontró en cada lado, por dispositivo completo.'],
         ['Úsala', 'Muéstrala al cliente, envía un enlace o anótala en tu orden de servicio.']
       ] },
       sections: [
@@ -220,7 +220,7 @@ export const INDUSTRIES = {
         { q: '¿Hay una cuota mensual?', a: 'No se requiere suscripción: agregas créditos prepagados y cada dispositivo calificado usa una parte. Consulta la página de precios para los números de hoy.' },
         { q: '¿Mi personal puede usarlo?', a: 'Sí. Todos califican con el mismo estándar, así que el resultado no depende de quién tomó las fotos.' }
       ],
-      close: { h: 'Califica tu próximo dispositivo con nosotros.', p: 'Regístrate gratis y ve el resultado en segundos.' }
+      close: { h: 'Califica tu próximo dispositivo con nosotros.', p: 'Regístrate gratis y ve el resultado.' }
     }
   },
 

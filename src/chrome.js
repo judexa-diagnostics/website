@@ -103,7 +103,7 @@ export const CHROME = {
     menu: 'Menu', close: 'Close', language: 'Language',
     switchTo: 'Switch product',
     invDesc: 'Testing, erasure, inventory, repairs and sales for your shop',
-    agDesc: 'Grade any device from photos in seconds',
+    agDesc: 'Grade any device from photos',
     agMenu: [
       ['Autograding overview', '/autograding', 'What it grades, how, and what it costs'],
       ['Autograding pricing', AG_PRICING, 'Prepaid credits: 6¢ a photo, at most 10¢ a device'],
@@ -130,7 +130,7 @@ export const CHROME = {
     menu: 'Menú', close: 'Cerrar', language: 'Idioma',
     switchTo: 'Cambiar de producto',
     invDesc: 'Pruebas, borrado, inventario, reparaciones y ventas para tu negocio',
-    agDesc: 'Califica cualquier dispositivo con fotos en segundos',
+    agDesc: 'Califica cualquier dispositivo con fotos',
     agMenu: [
       ['Autograding: resumen', '/es/autograding', 'Qué califica, cómo y cuánto cuesta'],
       ['Precios de Autograding', AG_PRICING, 'Créditos prepagados: 6¢ por foto, máximo 10¢ por dispositivo'],

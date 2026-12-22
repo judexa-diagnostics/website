@@ -5,7 +5,7 @@
  },
  "/autograding": {
   "date": "2026-12-22",
-  "hash": "72d765816c3b1afc"
+  "hash": "37664325d029ff5d"
  },
  "/about": {
   "date": "2026-12-18",
@@ -81,7 +81,7 @@
  },
  "/autograding/buyback": {
   "date": "2026-12-22",
-  "hash": "e53ec320529a9d3e"
+  "hash": "a88557b297f5d87b"
  },
  "/autograding/itad": {
   "date": "2026-12-18",
@@ -89,7 +89,7 @@
  },
  "/autograding/repair-shops": {
   "date": "2026-12-22",
-  "hash": "785839cc631bac93"
+  "hash": "b3bf9b00480398e5"
  },
  "/autograding/api": {
   "date": "2026-12-18",
@@ -553,7 +553,7 @@
  },
  "/es/autograding": {
   "date": "2026-12-22",
-  "hash": "51fc352ed0001d5e"
+  "hash": "8b2fbd012d48c448"
  },
  "/es/about": {
   "date": "2026-12-18",
@@ -629,7 +629,7 @@
  },
  "/es/autograding/buyback": {
   "date": "2026-12-22",
-  "hash": "733e284aae587b42"
+  "hash": "1202bef93c230311"
  },
  "/es/autograding/itad": {
   "date": "2026-12-18",
@@ -637,7 +637,7 @@
  },
  "/es/autograding/repair-shops": {
   "date": "2026-12-22",
-  "hash": "ab561193f02227be"
+  "hash": "4d5a40211d689810"
  },
  "/es/autograding/api": {
   "date": "2026-12-18",
