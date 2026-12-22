@@ -39,7 +39,7 @@ This is where photo grading differs most from a quick human look. Instead of "so
 
 ### 6. Scoring
 
-The measurements are combined into a result. Some systems output a letter directly. Others output a numeric condition score and then band it into letters. Scoring rules usually weight the screen more than the back, and the back more than the frame, and some flaws (such as a crack) can override everything else. We explain why a number first is useful in condition score vs letter grade.
+The measurements are combined into a result. Some systems output a letter directly. Others output a numeric condition score and then band it into letters. Scoring rules usually weight the screen more than the back, and the back more than the frame, and some flaws (such as a crack) can override everything else. We explain why a number first is useful in [condition score vs letter grade](/blog/condition-score-vs-letter-grade).
 
 ### 7. Banding to your grade
 
@@ -67,7 +67,7 @@ Two things follow from that. First, an AI grader can be very consistent, because
 
 For resale, this list is the more important one.
 
-- **Function.** A photo cannot test the touchscreen, buttons, speakers, microphones, cameras, Face ID, charging or connectivity. Use a diagnostic run for those. Our used phone test checklist covers the tests.
+- **Function.** A photo cannot test the touchscreen, buttons, speakers, microphones, cameras, Face ID, charging or connectivity. Use a diagnostic run for those. Our [used phone test checklist](/learn/used-phone-test-checklist) covers the tests.
 - **Battery health.** It has to be read from the device. Apple shows battery health on iPhone under Settings > Battery > Battery Health, and Google shows it on Pixel 8a and later.
 - **Locks and IMEI status.** Activation Lock, Google FRP, MDM enrollment, carrier locks and blacklist status are invisible in a photo. Apple's buyer guidance says "If the iPhone is Activation Locked, don't buy it." See [what to check before buying a used phone](/learn/check-used-phone-before-buying).
 - **Parts history.** On iPhone 12 and later, Parts and Service History under Settings > General > About shows whether the battery, display, logic board and cameras are genuine, used or unknown. A photo of a screen cannot tell you if it is genuine.
@@ -83,7 +83,7 @@ Basically, AI grading is the cosmetic part of a full device record, next to diag
 Do not take any AI grade on trust, ours included. These are the checks we suggest.
 
 1. **Open the evidence.** Look at the photos and the flaws the system marked. Does each marked flaw exist on the phone in your hand? Did it miss anything you can see?
-2. **Check the photos first.** If a photo has glare, blur or a cropped edge, the grade for that side is weak. Retake it and grade again. Our photo guide covers capture.
+2. **Check the photos first.** If a photo has glare, blur or a cropped edge, the grade for that side is weak. Retake it and grade again. Our [photo guide](/learn/how-to-take-grading-photos) covers capture.
 3. **Check the cutoffs.** Make sure the grade bands match your written standard. A correct score banded with the wrong cutoffs gives the wrong letter.
 4. **Test repeatability.** Photograph the same phone twice, at different times, and grade both. The result should be the same or very close. If it jumps a grade, the capture setup is probably inconsistent.
 5. **Compare with your best grader on a reference set.** Pick 30 to 50 phones across all grades. Have your most careful grader grade them blind and compare. Look at where they disagree and why.
@@ -92,13 +92,13 @@ Do not take any AI grade on trust, ours included. These are the checks we sugges
 8. **Track outcomes.** Record returns and "not as described" claims by grade. If one grade comes back more than the others, your cutoffs or capture need work.
 9. **Ask about data.** Find out whether the vendor keeps your photos and whether they use them for training. Photos can show reflections, labels or screen content.
 
-For the cost and consistency tradeoffs against bench and robotic grading, see photo vs bench vs robotic grading.
+For the cost and consistency tradeoffs against bench and robotic grading, see [photo vs bench vs robotic grading](/blog/photo-vs-bench-vs-robotic-grading).
 
 ## Using AI grades with buyers and sellers
 
 The biggest practical benefit of AI grading may be trust, not speed. In an Apkudo recap of a 2026 industry panel, B-Stock's VP of Mobility is reported as saying wholesale buyers "frequently retest lots because they don't trust the original triage data." A grade that comes with photos and measured flaws gives the other side something to check, which is very different from a letter on a spreadsheet.
 
-That also makes disputes shorter. If a buyer says a phone was graded wrong, you can show the photos and the measured flaws from the time it was graded. We cover that process in resolving grade disputes with photos.
+That also makes disputes shorter. If a buyer says a phone was graded wrong, you can show the photos and the measured flaws from the time it was graded. We cover that process in [resolving grade disputes with photos](/learn/resolve-grade-disputes-with-photos).
 
 
 To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
@@ -133,7 +133,7 @@ Some systems use robotic enclosures, while others work from photos taken with an
 
 - "What's the difference between Shake to Trade-in, Scan to Trade-in, and AI Grading?," Back Market Help Center, 2026-09-25. https://help.backmarket.com/hc/en-us/articles/16581114209820-How-does-Shake-to-Trade-in-work
 - "Decoding the Cosmetic Grading Process for Used Mobile Phones," Asa Gismervik, Apkudo, 2024-12-06 (updated 2026-11-25). https://apkudo.com/post/decoding-cosmetic-grading-process-used-mobile-phones
-- "Lack of trust costing secondary device market billions," Kristen Barry, Apkudo, 2026-07-14 (updated 2026-11-25). https://www.apkudo.com/post/lack-of-trust-costing-secondary-device-market-billions
+- "The Confusion Tax: Why Lack of Trust is Costing the Secondary Device Market Billions," Kristen Barry, Apkudo, 2026-07-14 (updated 2026-11-25). https://www.apkudo.com/post/lack-of-trust-costing-secondary-device-market-billions
 - eBay Refurbished Grading Criteria (PDF), eBay, retrieved December 2026. https://ir.ebaystatic.com/cr/v/c01/Refurb_Grading_Criteria_Q2-2025_05.23.24_US.pdf
 - "If you want to buy a preowned iPhone," Apple Support, 2026-03-16. https://support.apple.com/en-us/104999
 - "iPhone Parts and Service History," Apple Support, 2026-10-22. https://support.apple.com/en-us/102658

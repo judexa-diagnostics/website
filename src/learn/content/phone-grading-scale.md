@@ -1,6 +1,6 @@
 On most used phone sheets, Grade A means the phone looks close to new with only faint marks, Grade B shows light wear you can see, Grade C shows heavy wear such as deep scratches and dents, and Grade D has serious damage such as cracked glass. There is no single legal standard behind those letters in the US, so every seller writes its own definitions and the same letter can mean different things at different shops.
 
-Below is the common A to D scale, what each grade usually allows, how each grade sells, and where labels such as A+, HSO and Good LCD fit. For named marketplace scales such as Back Market or Swappa, see our side-by-side grading scale comparison.
+Below is the common A to D scale, what each grade usually allows, how each grade sells, and where labels such as A+, HSO and Good LCD fit. For named marketplace scales such as Back Market or Swappa, see our [side-by-side grading scale comparison](/learn/grading-scales-compared).
 
 ## Is there an official phone grading standard?
 
@@ -13,7 +13,7 @@ The CTIA system uses two separate scales:
 
 That summary comes from SERI, the group behind the R2 recycling standard, which also notes that CTIA grades only apply to devices that have been processed, not to devices as they arrive. SERI's public summary does not define Grade C, and we have not been able to read the full CTIA document, so we do not quote a C definition here.
 
-Outside CTIA, every big channel publishes its own scale. Back Market uses Premium, Excellent, Good and Fair. Swappa uses New, Mint, Good and Fair. eBay Refurbished uses Certified, Excellent, Very Good and Good. B-Stock's liquidation marketplace asks for a letter grade from A through E on used phones. None of these scales line up perfectly which is why we built a separate crosswalk page.
+Outside CTIA, every big channel publishes its own scale. Back Market uses Premium, Excellent, Good and Fair. Swappa uses New, Mint, Good and Fair. eBay Refurbished uses Certified, Excellent, Very Good and Good. B-Stock's liquidation marketplace asks for a letter grade from A through E on used phones. None of these scales line up perfectly which is why we built a separate [crosswalk page](/learn/grading-scales-compared).
 
 ## The common A to D scale, grade by grade
 
@@ -48,7 +48,7 @@ Sellers split on cracks here. Some put a phone with one small chip in the corner
 
 ### Grade D
 
-Grade D is for phones with heavy damage. Cracked front or back glass, bent frames, deep gouges, and display defects such as lines, dead spots or burn-in usually land here. A Grade D phone may still power on and pass a lot of tests. The grade describes how it looks while its test results tell you what it can still do. We wrote a separate guide on who buys Grade D phones.
+Grade D is for phones with heavy damage. Cracked front or back glass, bent frames, deep gouges, and display defects such as lines, dead spots or burn-in usually land here. A Grade D phone may still power on and pass a lot of tests. The grade describes how it looks while its test results tell you what it can still do. We wrote a [separate guide on who buys Grade D phones](/blog/grade-d-phones).
 
 ## Cosmetic grade and functional grade are two different things
 
@@ -62,7 +62,7 @@ A perfect-looking phone can still have a dead speaker, a weak battery or a lock.
 
 SERI's summary of the R2 standard says a "functioning" device must also have no lock or encumbrance that blocks testing or reuse, and enough battery life for ordinary use without a power source. If you sell to R2-certified buyers, they will grade function this way too.
 
-So when someone hands you a "Grade A" phone, ask two questions. What does A mean to them cosmetically, and what testing did it pass? Our used phone test checklist covers the functional side.
+So when someone hands you a "Grade A" phone, ask two questions. What does A mean to them cosmetically, and what testing did it pass? Our [used phone test checklist](/learn/used-phone-test-checklist) covers the functional side.
 
 ## Where battery health fits
 
@@ -77,7 +77,7 @@ Battery health is usually listed next to the grade, not inside it, but a lot of 
 | eBay Very Good and Good Refurbished | "80+% battery life" |
 | Apple Certified Refurbished | New battery and outer shell on iOS devices |
 
-For context, Apple says iPhone 15 and later batteries are designed to retain 80 percent of their original capacity at 1000 complete charge cycles under ideal conditions, and iPhone 14 and earlier at 500 cycles. That is why 80% shows up as the floor so often. Our battery health guide goes further.
+For context, Apple says iPhone 15 and later batteries are designed to retain 80 percent of their original capacity at 1000 complete charge cycles under ideal conditions, and iPhone 14 and earlier at 500 cycles. That is why 80% shows up as the floor so often. Our [battery health guide](/learn/battery-health-resale) goes further.
 
 ## The extra labels on price sheets
 
@@ -120,7 +120,7 @@ By channel:
 - **Grade C** sells on price. It goes to budget listings, to export buyers and to repair shops that refurbish it into a B.
 - **Grade D** sells to people who want parts or a repair project. Counterpoint Research reported that "as is" smartphone sales grew 13% year over year in 2024, so there is real demand at the bottom of the scale too.
 
-A lot of the margin is decided at the boundaries between grades. A phone graded B that should have been A loses margin, and a phone graded A that should have been B comes back as a return. This means grading the same way every time is worth as much as picking the right scale. We cover the reasons shops disagree in why shops grade the same phone differently.
+A lot of the margin is decided at the boundaries between grades. A phone graded B that should have been A loses margin, and a phone graded A that should have been B comes back as a return. This means grading the same way every time is worth as much as picking the right scale. We cover the reasons shops disagree in [why shops grade the same phone differently](/blog/why-shops-grade-the-same-phone-differently).
 
 ## What a grade does not tell you
 
@@ -128,7 +128,7 @@ A cosmetic grade says nothing about:
 
 - **Locks.** Apple's own buyer guidance is direct: "If the iPhone is Activation Locked, don't buy it." Google FRP, MDM and carrier locks are just as important. See our guide on [what to check before buying a used phone](/learn/check-used-phone-before-buying).
 - **IMEI status.** A beautiful phone can be blacklisted.
-- **Parts history.** iPhone 12 and later show Parts and Service History for the battery, display, logic board and cameras under Settings > General > About. A message of "Unknown" may mean a part is not genuine. Our parts and service history guide explains each status.
+- **Parts history.** iPhone 12 and later show Parts and Service History for the battery, display, logic board and cameras under Settings > General > About. A message of "Unknown" may mean a part is not genuine. Our [parts and service history guide](/learn/iphone-parts-and-service-history) explains each status.
 - **Water exposure.** Apple notes that water resistance "might decrease as a result of normal wear."
 
 Keep the cosmetic grade, the test results and the lock checks on the same record for each phone so a buyer sees all of it together.
@@ -142,10 +142,10 @@ If your shop or warehouse grades phones, write the scale down. A scale that live
 3. **Set a viewing distance and lighting.** "Not visible at 8 inches under overhead light" is a rule two people can apply the same way. "Light scratches" is not.
 4. **List automatic downgrades.** For example, any crack goes to D, any display defect goes to D, and any missing screw or bent frame goes to C or lower.
 5. **Keep function separate.** Put test results and battery health on their own lines next to the cosmetic grade.
-6. **Keep reference photos.** A small photo library of a real A, B, C and D for your top models trains new staff faster than any written rule. Our guide on taking grading photos covers how.
-7. **Decide how you treat other people's grades.** When you buy wholesale, you need a way to convert a supplier's grade to yours. That is what grade normalization is for.
+6. **Keep reference photos.** A small photo library of a real A, B, C and D for your top models trains new staff faster than any written rule. Our guide on [taking grading photos](/learn/how-to-take-grading-photos) covers how.
+7. **Decide how you treat other people's grades.** When you buy wholesale, you need a way to convert a supplier's grade to yours. That is what [grade normalization](/learn/grade-normalization) is for.
 
-Some teams now grade on a numeric condition score first and then band it into letters, so the cutoff between B and C is a number they can move. We explain the tradeoffs in condition score vs letter grade. That is also how inphox Autograding works. It measures each flaw on six sides, returns a 0 to 100 score and bands it into A to D using cutoffs you set.
+Some teams now grade on a numeric condition score first and then band it into letters, so the cutoff between B and C is a number they can move. We explain the tradeoffs in [condition score vs letter grade](/blog/condition-score-vs-letter-grade). That is also how inphox Autograding works. It measures each flaw on six sides, returns a 0 to 100 score and bands it into A to D using cutoffs you set.
 
 
 To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.

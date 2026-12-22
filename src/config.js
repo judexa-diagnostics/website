@@ -75,6 +75,16 @@ export const COMPANY_POSTAL_ADDRESS = '375 S 9th Street, Joe West Hall, San Jose
 export const COMPANY_PHONE = '916-582-9140';
 // The company's own LinkedIn page (Chris 2026-11-24): Organization sameAs in the JSON-LD and the footer link.
 export const COMPANY_LINKEDIN = 'https://www.linkedin.com/company/inphox/';
+/** The company's public profiles, each seen live on 2026-12-21, in footer order: the footer links and the Organization
+ *  sameAs in the JSON-LD both read this list, so a new profile is one line here. */
+export const COMPANY_SOCIALS = [
+  { name: 'LinkedIn', url: COMPANY_LINKEDIN },
+  { name: 'Facebook', url: 'https://www.facebook.com/inphoxhq' },
+  { name: 'Instagram', url: 'https://www.instagram.com/inphoxhq/' },
+  { name: 'YouTube', url: 'https://www.youtube.com/@inphoxhq' },
+  { name: 'TikTok', url: 'https://www.tiktok.com/@inphoxhq' },
+  { name: 'X', url: 'https://x.com/inphoxhq' }
+];
 export const FOUNDER_NAME = 'Christopher Luk';
 export const FOUNDER_TITLE = 'Founder & CEO';
 export const FOUNDER_EMAIL = 'christopher@inphox.net';
