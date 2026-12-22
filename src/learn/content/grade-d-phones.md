@@ -83,7 +83,7 @@ Damaged phones can have damaged batteries. The US EPA says "Swelling is a sign o
 Data still matters too. A D phone that powers on can still hold its owner's data. Erase every phone that boots before it leaves your hands, and keep a certificate per IMEI. Our [NIST 800-88 Rev. 2 guide for phones](/learn/nist-800-88-rev-2-phones) covers how.
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 

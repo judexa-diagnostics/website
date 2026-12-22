@@ -132,7 +132,7 @@ Phones you cannot fix at a profit still have value as for-parts or as-is units i
 6. Price from current resale data.
 7. Start with your own counter, then add one online channel.
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 

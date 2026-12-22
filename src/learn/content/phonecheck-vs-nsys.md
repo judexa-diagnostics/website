@@ -79,7 +79,7 @@ We are the third column for shops that want to see every price before a call, st
 5. Grade the same phones twice in each grading tool and see how often the grade changes.
 6. Get a full yearly quote from each and turn it into cost per device. Our [price table](/learn/phone-diagnostics-software-pricing) shows what each vendor publishes.
 
-inphox Diagnostics runs the IMEI, carrier, blacklist, Find My and MDM checks in one pass and keeps them on one record per device. [See inphox Diagnostics](/diagnostics); the Always Free plan includes 25 device checks a month.
+To see these checks run on your own devices, [ask for an inphox Diagnostics demo](/contact).
 
 ## FAQ
 

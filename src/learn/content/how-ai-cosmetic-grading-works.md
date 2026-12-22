@@ -101,7 +101,7 @@ The biggest practical benefit of AI grading may be trust, not speed. In an Apkud
 That also makes disputes shorter. If a buyer says a phone was graded wrong, you can show the photos and the measured flaws from the time it was graded. We cover that process in [resolving grade disputes with photos](/learn/resolve-grade-disputes-with-photos).
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 

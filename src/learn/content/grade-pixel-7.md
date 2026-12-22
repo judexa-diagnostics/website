@@ -58,7 +58,7 @@ A back cover that sits a little high can be missed by eye. inphox Autograding lo
 The Pixel 7 is 6.3" at 90 Hz and 197 g. The Pixel 8 is 6.2" at 120 Hz and 187 g. The 7a and 8a both have plastic backs, but the 8a runs at 120 Hz against 90 Hz on the 7a, and weighs 188 g against 193.5 g. The 8a also has a higher cycle rating. See our [Pixel 8 guide](/learn/grade-pixel-8), or the [Pixel 6 guide](/learn/grade-pixel-6) for the older family.
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 

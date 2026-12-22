@@ -52,7 +52,7 @@ Micro scratches rarely change a buyback offer by much on their own, while a deep
 
 Two people can look at the same scratch and call it different things, which is why measuring each mark helps.
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 

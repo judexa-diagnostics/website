@@ -113,7 +113,7 @@ After the repair, run the same pre-test list and take the same photos. Compare t
 
 Show the customer the results at pickup and have them sign again. Now you have two records of the same phone, before and after. inphox repair tickets keep the parts, the QC checklist and the retest on the device record, so both sets of results sit together.
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 

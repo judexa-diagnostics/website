@@ -57,7 +57,7 @@ A small spot near the edge usually costs a grade step. A large or central spot t
 
 At a repair counter, take these at intake so the customer's existing spot is on record before work starts. Our guide on [repair intake condition documentation](/learn/repair-intake-condition-documentation) covers that process. If you run a repair counter and want condition photos taken and graded at intake, see how inphox Autograding works for repair shops.
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 

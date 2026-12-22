@@ -60,7 +60,7 @@ The color is the fastest clue. White is only on the 2nd generation, and starligh
 If you are also sorting Face ID iPhones from the same lot, our [iPhone 11 guide](/learn/grade-iphone-11) is the next one to read.
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 

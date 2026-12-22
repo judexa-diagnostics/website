@@ -55,7 +55,7 @@ Since the S22 and S23 look so alike, you may grade them on the same sheet. That 
 S24 model numbers run SM-S921, SM-S926 and SM-S928. The S24 and S24+ have LTPO displays and the S24 Ultra has a titanium frame with Corning Gorilla Armor glass, where the S23 Ultra has aluminum and Victus 2. GSMArena also lists US S24 units with a nano-SIM plus two eSIMs. See our [Galaxy S24 guide](/learn/grade-galaxy-s24). For the older look-alike, see the [Galaxy S22 guide](/learn/grade-galaxy-s22).
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 

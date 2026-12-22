@@ -62,7 +62,7 @@ A watch is small and shiny, which makes photos hard to take consistently. Our [p
 All three come in 41 and 45 mm with aluminum and Ion-X or stainless and sapphire. Size and material will not separate them. The model number will: A2473 and A2474 for Series 7, A2770 and A2771 for Series 8, A2978 and A2980 for Series 9 (GPS). The same is true of Series 10 and 11 at 42 and 46 mm. If the watch came with an iPhone in the same trade, our [iPhone 16 guide](/learn/grade-iphone-16) is a good companion.
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 
