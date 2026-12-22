@@ -63,7 +63,7 @@ The 6 Pro is bigger (6.7" vs 6.4"), runs at 120 Hz against 90 Hz, and has Victus
 Both have plastic backs and IP67. The 6a weighs 178 g and the 7a weighs 193.5 g. The 7a runs at 90 Hz. The model codes are the reliable check.
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
+You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
 ## FAQ
 

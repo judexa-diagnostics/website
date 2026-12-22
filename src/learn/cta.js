@@ -2,16 +2,18 @@
 // product that solves it. scripts/import-content.mjs puts the text before the FAQ and records the key in guides.js.
 // Product sentences here are the approved ones in website-content's knowledge/capabilities.json, word for word, with
 // the sentences each must be stated with. tests/articleCta.test.js keeps the rules below.
+import { FREE_CHECKS } from '../pricing.js';
+
 export const CTAS = {
-  // cosmetic condition: try a grade. The site has one offer line (the $2.00 credit, tests/site.test.js); the free grade
-  // without an account is not offered here until the owner settles that wording (website-content issue 3).
-  ag: 'To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.',
+  // cosmetic condition: the free grade first, with when it is not available and who can use it; the sign-up credit second
+  // (owner, 2026-12-22). tests/site.test.js allows the free-grade sentence only with those two conditions beside it.
+  ag: 'You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.',
   // a guide to a tablet, watch or laptop: grading is offered for phones only (owner, 2026-12-22), so no offer to try it
   'ag-phones': 'inphox Autograding is a photo grading service for used phones. [See inphox Autograding](/autograding). inphox Autograding is available to customers in the United States only.',
   // cosmetic condition, for a reader who builds their own system
   'ag-api': 'To send photos from your own system and get the grade back, read the [inphox Autograding API docs](https://autograding.inphox.net/api/docs). inphox Autograding is available to customers in the United States only.',
   // locks, IMEI, functional tests, erasure
-  diag: 'inphox Diagnostics runs the IMEI, carrier, blacklist, Find My and MDM checks in one pass and keeps them on one record per device. [See inphox Diagnostics](/diagnostics); the Always Free plan includes 25 device checks a month.',
+  diag: `For lock, IMEI and functional checks, see [inphox Diagnostics](/diagnostics). The Always Free plan includes ${FREE_CHECKS} device checks a month. A credit or debit card is required to open it.`,
   // a reader comparing tools: show it on their own devices
   'diag-demo': 'To see these checks run on your own devices, [ask for an inphox Diagnostics demo](/contact).'
 };

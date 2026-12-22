@@ -90,7 +90,7 @@ These are rough bands built from the vendor figures above, not hard rules. Run a
 
 For a list of specific tools in each group, read [the best phone grading software in 2027, picked by use case](/blog/best-phone-grading-software).
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
+You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
 ## FAQ
 

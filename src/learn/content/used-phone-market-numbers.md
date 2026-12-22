@@ -124,7 +124,7 @@ The US EPA says that for every million cell phones recycled, about 35,000 pounds
 
 For more numbers in a lighter format, see our [used phone industry trivia](/blog/used-phone-industry-trivia).
 
-inphox Diagnostics runs the IMEI, carrier, blacklist, Find My and MDM checks in one pass and keeps them on one record per device. [See inphox Diagnostics](/diagnostics); the Always Free plan includes 25 device checks a month.
+For lock, IMEI and functional checks, see [inphox Diagnostics](/diagnostics). The Always Free plan includes 25 device checks a month. A credit or debit card is required to open it.
 
 ## FAQ
 

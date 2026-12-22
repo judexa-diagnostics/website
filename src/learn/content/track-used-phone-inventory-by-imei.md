@@ -103,7 +103,7 @@ Most teams outgrow the spreadsheet when one of these happens. Two people edit th
 
 At that point you want a system that treats each IMEI as one record with a history. inphox keeps one record per device from intake to sale with the full scan history, along with locations and shelves, transfers between locations and days in stock on every device.
 
-inphox Diagnostics runs the IMEI, carrier, blacklist, Find My and MDM checks in one pass and keeps them on one record per device. [See inphox Diagnostics](/diagnostics); the Always Free plan includes 25 device checks a month.
+For lock, IMEI and functional checks, see [inphox Diagnostics](/diagnostics). The Always Free plan includes 25 device checks a month. A credit or debit card is required to open it.
 
 ## FAQ
 

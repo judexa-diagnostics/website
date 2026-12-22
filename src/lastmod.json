@@ -93,7 +93,7 @@
  },
  "/autograding/api": {
   "date": "2026-12-22",
-  "hash": "62107a6c3d0e4ebd"
+  "hash": "5ce4a187128c5b88"
  },
  "/autograding/wholesale": {
   "date": "2026-12-22",
@@ -249,11 +249,11 @@
  },
  "/blog/do-you-need-robotics-to-grade-phones": {
   "date": "2026-12-22",
-  "hash": "62c1c5edc6352a6d"
+  "hash": "b7a43812cb46743a"
  },
  "/learn/phonecheck-alternative": {
   "date": "2026-12-22",
-  "hash": "2c3ec93714ba6fb2"
+  "hash": "36ed59845ebe83ea"
  },
  "/learn/nsys-alternative": {
   "date": "2026-12-22",
@@ -261,7 +261,7 @@
  },
  "/learn/blancco-alternative": {
   "date": "2026-12-22",
-  "hash": "60bb7dc4d8162cd7"
+  "hash": "553fc74f492dda41"
  },
  "/learn/phone-diagnostics-software-pricing": {
   "date": "2026-12-22",
@@ -425,7 +425,7 @@
  },
  "/learn/grading-guides-by-model": {
   "date": "2026-12-22",
-  "hash": "5ef17ba94925ed27"
+  "hash": "624f6c1094b8974b"
  },
  "/learn/grade-iphone-11": {
   "date": "2026-12-22",
@@ -509,19 +509,19 @@
  },
  "/learn/grade-ipad": {
   "date": "2026-12-22",
-  "hash": "d5984c9e099b88ed"
+  "hash": "02d159cf6e7e2ea6"
  },
  "/learn/grade-ipad-pro": {
   "date": "2026-12-22",
-  "hash": "31bd93e7bf2c4cab"
+  "hash": "d5561c7493614935"
  },
  "/learn/grade-apple-watch": {
   "date": "2026-12-22",
-  "hash": "2cb412382de8122f"
+  "hash": "0cc62943fe93883c"
  },
  "/learn/grade-macbook": {
   "date": "2026-12-22",
-  "hash": "7d1a7d90b6fecd9c"
+  "hash": "0693df2fa63f6ef8"
  },
  "/learn/carrier-unlock-rules": {
   "date": "2026-12-21",

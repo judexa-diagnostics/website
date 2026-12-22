@@ -143,7 +143,7 @@ for (const [file, to, cta, topic] of PICK) {
   body = body.replace(/[ \t]*(?:If you|Once your)[^.\n]*grade one device free[^.\n]*\.(?:[ \t]+[^.\n]*(?:8 seconds|account|sign[- ]up)[^.\n]*\.)?/g, '');
   body = body.replace(/\bAutograde\b/g, 'Autograding');
   body = body.replace(/\n## FAQ\n/, `\n${CTA[cta]}\n\n## FAQ\n`);
-  if (/\bAutograde\b|Odoo|one device free/i.test(body)) throw new Error(file + ': forbidden name left');
+  if (/\bAutograde\b|Odoo/i.test(body)) throw new Error(file + ': forbidden name left');
   if (/\[VERIFY|Ask us/.test(body)) throw new Error(file + ': an unconfirmed cell is left');
   const slug = to.split('/').pop();
   fs.writeFileSync(path.join(out, slug + '.md'), body.trim() + '\n');

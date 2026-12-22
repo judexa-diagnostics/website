@@ -83,7 +83,9 @@ const RULES = [
   [/\b\d+\s+(devices|phones|dispositivos|teléfonos)\s+(at once|at a time|per station|on one station|in parallel|side by side|a la vez|por estación|en paralelo)/i, 'states a station capacity number'],
   [/\b(twelve|forty|dozen|doce|cuarenta|docena)\s+(phones|devices|at a time|a la vez|teléfonos|dispositivos)/i, 'states a station capacity number'],
   [/\b\d+[- ](stores|stations|tiendas|estaciones)\b|\b\d+-(store|station)\b/i, 'states a store or station count'],
-  [/free credits?|credits? free|cr[ée]ditos? gratis|grade one device free|about \d+ devices|unos \d+ dispositivos/i, 'states a free offer other than the $2.00 Autograding credit'],
+  [/free credits?|credits? free|cr[ée]ditos? gratis|about \d+ devices|unos \d+ dispositivos/i, 'states a free offer other than the free grade and the $2.00 Autograding credit'],
+  // the free grade (owner, 2026-12-22): only in the approved sentence; tests/site.test.js checks its conditions stand beside it
+  [/(?<!You can )grade one device free|grade one device free(?! without an account\.)/i, 'states the free grade in words other than the approved sentence'],
   [/\$(?!2\.00)\d+(\.\d\d)? (in |of |de )?(free |gratis )?(autograding )?(credit|crédito)/i, 'states a sign-up credit other than $2.00'],
   [/start(ing)? free (with|and|plus|\+)[^.<]{0,30}\$2|empieza gratis (con|y|más)[^.<]{0,30}\$2/i, 'joins the Always Free plan and the $2.00 Autograding credit into one offer (they are separate)']
 ];
