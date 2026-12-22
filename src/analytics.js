@@ -64,5 +64,8 @@ export function linkClicked(a, page) {
   const article = /^(learn|blog|guides)\//.test(page);
   const product = article && typeof location !== 'undefined' && url.origin === location.origin && (/^\/(es\/)?(autograding|diagnostics)$/.exec(url.pathname) || [])[2];
   if (!dest && !product) return;
-  send([{ name: 'site_cta_clicked', props: { page, dest: dest || product, via: url.searchParams.get('via') || (article ? 'article' : null) } }]);
+  // by placement: a button carries its own name (via). An article's plain text link to the API documentation has none,
+  // so it is named after its article too (learn/NAME-text), and can be told from the box after the opening (NAME-opening)
+  const unnamed = !article ? null : dest === 'docs' ? page + '-text' : 'article';
+  send([{ name: 'site_cta_clicked', props: { page, dest: dest || product, via: url.searchParams.get('via') || unnamed } }]);
 }

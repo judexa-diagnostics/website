@@ -45,7 +45,7 @@ test('the article\'s main button is counted with its article, its destination an
     linkClicked(link('/diagnostics'), 'learn/imei-explained');
     assert.deepEqual(sent.map(s => s.events[0].props), [
       { page: 'learn/phone-grading-scale', dest: 'app', via: 'learn/phone-grading-scale-top' },
-      { page: 'learn/phone-trade-in-inspection-record', dest: 'docs', via: 'article' },
+      { page: 'learn/phone-trade-in-inspection-record', dest: 'docs', via: 'learn/phone-trade-in-inspection-record-text' },
       { page: 'learn/imei-explained', dest: 'diagnostics', via: 'article' }]);
     const q = new URLSearchParams(new URL(agTryUrl('learn/phone-grading-scale-top')).search);
     assert.equal(q.get('via'), 'learn/phone-grading-scale-top', 'and the link itself carries the name into the app');
@@ -84,4 +84,19 @@ test('a visitor is still counted: any other source, or none, is not ours', async
       assert.equal(sent.length, 1, search);
     });
   }
+});
+
+test('clicks on the API offer are counted by placement: the box after the opening and the text link are told apart, per article', async () => {
+  const { agDocsUrl } = await import('../src/chrome.js');
+  await withBrowser('', async sent => {
+    const { linkClicked } = await import('../src/analytics.js');
+    const page = 'learn/phone-trade-in-inspection-record';
+    linkClicked(link(agDocsUrl(page + '-opening')), page);                       // the box's button
+    linkClicked(link('https://autograding.inphox.net/api/docs'), page);          // the text link before the FAQ
+    linkClicked(link('/autograding'), page);                                     // a product link from the article, named as before
+    linkClicked(link('https://autograding.inphox.net/api/docs'), 'autograding'); // the same docs link on a page that is not an article
+    const got = sent.map(s => s.events[0].props).map(p => [p.dest, p.via, p.page]);
+    assert.deepEqual(got, [['docs', page + '-opening', page], ['docs', page + '-text', page], ['autograding', 'article', page], ['docs', undefined, 'autograding']]);
+    for (const via of [got[0][1], got[1][1]]) assert.equal(appPageOf(via), page, 'the app reads both back as the article\'s own page');
+  });
 });

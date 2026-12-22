@@ -21,6 +21,14 @@ export const CTAS = {
 // The same offer as a box above the article (owner, 2026-12-22: the shortest way to a first grade), on every guide whose
 // call to action is 'ag'. Its sentences are the ones CTAS.ag states (autograding/faq.js AG_FREE); its button opens the free grade in the app itself.
 export const TRY_FREE = { ...AG_FREE.en, button: 'Try it on one device' };
+// The API offer as a box right after the opening of a guide whose call to action is 'ag-api' (2026-12-22: on an article
+// for developers the offer was only a text link before the FAQ). Every sentence, the button's label included, is one
+// CTAS['ag-api'] states, word for word (registry AG-API and AG-US-ONLY); the button opens the API documentation.
+export const API_BOX = {
+  offer: 'inphox Autograding has an API for uploads, grades, batches and webhooks.',
+  terms: 'Test API keys are free and return simulated results. inphox Autograding is available to customers in the United States only.',
+  button: 'The API documentation is public.'
+};
 // Articles on these topics are about what a photo cannot show, so they never end with a grading call to action.
 export const NOT_GRADING = ['Locks and IMEI', 'Testing', 'Erasure', 'Compliance'];
 export const allowed = (topic, key) => key in CTAS && !(NOT_GRADING.includes(topic) && key.startsWith('ag'));

@@ -204,6 +204,8 @@ html.nx-js [data-rv]:not(.nx-in) { opacity: 0; transform: translateY(18px); }
 /* the free grade, above an article about cosmetic condition (learn/cta.js TRY_FREE) */
 .lx-try { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; justify-content: space-between; max-width: 46rem; margin-bottom: 2rem; padding: 1rem 1.25rem; border-radius: var(--pmm-radius-card); background: var(--pmm-surface-2); }
 .lx-try div { flex: 1 1 18rem; min-width: 0; }
+.lx-try.is-api { margin: 1.75rem 0; }
+.lx-body .lx-try.is-api a.ix-btn { color: #fff; text-decoration: none; overflow-wrap: normal; } /* .lx-body a would paint the label in the button's own fill */
 .lx-try b { display: block; color: var(--pmm-text); }
 .lx-try small { display: block; margin-top: .25rem; font-size: .8125rem; line-height: 1.45; color: var(--pmm-text-2); }
 .lx-layout { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: clamp(2rem, 5vw, 4rem); }
