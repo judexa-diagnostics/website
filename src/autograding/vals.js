@@ -212,8 +212,8 @@ export function heroVals(lang = 'en', ref = '') {
     // sentence with when it is paused and who can use it, and the price from the one place that holds it (faq.js)
     const usd = n => '$' + n.toFixed(2);
     const OFFER = {
-      en: { tryFree: 'Try one phone free', free: AG_FREE.en.offer, terms: AG_FREE.en.terms, price: `Then ${usd(AG_PRICE.photo)} a photo, at most ${usd(AG_PRICE.device)} a phone.` },
-      es: { tryFree: 'Prueba un teléfono gratis', free: AG_FREE.es.offer, terms: AG_FREE.es.terms, price: `Después, ${usd(AG_PRICE.photo)} por foto y como máximo ${usd(AG_PRICE.device)} por teléfono.` }
+      en: { tryFree: 'Try one phone free', free: AG_FREE.en.offer, terms: AG_FREE.en.terms, price: `Then ${usd(AG_PRICE.photo)} a photo, at most ${usd(AG_PRICE.device)} per phone for its standard sides.` },
+      es: { tryFree: 'Prueba un teléfono gratis', free: AG_FREE.es.offer, terms: AG_FREE.es.terms, price: `Después, ${usd(AG_PRICE.photo)} por foto y como máximo ${usd(AG_PRICE.device)} por teléfono por sus lados estándar.` }
     };
     const T = {
       en: { film: 'The life of one device', meta: '7 chapters · graded from photos', grade: 'GRADE', std: 'inphox Standard', yrs: 'yrs', start: 'Start free today', contact: 'Contact us', eyebrow: 'inphox Autograding', h1a: 'Grade used phones', h1b: 'from photos.', lead: 'A camera finds scratches, chips and dents. Our rules turn them into a grade you can show a buyer, line by line.', separate: 'Its own product. Use it on its own, or inside your inphox Inventory workflow. Business or enterprise? Contact us.',

@@ -59,6 +59,7 @@ test('the Autograding page shows the free grade and the price on its first scree
     const first = card.slice(0, card.indexOf('class="ag-mono"'));
     assert.ok(first.includes(AG_FREE[lang].offer) && first.includes(AG_FREE[lang].terms), lang + ': the free grade with its conditions');
     assert.ok(first.includes('$' + AG_PRICE.photo.toFixed(2)) && first.includes('$' + AG_PRICE.device.toFixed(2)), lang + ': the price');
+    assert.ok(first.includes(lang === 'en' ? 'at most $0.10 per phone for its standard sides.' : 'como máximo $0.10 por teléfono por sus lados estándar.'), lang + ': the cap is for the standard sides');
     const links = [...first.matchAll(/<a href="([^"]+)"/g)].map(m => m[1].replace(/&amp;/g, '&'));
     assert.match(links[0], /^https:\/\/autograding\.inphox\.net\/try\?.*via=hero-try/, lang + ': the first button opens the free grade');
     const quick = html.slice(html.indexOf('class="hx-quick"'), html.indexOf('class="hx-card"'));
