@@ -96,6 +96,8 @@ export function agQuery(content, lang = 'en', ref = '', visitor = visitorTags())
 export const agStartUrl = (content, lang = 'en', ref = '') => `${AG_APP}/?${agQuery(content, lang, ref)}`;
 /** The free grade without an account, in the app (its /try page), with the same tags. */
 export const agTryUrl = (content, lang = 'en', ref = '') => `${AG_APP}/try?${agQuery(content, lang, ref)}`;
+/** The API documentation, in the app, with the same tags: the button (via) says which article and which placement. */
+export const agDocsUrl = (content, lang = 'en', ref = '') => `${AG_DOCS}?${agQuery(content, lang, ref)}`;
 
 export const CHROME = {
   en: {

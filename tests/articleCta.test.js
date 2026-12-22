@@ -77,3 +77,41 @@ test('the API call to action is made of approved sentences only, and its link sa
   assert.deepEqual([...CTAS['ag-api'].matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)].map(m => [m[1], m[2]]), [['The API documentation is public.', 'https://autograding.inphox.net/api/docs']]);
   assert.doesNotMatch(CTAS['ag-api'], /free without an account|grade one device|get the grade back/);
 });
+
+// 2026-12-22: on an article for developers the API offer was only a text link before the FAQ. It is now also a box
+// right after the article's opening, like the free-grade box, in approved sentences only.
+test('an ag-api guide shows the API offer as a box after its opening: approved sentences, a tagged button to the docs, and the text link stays', async () => {
+  const { CTAS, API_BOX } = await import('../src/learn/cta.js');
+  const { GUIDES } = await import('../src/learn/guides.js');
+  const { agDocsUrl } = await import('../src/chrome.js');
+  const jsx = readFileSync(new URL('../src/learn/Learn.jsx', import.meta.url), 'utf8');
+  // every word of the box, the button's label included, is a sentence the approved call to action states
+  const approved = CTAS['ag-api'].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').match(/[^.]+\./g).map(s => s.trim());
+  const said = [API_BOX.offer, API_BOX.terms, API_BOX.button].join(' ').match(/[^.]+\./g).map(s => s.trim());
+  assert.deepEqual([...said].sort(), [...approved].sort(), 'the box says exactly the approved sentences, no more and no fewer');
+  assert.equal(API_BOX.button, 'The API documentation is public.');
+  assert.doesNotMatch(JSON.stringify(API_BOX), /free without an account|grade one device|\$|guarantee/i);
+  // where it stands: inside the article, between the opening and the first section, only for ag-api
+  const openingOf = new Function('html', 'const f = ' + /export const openingOf = ([^;]+;[^;]+;) \};/.exec(jsx)[0].replace('export const openingOf = ', '') + '; return f(html);');
+  assert.deepEqual(openingOf('<p>one</p><p>two</p><h2 id="a">A</h2><p>x</p><h2>B</h2>'), ['<p>one</p><p>two</p>', '<h2 id="a">A</h2><p>x</p><h2>B</h2>']);
+  assert.deepEqual(openingOf('<p>no sections</p>'), ['<p>no sections</p>', '']);
+  const box = jsx.indexOf('className="lx-try is-api"');
+  assert.ok(box > jsx.indexOf('openingOf(r.html)[0]') && box < jsx.indexOf('openingOf(r.html)[1]'), 'the box stands after the opening and before the rest');
+  assert.match(jsx, /g\.cta !== 'ag-api' \? <div className="lx-article lx-body" dangerouslySetInnerHTML=\{\{ __html: r\.html \}\} \/>/, 'every other guide is rendered as before');
+  assert.ok(jsx.includes('{API_BOX.offer}') && jsx.includes('{API_BOX.terms}') && jsx.includes('{API_BOX.button}'));
+  assert.ok(jsx.includes("href={agDocsUrl(buttonOf(g, 'opening'))}"), 'the button is tagged with its article and its placement');
+  // the button opens the API documentation, named for the article
+  const url = new URL(agDocsUrl('learn/phone-trade-in-inspection-record-opening'));
+  assert.equal(url.origin + url.pathname, 'https://autograding.inphox.net/api/docs');
+  assert.equal(url.searchParams.get('via'), 'learn/phone-trade-in-inspection-record-opening');
+  // the free-grade box is for 'ag' only, so an ag-api guide never shows both
+  assert.match(jsx, /\{g\.cta === 'ag' \? \(\s*<aside className="lx-try" aria-label="Try inphox Autograding">/);
+  // the text link before the FAQ stays, in every ag-api guide's own text
+  const api = GUIDES.filter(g => g.cta === 'ag-api');
+  assert.ok(api.length >= 1, 'the site has an ag-api guide');
+  for (const g of api) {
+    const md = readFileSync(new URL('../src/learn/content/' + g.slug + '.md', import.meta.url), 'utf8');
+    assert.ok(md.includes(CTAS['ag-api'] + '\n\n## FAQ'), g.slug + ' keeps the text call to action before its FAQ');
+    assert.ok(md.indexOf('\n## ') > 0, g.slug + ' has an opening and sections');
+  }
+});

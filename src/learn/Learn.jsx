@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react';
 import { Crumbs, CtaBand, useReveal } from '../site/ui.jsx';
 import { GUIDES } from './guides.js';
-import { TRY_FREE } from './cta.js';
-import { agTryUrl } from '../chrome.js';
+import { TRY_FREE, API_BOX } from './cta.js';
+import { agTryUrl, agDocsUrl } from '../chrome.js';
 import { TOOLS } from '../site/tools.js';
 import { renderMarkdown, wordCount } from './md.js';
 import { cachedGuide, loadGuide, cachedGlossary, loadGlossary } from './store.js';
@@ -33,6 +33,9 @@ const personOf = name => TEAM.find(p => p.name === name) || null;
 // reads the page as everything before the last hyphen, which is the page name its visits and clicks are counted under,
 // so a sign-up is credited to the article that sent it and not to one "guide" row shared by every article.
 export const buttonOf = (g, spot) => g.path.slice(1) + '-' + spot;
+/** An article's text in two parts: its opening (everything before the first section heading) and the rest, so a box
+ *  can stand between them. An article with no section heading is all opening. */
+export const openingOf = html => { const i = html.indexOf('<h2'); return i < 0 ? [html, ''] : [html.slice(0, i), html.slice(i)]; };
 
 // the topics of a list of guides, in the order they first appear
 const topicsOf = items => [...new Set(items.map(g => g.topic))];
@@ -131,7 +134,19 @@ export function GuidePage({ page }) {
           </aside>
         ) : null}
         <div className="lx-layout">
-          {r ? <div className="lx-article lx-body" dangerouslySetInnerHTML={{ __html: r.html }} /> : <div className="lx-article lx-body" style={{ minHeight: '100vh' }} />}
+          {!r ? <div className="lx-article lx-body" style={{ minHeight: '100vh' }} /> : g.cta !== 'ag-api' ? <div className="lx-article lx-body" dangerouslySetInnerHTML={{ __html: r.html }} /> : (
+            <div className="lx-article lx-body">
+              <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: openingOf(r.html)[0] }} />
+              <aside className="lx-try is-api" aria-label="inphox Autograding API">
+                <div>
+                  <b>{API_BOX.offer}</b>
+                  <small>{API_BOX.terms}</small>
+                </div>
+                <a className="ix-btn is-primary" href={agDocsUrl(buttonOf(g, 'opening'))}>{API_BOX.button}</a>
+              </aside>
+              <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: openingOf(r.html)[1] }} />
+            </div>
+          )}
           <aside className="lx-toc" aria-label="On this page">
             <b>On this page</b>
             {r ? <ol>{r.toc.map(t => <li key={t.id}><a href={'#' + t.id}>{t.text}</a></li>)}</ol> : null}
