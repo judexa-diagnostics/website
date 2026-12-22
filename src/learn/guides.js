@@ -1294,7 +1294,7 @@ export const GUIDES = [
     "section": "learn",
     "id": "G12",
     "topic": "Grading",
-    "cta": "ag",
+    "cta": "ag-api",
     "title": "Designing a phone trade-in inspection record",
     "h1": "Designing a phone trade-in inspection record",
     "description": "Design a phone trade-in inspection record that separates cosmetic grading, functional checks and offer decisions, with a practical integration example.",

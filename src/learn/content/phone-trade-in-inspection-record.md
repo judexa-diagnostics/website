@@ -1,8 +1,8 @@
-A buyback team integrating phone grading into its trade-in workflow needs more than a letter grade passed from one system to another. An inspection record should preserve the observations that justify the condition grade, distinguish incomplete checks from completed ones, and keep the resulting offer separate. Otherwise, when a customer questions an offer, the team may have a number but no clear explanation of how it was reached.
+A trade-in inspection record should separate three things: the phone's observed condition, its functional and eligibility checks, and the offer decision. Keep the inspection attempt and grading-standard revision with the result, so a revised offer never silently rewrites the underlying evidence.
 
-inphox Autograding grades the cosmetic condition of a phone from photos. Each device gets a score from 0 to 100, a grade and a written condition summary. inphox Autograding has an API for uploads, grades, batches and webhooks.
+inphox Autograding grades the cosmetic condition of a phone from photos. Each device gets a score from 0 to 100, a grade and a written condition summary. inphox Autograding has an API for uploads, grades, batches and webhooks. Test API keys are free and return simulated results. inphox Autograding is available to customers in the United States only.
 
-[API documentation](https://autograding.inphox.net/api/docs)
+[The API documentation is public.](https://autograding.inphox.net/api/docs)
 
 ## Separate the observations from the decision
 
@@ -55,7 +55,7 @@ Test the handoff with deliberately incomplete records, repeated notifications, c
 
 For a first integration, start with the documented response fields and use a small controlled sample of phones. Compare the original inspection record with what the receiving system actually displays. A successful handoff means the receiving team can explain the inputs used for its decision, including what remains uncertain.
 
-You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
+inphox Autograding has an API for uploads, grades, batches and webhooks. Test API keys are free and return simulated results. [The API documentation is public.](https://autograding.inphox.net/api/docs) inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 
