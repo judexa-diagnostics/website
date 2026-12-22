@@ -27,7 +27,12 @@ const FORBIDDEN = [
   /certified data erasure/i,
   /certified stock/i,
   /borrado certificado/i,
-  /inventario certificado/i
+  /inventario certificado/i,
+  // Founder, 2026-12-22: grading rates how bad a mark is and measures nothing, and no accuracy study is published.
+  /high accuracy/i,
+  /(gran|alta) precisión/i,
+  /found and measured/i,
+  /encontrados y medidos/i
 ];
 
 test('no deceptive plug-in-free or NIST-certified marketing claims exist in site source or scripts', () => {
