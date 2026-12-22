@@ -29,6 +29,11 @@ function Dates({ path }) {
 }
 const personOf = name => TEAM.find(p => p.name === name) || null;
 
+// The name an article's button carries into the app (via=): the article's own page and the spot, learn/<slug>-top. The app
+// reads the page as everything before the last hyphen, which is the page name its visits and clicks are counted under,
+// so a sign-up is credited to the article that sent it and not to one "guide" row shared by every article.
+export const buttonOf = (g, spot) => g.path.slice(1) + '-' + spot;
+
 // the topics of a list of guides, in the order they first appear
 const topicsOf = items => [...new Set(items.map(g => g.topic))];
 
@@ -122,7 +127,7 @@ export function GuidePage({ page }) {
               <b>{TRY_FREE.offer}</b>
               <small>{TRY_FREE.terms}</small>
             </div>
-            <a className="ix-btn is-primary" href={agTryUrl('guide-top')}>{TRY_FREE.button}</a>
+            <a className="ix-btn is-primary" href={agTryUrl(buttonOf(g, 'top'))}>{TRY_FREE.button}</a>
           </aside>
         ) : null}
         <div className="lx-layout">
@@ -141,7 +146,7 @@ export function GuidePage({ page }) {
           <li><a href="/tools">Free tools</a></li>
         </ul>
       </section>
-      <CtaBand via={'guide-' + g.slug} />
+      <CtaBand via={buttonOf(g, 'close')} />
     </article>
   );
 }

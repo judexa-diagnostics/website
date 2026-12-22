@@ -17,7 +17,18 @@ export function payload(sid, events) {
     Object.entries(e.props || {}).filter(([, v]) => v != null).map(([k, v]) => [k, clean(String(v))]).filter(([, v]) => v !== undefined)) })) });
 }
 
+// Our own checks of the site: open any page once with the source tag set to internal (or test) and nothing is counted for the rest
+// of that tab's visit, on any page. The tag is kept for the visit (chrome.js keepVisitorTags) and rides on links into the
+// app, which leaves a trial opened with it out of its own numbers (the same two names). A check opened without the tag
+// cannot be told from a visitor.
+const OURS = ['internal', 'test'];
+export function ownVisit() {
+  const here = typeof location !== 'undefined' ? new URLSearchParams(location.search || '').get('utm_source') : null;
+  return OURS.includes(String(here || (visitorTags() || {}).utm_source || '').toLowerCase());
+}
+
 function send(events) {
+  if (ownVisit()) return;
   const sid = visitId();
   if (!sid) return;
   const body = payload(sid, events);
