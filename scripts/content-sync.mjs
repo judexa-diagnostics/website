@@ -8,8 +8,9 @@
 //   CONTENT_READ_TOKEN   a token that can only read website-content (a fine-grained token, Contents: read, that one
 //                        repository). The repository is cloned to a temporary folder that is deleted afterwards. The
 //                        token is passed to git in a header through the environment: never in the address, never printed.
-// It also copies the social card pictures (social/cards/*.jpg there) to public/assets/social/ here, so that each has a
-// public address: Instagram and TikTok take a picture only from one. Only plainly named JPEG files under 8 MB are copied,
+// It also copies the social card pictures and videos (social/cards/*.jpg and *.mp4 there) to public/assets/social/ here, so that each has a
+// public address: Instagram, TikTok and YouTube take a picture or video only from one. Only plainly named JPEG files under
+// 8 MB and MP4 files under 20 MB are copied,
 // nothing is ever removed (a published post keeps pointing at its picture), and a file that is already here with other
 // bytes stops the sync: a card's name holds its content version, so one name never means two pictures.
 // With neither it stops with exit code 2 and changes nothing: a sync that guesses its source would publish old pages.
@@ -41,9 +42,11 @@ export function copyCards(contentDir, siteRoot) {
   const made = [];
   for (const name of fs.readdirSync(from).sort()) {
     const file = path.join(from, name), st = fs.lstatSync(file);
-    if (!/^[A-Za-z0-9][A-Za-z0-9-]{0,80}\.jpg$/.test(name) || !st.isFile() || st.size > 8e6) continue;
+    const video = name.endsWith('.mp4');   // YouTube takes video only: the same cards joined into one short video
+    if (!/^[A-Za-z0-9][A-Za-z0-9-]{0,80}\.(jpg|mp4)$/.test(name) || !st.isFile() || st.size > (video ? 20e6 : 8e6)) continue;
     const bytes = fs.readFileSync(file);
-    if (bytes[0] !== 0xff || bytes[1] !== 0xd8) continue;   // not a JPEG, whatever its name says
+    // not what its name says: a JPEG starts FF D8, an MP4 holds "ftyp" at its fifth byte
+    if (video ? bytes.subarray(4, 8).toString('latin1') !== 'ftyp' : (bytes[0] !== 0xff || bytes[1] !== 0xd8)) continue;
     const there = path.join(to, name);
     if (fs.existsSync(there)) {
       if (!fs.readFileSync(there).equals(bytes)) throw new Error('content-sync: ' + name + ' is already published as another picture. Nothing was copied over it.');

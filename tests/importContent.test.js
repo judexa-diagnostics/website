@@ -254,3 +254,20 @@ test('a whole sync run copies the cards next to the imported pages', () => {
   assert.match(r.stdout, /1 social card picture\(s\) copied/);
   assert.ok(fs.existsSync(path.join(root, 'public', 'assets', 'social', 'q8-0123456789ab-1.jpg')));
 });
+
+test('the sync copies a card video the same way: a real MP4 only, byte for byte, never over another', () => {
+  const content = fs.mkdtempSync(path.join(os.tmpdir(), 'cards-')), site = fs.mkdtempSync(path.join(os.tmpdir(), 'site-'));
+  const cards = path.join(content, 'social', 'cards'), out = path.join(site, 'public', 'assets', 'social');
+  fs.mkdirSync(cards, { recursive: true });
+  const mp4 = Buffer.concat([Buffer.from([0, 0, 0, 0x20]), Buffer.from('ftypisom'), Buffer.from('a video')]);
+  fs.writeFileSync(path.join(cards, 'AG-SOC-016-8799db282559.mp4'), mp4);
+  fs.writeFileSync(path.join(cards, 'page.mp4'), '<html>not a video</html>');
+  fs.writeFileSync(path.join(cards, 'jpeg-named.mp4'), Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 4, 5]));
+  fs.writeFileSync(path.join(cards, 'video-named.jpg'), mp4);
+  fs.writeFileSync(path.join(cards, 'clip.mov'), mp4);
+  assert.deepEqual(copyCards(content, site), ['AG-SOC-016-8799db282559.mp4']);
+  assert.deepEqual(fs.readdirSync(out), ['AG-SOC-016-8799db282559.mp4']);
+  assert.ok(fs.readFileSync(path.join(out, 'AG-SOC-016-8799db282559.mp4')).equals(mp4));
+  fs.writeFileSync(path.join(cards, 'AG-SOC-016-8799db282559.mp4'), Buffer.concat([mp4, Buffer.from('!')]));
+  assert.throws(() => copyCards(content, site), /already published as another picture/);
+});
