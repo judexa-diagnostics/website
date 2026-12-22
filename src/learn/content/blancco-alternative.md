@@ -52,7 +52,7 @@ So you will need a sales conversation to get a number. That is normal for enterp
 
 - **You buy and resell phones and erasure is one step.** In inphox the erasure certificate sits in the same record as the test results, lock checks, grade, bin location, price and invoice.
 - **You want a known price.** Free plan with 25 device checks a month, then $30, $150 or $500 a month.
-- **You want cosmetic grading too.** inphox Autograding grades from photos in a few seconds and the grade lands in the same device record. Blancco's mobile page talks about battery-health scores for technical grading and says cosmetic grading can be paired with them. Blancco also offers an add-on called Blancco Circulate with AI-assisted cosmetic grading from photos taken on a phone or tablet.
+- **You want cosmetic grading too.** inphox Autograding grades from photos and the grade lands in the same device record. Blancco's mobile page talks about battery-health scores for technical grading and says cosmetic grading can be paired with them. Blancco also offers an add-on called Blancco Circulate with AI-assisted cosmetic grading from photos taken on a phone or tablet.
 - **You run a US counter that reports purchases.** The Growth plan adds a driver's license scan and a compliance file for secondhand dealer reporting.
 
 Our [security page](/security) explains how we handle device data.
@@ -70,7 +70,7 @@ Our [security page](/security) explains how we handle device data.
 | Certificate | Digitally signed, tamper-proof report | PDF certificate per IMEI |
 | Lock checks | iCloud, Google and OEM account locks, rooted or jailbroken | IMEI, carrier, blacklist, iCloud and FRP lock |
 | Devices | Phones, tablets, Apple Watch, Wear OS, plus drives and servers through other Blancco products | Phones in diagnostics, Autograding covers phones, tablets, laptops and watches |
-| Cosmetic grading from photos | AI-assisted grading from phone or tablet photos, in the Circulate add-on | Autograding, a few seconds |
+| Cosmetic grading from photos | AI-assisted grading from phone or tablet photos, in the Circulate add-on | Autograding |
 | Inventory and selling | Circulate add-on gives disposition recommendations | Bin-level inventory, pricing, offers, invoices, CRM |
 
 ## What to ask any erasure vendor, including us

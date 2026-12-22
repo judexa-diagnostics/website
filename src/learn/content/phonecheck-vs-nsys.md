@@ -32,7 +32,7 @@ Every Phonecheck and NSYS fact below comes from that vendor's own website, read 
 | Erasure volume | "A single station processes 100 or more devices per hour" | NSYS says 60 devices can connect to a single PC at once | Many phones at once on one station |
 | Erasure record | Signed certificate of erasure | Certificate and report for each device | PDF certificate per IMEI |
 | Device report | Device History Report, web or JSON | Testing certificates and labels | One record per device with full scan history |
-| AI cosmetic grading | Loupe bench unit, waitlist | Autograding from 6-side photos, under 1 minute | Autograding from any phone camera, a few seconds |
+| AI cosmetic grading | Loupe bench unit, waitlist | Autograding from 6-side photos, under 1 minute | Autograding from any phone camera |
 | Robotics | Not found | Reeva Nova testing robot | None |
 | Certification program | Phonecheck Certified | Not found | None. Each grade has a share link |
 | Trade-in front end | Remote certification for buyback programs. No trade-in widget listed | Web widget or branded app | Not yet. A customer-facing trade-in page is planned |
@@ -68,7 +68,7 @@ Both run 24/7 support with a fast first response. Both detect MDM and finance st
 
 ## Where inphox fits
 
-We are the third column for shops that want to see every price before a call, start free and keep testing, erasure, grading, inventory and selling in one record per device. Autograding grades from photos in a few seconds, bills per photo and has an open API. We do not offer a certification badge or a robot, so if those matter most, one of the other two is the better pick. More detail is on our [Phonecheck alternative](/learn/phonecheck-alternative) and [NSYS alternative](/learn/nsys-alternative) pages, and our [features page](/diagnostics) lists everything in one place. If grading is your main question, our list of [phone grading software by use case](/blog/best-phone-grading-software) covers more tools.
+We are the third column for shops that want to see every price before a call, start free and keep testing, erasure, grading, inventory and selling in one record per device. Autograding grades from photos, bills per photo and has an open API. We do not offer a certification badge or a robot, so if those matter most, one of the other two is the better pick. More detail is on our [Phonecheck alternative](/learn/phonecheck-alternative) and [NSYS alternative](/learn/nsys-alternative) pages, and our [features page](/diagnostics) lists everything in one place. If grading is your main question, our list of [phone grading software by use case](/blog/best-phone-grading-software) covers more tools.
 
 ## How to run a fair test of all three
 

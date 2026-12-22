@@ -56,7 +56,7 @@ Robots and stations are the better choice when a few things are true together:
 
 ## Where photo AI fits
 
-Photo grading sits between hand grading and robots. It gives every phone the same rules without new hardware, and it works anywhere someone has a phone camera. NSYS says its Autograding takes under a minute per phone. inphox Autograding returns a grade a few seconds after the photos are sent. Both times leave out how long it takes a person to take the photos, so measure that on your own floor.
+Photo grading sits between hand grading and robots. It gives every phone the same rules without new hardware, and it works anywhere someone has a phone camera. NSYS says its Autograding takes under a minute per phone. inphox has not published a speed benchmark for Autograding. A vendor's figure also leaves out how long it takes a person to take the photos, so measure that on your own floor.
 
 The weak spot is the photos. Bad lighting, glare and missed angles hide flaws. A fixed cell controls that for you and a phone camera does not. If you go with photo grading, set up a simple photo spot with even light and a plain background and train everyone to shoot the same six sides. Our guide on [how to take grading photos](/learn/how-to-take-grading-photos) walks through it, and [how AI cosmetic grading works](/learn/how-ai-cosmetic-grading-works) explains what the software does with them.
 

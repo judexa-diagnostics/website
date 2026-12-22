@@ -51,7 +51,7 @@ Pick inphox if these sound more like your shop:
 
 - **You want the whole device record in one place.** inphox keeps one record per device from intake to sale, with bin-level inventory, live secondary market pricing, an offers queue, repair tickets with automatic retest, shipping labels and invoices.
 - **You want the price first.** Every inphox plan is on our [pricing page](/pricing). The free plan has 25 device checks a month and paid plans are $30, $150 and $500 a month.
-- **You want cosmetic grading now, without buying a machine.** Autograding returns a 0 to 100 condition score and an A to D grade in a few seconds from photos taken with any phone camera. Phonecheck's own AI grading product, Loupe, is a bench unit that its page says is running with a first group of customers, with new customers on a waitlist.
+- **You want cosmetic grading now, without buying a machine.** Autograding returns a 0 to 100 condition score and an A to D grade from photos taken with any phone camera. Phonecheck's own AI grading product, Loupe, is a bench unit that its page says is running with a first group of customers, with new customers on a waitlist.
 - **You want your own grading standard.** You set where each Autograding grade starts and ends on the 0 to 100 score, and when another seller shares an Autograding result with you, grade normalization converts it to your standard.
 - **You run a counter that has to report purchases.** The Growth plan includes a driver's license scan and a compliance file for secondhand dealer reporting.
 
@@ -69,7 +69,7 @@ Each Phonecheck cell comes from Phonecheck's own pages, checked December 21, 202
 | Erasure standard | Built to NIST 800-88 and IEEE 2883 | NIST SP 800-88 Rev 2 using cryptographic erase |
 | Third-party erasure testing | Passed ADISA's Product Claims Test (categories listed on its compare page) | Not yet tested or certified by a third party |
 | Erasure record | Signed certificate of erasure per device | PDF certificate per IMEI |
-| AI cosmetic grading | Loupe bench unit, waitlist | Autograding from any phone camera, a few seconds, 6 cents a photo on the starting tier |
+| AI cosmetic grading | Loupe bench unit, waitlist | Autograding from any phone camera, 6 cents a photo on the starting tier |
 | Marketplace certification | Phonecheck Certified, preferred on Back Market, Swappa, Amazon Renewed, eze (per Phonecheck) | None. Every grade gets a share link you can send to a buyer |
 | API | Two-way API with webhooks | Open API with webhooks, idempotency keys and a published openapi.json |
 | Inventory and selling | Workflow automations route devices by grade to channels such as marketplace listing | Bin-level inventory, pricing, offers queue, invoices, CRM in the same record |
