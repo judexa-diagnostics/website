@@ -64,7 +64,7 @@ Each Phonecheck cell comes from Phonecheck's own pages, checked December 21, 202
 | Price | Not listed on its site (demo request) | Free plan, then $30, $150 or $500 a month, all on inphox.net/pricing |
 | Free plan | Not listed on its site | Yes, 25 device checks a month |
 | Phone diagnostics | "80+ point" tests per phone and tablet | Functional test, many phones at once on one station |
-| Other device types in diagnostics | Macs, Windows PCs, Apple Watch, Galaxy Watch, AirPods | Phones in diagnostics. Autograding grades phones, tablets, laptops and watches |
+| Other device types in diagnostics | Macs, Windows PCs, Apple Watch, Galaxy Watch, AirPods | Phones in diagnostics. Autograding grades phones |
 | Lock and status checks | Blacklist, financing, carrier lock, MDM, iCloud | IMEI, carrier, blacklist, iCloud (Activation Lock) and FRP lock in the same run |
 | Erasure standard | Built to NIST 800-88 and IEEE 2883 | NIST SP 800-88 Rev 2 using cryptographic erase |
 | Third-party erasure testing | Passed ADISA's Product Claims Test (categories listed on its compare page) | Not yet tested or certified by a third party |

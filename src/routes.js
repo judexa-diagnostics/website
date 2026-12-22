@@ -13,7 +13,7 @@ export const SITE_NAME = 'inphox';
 // index: false keeps a page out of the sitemap and adds noindex (account doors and the busy page are not content).
 const EN_ROUTES = [
   { page: 'home', path: '/', title: 'inphox Device Operations: used electronics platform', description: 'inphox Device Operations runs used-electronics businesses: intake, diagnostics, cosmetic autograding, inventory, repair and resale on one device record.' },
-  { page: 'autograding', path: '/autograding', crumb: 'inphox Autograding', title: 'inphox Autograding: AI cosmetic grading for devices', description: 'Grade used phones, tablets, laptops and watches from photos: a score, an A to D grade and every visible flaw, to your own standard. Open API, prepaid.' },
+  { page: 'autograding', path: '/autograding', crumb: 'inphox Autograding', title: 'inphox Autograding: AI cosmetic grading for phones', description: 'Grade used phones from photos: a score, an A to D grade and every visible flaw, to your own standard. Open API, prepaid.' },
   { page: 'about', path: '/about', crumb: 'About', title: 'About inphox: the founders and the company', description: 'inphox LLC builds software for businesses that buy, fix and resell used electronics. Founder and CEO Christopher Luk; co-founders Sri Vatsa and Iniyan.' },
   { page: 'features', path: '/features', crumb: 'Features', title: 'Every inphox feature: diagnostics to resale | inphox', description: 'Every feature of inphox Device Operations: diagnostics, erasure, grading, inventory by location, repairs, orders, price lists and the Marketplace.' },
   { page: 'pricing', path: '/pricing', crumb: 'Pricing', title: 'inphox pricing: plans from Always Free to Enterprise', description: 'Published inphox prices: Always Free with 25 device checks a month, Basics, Growth, Max and Enterprise, with checks, staff, locations and add-ons per plan.' },
@@ -39,7 +39,7 @@ const EN_ROUTES = [
 // Every page in Spanish too, at /es/<path> (home: /es), with its own title and description (Chris 2026-11-24).
 const ES_META = {
   home: ['inphox Device Operations: plataforma de electrónicos usados', 'inphox Device Operations opera negocios de electrónicos usados: recepción, diagnóstico, autocalificación, inventario, reparación y reventa en un registro.'],
-  autograding: ['inphox Autograding: calificación estética con IA', 'Califica teléfonos, tabletas, laptops y relojes usados con fotos: puntuación, grado de A a D y cada defecto visible, con tu propio estándar. API abierta.'],
+  autograding: ['inphox Autograding: calificación estética con IA', 'Califica teléfonos usados con fotos: puntuación, grado de A a D y cada defecto visible, con tu propio estándar. API abierta.'],
   about: ['Sobre inphox: los fundadores y la empresa', 'inphox LLC crea software para negocios de electrónicos usados. Fundador y CEO Christopher Luk; cofundadores Sri Vatsa Vuddanti e Iniyan Kannappan.'],
   features: ['Funciones de inphox: del diagnóstico a la venta', 'Todas las funciones de inphox: diagnóstico, borrado verificado, calificación, inventario por ubicación, reparaciones, pedidos, precios y marketplace.'],
   pricing: ['Precios de inphox: planes de Siempre gratis a Enterprise', 'Precios publicados de inphox: Siempre gratis con 25 revisiones al mes, Basics, Growth, Max y Enterprise, con revisiones, usuarios y ubicaciones por plan.'],

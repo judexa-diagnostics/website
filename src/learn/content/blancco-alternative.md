@@ -69,7 +69,7 @@ Our [security page](/security) explains how we handle device data.
 | Third-party certification | ADISA and others, 14+ certifications and approvals | Not yet tested or certified by a third party |
 | Certificate | Digitally signed, tamper-proof report | PDF certificate per IMEI |
 | Lock checks | iCloud, Google and OEM account locks, rooted or jailbroken | IMEI, carrier, blacklist, iCloud and FRP lock |
-| Devices | Phones, tablets, Apple Watch, Wear OS, plus drives and servers through other Blancco products | Phones in diagnostics, Autograding covers phones, tablets, laptops and watches |
+| Devices | Phones, tablets, Apple Watch, Wear OS, plus drives and servers through other Blancco products | Phones in diagnostics, Autograding covers phones |
 | Cosmetic grading from photos | AI-assisted grading from phone or tablet photos, in the Circulate add-on | Autograding |
 | Inventory and selling | Circulate add-on gives disposition recommendations | Bin-level inventory, pricing, offers, invoices, CRM |
 
