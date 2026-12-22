@@ -61,7 +61,7 @@ When we checked, Apple's active service program list shows no program for an App
 - **Bottom case.** Scratches and missing or worn feet.
 - **Edges and hinge.** Dents along the front edge and smooth hinge motion.
 
-Laptops have more surfaces than a phone and the lid often decides the grade. ITAD teams can read about proof of erasure in our [certificate of erasure guide](/learn/certificate-of-erasure).
+Laptops have more surfaces than a phone and the lid often decides the grade. inphox Autograding works on laptops as well as phones, tablets and watches, with the same 0 to 100 score banded into your own A to D grades. ITAD teams can read more on [Autograding for ITAD](/autograding/itad) and on proof of erasure in our [certificate of erasure guide](/learn/certificate-of-erasure).
 
 We did not research keyboard programs or display coating issues on Apple silicon MacBooks from a source we trust, so we make no claims about them here.
 
@@ -69,9 +69,9 @@ We did not research keyboard programs or display coating issues on Apple silicon
 
 The 13" models look alike. Check the model identifier: Mac14,2 is the 13" M2 and Mac15,12 is the 13" M3. A 15" Air with Mac14,15 is an M2, and Mac15,13 is an M3. The M4 identifiers are Mac16,12 and Mac16,13. For Apple tablets, see our [iPad Pro guide](/learn/grade-ipad-pro).
 
-inphox Autograding is a photo grading service for used phones. It does not grade laptops yet.
 
-inphox Autograding is a photo grading service for used phones. [See inphox Autograding](/autograding). inphox Autograding is available to customers in the United States only.
+
+You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
 ## FAQ
 

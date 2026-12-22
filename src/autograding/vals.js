@@ -11,7 +11,7 @@ export function mainVals(lang = 'en', ref = '') {
         navFeatures: 'API docs', navPricing: 'Autograding pricing', navSignin: 'Sign in to Autograding',
         ctaStart: 'Start free', ctaStartLong: 'Start free today', ctaContact: 'Contact us',
         eyebrow: 'inphox Autograding',
-        h1a: 'Grade used phones', h1b: 'from photos.',
+        h1a: 'Grade used devices', h1b: 'from photos.',
         lead: 'A camera finds scratches, chips and dents. Our rules turn them into a grade you can show a buyer, line by line.',
         separate: 'Its own product. Use it on its own, or inside your inphox Inventory workflow. Business or enterprise? Contact us.',
         pitch: [
@@ -26,7 +26,7 @@ export function mainVals(lang = 'en', ref = '') {
           { n: '03', q: 'New staff take weeks to learn your standard.', h: 'The screen does the teaching.', a: 'It guides every shot, front, back and each edge. The rules do the judging, so a new hire grades like your best tech on day one.' },
           { n: '04', q: 'Every seller and every location grades differently.', h: 'One standard, read in your terms.', a: 'Every station uses your grading standard. Buying from another shop? Normalization converts their autograded result as if you had graded it yourself.' }
         ],
-        ctaGradeFirst: 'Grade your first device', howCtaNote: '$2.00 in Autograding credit, added when you create your account. Then $0.06 a photo, at most $0.10 a phone. No plan needed.', featCtaH: 'Try it on your own devices.', featCtaP: 'Sign up in minutes and grade from your phone, a station or the API.', lifeCta: 'Already on inphox Inventory? See plans',
+        ctaGradeFirst: 'Grade your first device', howCtaNote: '$2.00 in Autograding credit, added when you create your account. Then $0.06 a photo, at most $0.10 a device. No plan needed.', featCtaH: 'Try it on your own devices.', featCtaP: 'Sign up in minutes and grade from your phone, a station or the API.', lifeCta: 'Already on inphox Inventory? See plans',
         explodeLabel: 'The device, layer by layer',
         benchK: 'Inside the scan', benchH: 'Every side read, one score out of 100.',
         benchP: 'Front, back and four edges, each scored on its own. The worst side sets the grade, and every reason comes with it.',
@@ -75,7 +75,7 @@ export function mainVals(lang = 'en', ref = '') {
         navFeatures: 'Documentación de la API', navPricing: 'Precios de Autograding', navSignin: 'Entrar a Autograding',
         ctaStart: 'Empieza gratis', ctaStartLong: 'Empieza gratis hoy', ctaContact: 'Contáctanos',
         eyebrow: 'inphox Autograding',
-        h1a: 'Califica teléfonos usados', h1b: 'con fotos.',
+        h1a: 'Califica dispositivos usados', h1b: 'con fotos.',
         lead: 'Una cámara encuentra rayones, despostilladuras y abolladuras. Nuestras reglas los convierten en una calificación que puedes mostrarle al comprador, punto por punto.',
         separate: 'Un producto propio. Úsalo por separado o dentro de tu flujo de inphox Inventory. ¿Empresa o corporativo? Contáctanos.',
         pitch: [
@@ -90,7 +90,7 @@ export function mainVals(lang = 'en', ref = '') {
           { n: '03', q: 'El personal nuevo tarda semanas en aprender tu estándar.', h: 'La pantalla enseña.', a: 'Guía cada toma: frente, reverso y cada borde. Las reglas hacen el juicio, así un empleado nuevo califica como tu mejor técnico desde el primer día.' },
           { n: '04', q: 'Cada vendedor y cada sucursal califica distinto.', h: 'Un estándar, en tus términos.', a: 'Cada estación usa tu estándar. ¿Compras a otra tienda? La normalización convierte su resultado como si tú lo hubieras calificado.' }
         ],
-        ctaGradeFirst: 'Califica tu primer dispositivo', howCtaNote: '$2.00 de crédito de Autograding, que se suman al crear tu cuenta. Después, $0.06 por foto y como máximo $0.10 por teléfono. Sin plan.', featCtaH: 'Pruébalo con tus propios dispositivos.', featCtaP: 'Regístrate en minutos y califica desde tu teléfono, una estación o la API.', lifeCta: '¿Ya usas inphox Inventory? Ver planes',
+        ctaGradeFirst: 'Califica tu primer dispositivo', howCtaNote: '$2.00 de crédito de Autograding, que se suman al crear tu cuenta. Después, $0.06 por foto y como máximo $0.10 por dispositivo. Sin plan.', featCtaH: 'Pruébalo con tus propios dispositivos.', featCtaP: 'Regístrate en minutos y califica desde tu teléfono, una estación o la API.', lifeCta: '¿Ya usas inphox Inventory? Ver planes',
         explodeLabel: 'El dispositivo, capa por capa',
         benchK: 'Dentro del escaneo', benchH: 'Cada lado revisado, una puntuación sobre 100.',
         benchP: 'Frente, reverso y los cuatro bordes, cada uno puntuado por separado. El peor lado define la calificación, y cada motivo viene con ella.',
@@ -178,8 +178,8 @@ export function mainVals(lang = 'en', ref = '') {
     const pill = (on) => 'min-width: 44px; height: 34px; padding: 0 10px; border: 0; cursor: pointer; font-family: ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 700; ' + (on ? 'background: #16130F; color: #F6F2EA' : 'background: transparent; color: #16130F');
     const langs = [['en', 'EN'], ['es', 'ES']].map(([code, label]) => ({ code: label, on: code === lang ? 'true' : 'false', style: pill(code === lang), pick: () => noop({ lang: code }) }));
     const M = lang === 'es'
-      ? [['inphox Inventory', '/', 'Inventario, pruebas, reparaciones y ventas.', 'https://inphox.net/'], ['Autograding', '/autograding', 'Califica teléfonos usados con fotos.', '#top'], [t.navPricing, 'pricing', 'Créditos prepagados, el mismo precio en la app y en la API.', AG_PRICING], [t.navFeatures, 'api/docs', 'Cada endpoint, con ejemplos.', 'https://autograding.inphox.net/api/docs'], [t.navSignin, 'autograding.inphox.net', 'Tu cuenta de Autograding.', 'https://autograding.inphox.net/']]
-      : [['inphox Inventory', '/', 'Inventory, testing, repairs and sales.', 'https://inphox.net/'], ['Autograding', '/autograding', 'Grade used phones from photos.', '#top'], [t.navPricing, 'pricing', 'Prepaid credits, the same prices in the app and the API.', AG_PRICING], [t.navFeatures, 'api/docs', 'Every endpoint, with examples.', 'https://autograding.inphox.net/api/docs'], [t.navSignin, 'autograding.inphox.net', 'Your Autograding account.', 'https://autograding.inphox.net/']];
+      ? [['inphox Inventory', '/', 'Inventario, pruebas, reparaciones y ventas.', 'https://inphox.net/'], ['Autograding', '/autograding', 'Califica dispositivos usados con fotos.', '#top'], [t.navPricing, 'pricing', 'Créditos prepagados, el mismo precio en la app y en la API.', AG_PRICING], [t.navFeatures, 'api/docs', 'Cada endpoint, con ejemplos.', 'https://autograding.inphox.net/api/docs'], [t.navSignin, 'autograding.inphox.net', 'Tu cuenta de Autograding.', 'https://autograding.inphox.net/']]
+      : [['inphox Inventory', '/', 'Inventory, testing, repairs and sales.', 'https://inphox.net/'], ['Autograding', '/autograding', 'Grade used devices from photos.', '#top'], [t.navPricing, 'pricing', 'Prepaid credits, the same prices in the app and the API.', AG_PRICING], [t.navFeatures, 'api/docs', 'Every endpoint, with examples.', 'https://autograding.inphox.net/api/docs'], [t.navSignin, 'autograding.inphox.net', 'Your Autograding account.', 'https://autograding.inphox.net/']];
     const menuItems = M.map(([label, path, desc, href], i) => ({ label, path, desc, href,
       style: '--i: ' + i + '; display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 16px 20px; border-bottom: 1px solid rgba(22,19,15,.1); color: #16130F; text-decoration: none; ' + (label === 'Autograding' ? 'border-left: 3px solid #C67139' : 'border-left: 3px solid transparent') }));
     const zl = lang === 'es' ? ['FRENTE', 'REVERSO', 'IZQ.', 'DER.', 'ARRIBA', 'ABAJO'] : ['FRONT', 'BACK', 'LEFT', 'RIGHT', 'TOP', 'BOTTOM'];
@@ -208,18 +208,18 @@ export function mainVals(lang = 'en', ref = '') {
 }
 
 export function heroVals(lang = 'en', ref = '') {
-    // the first screen says what it costs and that one phone is free (owner, 2026-12-22): the free grade in its approved
+    // the first screen says what it costs and that one device is free (owner, 2026-12-22): the free grade in its approved
     // sentence with when it is paused and who can use it, and the price from the one place that holds it (faq.js)
     const usd = n => '$' + n.toFixed(2);
     const OFFER = {
-      en: { tryFree: 'Try one phone free', free: AG_FREE.en.offer, terms: AG_FREE.en.terms, price: `Then ${usd(AG_PRICE.photo)} a photo, at most ${usd(AG_PRICE.device)} per phone for its standard sides.` },
-      es: { tryFree: 'Prueba un teléfono gratis', free: AG_FREE.es.offer, terms: AG_FREE.es.terms, price: `Después, ${usd(AG_PRICE.photo)} por foto y como máximo ${usd(AG_PRICE.device)} por teléfono por sus lados estándar.` }
+      en: { tryFree: 'Try one device free', free: AG_FREE.en.offer, terms: AG_FREE.en.terms, price: `Then ${usd(AG_PRICE.photo)} a photo, at most ${usd(AG_PRICE.device)} per device for its standard sides.` },
+      es: { tryFree: 'Prueba un dispositivo gratis', free: AG_FREE.es.offer, terms: AG_FREE.es.terms, price: `Después, ${usd(AG_PRICE.photo)} por foto y como máximo ${usd(AG_PRICE.device)} por dispositivo por sus lados estándar.` }
     };
     const T = {
-      en: { film: 'The life of one device', meta: '7 chapters · graded from photos', grade: 'GRADE', std: 'inphox Standard', yrs: 'yrs', start: 'Start free today', contact: 'Contact us', eyebrow: 'inphox Autograding', h1a: 'Grade used phones', h1b: 'from photos.', lead: 'A camera finds scratches, chips and dents. Our rules turn them into a grade you can show a buyer, line by line.', separate: 'Its own product. Use it on its own, or inside your inphox Inventory workflow. Business or enterprise? Contact us.',
+      en: { film: 'The life of one device', meta: '7 chapters · graded from photos', grade: 'GRADE', std: 'inphox Standard', yrs: 'yrs', start: 'Start free today', contact: 'Contact us', eyebrow: 'inphox Autograding', h1a: 'Grade used devices', h1b: 'from photos.', lead: 'A camera finds scratches, chips and dents. Our rules turn them into a grade you can show a buyer, line by line.', separate: 'Its own product. Use it on its own, or inside your inphox Inventory workflow. Business or enterprise? Contact us.',
         alt: 'A short film following one device: made on a line of millions, boxed and shipped, sold, used for two years, traded in at a counter, autograded as grade B, and sold again.',
         ch: [['MADE', 'Made', 'Day one. I was made, one of millions.'], ['SHIPPED', 'Shipped', 'Boxed, stacked, shipped across an ocean.'], ['SOLD', 'Sold', 'Somebody picked me out of the box.'], ['LIVED', 'Lived', 'Two years. Pockets, keys, one bad drop.'], ['TRADED IN', 'Traded in', 'Then I was handed over a counter.'], ['AUTOGRADED · PHOTOS', 'Autograded', 'My scratches, found and rated.'], ['SOLD AGAIN', 'Sold again', 'Graded B, priced fair, off to someone new.']] },
-      es: { film: 'La vida de un dispositivo', meta: '7 capítulos · calificado con fotos', grade: 'CALIFICACIÓN', std: 'inphox Standard', yrs: 'años', start: 'Empieza gratis hoy', contact: 'Contáctanos', eyebrow: 'inphox Autograding', h1a: 'Califica teléfonos usados', h1b: 'con fotos.', lead: 'Una cámara encuentra rayones, despostilladuras y abolladuras. Nuestras reglas los convierten en una calificación que puedes mostrarle al comprador, punto por punto.', separate: 'Un producto propio. Úsalo por separado o dentro de tu flujo de inphox Inventory. ¿Empresa o corporativo? Contáctanos.',
+      es: { film: 'La vida de un dispositivo', meta: '7 capítulos · calificado con fotos', grade: 'CALIFICACIÓN', std: 'inphox Standard', yrs: 'años', start: 'Empieza gratis hoy', contact: 'Contáctanos', eyebrow: 'inphox Autograding', h1a: 'Califica dispositivos usados', h1b: 'con fotos.', lead: 'Una cámara encuentra rayones, despostilladuras y abolladuras. Nuestras reglas los convierten en una calificación que puedes mostrarle al comprador, punto por punto.', separate: 'Un producto propio. Úsalo por separado o dentro de tu flujo de inphox Inventory. ¿Empresa o corporativo? Contáctanos.',
         alt: 'Un video corto que sigue a un dispositivo: fabricado entre millones, empacado y enviado, vendido, usado dos años, entregado en un mostrador, calificado B y vendido de nuevo.',
         ch: [['FABRICADO', 'Fabricado', 'Día uno. Me fabricaron, uno entre millones.'], ['ENVIADO', 'Enviado', 'Empacado, apilado y enviado al otro lado del mar.'], ['VENDIDO', 'Vendido', 'Alguien me sacó de la caja.'], ['EN USO', 'En uso', 'Dos años. Bolsillos, llaves y una mala caída.'], ['ENTREGADO', 'Entregado', 'Luego me entregaron en un mostrador.'], ['AUTOGRADING · FOTOS', 'Autograding', 'Mis rayones, encontrados y evaluados.'], ['VENDIDO DE NUEVO', 'Otra venta', 'Calificado B, a precio justo, rumbo a alguien nuevo.']] }
     };

@@ -90,14 +90,14 @@ const agApp = lang => ({
   '@type': 'SoftwareApplication', '@id': SITE + '/autograding#app', name: 'inphox Autograding', applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web', url: 'https://autograding.inphox.net/', inLanguage: lang, publisher: { '@id': ORG_ID },
   description: lang === 'es'
-    ? 'Calificación cosmética de teléfonos usados con fotos, con API abierta y cero retención de datos. ' + AG_PAY.es + ' ' + AG_SEPARATE.es
-    : 'Cosmetic grading of used phones from photos, with an open API and zero data retention. ' + AG_PAY.en + ' ' + AG_SEPARATE.en,
-  // Pay per use: the price of one photo, and the most a phone's standard sides cost. No subscription offer exists.
+    ? 'Calificación cosmética de teléfonos, tabletas, laptops y relojes usados con fotos, con API abierta y cero retención de datos. ' + AG_PAY.es + ' ' + AG_SEPARATE.es
+    : 'Cosmetic grading of used phones, tablets, laptops and watches from photos, with an open API and zero data retention. ' + AG_PAY.en + ' ' + AG_SEPARATE.en,
+  // Pay per use: the price of one photo, and the most a device's standard sides cost. No subscription offer exists.
   offers: [
     { '@type': 'Offer', name: lang === 'es' ? 'Por foto' : 'Per photo', price: AG_PRICE.photo.toFixed(2), priceCurrency: 'USD', url: AG_PRICE_PAGE, eligibleRegion: 'US',
       priceSpecification: { '@type': 'UnitPriceSpecification', price: AG_PRICE.photo.toFixed(2), priceCurrency: 'USD', unitText: lang === 'es' ? 'foto' : 'photo' } },
-    { '@type': 'Offer', name: lang === 'es' ? 'Máximo por teléfono (lados estándar)' : 'At most per phone (standard sides)', price: AG_PRICE.device.toFixed(2), priceCurrency: 'USD', url: AG_PRICE_PAGE, eligibleRegion: 'US',
-      priceSpecification: { '@type': 'UnitPriceSpecification', price: AG_PRICE.device.toFixed(2), priceCurrency: 'USD', unitText: lang === 'es' ? 'teléfono' : 'phone' } },
+    { '@type': 'Offer', name: lang === 'es' ? 'Máximo por dispositivo (lados estándar)' : 'At most per device (standard sides)', price: AG_PRICE.device.toFixed(2), priceCurrency: 'USD', url: AG_PRICE_PAGE, eligibleRegion: 'US',
+      priceSpecification: { '@type': 'UnitPriceSpecification', price: AG_PRICE.device.toFixed(2), priceCurrency: 'USD', unitText: lang === 'es' ? 'dispositivo' : 'device' } },
     { '@type': 'Offer', name: lang === 'es' ? 'Crédito único de $2.00 para cuentas nuevas' : 'One-time $2.00 credit for a new account', price: '0', priceCurrency: 'USD', description: OFFER, url: 'https://autograding.inphox.net/', eligibleRegion: 'US' }
   ]
 });

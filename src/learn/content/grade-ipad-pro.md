@@ -47,15 +47,15 @@ Port details and water ratings are left out because we could not confirm them on
 - **Edges and buttons.** Top button, volume buttons and any accessory connector.
 - **Camera bump.** Lens covers for scratches and cracks.
 
-Large flat screens show glare in photos, which can be mistaken for marks. Our [photo guide](/learn/how-to-take-grading-photos) covers setup.
+Large flat screens show glare in photos, which can be mistaken for marks. Our [photo guide](/learn/how-to-take-grading-photos) covers setup, and inphox Autograding grades tablets with the same six sides and 0 to 100 score it uses for phones. For ITAD teams handling mixed lots, see [Autograding for ITAD](/autograding/itad).
 
 ## How to tell a 12.9" M1 iPad Pro from a 12.9" M2
 
 They share a size, the Liquid Retina XDR display type and Face ID, so the model number is the only quick check: A2378, A2461 and A2379 for M1, and A2436, A2437 and A2764 for M2. The 11" models work the same way. For the non-Pro line, see our [iPad guide](/learn/grade-ipad), and for Apple silicon laptops, our [MacBook guide](/learn/grade-macbook).
 
-inphox Autograding is a photo grading service for used phones. It does not grade tablets yet.
 
-inphox Autograding is a photo grading service for used phones. [See inphox Autograding](/autograding). inphox Autograding is available to customers in the United States only.
+
+You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
 ## FAQ
 
