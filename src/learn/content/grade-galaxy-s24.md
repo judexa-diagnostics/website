@@ -48,7 +48,7 @@ Samsung's community forum has a thread from a shopper worried by reports of gree
 - **Frame, S24 and S24+.** Aluminum. Corner dents and edge scrapes first.
 - **Camera lenses.** Each cover checked for cracks.
 
-inphox Autograding measures each flaw across six sides and 15 kinds of condition, which suits the Ultra's titanium edges where bright light can make a clean frame look worn.
+inphox Autograding rates each flaw across six sides and 15 kinds of condition, which suits the Ultra's titanium edges where bright light can make a clean frame look worn.
 
 ## How to tell a Galaxy S24 Ultra from a Galaxy S25 Ultra
 

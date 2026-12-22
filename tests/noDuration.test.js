@@ -24,6 +24,17 @@ test('the product pages state no duration', () => {
   }
 });
 
+// The Autograding page's example scan showed "7.0 s" (found 2026-12-22): it sat in template.js, which the check above
+// did not read. Its text is read here with the markup and styles taken out (CSS has its own "0.3s").
+test('the Autograding page template, its questions and the structured data state no duration', () => {
+  const shown = f => readFileSync(join(root, f), 'utf8').replace(/style="[^"]*"/g, ' ').replace(/<[^>]*>/g, ' | ');
+  for (const f of ['src/autograding/template.js', 'src/autograding/faq.js', 'scripts/prerender.mjs']) {
+    const hits = shown(f).match(/\b\d+(\.\d+)?\s?(s|sec|secs|seconds|segundos)\b(?!\s*(\)|,|;|ease|linear|infinite))/gi) || [];
+    assert.deepEqual(hits, [], f + ' says how long a grade takes');
+  }
+  assert.equal(('<text>7.0 s</text>'.replace(/<[^>]*>/g, ' | ').match(/\b\d+(\.\d+)?\s?s\b/g) || []).length, 1, 'the check sees the old example');
+});
+
 test('no article or glossary entry says how long our product takes', () => {
   const dir = join(root, 'src/learn/content');
   for (const f of readdirSync(dir)) {

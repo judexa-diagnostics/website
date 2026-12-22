@@ -78,9 +78,9 @@ NSYS Autograding grades a phone from photos in "less than 1 minute", according t
 
 ### inphox Autograding
 
-This is our product, so read this part knowing that. Autograding grades from photos taken with any phone camera. It looks at six sides and 15 kinds of cosmetic condition, measures each flaw and returns a 0 to 100 condition score banded into A to D grades, with cutoffs you set. When another seller shares an Autograding result with you, grade normalization converts it to your standard. It has an open API with webhooks and a published openapi.json, and it works on phones, tablets, laptops and watches. Pricing is 6 cents a photo and at most 10 cents a device on the starting tier.
+This is our product, so read this part knowing that. Autograding grades from photos taken with any phone camera. It looks at six sides and 15 kinds of cosmetic condition, rates each flaw by how severe it is and returns a 0 to 100 condition score banded into A to D grades, with cutoffs you set. When another seller shares an Autograding result with you, grade normalization converts it to your standard. It has an open API with webhooks and a published openapi.json. Today it grades phones only. Pricing is 6 cents a photo and at most 10 cents for a phone's standard sides on the starting tier. You pay per device from prepaid credits, with no plan, subscription or contract, and it is available to customers in the United States only.
 
-**Pick it if** your volume changes month to month, you want an API or you grade more than phones. Details are on the [Autograding page](/autograding). We have not published an accuracy figure yet, so test it on your own phones before you rely on it.
+**Pick it if** your volume changes month to month, you want an API, or you are a small reseller who wants to pay per phone without a contract. Details are on the [Autograding page](/autograding). We have not published an accuracy figure yet, so test it on your own phones before you rely on it.
 
 ## Best for sellers checking their own phone
 

@@ -43,7 +43,7 @@ The measurements are combined into a result. Some systems output a letter direct
 
 ### 7. Banding to your grade
 
-The score is mapped to a grade scale. The useful systems let you set the cutoffs so the result matches your own standard instead of the vendor's. inphox Autograding works this way. It looks at six sides and 15 kinds of cosmetic condition, measures each flaw, returns a 0 to 100 condition score and bands it into A to D using cutoffs you set.
+The score is mapped to a grade scale. The useful systems let you set the cutoffs so the result matches your own standard instead of the vendor's. inphox Autograding works this way. It looks at six sides and 15 kinds of cosmetic condition, rates each flaw by how severe it is, returns a 0 to 100 condition score and bands it into A to D using cutoffs you set.
 
 ### 8. Output with evidence
 

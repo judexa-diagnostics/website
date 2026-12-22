@@ -98,7 +98,7 @@ The catch is that a short summary of CTIA's scale may not define every grade. SE
 
 ## Where software helps
 
-Normalization is mostly bookkeeping plus consistent regrading and both are slow by hand. A photo-based grading tool can do the regrading the same way every time and keep the evidence attached. inphox Autograding, for example, measures each flaw on six sides, returns a 0 to 100 score banded into your own A to D cutoffs, and has a grade normalization feature: when another seller grades with Autograding and shares the result, it is converted to your standard. Whatever tool you use, keep the per-IMEI record because the matrix comes straight from that data.
+Normalization is mostly bookkeeping plus consistent regrading and both are slow by hand. A photo-based grading tool can do the regrading the same way every time and keep the evidence attached. inphox Autograding, for example, rates each flaw on six sides, returns a 0 to 100 score banded into your own A to D cutoffs, and has a grade normalization feature: when another seller grades with Autograding and shares the result, it is converted to your standard. Whatever tool you use, keep the per-IMEI record because the matrix comes straight from that data.
 
 For the wider buying process, including payment terms and inspection, see our guide to [buying wholesale phone lots](/learn/buy-wholesale-phone-lots).
 

@@ -55,7 +55,7 @@ A lot of people ask about this part. Both products grade cosmetic condition from
 
 NSYS Autograding photographs each phone from 6 sides and grades it A to D in "less than 1 minute", according to its page. You can adjust how grades are assigned and how many there are. One public link can share the photos of a whole batch. The page mentions phones and does not name other device types.
 
-inphox Autograding also looks at six sides. It checks for 15 kinds of cosmetic condition, measures each flaw and returns a 0 to 100 condition score banded into A to D grades. You set the cutoffs. It works on phones, tablets, laptops and watches.
+inphox Autograding also looks at six sides. It checks for 15 kinds of cosmetic condition, rates each flaw by how severe it is and returns a 0 to 100 condition score banded into A to D grades. You set the cutoffs. Today it grades phones only.
 
 Both are fair approaches. If you prefer a monthly price, NSYS lists one. If you want per-device billing and an API, Autograding fits better.
 

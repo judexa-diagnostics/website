@@ -52,7 +52,7 @@ Mild bleed rarely moves a price much on its own. Strong bleed or clouding does, 
 - A dark gray screen photo, same setup.
 - A note of the brightness level you tested at.
 
-Phone cameras tend to brighten dark scenes and make bleed look worse than it is, so lock exposure before you shoot. If you grade a lot of laptops and tablets alongside phones, see how inphox Autograding for ITAD handles mixed device types on one scale.
+Phone cameras tend to brighten dark scenes and make bleed look worse than it is, so lock exposure before you shoot. If you grade phones for an ITAD program, see how inphox Autograding for ITAD keeps every phone on one scale.
 
 You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
