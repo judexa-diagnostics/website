@@ -1,0 +1,374 @@
+{
+ "/learn/phone-grading-scale": [
+  "2026-12-18",
+  "2026-12-22"
+ ],
+ "/learn/how-ai-cosmetic-grading-works": [
+  "2026-12-20",
+  "2026-12-22"
+ ],
+ "/learn/imei-explained": [
+  "2026-12-18",
+  "2026-12-22"
+ ],
+ "/learn/check-used-phone-before-buying": [
+  "2026-12-18",
+  "2026-12-22"
+ ],
+ "/learn/trade-in-counter-checklist": [
+  "2026-12-18",
+  "2026-12-22"
+ ],
+ "/blog/factory-reset-vs-data-erasure": [
+  "2026-12-18",
+  "2026-12-22"
+ ],
+ "/blog/why-trade-in-requotes-happen": [
+  "2026-12-18",
+  "2026-12-22"
+ ],
+ "/learn/blacklisted-phone-clean-vs-bad-esn": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/buy-wholesale-phone-lots": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/track-used-phone-inventory-by-imei": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/blog/photo-vs-bench-vs-robotic-grading": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/phone-grading-software-pilot": [
+  "2026-12-22",
+  "2026-12-22"
+ ],
+ "/learn/repair-intake-condition-documentation": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/blog/repair-shop-refurbished-phone-business": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/marketplace-condition-rules": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/blog/used-phone-market-numbers": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/blog/used-phone-industry-trivia": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/blog/do-you-need-robotics-to-grade-phones": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/phonecheck-alternative": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/nsys-alternative": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/blancco-alternative": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/phone-diagnostics-software-pricing": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/blog/best-phone-grading-software": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/phonecheck-vs-nsys": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/phone-defect-library": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/screen-scratches-micro-vs-deep": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/hairline-crack": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/cracked-back-glass": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/frame-dents-and-chips": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/bent-frame": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/camera-lens-scratches-and-cracks": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/oled-burn-in": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/lcd-backlight-bleed-and-clouding": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/dead-and-stuck-pixels": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/oled-green-pink-lines": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/pressure-marks-white-spots": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/mura-uneven-tint": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/ghost-touch": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/screen-delamination-coating-wear": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/swollen-battery": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/liquid-damage-lci": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/charging-port-wear-lint-corrosion": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/face-id-touch-id-failure": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/true-tone-missing": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/non-genuine-part-message": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/discoloration-yellowing-sticker-residue": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/engraving-personalization": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/prior-repair-signs": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/foldable-crease-hinge-wear": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/nist-800-88-rev-2-phones": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/certificate-of-erasure": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/r2-e-stewards-naid-adisa": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/right-to-repair-parts-pairing-laws": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/blog/eu-battery-and-ecodesign-rules-2027": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grading-scales-compared": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/blog/why-shops-grade-the-same-phone-differently": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grade-normalization": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/how-to-take-grading-photos": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/blog/condition-score-vs-letter-grade": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/blog/grade-d-phones": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/resolve-grade-disputes-with-photos": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grading-guides-by-model": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grade-iphone-11": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grade-iphone-se": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grade-iphone-12": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grade-iphone-13": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grade-iphone-14": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grade-iphone-15": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grade-iphone-16": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grade-iphone-17": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grade-galaxy-s21": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grade-galaxy-s22": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grade-galaxy-s23": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grade-galaxy-s24": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grade-galaxy-s25": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grade-galaxy-z-fold": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grade-galaxy-z-flip": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grade-pixel-6": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grade-pixel-7": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grade-pixel-8": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grade-pixel-9": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grade-pixel-10": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grade-ipad": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grade-ipad-pro": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grade-apple-watch": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/grade-macbook": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/carrier-unlock-rules": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/blog/financed-phones-buyback-risk": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/used-phone-test-checklist": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/battery-health-resale": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/iphone-parts-and-service-history": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/mdm-remote-management-lock": [
+  "2026-12-21",
+  "2026-12-22"
+ ],
+ "/learn/phone-trade-in-inspection-record": [
+  "2026-12-22",
+  "2026-12-22"
+ ]
+}
