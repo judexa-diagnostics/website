@@ -51,7 +51,7 @@ Robots and stations are the better choice when a few things are true together:
 - **Your volume is in the hundreds or low thousands a month.** The math above shows how much of the time a machine would sit idle.
 - **You grade at many small locations.** A trade-in counter in each store cannot each have a robot. Photos taken at the counter can be graded the same way in every store.
 - **The customer is standing there.** At a buyback counter the grade has to happen while the seller waits, on the phone in front of you, often before you have agreed to buy it.
-- **You handle many device types.** The robot pages we read focus on phones, tablets and foldables. If you also buy laptops and watches, you need another method for those anyway.
+- **You handle many device types.** The robot pages we read focus on phones, tablets and foldables. If you also buy laptops and watches, you need another method for those anyway. inphox Autograding, for one, grades phones, tablets, laptops and watches from photos.
 - **You need to know the cost up front.** None of the robot vendors publishes a price, so you cannot budget without a sales process.
 
 ## Where photo AI fits

@@ -9,8 +9,6 @@ export const CTAS = {
   // cosmetic condition: the free grade first, with when it is not available and who can use it; the sign-up credit second
   // (owner, 2026-12-22). tests/site.test.js allows the free-grade sentence only with those two conditions beside it.
   ag: 'You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.',
-  // a guide to a tablet, watch or laptop: grading is offered for phones only (owner, 2026-12-22), so no offer to try it
-  'ag-phones': 'inphox Autograding is a photo grading service for used phones. [See inphox Autograding](/autograding). inphox Autograding is available to customers in the United States only.',
   // cosmetic condition, for a reader who builds their own system
   'ag-api': 'To send photos from your own system and get the grade back, read the [inphox Autograding API docs](https://autograding.inphox.net/api/docs). inphox Autograding is available to customers in the United States only.',
   // locks, IMEI, functional tests, erasure
@@ -20,7 +18,7 @@ export const CTAS = {
 };
 // The same offer as a box above the article (owner, 2026-12-22: the shortest way to a first grade), on every guide whose
 // call to action is 'ag'. Its sentences are the ones CTAS.ag states (autograding/faq.js AG_FREE); its button opens the free grade in the app itself.
-export const TRY_FREE = { ...AG_FREE.en, button: 'Try it on one phone' };
+export const TRY_FREE = { ...AG_FREE.en, button: 'Try it on one device' };
 // Articles on these topics are about what a photo cannot show, so they never end with a grading call to action.
 export const NOT_GRADING = ['Locks and IMEI', 'Testing', 'Erasure', 'Compliance'];
 export const allowed = (topic, key) => key in CTAS && !(NOT_GRADING.includes(topic) && key.startsWith('ag'));
