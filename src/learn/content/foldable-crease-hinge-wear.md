@@ -53,7 +53,7 @@ A lot of a used foldable's value rides on the inner screen and hinge, because th
 - The closed phone from the side, showing the gap.
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 

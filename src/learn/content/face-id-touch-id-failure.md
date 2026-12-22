@@ -52,7 +52,7 @@ A phone with failed Face ID or Touch ID usually sells for less than the same pho
 - A photo of the top of the display showing whether a protector was on.
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 

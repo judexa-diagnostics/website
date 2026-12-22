@@ -55,7 +55,7 @@ inphox Autograding measures each flaw across six sides and 15 kinds of condition
 The S25 Ultra has a 6.9" display against 6.8" on the S24 Ultra, and it is lighter at 218 g against 232 to 233 g. GSMArena lists the S25 Ultra frame as grade 5 titanium, with Gorilla Armor 2 on the front and Victus 2 on the back. Model numbers run SM-S938 for the S25 Ultra and SM-S928 for the S24 Ultra. See our [Galaxy S25 guide](/learn/grade-galaxy-s25), and our [Galaxy S23 guide](/learn/grade-galaxy-s23) for the older generation.
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 

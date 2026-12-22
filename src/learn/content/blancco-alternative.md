@@ -85,7 +85,7 @@ Erasure is where a mistake can hurt someone else, so it is worth asking hard que
 
 If a customer contract names a specific certification, check that first. It can decide the vendor for you. Phonecheck is another vendor that lists ADISA-tested erasure, and our [Phonecheck alternative](/learn/phonecheck-alternative) page covers it.
 
-inphox Diagnostics runs the IMEI, carrier, blacklist, Find My and MDM checks in one pass and keeps them on one record per device. [See inphox Diagnostics](/diagnostics); the Always Free plan includes 25 device checks a month.
+To see these checks run on your own devices, [ask for an inphox Diagnostics demo](/contact).
 
 ## FAQ
 

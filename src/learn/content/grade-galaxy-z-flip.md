@@ -61,7 +61,7 @@ Flips have small, curved and folded surfaces that are hard to photograph the sam
 Both have a 3.4" cover screen and both weigh 187 g, so look at the model number: SM-F731 is the Flip5 and SM-F741 is the Flip6. The Flip6 also has a 4000 mAh battery against 3700 mAh, an LTPO inner screen and an IP48 rating against IPX8. For the bigger foldables, see our [Galaxy Z Fold guide](/learn/grade-galaxy-z-fold).
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 

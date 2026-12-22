@@ -148,7 +148,7 @@ If your shop or warehouse grades phones, write the scale down. A scale that live
 Some teams now grade on a numeric condition score first and then band it into letters, so the cutoff between B and C is a number they can move. We explain the tradeoffs in [condition score vs letter grade](/blog/condition-score-vs-letter-grade). That is also how inphox Autograding works. It measures each flaw on six sides, returns a 0 to 100 score and bands it into A to D using cutoffs you set.
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 

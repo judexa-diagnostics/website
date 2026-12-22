@@ -58,7 +58,7 @@ Autograding measures each flaw on six sides from photos, which keeps a 14 Pro's 
 The 14 Pro has a stainless steel band, a ring/silent switch and a Lightning port. The 15 Pro has a titanium band, an Action button and USB-C. Colors differ too: space black and deep purple are 14 Pro colors, while natural titanium is a 15 Pro color. The 15 Pro also shows cycle count in Settings and carries the 1000-cycle battery rating. See our [iPhone 15 guide](/learn/grade-iphone-15).
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 

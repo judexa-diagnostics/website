@@ -59,7 +59,7 @@ Faint MURA rarely changes a price. A visible tint split or blotching does, becau
 
 If you refurbish in volume and want display notes and cosmetic grades on one consistent scale, see how inphox Autograding works for refurbishers.
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 

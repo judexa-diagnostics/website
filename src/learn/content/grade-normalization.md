@@ -103,7 +103,7 @@ Normalization is mostly bookkeeping plus consistent regrading and both are slow 
 For the wider buying process, including payment terms and inspection, see our guide to [buying wholesale phone lots](/learn/buy-wholesale-phone-lots).
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 

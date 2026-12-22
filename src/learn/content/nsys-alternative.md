@@ -88,7 +88,7 @@ NSYS cells come from NSYS's own pages, checked December 21, 2026. "Not listed on
 
 If you are also looking at Phonecheck, read our [Phonecheck alternative](/learn/phonecheck-alternative) page. Our [three-way comparison](/learn/phonecheck-vs-nsys) puts all three in one table. If robots are on your list, read [do you need robotics to grade phones](/blog/do-you-need-robotics-to-grade-phones) first.
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 

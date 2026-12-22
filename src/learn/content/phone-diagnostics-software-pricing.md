@@ -75,7 +75,7 @@ We did not request quotes from any vendor, so we cannot tell you what Phonecheck
 
 For deeper comparisons of the three names people search most, read our [Phonecheck alternative](/learn/phonecheck-alternative), [NSYS alternative](/learn/nsys-alternative) and [Blancco mobile alternative](/learn/blancco-alternative) pages, or the [Phonecheck vs NSYS vs inphox](/learn/phonecheck-vs-nsys) table.
 
-inphox Diagnostics runs the IMEI, carrier, blacklist, Find My and MDM checks in one pass and keeps them on one record per device. [See inphox Diagnostics](/diagnostics); the Always Free plan includes 25 device checks a month.
+To see these checks run on your own devices, [ask for an inphox Diagnostics demo](/contact).
 
 ## FAQ
 

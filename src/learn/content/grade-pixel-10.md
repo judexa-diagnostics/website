@@ -58,7 +58,7 @@ On a recent phone, the gap between a clean A and a near-A can change the price. 
 The 10 Pro Fold is IP68 and the 9 Pro Fold is IPX8. The 10 Pro Fold's outer screen is 6.4" against 6.3" on the 9 Pro Fold. For the flat phones, the Pixel 10 weighs 204 g against 198 g for the Pixel 9, and US Pixel 10 units have no nano-SIM slot. See our [Pixel 9 guide](/learn/grade-pixel-9).
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 

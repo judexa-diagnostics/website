@@ -66,7 +66,7 @@ On laptops, visible coating wear usually costs a grade step, because it shows on
 
 If you grade laptops and tablets alongside phones, see how inphox Autograding for ITAD applies one scale across device types.
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 

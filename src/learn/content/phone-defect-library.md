@@ -65,7 +65,7 @@ Our [used phone test checklist](/learn/used-phone-test-checklist) covers the ful
 Some grading mistakes come from calling one defect another. Image persistence fades after a few minutes and is not burn-in. A screen protector scratch or bubble is not a glass defect, so remove the protector first. A swollen battery can look like a bent frame. Smudges and dust can look like dead pixels or MURA. Each defect page has a look-alike table for this reason.
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 

@@ -48,7 +48,7 @@ Engraving narrows the pool of buyers, since most people do not want someone else
 
 If you process company devices and want engraving and other marks graded the same way on every unit, see how inphox Autograding works for ITAD.
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 

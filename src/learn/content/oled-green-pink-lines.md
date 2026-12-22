@@ -50,7 +50,7 @@ A phone with a line sells as a display repair unit, so its value is roughly the 
 
 A test log with times is what lets you show a line appeared after your inspection. If you want display test results and photos stored with each IMEI so a late line has a clear history, see how inphox Diagnostics keeps one record per device.
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 

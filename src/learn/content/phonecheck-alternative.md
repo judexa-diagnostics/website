@@ -91,7 +91,7 @@ On erasure, NIST published SP 800-88 Rev 2 in September 2025, and it changed the
 
 For a wider view of the market, see our [Phonecheck vs NSYS vs inphox comparison](/learn/phonecheck-vs-nsys), the [price table for the whole category](/learn/phone-diagnostics-software-pricing) and our list of [phone grading software by use case](/blog/best-phone-grading-software). If you are also weighing NSYS, read our [NSYS alternative](/learn/nsys-alternative) page.
 
-inphox Diagnostics runs the IMEI, carrier, blacklist, Find My and MDM checks in one pass and keeps them on one record per device. [See inphox Diagnostics](/diagnostics); the Always Free plan includes 25 device checks a month.
+To see these checks run on your own devices, [ask for an inphox Diagnostics demo](/contact).
 
 ## FAQ
 

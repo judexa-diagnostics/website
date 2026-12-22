@@ -60,7 +60,7 @@ Mirror and polished finishes can be hard surfaces to photograph and grade the sa
 The 17 has a 6.3" display with ProMotion and starts at 256 GB. The 16 has a 6.1" display without ProMotion and starts at 128 GB. Mist blue, sage and lavender are 17 colors. Teal and ultramarine are 16 colors. For the Pros, a titanium band means a 16 Pro and an aluminum unibody with a side-to-side plateau means a 17 Pro. See our [iPhone 16 guide](/learn/grade-iphone-16).
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 

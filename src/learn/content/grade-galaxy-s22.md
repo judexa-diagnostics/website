@@ -54,7 +54,7 @@ All three share the same glass and frame in three sizes, which makes this family
 The model number is the cleanest tell. S22 numbers run SM-S901, SM-S906 and SM-S908. S23 numbers run SM-S911, SM-S916 and SM-S918. The glass also differs: Victus+ on the S22 and Victus 2 on the S23. See our [Galaxy S23 guide](/learn/grade-galaxy-s23). For the older family, see the [Galaxy S21 guide](/learn/grade-galaxy-s21).
 
 
-To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account.
+To see a grade with every visible flaw listed and banded to your own A to D cutoffs, try [inphox Autograding](/autograding). You get $2.00 in Autograding credit, added when you create your account. inphox Autograding is available to customers in the United States only.
 
 ## FAQ
 
