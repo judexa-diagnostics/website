@@ -205,3 +205,12 @@ test('a byline that is not a team member is the organisation in the structured d
   assert.ok(s.includes('const personFor = name => people.find(p => p.name === name) || orgRef;'));
   assert.ok(!/\|\| \{ '@type': 'Person', name \}/.test(s));
 });
+
+test('Publish content is scheduled several times a day, since scheduled runs start hours late, and never two runs at once', () => {
+  const y = fs.readFileSync('.github/workflows/publish-content.yml', 'utf8');
+  const times = [...y.matchAll(/^    - cron: "(\d+) (\d+) \* \* \*"$/gm)].map(m => +m[2]);
+  assert.ok(times.length >= 4 && new Set(times).size === times.length, 'four or more different hours');
+  assert.ok(times.includes(16), 'the original time is kept');
+  assert.match(y, /^concurrency: publish-content$/m);
+  assert.match(y, /if: github\.ref == 'refs\/heads\/main'/);
+});
