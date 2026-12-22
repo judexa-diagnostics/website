@@ -431,6 +431,11 @@
       "permanent": true
     },
     {
+      "source": "/guides/phone-trade-in-inspection-record",
+      "destination": "/learn/phone-trade-in-inspection-record",
+      "permanent": true
+    },
+    {
       "source": "/guides/r2-e-stewards-naid-adisa",
       "destination": "/learn/r2-e-stewards-naid-adisa",
       "permanent": true

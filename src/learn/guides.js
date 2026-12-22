@@ -1287,5 +1287,19 @@ export const GUIDES = [
     "author": "Christopher Luk",
     "source": "pages/testing-locks-imei/T09-mdm-remote-management-lock.md",
     "was": "/guides/mdm-remote-management-lock"
+  },
+  {
+    "slug": "phone-trade-in-inspection-record",
+    "path": "/learn/phone-trade-in-inspection-record",
+    "section": "learn",
+    "id": "G12",
+    "topic": "Grading",
+    "cta": "ag",
+    "title": "Designing a phone trade-in inspection record",
+    "h1": "Designing a phone trade-in inspection record",
+    "description": "Design a phone trade-in inspection record that separates cosmetic grading, functional checks and offer decisions, with a practical integration example.",
+    "author": "inphox editorial",
+    "source": "pages/grading/G12-phone-trade-in-inspection-record.md",
+    "was": "/guides/phone-trade-in-inspection-record"
   }
 ];

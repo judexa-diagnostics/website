@@ -173,7 +173,7 @@
  },
  "/learn": {
   "date": "2026-12-22",
-  "hash": "ac797c94832b9830"
+  "hash": "e6db0347fae8c420"
  },
  "/learn/glossary": {
   "date": "2026-12-22",
@@ -185,11 +185,11 @@
  },
  "/learn/phone-grading-scale": {
   "date": "2026-12-22",
-  "hash": "57f6c9888cb1519b"
+  "hash": "881139a4544c835b"
  },
  "/learn/how-ai-cosmetic-grading-works": {
   "date": "2026-12-22",
-  "hash": "c2b1e386f45aa171"
+  "hash": "de2225fa7dcbee60"
  },
  "/learn/imei-explained": {
   "date": "2026-12-22",
@@ -225,11 +225,11 @@
  },
  "/blog/photo-vs-bench-vs-robotic-grading": {
   "date": "2026-12-22",
-  "hash": "172b0cc5c74466b4"
+  "hash": "3b5e1c08fb5a42fa"
  },
  "/learn/phone-grading-software-pilot": {
   "date": "2026-12-22",
-  "hash": "172bcd35a77e4efa"
+  "hash": "131d87ff0414912d"
  },
  "/learn/repair-intake-condition-documentation": {
   "date": "2026-12-22",
@@ -401,31 +401,31 @@
  },
  "/learn/grading-scales-compared": {
   "date": "2026-12-22",
-  "hash": "11a52eed3f217814"
+  "hash": "d1847cd4a4dffde2"
  },
  "/blog/why-shops-grade-the-same-phone-differently": {
   "date": "2026-12-22",
-  "hash": "8bae99e8b6fb1366"
+  "hash": "dbcc915c5501f309"
  },
  "/learn/grade-normalization": {
   "date": "2026-12-22",
-  "hash": "60c3920f84afa574"
+  "hash": "d36f1b01a4005cb0"
  },
  "/learn/how-to-take-grading-photos": {
   "date": "2026-12-22",
-  "hash": "ab94ce69811a0b22"
+  "hash": "ee82695e997c3424"
  },
  "/blog/condition-score-vs-letter-grade": {
   "date": "2026-12-22",
-  "hash": "40d2e2f237123d0e"
+  "hash": "37342e2dc501ffa3"
  },
  "/blog/grade-d-phones": {
   "date": "2026-12-22",
-  "hash": "ba2cd331ee1aeb50"
+  "hash": "7aeef2c7f2f3a182"
  },
  "/learn/resolve-grade-disputes-with-photos": {
   "date": "2026-12-22",
-  "hash": "437b45c297e3b33d"
+  "hash": "df168a90e0b17cf7"
  },
  "/learn/grading-guides-by-model": {
   "date": "2026-12-22",
@@ -550,6 +550,10 @@
  "/learn/mdm-remote-management-lock": {
   "date": "2026-12-22",
   "hash": "aab3bfb3211dc3dc"
+ },
+ "/learn/phone-trade-in-inspection-record": {
+  "date": "2026-12-22",
+  "hash": "a2ac65f59fb02b7f"
  },
  "/es": {
   "date": "2026-12-22",
