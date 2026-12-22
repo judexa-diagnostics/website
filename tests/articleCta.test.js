@@ -43,7 +43,7 @@ test('a grading article has the free grade above its text, and only a grading ar
   assert.ok(box > 0 && box < body, 'the box comes before the article');
   const jsx = src.slice(src.lastIndexOf('{g.cta', box), body);
   assert.match(jsx, /^\{g\.cta === 'ag' \?/, "only where the article's own call to action is the grading one (never locks, IMEI, tests or erasure)");
-  assert.ok(jsx.includes('{TRY_FREE.offer}') && jsx.includes('{TRY_FREE.terms}') && jsx.includes("agTryUrl('guide-top')"), 'the offer, its conditions, and a tagged button into the free grade');
+  assert.ok(jsx.includes('{TRY_FREE.offer}') && jsx.includes('{TRY_FREE.terms}') && jsx.includes("agTryUrl(buttonOf(g, 'top'))"), 'the offer, its conditions, and a tagged button into the free grade');
   assert.equal(TRY_FREE.offer, AG_FREE.en.offer);
   assert.ok(CTAS.ag.startsWith(TRY_FREE.offer) && CTAS.ag.includes(TRY_FREE.terms), 'the box and the closing call to action say the same');
   assert.match(TRY_FREE.terms, /paused when the daily trial budget is used up\. inphox Autograding is available to customers in the United States only\.$/);
