@@ -28,6 +28,7 @@ const BUILT_IN = [
   ['pages/business/B03-buy-wholesale-phone-lots.md', '/learn/buy-wholesale-phone-lots', 'ag', 'Buying and selling'],
   ['pages/business/B04-track-used-phone-inventory-by-imei.md', '/learn/track-used-phone-inventory-by-imei', 'diag', 'Buying and selling'],
   ['pages/grading/G05-photo-vs-bench-vs-robotic-grading.md', '/blog/photo-vs-bench-vs-robotic-grading', 'ag', 'Grading'],
+  ['pages/grading/G11-phone-grading-software-pilot.md', '/learn/phone-grading-software-pilot', 'ag', 'Grading'],
   ['pages/business/B05-repair-intake-condition-documentation.md', '/learn/repair-intake-condition-documentation', 'ag', 'Buying and selling'],
   ['pages/business/B06-repair-shop-refurbished-phone-business.md', '/blog/repair-shop-refurbished-phone-business', 'ag', 'Buying and selling'],
   ['pages/business/B07-marketplace-condition-rules.md', '/learn/marketplace-condition-rules', 'ag', 'Buying and selling'],

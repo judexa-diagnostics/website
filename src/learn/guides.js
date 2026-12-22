@@ -155,6 +155,20 @@ export const GUIDES = [
     "was": "/blog/photo-vs-bench-vs-robotic-grading"
   },
   {
+    "slug": "phone-grading-software-pilot",
+    "path": "/learn/phone-grading-software-pilot",
+    "section": "learn",
+    "id": "G11",
+    "topic": "Grading",
+    "cta": "ag",
+    "title": "How to pilot phone grading software before rollout",
+    "h1": "How to pilot phone grading software before rollout",
+    "description": "Run a practical phone grading software pilot: select representative phones, compare assessments, record disagreements and decide whether to expand.",
+    "author": "Christopher Luk",
+    "source": "pages/grading/G11-phone-grading-software-pilot.md",
+    "was": "/guides/phone-grading-software-pilot"
+  },
+  {
     "slug": "repair-intake-condition-documentation",
     "path": "/learn/repair-intake-condition-documentation",
     "section": "learn",

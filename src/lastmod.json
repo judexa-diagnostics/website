@@ -172,8 +172,8 @@
   "hash": "44ee483a1ccf076b"
  },
  "/learn": {
-  "date": "2026-12-21",
-  "hash": "5f8ee75d200f86d4"
+  "date": "2026-12-22",
+  "hash": "ac797c94832b9830"
  },
  "/learn/glossary": {
   "date": "2026-12-22",
@@ -185,11 +185,11 @@
  },
  "/learn/phone-grading-scale": {
   "date": "2026-12-22",
-  "hash": "e0e9ec17819b3f0b"
+  "hash": "246ba63ebfabe458"
  },
  "/learn/how-ai-cosmetic-grading-works": {
   "date": "2026-12-22",
-  "hash": "3fba8513125036a7"
+  "hash": "f1a41e0779c1ed18"
  },
  "/learn/imei-explained": {
   "date": "2026-12-22",
@@ -225,7 +225,11 @@
  },
  "/blog/photo-vs-bench-vs-robotic-grading": {
   "date": "2026-12-22",
-  "hash": "579504b3f57386dc"
+  "hash": "1becf6bc76efa98b"
+ },
+ "/learn/phone-grading-software-pilot": {
+  "date": "2026-12-22",
+  "hash": "d01739d2e3b3b164"
  },
  "/learn/repair-intake-condition-documentation": {
   "date": "2026-12-22",
@@ -397,31 +401,31 @@
  },
  "/learn/grading-scales-compared": {
   "date": "2026-12-22",
-  "hash": "45d72a7bab72c2c1"
+  "hash": "2ae161b388f1dbc5"
  },
  "/blog/why-shops-grade-the-same-phone-differently": {
   "date": "2026-12-22",
-  "hash": "528e7907ae036782"
+  "hash": "5e0c40d08e9b99ac"
  },
  "/learn/grade-normalization": {
   "date": "2026-12-22",
-  "hash": "356c94fc53e37371"
+  "hash": "b185b03516a7ee78"
  },
  "/learn/how-to-take-grading-photos": {
   "date": "2026-12-22",
-  "hash": "d60686179067f54e"
+  "hash": "e0d39bc13a8bf3e5"
  },
  "/blog/condition-score-vs-letter-grade": {
   "date": "2026-12-22",
-  "hash": "ed78d322cf17f7dd"
+  "hash": "6f57b87b7da7f531"
  },
  "/blog/grade-d-phones": {
   "date": "2026-12-22",
-  "hash": "b70ff466c42878af"
+  "hash": "fbe7d7a548f056c2"
  },
  "/learn/resolve-grade-disputes-with-photos": {
   "date": "2026-12-22",
-  "hash": "7c0e7a66a9653dff"
+  "hash": "f9a1fe041d2d15d4"
  },
  "/learn/grading-guides-by-model": {
   "date": "2026-12-22",
