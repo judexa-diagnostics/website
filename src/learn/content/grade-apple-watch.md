@@ -55,15 +55,14 @@ Apple ran an Apple Watch Series 6 service program for a blank screen issue. Appl
 - **Band connectors.** Slots for damage. Grade the case and band separately and note the band as an accessory, since bands come off.
 - **Crown and button.** Scratches and smooth motion.
 
-A watch is small and shiny, which makes photos hard to take consistently. Our [photo guide](/learn/how-to-take-grading-photos) covers setup.
+A watch is small and shiny, which makes photos hard to take consistently. Our [photo guide](/learn/how-to-take-grading-photos) covers setup, and inphox Autograding works on watches as well as phones, tablets and laptops.
 
 ## How to tell a Series 7, 8 and 9 apart
 
 All three come in 41 and 45 mm with aluminum and Ion-X or stainless and sapphire. Size and material will not separate them. The model number will: A2473 and A2474 for Series 7, A2770 and A2771 for Series 8, A2978 and A2980 for Series 9 (GPS). The same is true of Series 10 and 11 at 42 and 46 mm. If the watch came with an iPhone in the same trade, our [iPhone 16 guide](/learn/grade-iphone-16) is a good companion.
 
-inphox Autograding is a photo grading service for used phones. It does not grade watches yet.
 
-inphox Autograding is a photo grading service for used phones. [See inphox Autograding](/autograding). inphox Autograding is available to customers in the United States only.
+You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
 ## FAQ
 

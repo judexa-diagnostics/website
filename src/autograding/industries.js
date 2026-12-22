@@ -35,7 +35,7 @@ export const INDUSTRIES = {
           ['Receiving check', 'Your team', 'Checks the device in hand against the photo record and answers the battery question.']
         ] },
       fit: { k: 'Boundaries', h: 'What the photo grade is, and what it is not.',
-        does: ['Grades visible cosmetic condition from photos of phones.', 'Keeps the photos, findings and standard version behind every grade.', 'Lets a person report what photos cannot show.'],
+        does: ['Grades visible cosmetic condition from photos of phones, tablets, laptops and smartwatches.', 'Keeps the photos, findings and standard version behind every grade.', 'Lets a person report what photos cannot show.'],
         doesnt: ['It is not a final quote or a promise that receiving will agree.', 'No functional tests, IMEI, carrier or blacklist checks.', 'The grade does not set a price: market data and price recommendations are in inphox Inventory.'] },
       evaluate: { k: 'Evaluate', h: 'Test it on devices you have already graded.', steps: ['Pick 20 to 50 devices your team graded recently, across your grades.', 'Photograph them as a seller would, and grade them on a copy of your standard.', 'Compare the photo grades with your team’s, device by device, and decide whether the difference matters to your offers.'] },
       faq: [
@@ -70,7 +70,7 @@ export const INDUSTRIES = {
           ['Revisión en recepción', 'Tu equipo', 'Revisa el dispositivo en mano contra el registro y responde la pregunta de la batería.']
         ] },
       fit: { k: 'Alcance', h: 'Qué es la calificación por fotos y qué no es.',
-        does: ['Califica el estado estético visible a partir de fotos de teléfonos.', 'Guarda las fotos, los hallazgos y la versión del estándar detrás de cada calificación.', 'Permite que una persona reporte lo que las fotos no muestran.'],
+        does: ['Califica el estado estético visible a partir de fotos de teléfonos, tabletas, laptops y relojes.', 'Guarda las fotos, los hallazgos y la versión del estándar detrás de cada calificación.', 'Permite que una persona reporte lo que las fotos no muestran.'],
         doesnt: ['No es una cotización final ni promete que recepción estará de acuerdo.', 'No hace pruebas funcionales ni revisiones de IMEI, operador o lista negra.', 'La calificación no fija un precio: los datos de mercado y los precios recomendados están en inphox Inventory.'] },
       evaluate: { k: 'Evaluación', h: 'Pruébalo con dispositivos que ya calificaste.', steps: ['Elige de 20 a 50 dispositivos que tu equipo calificó hace poco, de todas tus calificaciones.', 'Fotografíalos como lo haría un vendedor y califícalos con una copia de tu estándar.', 'Compara, dispositivo por dispositivo, las calificaciones por fotos con las de tu equipo y decide si la diferencia importa para tus ofertas.'] },
       faq: [
@@ -111,14 +111,14 @@ export const INDUSTRIES = {
           ['LOT52-ITEM393', 'Galaxy S21', '–', '–', 'photo refused: back too dark']
         ] },
       fit: { k: 'Boundaries', h: 'Cosmetic grading is one step, not the whole disposition.',
-        does: ['Grades visible cosmetic condition of phones.', 'Returns your references with each result, through the API, webhooks and CSV.', 'Applies your grading standard and records which version graded each device.'],
+        does: ['Grades visible cosmetic condition of phones, tablets, laptops and smartwatches.', 'Returns your references with each result, through the API, webhooks and CSV.', 'Applies your grading standard and records which version graded each device.'],
         doesnt: ['No data sanitization or erasure certificates.', 'No functional diagnostics, IMEI or blacklist checks.', 'No chain-of-custody or compliance certification. Valuation from market data is in inphox Inventory.'] },
       evaluate: { k: 'Evaluate', h: 'A side-by-side calibration on your own inventory.', steps: ['Share your grading standard with us, or build it yourself as a copy of the inphox Standard.', 'Grade a sample of devices your team has already graded, with their asset IDs as external_id.', 'Export both sets and compare grade variation, photo time per device and the exceptions people still had to handle.'] },
       faq: [
         { q: 'Does this replace our ITAD platform?', a: 'No. It adds a cosmetic grade to the records you already keep, through the API, webhooks or CSV export.' },
         { q: 'Can we keep photos out of storage?', a: 'Yes. Turn on zero data retention and photos are deleted as soon as each device is graded; the findings and the grade remain. It is an account setting, and a grade made with it can still be compared, but it has no public share page.' },
         { q: 'What does a pilot measure?', a: 'Grade variation against your graders, capture time per device, operator workload and rework. We do not promise a result before it is measured on your devices.' },
-        { q: 'How do prices change with volume?', a: 'The price per photo falls with what the account has bought in the last 12 months: $0.06 to start, $0.05 after $100 and $0.04 after $500, with the most a phone’s standard sides can cost falling from $0.10 to $0.08 and $0.06. It is prepaid, with no subscription. An annual agreement is available for programs that need invoices or larger purchases.' },
+        { q: 'How do prices change with volume?', a: 'The price per photo falls with what the account has bought in the last 12 months: $0.06 to start, $0.05 after $100 and $0.04 after $500, with the most a device’s standard sides can cost falling from $0.10 to $0.08 and $0.06. It is prepaid, with no subscription. An annual agreement is available for programs that need invoices or larger purchases.' },
         { q: 'What should we plan for when sending thousands of assets?', a: 'The API takes about 10 requests a second per network address and answers 429 with a Retry-After header past that. Up to 20,000 devices can wait per account, and every account is served in turn. No throughput figure is published; a pilot on your own devices is how to measure it.' }
       ],
       close: { h: 'Bring a sample of your inventory.', p: 'Tell us your grading standard and volume, and we will set up a side-by-side evaluation.' }
@@ -150,14 +150,14 @@ export const INDUSTRIES = {
           ['LOT52-ITEM393', 'Galaxy S21', '–', '–', 'foto rechazada: reverso muy oscuro']
         ] },
       fit: { k: 'Alcance', h: 'La evaluación estética es un paso, no toda la disposición final.',
-        does: ['Califica el estado estético visible de teléfonos.', 'Devuelve tus referencias con cada resultado, por API, webhooks y CSV.', 'Aplica tu estándar y registra qué versión calificó cada dispositivo.'],
+        does: ['Califica el estado estético visible de teléfonos, tabletas, laptops y relojes.', 'Devuelve tus referencias con cada resultado, por API, webhooks y CSV.', 'Aplica tu estándar y registra qué versión calificó cada dispositivo.'],
         doesnt: ['No hace sanitización ni emite certificados de borrado.', 'No hace diagnóstico funcional ni revisiones de IMEI o lista negra.', 'No certifica cadena de custodia ni cumplimiento. La valuación con datos de mercado está en inphox Inventory.'] },
       evaluate: { k: 'Evaluación', h: 'Una calibración lado a lado con tu propio inventario.', steps: ['Compártenos tu estándar de calificación, o constrúyelo tú como copia del inphox Standard.', 'Califica una muestra de dispositivos que tu equipo ya calificó, con sus ID de activo como external_id.', 'Exporta ambos conjuntos y compara la variación de calificaciones, el tiempo de fotos por dispositivo y las excepciones que siguieron requiriendo a una persona.'] },
       faq: [
         { q: '¿Esto reemplaza nuestra plataforma ITAD?', a: 'No. Suma una calificación estética a los registros que ya llevas, por API, webhooks o exportación CSV.' },
         { q: '¿Podemos evitar que se guarden las fotos?', a: 'Sí. Activa la retención cero y las fotos se borran en cuanto se califica cada dispositivo; los hallazgos y la calificación se conservan. Es un ajuste de la cuenta, y una calificación hecha así se puede comparar, pero no tiene página pública.' },
         { q: '¿Qué mide una prueba piloto?', a: 'La variación frente a tus evaluadores, el tiempo de captura por dispositivo, la carga de los operadores y el retrabajo. No prometemos un resultado antes de medirlo con tus dispositivos.' },
-        { q: '¿Cómo cambian los precios con el volumen?', a: 'El precio por foto baja según lo que la cuenta compró en los últimos 12 meses: $0.06 al inicio, $0.05 después de $100 y $0.04 después de $500; el máximo por los lados estándar de un teléfono baja de $0.10 a $0.08 y $0.06. Es prepago, sin suscripción. Hay un acuerdo anual para programas que necesitan facturas o compras mayores.' },
+        { q: '¿Cómo cambian los precios con el volumen?', a: 'El precio por foto baja según lo que la cuenta compró en los últimos 12 meses: $0.06 al inicio, $0.05 después de $100 y $0.04 después de $500; el máximo por los lados estándar de un dispositivo baja de $0.10 a $0.08 y $0.06. Es prepago, sin suscripción. Hay un acuerdo anual para programas que necesitan facturas o compras mayores.' },
         { q: '¿Qué debemos prever al enviar miles de activos?', a: 'La API acepta unas 10 solicitudes por segundo por dirección de red y, pasado eso, responde 429 con un encabezado Retry-After. Hasta 20,000 dispositivos pueden esperar por cuenta, y cada cuenta se atiende por turnos. No hay una cifra de rendimiento publicada; un piloto con tus propios dispositivos es la forma de medirla.' }
       ],
       close: { h: 'Trae una muestra de tu inventario.', p: 'Cuéntanos tu estándar de calificación y tu volumen, y preparamos una evaluación lado a lado.' }
@@ -186,7 +186,7 @@ export const INDUSTRIES = {
       example: { k: 'Example', h: 'What a result looks like.', note: 'Illustrative: this is the documented example result from our API docs, shown the way the app lays it out.',
         result: { grade: 'B', score: '84', standard: 'inphox Standard, version 1', sides: [['Front', 'A', '93', 'Light scratches on the glass'], ['Back', 'B', '84', 'Noticeable wear on the housing']] } },
       fit: { k: 'Boundaries', h: 'Good to know before your first device.',
-        does: ['Phones.', 'Cosmetic condition from photos: scratches, scuffs, dents, cracks, chips, discoloration.', 'You answer the battery-swelling question by hand; the grade waits for it.'],
+        does: ['Phones, tablets, laptops and smartwatches.', 'Cosmetic condition from photos: scratches, scuffs, dents, cracks, chips, discoloration.', 'You answer the battery-swelling question by hand; the grade waits for it.'],
         doesnt: ['No functional or battery-health tests.', 'No IMEI, carrier or blacklist checks.', 'The grade is not a price: market data and price recommendations are in inphox Inventory.'] },
       evaluate: { k: 'Try it', h: 'Your first grade, on your own.', steps: ['Sign up with your name and email.', 'Grade a device you know well, and see if the grade matches what you would say.', 'Grade the next five that come in, and decide whether it saves you an argument.'] },
       faq: [
@@ -216,7 +216,7 @@ export const INDUSTRIES = {
       example: { k: 'Ejemplo', h: 'Así se ve un resultado.', note: 'Ilustrativo: es el resultado de ejemplo documentado en nuestra API, presentado como lo muestra la app.',
         result: { grade: 'B', score: '84', standard: 'inphox Standard, versión 1', sides: [['Frente', 'A', '93', 'Rayones leves en el vidrio'], ['Reverso', 'B', '84', 'Desgaste notable en la carcasa']] } },
       fit: { k: 'Alcance', h: 'Bueno saberlo antes de tu primer dispositivo.',
-        does: ['Teléfonos.', 'Estado estético a partir de fotos: rayones, roces, abolladuras, grietas, despostilladuras, decoloración.', 'Tú respondes a mano la pregunta de batería inflada; la calificación la espera.'],
+        does: ['Teléfonos, tabletas, laptops y relojes inteligentes.', 'Estado estético a partir de fotos: rayones, roces, abolladuras, grietas, despostilladuras, decoloración.', 'Tú respondes a mano la pregunta de batería inflada; la calificación la espera.'],
         doesnt: ['No hace pruebas funcionales ni de salud de batería.', 'No revisa IMEI, operador ni lista negra.', 'La calificación no es un precio: los datos de mercado y los precios recomendados están en inphox Inventory.'] },
       evaluate: { k: 'Pruébalo', h: 'Tu primera calificación, por tu cuenta.', steps: ['Regístrate con tu nombre y correo.', 'Califica un dispositivo que conozcas bien y mira si coincide con lo que tú dirías.', 'Califica los siguientes cinco que lleguen y decide si te ahorra una discusión.'] },
       faq: [
@@ -233,7 +233,7 @@ export const INDUSTRIES = {
     en: {
       kicker: 'Autograding for developers',
       h1: ['Add cosmetic device grading to your software', 'through an open API.'],
-      intro: 'Building image analysis and a grading rulebook is a project of its own. The inphox Autograding API takes photos of a phone and returns a score, a grade and the findings on each side, graded with a profile your users choose. The documentation and the OpenAPI file are public; you can read all of it before you sign up.',
+      intro: 'Building image analysis and a grading rulebook is a project of its own. The inphox Autograding API takes photos of a phone, tablet, laptop or smartwatch and returns a score, a grade and the findings on each side, graded with a profile your users choose. The documentation and the OpenAPI file are public; you can read all of it before you sign up.',
       cta: { primary: { label: 'Read the API docs', to: 'docs' }, secondary: { label: 'Create an API key', to: 'developers' } },
       flow: { k: 'The sequence', h: 'Upload, submit, get told, fetch.', steps: [
         ['POST /v1/uploads', 'One request per photo. Keep each upload_id.'],
@@ -253,7 +253,7 @@ export const INDUSTRIES = {
         request: 'curl -X POST https://autograding.inphox.net/v1/grades \\\n  -H "Authorization: Bearer $KEY" \\\n  -H "Content-Type: application/json" \\\n  -H "Idempotency-Key: lot52-item392" \\\n  -d \'{"device_type": "phone", "external_id": "LOT52-ITEM392",\n       "images": [{"side": "front", "upload_id": "UPLOAD_ID"},\n                  {"side": "back", "upload_id": "UPLOAD_ID_2"}]}\'',
         response: '{\n  "job_id": "b6f0c1d2-\u2026",\n  "status": "completed",\n  "external_id": "LOT52-ITEM392",\n  "result": {\n    "score": 84,\n    "grade": "B",\n    "condition": {\n      "scratches": "light",\n      "scuffs": "moderate",\n      "dents": "none"\n    },\n    "profile": {\n      "name": "inphox Standard",\n      "version": 1\n    },\n    "worst_side": "back",\n    "sides": [\n      { "side": "front", "score": 93,\n        "grade": "A",\n        "findings": ["Light scratches on the glass"] },\n      { "side": "back", "score": 84,\n        "grade": "B",\n        "findings": ["Noticeable wear on the housing"] }\n    ]\n  }\n}' },
       fit: { k: 'Boundaries', h: 'What the API does and does not cover.',
-        does: ['Cosmetic grading of phones from 1 to 6 photos.', 'Profiles, configurations, batches, webhooks, share links and cross-account compare.', 'An OpenAPI file and a plain-text copy of the docs for code generation and AI agents.'],
+        does: ['Cosmetic grading of phones, tablets, laptops and smartwatches from 1 to 8 photos.', 'Profiles, configurations, batches, webhooks, share links and cross-account compare.', 'An OpenAPI file and a plain-text copy of the docs for code generation and AI agents.'],
         doesnt: ['No official SDKs yet: call the REST API from any language.', 'No functional, IMEI or blacklist checks.', 'No published SLA or throughput guarantee.'] },
       evaluate: { k: 'Get started', h: 'From reading to a first result.', steps: ['Read the docs, especially the photo rules: they decide whether grades succeed.', 'Sign up and create a key in the app: Account, API, Create key. It is shown once.', 'Grade one device by hand with curl, then wire up a webhook and an Idempotency-Key before you send volume.'] },
       faq: [
@@ -268,7 +268,7 @@ export const INDUSTRIES = {
     es: {
       kicker: 'Autograding para desarrolladores',
       h1: ['Integra la evaluación estética de dispositivos en tu software', 'mediante una API abierta.'],
-      intro: 'Construir análisis de imágenes y un reglamento de calificación es un proyecto en sí mismo. La API de inphox Autograding recibe fotos de un teléfono y devuelve una puntuación, una calificación y los hallazgos de cada lado, calificados con un perfil que eligen tus usuarios. La documentación y el archivo OpenAPI son públicos; puedes leerlos completos antes de registrarte.',
+      intro: 'Construir análisis de imágenes y un reglamento de calificación es un proyecto en sí mismo. La API de inphox Autograding recibe fotos de un teléfono, tableta, laptop o reloj inteligente y devuelve una puntuación, una calificación y los hallazgos de cada lado, calificados con un perfil que eligen tus usuarios. La documentación y el archivo OpenAPI son públicos; puedes leerlos completos antes de registrarte.',
       cta: { primary: { label: 'Lee la documentación de la API', to: 'docs' }, secondary: { label: 'Crea una clave de API', to: 'developers' } },
       flow: { k: 'La secuencia', h: 'Sube, envía, recibe el aviso y consulta.', steps: [
         ['POST /v1/uploads', 'Una solicitud por foto. Guarda cada upload_id.'],
@@ -287,7 +287,7 @@ export const INDUSTRIES = {
       example: { k: 'Ejemplo', h: 'Una solicitud y su resultado.', note: 'Tomado de la documentación pública de la API. Sustituye la clave y los upload_id por los tuyos.',
         request: null, response: null },
       fit: { k: 'Alcance', h: 'Qué cubre la API y qué no.',
-        does: ['Evaluación estética de teléfonos con 1 a 6 fotos.', 'Perfiles, configuraciones, lotes, webhooks, enlaces compartidos y comparación entre cuentas.', 'Un archivo OpenAPI y una copia en texto plano de la documentación para generar código y para agentes de IA.'],
+        does: ['Evaluación estética de teléfonos, tabletas, laptops y relojes con 1 a 8 fotos.', 'Perfiles, configuraciones, lotes, webhooks, enlaces compartidos y comparación entre cuentas.', 'Un archivo OpenAPI y una copia en texto plano de la documentación para generar código y para agentes de IA.'],
         doesnt: ['Todavía no hay SDK oficiales: llama a la API REST desde cualquier lenguaje.', 'No hace revisiones funcionales, de IMEI ni de lista negra.', 'No hay SLA ni garantía de rendimiento publicados.'] },
       evaluate: { k: 'Primeros pasos', h: 'De la lectura al primer resultado.', steps: ['Lee la documentación, sobre todo las reglas de fotos: deciden si una calificación sale bien.', 'Regístrate y crea una clave en la app: Account, API, Create key. Se muestra una sola vez.', 'Califica un dispositivo a mano con curl y después configura un webhook y un Idempotency-Key antes de enviar volumen.'] },
       faq: [
@@ -330,7 +330,7 @@ export const INDUSTRIES = {
         { q: 'Does the supplier need an account?', a: 'Yes, to grade and share. You need one to compare: a comparison requires an API key or a signed-in session.' },
         { q: 'Can a supplier fake a grade with this?', a: 'A share link names one stored inspection made from the supplier’s photos. It cannot prove those photos show the unit you receive; spot-check on arrival.' },
         { q: 'What does comparing cost?', a: 'Nothing. Comparing and View as re-read an existing inspection; nothing is graded again.' },
-        { q: 'What does grading a large lot cost?', a: 'You pay per graded phone from prepaid credits: $0.06 a photo and at most $0.10 for a phone’s standard sides. After $100 of purchases in 12 months that becomes $0.05 and $0.08, and after $500 it becomes $0.04 and $0.06. There is no plan or monthly fee. Larger volumes can be priced under an annual agreement: contact us.' },
+        { q: 'What does grading a large lot cost?', a: 'You pay per graded device from prepaid credits: $0.06 a photo and at most $0.10 for a device’s standard sides. After $100 of purchases in 12 months that becomes $0.05 and $0.08, and after $500 it becomes $0.04 and $0.06. There is no plan or monthly fee. Larger volumes can be priced under an annual agreement: contact us.' },
         { q: 'Is there a cap on lot size?', a: 'A batch can hold any number of devices, and up to 20,000 devices can wait in one account’s queue at a time. We have not published a throughput figure, so time a sample lot before you plan a large one.' }
       ],
       close: { h: 'Grade a sample of your next lot.', p: 'Sign up, set your buying standard and grade a handful of devices.' }
@@ -362,7 +362,7 @@ export const INDUSTRIES = {
         { q: '¿El proveedor necesita una cuenta?', a: 'Sí, para calificar y compartir. Tú necesitas una para comparar: una comparación requiere una clave de API o una sesión iniciada.' },
         { q: '¿Un proveedor podría falsear una calificación?', a: 'Un enlace compartido nombra una inspección guardada, hecha con las fotos del proveedor. No puede probar que esas fotos muestren la unidad que recibes; revisa muestras al llegar.' },
         { q: '¿Cuánto cuesta comparar?', a: 'Nada. Comparar y View as releen una inspección existente; nada se vuelve a calificar.' },
-        { q: '¿Cuánto cuesta calificar un lote grande?', a: 'Pagas por teléfono calificado con créditos prepagados: $0.06 por foto y como máximo $0.10 por los lados estándar de un teléfono. Después de $100 en compras en 12 meses pasa a $0.05 y $0.08, y después de $500 a $0.04 y $0.06. No hay plan ni cuota mensual. Los volúmenes mayores pueden tener precio con un acuerdo anual: contáctanos.' },
+        { q: '¿Cuánto cuesta calificar un lote grande?', a: 'Pagas por dispositivo calificado con créditos prepagados: $0.06 por foto y como máximo $0.10 por los lados estándar de un dispositivo. Después de $100 en compras en 12 meses pasa a $0.05 y $0.08, y después de $500 a $0.04 y $0.06. No hay plan ni cuota mensual. Los volúmenes mayores pueden tener precio con un acuerdo anual: contáctanos.' },
         { q: '¿Hay un tope para el tamaño del lote?', a: 'Un lote puede tener cualquier número de dispositivos, y hasta 20,000 dispositivos pueden esperar a la vez en la cola de una cuenta. No hemos publicado una cifra de rendimiento, así que mide un lote de muestra antes de planear uno grande.' }
       ],
       close: { h: 'Califica una muestra de tu próximo lote.', p: 'Regístrate, define tu estándar de compra y califica algunos dispositivos.' }
@@ -397,8 +397,8 @@ export const INDUSTRIES = {
       faq: [
         { q: 'Do I pay for each stage?', a: 'Yes, each grade is a separate graded device. Re-reading an existing grade under another standard (View as) is free.' },
         { q: 'Can buyers see the intake grade?', a: 'Only what you share. A share link names one grade; share the final one.' },
-        { q: 'Does it grade laptops?', a: 'Not yet. Grading is offered for phones today; other kinds of device are still being tested.' },
-        { q: 'Do we need a plan or a contract as volume grows?', a: 'No. Grading stays pay per phone from prepaid credits, and the price drops as you buy more: $0.06 a photo at first, $0.05 once you have bought $100 in 12 months and $0.04 once you have bought $500. If you want invoices or larger purchases, ask us about an annual agreement.' }
+        { q: 'Does it grade laptops?', a: 'Yes: phones, tablets, laptops (lid, bottom, keyboard, screen and edges) and smartwatches.' },
+        { q: 'Do we need a plan or a contract as volume grows?', a: 'No. Grading stays pay per device from prepaid credits, and the price drops as you buy more: $0.06 a photo at first, $0.05 once you have bought $100 in 12 months and $0.04 once you have bought $500. If you want invoices or larger purchases, ask us about an annual agreement.' }
       ],
       close: { h: 'Grade your next intake.', p: 'Sign up and see the findings that route the work.' }
     },
@@ -428,8 +428,8 @@ export const INDUSTRIES = {
       faq: [
         { q: '¿Pago cada etapa?', a: 'Sí, cada calificación es un dispositivo calificado aparte. Releer una calificación existente con otro estándar (View as) es gratis.' },
         { q: '¿Los compradores pueden ver la calificación de recepción?', a: 'Solo lo que compartas. Un enlace nombra una calificación; comparte la final.' },
-        { q: '¿Califica laptops?', a: 'Todavía no. Hoy la calificación se ofrece para teléfonos; otros tipos de dispositivo siguen en pruebas.' },
-        { q: '¿Necesitamos un plan o un contrato al crecer el volumen?', a: 'No. La calificación sigue siendo de pago por teléfono con créditos prepagados, y el precio baja al comprar más: $0.06 por foto al principio, $0.05 cuando compraste $100 en 12 meses y $0.04 cuando compraste $500. Si quieres facturas o compras mayores, pregúntanos por un acuerdo anual.' }
+        { q: '¿Califica laptops?', a: 'Sí: teléfonos, tabletas, laptops (tapa, base, teclado, pantalla y bordes) y relojes inteligentes.' },
+        { q: '¿Necesitamos un plan o un contrato al crecer el volumen?', a: 'No. La calificación sigue siendo de pago por dispositivo con créditos prepagados, y el precio baja al comprar más: $0.06 por foto al principio, $0.05 cuando compraste $100 en 12 meses y $0.04 cuando compraste $500. Si quieres facturas o compras mayores, pregúntanos por un acuerdo anual.' }
       ],
       close: { h: 'Califica tu próxima recepción.', p: 'Regístrate y ve los hallazgos que dirigen el trabajo.' }
     }

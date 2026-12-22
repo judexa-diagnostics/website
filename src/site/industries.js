@@ -176,7 +176,7 @@ export const INDUSTRY_PAGES = [
     ],
     features: ['diagnostics', 'autograding', 'repair', 'inventory', 'resale'],
     faq: [
-      { q: 'Does inphox grade laptops and watches?', a: 'Not yet. inphox Autograding grades phones from photos today, and the station diagnostics are for phones.' },
+      { q: 'Does inphox grade laptops and watches?', a: 'inphox Autograding grades phones, tablets, laptops and watches from photos. The station diagnostics are for phones.' },
       { q: 'Can we use our own grade names?', a: 'Yes. Write your own rules or start from ours; every scan follows them.' },
       { q: 'Is the erasure NIST certified?', a: 'NIST certifies no product. inphox sanitizes by cryptographic erase (purge) per NIST SP 800-88 Rev. 2, verifies it and logs it on a certificate.' }
     ]
@@ -250,7 +250,7 @@ export const INDUSTRY_PAGES = [
     faq: [
       { q: 'Does an erase remove MDM or Activation Lock?', a: 'No. An erase never removes Activation Lock or a Google account lock, and an enrolled device must be released by the organization that manages it.' },
       { q: 'Can the certificate go to our client?', a: 'Yes. It is a signed PDF per IMEI that you can attach to the client report or invoice.' },
-      { q: 'Do you support laptops?', a: 'Not yet. inphox Autograding grades phones from photos today, and the station erasure described here is for phones.' }
+      { q: 'Do you support laptops?', a: 'inphox Autograding grades laptops from photos. The station erasure described here is for phones.' }
     ]
   }
 ];
