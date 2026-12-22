@@ -233,14 +233,18 @@ ${(chapters || []).map((c) => `
 </figure>
 
 <div class="hx-wrap">
+<div class="hx-quick"><a href="${e(links.tryFree)}" style="display: inline-flex; align-items: center; height: 48px; padding: 0 20px; border-radius: 2px; background: #b05a26; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 16px">${e(t.tryFree)}</a><span style="font-size: 14px; line-height: 1.35; font-weight: 700; color: #16130F">${e(t.price)}</span></div>
 <div class="hx-card">
 <p style="margin: 0; display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 800; letter-spacing: -.01em"><span aria-hidden="true" style="width: 14px; height: 14px; background: #C67139"></span>${e(t.eyebrow)}</p>
 <h1 style="margin: 16px 0 0; font-size: clamp(40px, 5vw, 76px); line-height: .98; letter-spacing: -.05em; font-weight: 800">${e(t.h1a)} <span style="color: #b05a26">${e(t.h1b)}</span></h1>
 <p style="margin: 18px 0 0; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.5; color: #4a443c">${e(t.lead)}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px">
-<a href="${e(links.start)}" style="display: inline-flex; align-items: center; height: 54px; padding: 0 26px; border-radius: 2px; background: #b05a26; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 17px">${e(t.start)}</a>
+<a href="${e(links.tryFree)}" style="display: inline-flex; align-items: center; height: 54px; padding: 0 26px; border-radius: 2px; background: #b05a26; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 17px">${e(t.tryFree)}</a>
+<a href="${e(links.start)}" style="display: inline-flex; align-items: center; height: 54px; padding: 0 22px; border-radius: 2px; border: 1px solid rgba(22,19,15,.3); background: #ffffff; color: #16130F; text-decoration: none; font-weight: 600; font-size: 17px">${e(t.start)}</a>
 <a href="${e(links.contact)}" style="display: inline-flex; align-items: center; height: 54px; padding: 0 22px; border-radius: 2px; border: 1px solid rgba(22,19,15,.3); background: #ffffff; color: #16130F; text-decoration: none; font-weight: 600; font-size: 17px">${e(t.contact)}</a>
 </div>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.45; font-weight: 700; color: #16130F">${e(t.free)} ${e(t.price)}</p>
+<p style="margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: #6b645a">${e(t.terms)}</p>
 <p style="margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: #6b645a">${e(t.separate)}</p>
 <div class="ag-mono" style="margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(22,19,15,.12); display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: #4a443c"><span><span class="hf-led" style="color: #C67139">●</span> ${e(t.film)}</span><span>${e(t.meta)}</span></div>
 </div>

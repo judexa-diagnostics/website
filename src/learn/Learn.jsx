@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import { Crumbs, CtaBand, useReveal } from '../site/ui.jsx';
 import { GUIDES } from './guides.js';
+import { TRY_FREE } from './cta.js';
+import { agTryUrl } from '../chrome.js';
 import { TOOLS } from '../site/tools.js';
 import { renderMarkdown, wordCount } from './md.js';
 import { cachedGuide, loadGuide, cachedGlossary, loadGlossary } from './store.js';
@@ -99,6 +101,15 @@ export function GuidePage({ page }) {
         </div>
       </header>
       <div className="nx-wrap nx-sec" style={{ paddingTop: '2.5rem' }}>
+        {g.cta === 'ag' ? (
+          <aside className="lx-try" aria-label="Try inphox Autograding">
+            <div>
+              <b>{TRY_FREE.offer}</b>
+              <small>{TRY_FREE.terms}</small>
+            </div>
+            <a className="ix-btn is-primary" href={agTryUrl('guide-top')}>{TRY_FREE.button}</a>
+          </aside>
+        ) : null}
         <div className="lx-layout">
           {r ? <div className="lx-article lx-body" dangerouslySetInnerHTML={{ __html: r.html }} /> : <div className="lx-article lx-body" style={{ minHeight: '100vh' }} />}
           <aside className="lx-toc" aria-label="On this page">

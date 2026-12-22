@@ -5,7 +5,7 @@
  },
  "/autograding": {
   "date": "2026-12-22",
-  "hash": "31ed21e840120fa8"
+  "hash": "57a668b7f5b1f9ea"
  },
  "/about": {
   "date": "2026-12-18",
@@ -185,11 +185,11 @@
  },
  "/learn/phone-grading-scale": {
   "date": "2026-12-22",
-  "hash": "4b20ed6dc070eb97"
+  "hash": "e0e9ec17819b3f0b"
  },
  "/learn/how-ai-cosmetic-grading-works": {
   "date": "2026-12-22",
-  "hash": "14583d1295a5913b"
+  "hash": "3fba8513125036a7"
  },
  "/learn/imei-explained": {
   "date": "2026-12-22",
@@ -209,7 +209,7 @@
  },
  "/blog/why-trade-in-requotes-happen": {
   "date": "2026-12-22",
-  "hash": "24c229e4499a03e2"
+  "hash": "c32b11bc5d0e3f64"
  },
  "/learn/blacklisted-phone-clean-vs-bad-esn": {
   "date": "2026-12-22",
@@ -217,7 +217,7 @@
  },
  "/learn/buy-wholesale-phone-lots": {
   "date": "2026-12-22",
-  "hash": "36023cffc67438b2"
+  "hash": "0b19bb6c9272541d"
  },
  "/learn/track-used-phone-inventory-by-imei": {
   "date": "2026-12-22",
@@ -225,19 +225,19 @@
  },
  "/blog/photo-vs-bench-vs-robotic-grading": {
   "date": "2026-12-22",
-  "hash": "9dea45822b55dc25"
+  "hash": "579504b3f57386dc"
  },
  "/learn/repair-intake-condition-documentation": {
   "date": "2026-12-22",
-  "hash": "6cfa6f5b9fdcc903"
+  "hash": "b0764bf4a198346e"
  },
  "/blog/repair-shop-refurbished-phone-business": {
   "date": "2026-12-22",
-  "hash": "201b99c2d5987dc9"
+  "hash": "99d5def419719194"
  },
  "/learn/marketplace-condition-rules": {
   "date": "2026-12-22",
-  "hash": "df2dd35efc40bf0f"
+  "hash": "08c02d0d2fe78396"
  },
  "/blog/used-phone-market-numbers": {
   "date": "2026-12-22",
@@ -245,11 +245,11 @@
  },
  "/blog/used-phone-industry-trivia": {
   "date": "2026-12-22",
-  "hash": "1e08492942b51488"
+  "hash": "5c575db8665e7767"
  },
  "/blog/do-you-need-robotics-to-grade-phones": {
   "date": "2026-12-22",
-  "hash": "b7b58abdc3fb6f9f"
+  "hash": "59257c50c712d3ed"
  },
  "/learn/phonecheck-alternative": {
   "date": "2026-12-22",
@@ -257,7 +257,7 @@
  },
  "/learn/nsys-alternative": {
   "date": "2026-12-22",
-  "hash": "bfc4e5bc464aaee7"
+  "hash": "c505bca962b53516"
  },
  "/learn/blancco-alternative": {
   "date": "2026-12-22",
@@ -269,7 +269,7 @@
  },
  "/blog/best-phone-grading-software": {
   "date": "2026-12-22",
-  "hash": "bfcf550814bf6be1"
+  "hash": "f1ff0aaf9b9e63e3"
  },
  "/learn/phonecheck-vs-nsys": {
   "date": "2026-12-22",
@@ -277,103 +277,103 @@
  },
  "/learn/phone-defect-library": {
   "date": "2026-12-22",
-  "hash": "95a3d494095bb174"
+  "hash": "7746e2f49f8d5ad1"
  },
  "/learn/screen-scratches-micro-vs-deep": {
   "date": "2026-12-22",
-  "hash": "2edd8cec26948e18"
+  "hash": "50ab01635c342eff"
  },
  "/learn/hairline-crack": {
   "date": "2026-12-22",
-  "hash": "c8f3d7145db8141a"
+  "hash": "b452a88633cc6976"
  },
  "/learn/cracked-back-glass": {
   "date": "2026-12-22",
-  "hash": "12dc6039d924668b"
+  "hash": "a5593b1651b963d4"
  },
  "/learn/frame-dents-and-chips": {
   "date": "2026-12-22",
-  "hash": "26d8cb0bb7b1f2bf"
+  "hash": "0390196eca6797cc"
  },
  "/learn/bent-frame": {
   "date": "2026-12-22",
-  "hash": "955d8ae722c9c554"
+  "hash": "7baafc3b37cd7a1d"
  },
  "/learn/camera-lens-scratches-and-cracks": {
   "date": "2026-12-22",
-  "hash": "73bffc99ef1cae3c"
+  "hash": "c4bc1a60fcfd23c7"
  },
  "/learn/oled-burn-in": {
   "date": "2026-12-22",
-  "hash": "e0975c431811f7a1"
+  "hash": "ac668d5ac3c5b0c3"
  },
  "/learn/lcd-backlight-bleed-and-clouding": {
   "date": "2026-12-22",
-  "hash": "8feccc1c6f415dd4"
+  "hash": "b0bda395716f5277"
  },
  "/learn/dead-and-stuck-pixels": {
   "date": "2026-12-22",
-  "hash": "46e0c32c81a96de4"
+  "hash": "cda20aa9f5117404"
  },
  "/learn/oled-green-pink-lines": {
   "date": "2026-12-22",
-  "hash": "be1d3ac8d8a8d59f"
+  "hash": "bc42ad2c0df6be9e"
  },
  "/learn/pressure-marks-white-spots": {
   "date": "2026-12-22",
-  "hash": "547ef6b45bb51c14"
+  "hash": "6ea451a37e18d8e7"
  },
  "/learn/mura-uneven-tint": {
   "date": "2026-12-22",
-  "hash": "fbe4a5f453e90944"
+  "hash": "a2335803fd8b760c"
  },
  "/learn/ghost-touch": {
   "date": "2026-12-22",
-  "hash": "72b9e2e1e1e32324"
+  "hash": "989dc4a0d30bb67f"
  },
  "/learn/screen-delamination-coating-wear": {
   "date": "2026-12-22",
-  "hash": "d8b53588f102836d"
+  "hash": "209bc8ed4997a681"
  },
  "/learn/swollen-battery": {
   "date": "2026-12-22",
-  "hash": "78f00b679e946471"
+  "hash": "88a9cabf3d056363"
  },
  "/learn/liquid-damage-lci": {
   "date": "2026-12-22",
-  "hash": "8f8f7b1781a3b09e"
+  "hash": "80eebc7a04b8b77b"
  },
  "/learn/charging-port-wear-lint-corrosion": {
   "date": "2026-12-22",
-  "hash": "fd0686734b2400e4"
+  "hash": "c7a4437655ded752"
  },
  "/learn/face-id-touch-id-failure": {
   "date": "2026-12-22",
-  "hash": "29bc62c00a92c66d"
+  "hash": "f21f9539b354770e"
  },
  "/learn/true-tone-missing": {
   "date": "2026-12-22",
-  "hash": "c991e4ac56d8ea4e"
+  "hash": "81d19698c38ac245"
  },
  "/learn/non-genuine-part-message": {
   "date": "2026-12-22",
-  "hash": "9c569afe11378adc"
+  "hash": "b7b0fd61469733cd"
  },
  "/learn/discoloration-yellowing-sticker-residue": {
   "date": "2026-12-22",
-  "hash": "a7fffa88708ce4c4"
+  "hash": "88654d544398aecf"
  },
  "/learn/engraving-personalization": {
   "date": "2026-12-22",
-  "hash": "7a95829b439229a4"
+  "hash": "9b7e5cc3cf104607"
  },
  "/learn/prior-repair-signs": {
   "date": "2026-12-22",
-  "hash": "7e824e84ef0525c0"
+  "hash": "a034cf740fef0416"
  },
  "/learn/foldable-crease-hinge-wear": {
   "date": "2026-12-22",
-  "hash": "17470891c94ea975"
+  "hash": "76701fb412be5ce6"
  },
  "/learn/nist-800-88-rev-2-phones": {
   "date": "2026-12-22",
@@ -397,115 +397,115 @@
  },
  "/learn/grading-scales-compared": {
   "date": "2026-12-22",
-  "hash": "39d394446acfe92b"
+  "hash": "45d72a7bab72c2c1"
  },
  "/blog/why-shops-grade-the-same-phone-differently": {
   "date": "2026-12-22",
-  "hash": "8928c7629dd39526"
+  "hash": "528e7907ae036782"
  },
  "/learn/grade-normalization": {
   "date": "2026-12-22",
-  "hash": "ba2d91fca298ee84"
+  "hash": "356c94fc53e37371"
  },
  "/learn/how-to-take-grading-photos": {
   "date": "2026-12-22",
-  "hash": "42f07b5217efced5"
+  "hash": "d60686179067f54e"
  },
  "/blog/condition-score-vs-letter-grade": {
   "date": "2026-12-22",
-  "hash": "c35b008441f9ad94"
+  "hash": "ed78d322cf17f7dd"
  },
  "/blog/grade-d-phones": {
   "date": "2026-12-22",
-  "hash": "7e6c162a4e9ecc98"
+  "hash": "b70ff466c42878af"
  },
  "/learn/resolve-grade-disputes-with-photos": {
   "date": "2026-12-22",
-  "hash": "b9aa459cf251a410"
+  "hash": "7c0e7a66a9653dff"
  },
  "/learn/grading-guides-by-model": {
   "date": "2026-12-22",
-  "hash": "7e62e3b9df4ac8fa"
+  "hash": "08607476d5567c02"
  },
  "/learn/grade-iphone-11": {
   "date": "2026-12-22",
-  "hash": "5906e6d9ae683bc3"
+  "hash": "8dc399b61ac3ba38"
  },
  "/learn/grade-iphone-se": {
   "date": "2026-12-22",
-  "hash": "03983aff5f3be118"
+  "hash": "87df50fb9f5ce36e"
  },
  "/learn/grade-iphone-12": {
   "date": "2026-12-22",
-  "hash": "061bf5dcaaf2ee9f"
+  "hash": "a141f7a3541c6844"
  },
  "/learn/grade-iphone-13": {
   "date": "2026-12-22",
-  "hash": "d7affde59bb75f33"
+  "hash": "d7dc0902e76f7978"
  },
  "/learn/grade-iphone-14": {
   "date": "2026-12-22",
-  "hash": "85dc5d866e3d7592"
+  "hash": "abbb29cf90fdf809"
  },
  "/learn/grade-iphone-15": {
   "date": "2026-12-22",
-  "hash": "fc69645dc7954efd"
+  "hash": "663b68a84e514b35"
  },
  "/learn/grade-iphone-16": {
   "date": "2026-12-22",
-  "hash": "0ed16f5ceddb9a4c"
+  "hash": "5f113ea023bbf35a"
  },
  "/learn/grade-iphone-17": {
   "date": "2026-12-22",
-  "hash": "d57c8f41e5cde4be"
+  "hash": "5e3b629e18297392"
  },
  "/learn/grade-galaxy-s21": {
   "date": "2026-12-22",
-  "hash": "80eba6ec7c6ddf65"
+  "hash": "a519b62f83508548"
  },
  "/learn/grade-galaxy-s22": {
   "date": "2026-12-22",
-  "hash": "7b80a4c03a387a76"
+  "hash": "e148f978b6c26934"
  },
  "/learn/grade-galaxy-s23": {
   "date": "2026-12-22",
-  "hash": "8634d2c06a8db7a1"
+  "hash": "af17851993f0308b"
  },
  "/learn/grade-galaxy-s24": {
   "date": "2026-12-22",
-  "hash": "0bd8a13e383c1a94"
+  "hash": "008ad622e1bc14a7"
  },
  "/learn/grade-galaxy-s25": {
   "date": "2026-12-22",
-  "hash": "f1e2c470ae63353a"
+  "hash": "ab251192a3a9ace7"
  },
  "/learn/grade-galaxy-z-fold": {
   "date": "2026-12-22",
-  "hash": "21c921f9e103e142"
+  "hash": "112f984399d71dc9"
  },
  "/learn/grade-galaxy-z-flip": {
   "date": "2026-12-22",
-  "hash": "ea2d7d86d96c7269"
+  "hash": "3c4f1d2b336c1859"
  },
  "/learn/grade-pixel-6": {
   "date": "2026-12-22",
-  "hash": "7eb8fc0230a02365"
+  "hash": "efbe4a81532816cb"
  },
  "/learn/grade-pixel-7": {
   "date": "2026-12-22",
-  "hash": "e06eea7cb3714c87"
+  "hash": "bcc518ac0d138f80"
  },
  "/learn/grade-pixel-8": {
   "date": "2026-12-22",
-  "hash": "01dbfb6d5521dd04"
+  "hash": "a3248d854e1d29ac"
  },
  "/learn/grade-pixel-9": {
   "date": "2026-12-22",
-  "hash": "0886b31fedfc41c8"
+  "hash": "e1559cb360d5dd8f"
  },
  "/learn/grade-pixel-10": {
   "date": "2026-12-22",
-  "hash": "4439f9580e8ef62c"
+  "hash": "2300ec8592db3199"
  },
  "/learn/grade-ipad": {
   "date": "2026-12-22",
@@ -553,7 +553,7 @@
  },
  "/es/autograding": {
   "date": "2026-12-22",
-  "hash": "cb4a8efe8d1a63e3"
+  "hash": "feb48044906da257"
  },
  "/es/about": {
   "date": "2026-12-18",
