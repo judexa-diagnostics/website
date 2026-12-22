@@ -1,6 +1,6 @@
 import React from 'react';
 import { DCLogic } from './lib/dcLogic.jsx';
-import { pricing, findPlan, planCard, compareRows, signupUrl, overageLine, trustLine, teaserPlans, SALES_HREF, START_FREE, CARD_PROMISE } from './pricing.js';
+import { pricing, findPlan, planCard, compareRows, signupUrl, overageLine, trustLine, teaserPlans, SALES_HREF, START_FREE, CARD_PROMISE, TAX_NOTE } from './pricing.js';
 import { openSignup } from './hub.js';
 import { sendLead, leadFailureNote, pageNotReadyNote } from './lead.js';
 import { LOGIN_HREF, shopDomain, leadAction, hubUrl, signupOpen, FOUNDER_EMAIL, COMPANY_PHONE } from './config.js';
@@ -414,6 +414,7 @@ export default class SiteLogic extends DCLogic {
       headline: 'Create your inphox account.',
       sub: `Pick a plan to continue to sign-up. Always Free starts with ${FREE.checksIncluded} device checks a month.`,
       card: CARD_PROMISE,
+      tax: TAX_NOTE,
       plans: pricing.plans.map(p => { const c = planCard(p); return { name: p.name, d: c.checks, o: c.overage, price: c.priceStr + (c.per ? ' ' + c.per : ''), cta: c.cta, act: this.planTile(p).act }; })
     };
     // Sign in to your shop: each shop's inphox app lives at <shop>.<shopDomain>.

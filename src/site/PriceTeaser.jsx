@@ -1,6 +1,6 @@
 // Pricing in one row: Always Free and Growth from src/pricing.js (Diagnostics pricing unchanged), Autograding's
 // sign-up credit, and Enterprise. The full table stays on /pricing.
-import { findPlan, money, count } from '../pricing.js';
+import { findPlan, money, count, TAX_NOTE } from '../pricing.js';
 import { OFFER_CTA, offerHref } from './facts.js';
 
 export function PriceTeaser({ v, via }) {
@@ -54,6 +54,7 @@ export function PriceTeaser({ v, via }) {
           <a className="ix-btn" href="/enterprise">Talk to sales</a>
         </div>
       </div>
+      <p className="nx-p nx-tax">{TAX_NOTE}</p>
     </section>
   );
 }
