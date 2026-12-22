@@ -35,10 +35,15 @@ jobs:
         env:
           CONTENT_READ_TOKEN: ${{ secrets.CONTENT_READ_TOKEN }}
         run: node scripts/content-sync.mjs
+      # A page the content repository lists itself (pages/site-pages.json) arrives without a share image: draw it.
+      - name: Share images for new guides
+        run: |
+          python3 -c "import PIL" 2>/dev/null || pip install --quiet pillow
+          python3 scripts/og-images.py guides missing
       - name: What changed
         id: diff
         run: |
-          git add -A src public
+          git add -A src public vercel.json
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "### Nothing to publish: the site already matches the content repository." >> "$GITHUB_STEP_SUMMARY"
@@ -57,7 +62,7 @@ jobs:
           npm run build:site
           node scripts/lastmod.mjs --write
           npm run build:site
-          git add -A src public
+          git add -A src public vercel.json
           { echo "### What is committed"; echo '```'; git diff --cached --stat | tail -40; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Publish, or say what would be published
         if: steps.diff.outputs.changed == 'true'

@@ -141,3 +141,61 @@ test('an address the content repository gives a page is sent on to the live page
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8')).redirects, [{ source: '/home', destination: '/', permanent: true },
     { source: '/guides/sample-grading', destination: '/learn/sample-grading', permanent: true }, { source: '/guides/sample-locks', destination: '/learn/sample-locks', permanent: true }]);
 });
+
+// pages/site-pages.json: the list the content repository keeps itself, so a new low-risk article needs no change here.
+function withList(rows, pick = [PICK[0]]) {
+  const src = fs.mkdtempSync(path.join(os.tmpdir(), 'content-'));
+  fs.cpSync(fixtures, src, { recursive: true });
+  fs.writeFileSync(path.join(src, 'pages/site-pages.json'), typeof rows === 'string' ? rows : JSON.stringify(rows));
+  return setup(pick, src);
+}
+const LISTED = { file: 'pages/testing/F02-sample-locks.md', path: '/learn/sample-locks', cta: 'diag', topic: 'Locks and IMEI', record_id: 'A-1', added_on: '2026-12-22' };
+
+test('a page the content repository lists itself is published like one listed here', async () => {
+  const { root, run, tree } = withList([LISTED]);
+  const r = run();
+  assert.equal(r.status, 0, r.stderr);
+  assert.deepEqual(Object.keys(tree()).sort(), ['content/glossary.json', 'content/sample-grading.md', 'content/sample-locks.md', 'guides.js']);
+  const { GUIDES: got } = await import(path.join(root, 'src/learn/guides.js'));
+  assert.deepEqual(got.map(g => [g.path, g.cta, g.id]), [['/learn/sample-grading', 'ag', 'F01'], ['/learn/sample-locks', 'diag', 'F02']]);
+  assert.ok(tree()['content/sample-locks.md'].includes(CTAS.diag), 'it gets the call to action its row names');
+  const first = tree();
+  assert.equal(run().status, 0);
+  assert.deepEqual(tree(), first, 'a second run changes nothing');
+});
+
+test('an empty list, or no list, publishes only the pages listed here', () => {
+  const { run, tree } = withList([]);
+  assert.equal(run().status, 0);
+  assert.deepEqual(Object.keys(tree()).sort(), ['content/glossary.json', 'content/sample-grading.md', 'guides.js']);
+});
+
+test('a wrong row in the content repository\'s list stops the import and writes nothing', () => {
+  const bad = {
+    'not a list': '{"file": "x"}',
+    'a file outside pages/': [{ ...LISTED, file: '../secret.md' }],
+    'a file that is not a page': [{ ...LISTED, file: 'pages/site-pages.json' }],
+    'a file that is not there': [{ ...LISTED, file: 'pages/testing/F09-not-there.md' }],
+    'an address outside /learn': [{ ...LISTED, path: '/pricing' }],
+    'an address with a folder in it': [{ ...LISTED, path: '/learn/a/b' }],
+    'a missing field': [{ file: LISTED.file, path: LISTED.path, cta: 'diag' }],
+    'a grading offer on a lock page': [{ ...LISTED, cta: 'ag' }],
+    'a call to action the site does not have': [{ ...LISTED, cta: 'buy-now' }],
+    'a page already listed here': [{ ...LISTED, file: PICK[0][0], path: '/learn/again' }],
+    'an address already taken': [{ ...LISTED, path: PICK[0][1] }],
+  };
+  for (const [name, rows] of Object.entries(bad)) {
+    const { run, tree } = withList(rows);
+    const r = run();
+    assert.notEqual(r.status, 0, name + ' is refused');
+    assert.deepEqual(tree(), {}, name + ': nothing is written');
+  }
+});
+
+test('the publish workflow draws a share image only for a guide that has none, and commits the redirects', () => {
+  const y = fs.readFileSync('.github/workflows/publish-content.yml', 'utf8');
+  assert.ok(y.includes('python3 scripts/og-images.py guides missing'), 'only missing images are drawn');
+  assert.ok(y.indexOf('og-images.py guides missing') > y.indexOf('content-sync.mjs') && y.indexOf('og-images.py guides missing') < y.indexOf('npm test'), 'after the import, before the tests');
+  assert.equal((y.match(/git add -A src public vercel\.json/g) || []).length, 2, 'the redirect list is committed with the pages');
+  assert.ok(fs.readFileSync('scripts/og-images.py', 'utf8').includes("'missing' in sys.argv and os.path.exists"));
+});
