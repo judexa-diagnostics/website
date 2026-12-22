@@ -70,3 +70,45 @@ test('no article says our grading measures a flaw', () => {
   }
   assert.match('inphox Autograding measures each flaw on six sides.', MEASURES);
 });
+
+// 2026-12-22: the plans listed six features the product does not have yet (CAPSS compliance file on Growth; reverse
+// logistics, workflow automations, API access, warehouse management and compliance automation on Max). A plan may
+// name a feature it will include, but the site says "coming soon" wherever it does: on the card, in the compare
+// table and in every sentence that mentions one. Taking `soon` off a feature in src/pricing.js (when it is released)
+// is what lets the plain wording back in.
+test('a feature that is not released yet is marked coming soon on the plan card and in the compare table', async () => {
+  const P = await import('../src/pricing.js');
+  assert.deepEqual(P.soonLabels().sort(), ['API access', 'CAPSS compliance file', 'Compliance automation', 'Reverse logistics',
+    'Warehouse management', 'Workflow automations']);
+  const items = code => P.planCard(P.findPlan(code)).items.map(i => i.x);
+  assert.ok(items('growth').includes('CAPSS compliance file (coming soon)'), items('growth').join(' | '));
+  for (const l of ['Reverse logistics', 'Workflow automations', 'API access', 'Warehouse management', 'Compliance automation']) {
+    assert.ok(items('max').includes(`${l} (coming soon)`), l);
+    assert.ok(!items('max').includes(l), `${l} is not printed as if it were available`);
+  }
+  assert.ok(items('max').includes('Custom roles'), 'a released feature keeps its plain name');
+  const by = Object.fromEntries(P.compareRows().map(r => [r[0], r.slice(1)]));
+  assert.deepEqual(by['Warehouse management'], ['—', '—', '—', 'Coming soon', 'Coming soon']);
+  assert.deepEqual(by['CAPSS compliance file'], ['—', '—', 'Coming soon', 'Coming soon', 'Coming soon']);
+  assert.deepEqual(by['Custom roles'], ['—', '—', '—', 'Included', 'Included']);
+});
+
+test('no sentence on the site presents a coming-soon feature as available', async () => {
+  const P = await import('../src/pricing.js');
+  // how prose names them (a plan line says "Warehouse management", a sentence may say "warehouse tools")
+  const NAMES = { 'CAPSS compliance file': /capss/i, 'Compliance automation': /compliance automation/i, 'Reverse logistics': /reverse logistics/i,
+    'Workflow automations': /workflow automations?/i, 'API access': /api access/i, 'Warehouse management': /warehouse (management|tools)/i };
+  const soon = P.soonLabels();
+  for (const l of soon) assert.ok(NAMES[l], `say how prose names "${l}"`);
+  const files = walk(join(root, 'src')).filter(f => /\.(jsx?)$/.test(f))
+    .filter(f => !/[\\/]src[\\/](pricing\.js|i18n[\\/]|legal[\\/])/.test(f));
+  const bad = [];
+  for (const f of files) {
+    for (const sentence of readFileSync(f, 'utf8').split(/[.!?](?=\s|['"`])|['"`\n<>]/)) {
+      for (const l of soon) {
+        if (NAMES[l].test(sentence) && !/coming soon/i.test(sentence)) bad.push(`${f.replace(root, '')}: ${sentence.trim().slice(0, 140)}`);
+      }
+    }
+  }
+  assert.deepEqual(bad, []);
+});
