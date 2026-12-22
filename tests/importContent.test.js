@@ -10,7 +10,7 @@ import { spawnSync } from 'node:child_process';
 import { CTAS } from '../src/learn/cta.js';
 import { GUIDES } from '../src/learn/guides.js';
 import { ROUTES, SITE, canonicalFor, routeFor } from '../src/routes.js';
-import { chooseSource, cloneEnv } from '../scripts/content-sync.mjs';
+import { chooseSource, cloneEnv, copyCards } from '../scripts/content-sync.mjs';
 
 const fixtures = path.resolve('tests/fixtures/content');
 const clean = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(IMPORT_|CONTENT_)/.test(k)));
@@ -213,4 +213,44 @@ test('Publish content is scheduled several times a day, since scheduled runs sta
   assert.ok(times.includes(16), 'the original time is kept');
   assert.match(y, /^concurrency: publish-content$/m);
   assert.match(y, /if: github\.ref == 'refs\/heads\/main'/);
+});
+
+// Social card pictures: Instagram and TikTok take a picture only from a public address, so the sync copies the cards
+// the content repository drew (social/cards/) to public/assets/social/. The content side sends a card only once this
+// site serves the very same bytes, so a copy must be exact, and a name must never come to mean another picture.
+test('the sync copies the social card pictures as they are, only real JPEG files, and never one over another', () => {
+  const content = fs.mkdtempSync(path.join(os.tmpdir(), 'cards-')), site = fs.mkdtempSync(path.join(os.tmpdir(), 'site-'));
+  assert.deepEqual(copyCards(content, site), [], 'no cards folder: nothing to do');
+  assert.ok(!fs.existsSync(path.join(site, 'public')));
+  const cards = path.join(content, 'social', 'cards'), out = path.join(site, 'public', 'assets', 'social');
+  fs.mkdirSync(path.join(cards, 'sub.jpg'), { recursive: true });
+  const jpeg = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.from('picture one')]);
+  fs.writeFileSync(path.join(cards, 'AG-SOC-016-8799db282559-1.jpg'), jpeg);
+  fs.writeFileSync(path.join(cards, 'notes.html'), '<script>');
+  fs.writeFileSync(path.join(cards, 'page.jpg'), '<html>not a picture');
+  fs.writeFileSync(path.join(cards, 'a b.jpg'), jpeg);
+  fs.writeFileSync(path.join(cards, '.hidden.jpg'), jpeg);
+  fs.symlinkSync(path.join(cards, 'notes.html'), path.join(cards, 'link.jpg'));
+  assert.deepEqual(copyCards(content, site), ['AG-SOC-016-8799db282559-1.jpg']);
+  assert.deepEqual(fs.readdirSync(out), ['AG-SOC-016-8799db282559-1.jpg'], 'nothing but the card');
+  assert.ok(fs.readFileSync(path.join(out, 'AG-SOC-016-8799db282559-1.jpg')).equals(jpeg), 'byte for byte');
+  assert.deepEqual(copyCards(content, site), [], 'a second sync writes nothing');
+  fs.rmSync(path.join(cards, 'AG-SOC-016-8799db282559-1.jpg'));
+  copyCards(content, site);
+  assert.ok(fs.existsSync(path.join(out, 'AG-SOC-016-8799db282559-1.jpg')), 'a picture a published post points at is never removed');
+  fs.writeFileSync(path.join(cards, 'AG-SOC-016-8799db282559-1.jpg'), Buffer.concat([jpeg, Buffer.from('!')]));
+  assert.throws(() => copyCards(content, site), /already published as another picture/);
+  assert.ok(fs.readFileSync(path.join(out, 'AG-SOC-016-8799db282559-1.jpg')).equals(jpeg), 'and the published one is untouched');
+});
+
+test('a whole sync run copies the cards next to the imported pages', () => {
+  const { root, run } = setup();
+  const content = fs.mkdtempSync(path.join(os.tmpdir(), 'content-'));
+  fs.cpSync(fixtures, content, { recursive: true });
+  fs.mkdirSync(path.join(content, 'social', 'cards'), { recursive: true });
+  fs.writeFileSync(path.join(content, 'social', 'cards', 'q8-0123456789ab-1.jpg'), Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]));
+  const r = run('scripts/content-sync.mjs', { CONTENT_SOURCE_DIR: content });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /1 social card picture\(s\) copied/);
+  assert.ok(fs.existsSync(path.join(root, 'public', 'assets', 'social', 'q8-0123456789ab-1.jpg')));
 });
