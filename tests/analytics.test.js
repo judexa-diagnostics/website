@@ -72,6 +72,23 @@ test('a page view and a click go to inphox\'s own app only, with the page, the b
   });
 });
 
+test('from an article, a link to a product page is counted as the article\'s call to action; from any other page it is not', async () => {
+  const { linkClicked } = await import('../src/analytics.js');
+  await withBrowser({}, async (sent) => {
+    globalThis.location.origin = 'https://www.inphox.net';
+    linkClicked(link('/autograding'), 'learn/phone-grading-scale');
+    linkClicked(link('/es/diagnostics'), 'blog/factory-reset-vs-data-erasure');
+    linkClicked(link('/contact'), 'learn/phonecheck-alternative');
+    linkClicked(link('/learn/imei-explained'), 'learn/phone-grading-scale');   // another article: not a call to action
+    linkClicked(link('/autograding'), 'home');                                 // not from an article
+    linkClicked(link('https://example.com/autograding'), 'learn/phone-grading-scale');   // not our site
+    assert.deepEqual(sent.map(s => JSON.parse(s.options.body).events[0]), [
+      { name: 'site_cta_clicked', props: { page: 'learn/phone-grading-scale', dest: 'autograding', via: 'article' } },
+      { name: 'site_cta_clicked', props: { page: 'blog/factory-reset-vs-data-erasure', dest: 'diagnostics', via: 'article' } },
+      { name: 'site_cta_clicked', props: { page: 'learn/phonecheck-alternative', dest: 'contact', via: 'article' } }]);
+  });
+});
+
 test('only clean values of the named keys leave the browser', async () => {
   const { payload } = await import('../src/analytics.js');
   const p = JSON.parse(payload('x', [{ name: 'site_page_viewed', props: { page: 'home', utm_source: '<script>', ref: 'w3-acme', email: 'a@b.c d' } }]));

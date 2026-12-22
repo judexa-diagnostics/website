@@ -11,7 +11,8 @@ export const GUIDES = [
     "h1": "Phone grading scale explained: what Grade A, B, C and D mean for used phones",
     "description": "What Grade A, B, C and D mean on a used phone, what each grade allows for scratches and cracks, where A+, HSO and Good LCD fit, and how each grade sells.",
     "author": "Christopher Luk",
-    "source": "pages/grading/G01-phone-grading-scale.md"
+    "source": "pages/grading/G01-phone-grading-scale.md",
+    "was": "/guides/phone-grading-scale"
   },
   {
     "slug": "how-ai-cosmetic-grading-works",
@@ -24,7 +25,8 @@ export const GUIDES = [
     "h1": "How AI cosmetic grading works: what computer vision sees, what it misses and how to audit it",
     "description": "How AI cosmetic grading of used phones works, what computer vision can and cannot see from photos, and how to audit an AI grade before you trust it.",
     "author": "Iniyan Kannappan",
-    "source": "pages/grading/G06-how-ai-cosmetic-grading-works.md"
+    "source": "pages/grading/G06-how-ai-cosmetic-grading-works.md",
+    "was": "/guides/how-ai-cosmetic-grading-works"
   },
   {
     "slug": "imei-explained",
@@ -37,7 +39,8 @@ export const GUIDES = [
     "h1": "IMEI explained: what the 15 digits mean, how to find them and how the check digit works",
     "description": "What an IMEI is, how the TAC, serial and check digit work, how to find it with *#06#, IMEI vs MEID vs ESN, and why dual-SIM phones have two IMEIs.",
     "author": "Iniyan Kannappan",
-    "source": "pages/testing-locks-imei/T02-imei-explained.md"
+    "source": "pages/testing-locks-imei/T02-imei-explained.md",
+    "was": "/guides/imei-explained"
   },
   {
     "slug": "check-used-phone-before-buying",
@@ -50,7 +53,8 @@ export const GUIDES = [
     "h1": "How to check a used phone for iCloud, FRP, MDM, blacklist and carrier locks before you buy or pay out",
     "description": "Check a used phone for Activation Lock, FRP, Samsung locks, MDM, blacklist and carrier lock before you pay. Counter-ready steps for iPhone and Android.",
     "author": "Christopher Luk",
-    "source": "pages/testing-locks-imei/T01-check-used-phone-before-buying.md"
+    "source": "pages/testing-locks-imei/T01-check-used-phone-before-buying.md",
+    "was": "/guides/check-used-phone-before-buying"
   },
   {
     "slug": "trade-in-counter-checklist",
@@ -63,7 +67,8 @@ export const GUIDES = [
     "h1": "Trade-in counter checklist: how to buy a used phone over the counter, step by step",
     "description": "A step by step trade-in counter checklist for pawn shops, buy/sell stores and retail counters: ID, locks, blacklist, tests, photos, pricing and records.",
     "author": "Iniyan Kannappan",
-    "source": "pages/business/B02-trade-in-counter-checklist.md"
+    "source": "pages/business/B02-trade-in-counter-checklist.md",
+    "was": "/guides/trade-in-counter-checklist"
   },
   {
     "slug": "factory-reset-vs-data-erasure",
@@ -76,7 +81,8 @@ export const GUIDES = [
     "h1": "Factory reset vs data erasure: what a reset does on iPhone and Android, and why buyers still want proof",
     "description": "Factory reset vs data erasure on iPhone and Android: how a reset works, why ITAD buyers still want verified erasure and a record, and what goes wrong.",
     "author": "Christopher Luk",
-    "source": "pages/erasure-compliance/C03-factory-reset-vs-data-erasure.md"
+    "source": "pages/erasure-compliance/C03-factory-reset-vs-data-erasure.md",
+    "was": "/blog/factory-reset-vs-data-erasure"
   },
   {
     "slug": "why-trade-in-requotes-happen",
@@ -89,7 +95,8 @@ export const GUIDES = [
     "h1": "Why trade-in requotes happen, and how buyback teams cut them at intake",
     "description": "Why trade-in values get revised after inspection: condition, locks, blacklist, wrong model, parts and battery. What requotes cost and how to prevent them.",
     "author": "Christopher Luk",
-    "source": "pages/business/B01-why-trade-in-requotes-happen.md"
+    "source": "pages/business/B01-why-trade-in-requotes-happen.md",
+    "was": "/blog/why-trade-in-requotes-happen"
   },
   {
     "slug": "blacklisted-phone-clean-vs-bad-esn",
@@ -102,7 +109,8 @@ export const GUIDES = [
     "h1": "Clean vs bad ESN: what a blacklisted phone is, how to check one and what to do if you bought one",
     "description": "What clean and bad ESN mean, how the CTIA Stolen Phone Checker works, what a blacklisted phone is good for, and what to do if you bought one.",
     "author": "Christopher Luk",
-    "source": "pages/testing-locks-imei/T03-blacklisted-phone-clean-vs-bad-esn.md"
+    "source": "pages/testing-locks-imei/T03-blacklisted-phone-clean-vs-bad-esn.md",
+    "was": "/guides/blacklisted-phone-clean-vs-bad-esn"
   },
   {
     "slug": "buy-wholesale-phone-lots",
@@ -115,7 +123,8 @@ export const GUIDES = [
     "h1": "How to buy a wholesale phone lot without getting burned on grades",
     "description": "How to buy wholesale used phone lots safely: manifests, IMEI logs, written grade definitions, sampling on arrival, RMA terms and the scams to watch for.",
     "author": "Christopher Luk",
-    "source": "pages/business/B03-buy-wholesale-phone-lots.md"
+    "source": "pages/business/B03-buy-wholesale-phone-lots.md",
+    "was": "/guides/buy-wholesale-phone-lots"
   },
   {
     "slug": "track-used-phone-inventory-by-imei",
@@ -128,7 +137,8 @@ export const GUIDES = [
     "h1": "How to track used phone inventory by IMEI, from receiving to sold",
     "description": "Track used phone inventory by IMEI: scanning, bins, statuses, aging, and the Excel traps that turn IMEIs into scientific notation or drop leading zeros.",
     "author": "Iniyan Kannappan",
-    "source": "pages/business/B04-track-used-phone-inventory-by-imei.md"
+    "source": "pages/business/B04-track-used-phone-inventory-by-imei.md",
+    "was": "/guides/track-used-phone-inventory-by-imei"
   },
   {
     "slug": "photo-vs-bench-vs-robotic-grading",
@@ -141,7 +151,8 @@ export const GUIDES = [
     "h1": "Photo grading vs bench grading vs robotic grading: cost and consistency tradeoffs for used phones",
     "description": "Compare manual bench grading, photo-based AI grading and robotic grading for used phones: what each costs, how consistent it is and which volume it suits.",
     "author": "Christopher Luk",
-    "source": "pages/grading/G05-photo-vs-bench-vs-robotic-grading.md"
+    "source": "pages/grading/G05-photo-vs-bench-vs-robotic-grading.md",
+    "was": "/blog/photo-vs-bench-vs-robotic-grading"
   },
   {
     "slug": "repair-intake-condition-documentation",
@@ -154,7 +165,8 @@ export const GUIDES = [
     "h1": "Repair intake: how to document phone condition and avoid \\\"that scratch was already there\\\" disputes",
     "description": "How repair shops document phone condition at intake: pre-tests, photos, notes, sign-off, and what to do with locked or dead phones to prevent disputes.",
     "author": "Iniyan Kannappan",
-    "source": "pages/business/B05-repair-intake-condition-documentation.md"
+    "source": "pages/business/B05-repair-intake-condition-documentation.md",
+    "was": "/guides/repair-intake-condition-documentation"
   },
   {
     "slug": "repair-shop-refurbished-phone-business",
@@ -167,7 +179,8 @@ export const GUIDES = [
     "h1": "How a repair shop can add buying, refurbishing and selling used phones",
     "description": "A plan for repair shops adding refurbished phones: sourcing, testing, grading, data erasure, Magnuson-Moss warranty basics, pricing and where to sell.",
     "author": "Christopher Luk",
-    "source": "pages/business/B06-repair-shop-refurbished-phone-business.md"
+    "source": "pages/business/B06-repair-shop-refurbished-phone-business.md",
+    "was": "/blog/repair-shop-refurbished-phone-business"
   },
   {
     "slug": "marketplace-condition-rules",
@@ -180,7 +193,8 @@ export const GUIDES = [
     "h1": "Selling refurbished phones on Back Market, Swappa, eBay Refurbished and Amazon Renewed: condition, battery, photo and return rules",
     "description": "Condition grades, battery minimums, lock rules, photos and returns for selling refurbished phones on Back Market, Swappa, eBay and Amazon Renewed.",
     "author": "Iniyan Kannappan",
-    "source": "pages/business/B07-marketplace-condition-rules.md"
+    "source": "pages/business/B07-marketplace-condition-rules.md",
+    "was": "/guides/marketplace-condition-rules"
   },
   {
     "slug": "used-phone-market-numbers",
@@ -193,7 +207,8 @@ export const GUIDES = [
     "h1": "The used and refurbished phone market by the numbers",
     "description": "Used and refurbished phone market statistics with sources: IDC shipments and forecasts, Counterpoint refurbished data, Apple share, prices, e-waste.",
     "author": "Christopher Luk",
-    "source": "pages/business/B08-used-phone-market-numbers.md"
+    "source": "pages/business/B08-used-phone-market-numbers.md",
+    "was": "/blog/used-phone-market-numbers"
   },
   {
     "slug": "used-phone-industry-trivia",
@@ -206,7 +221,8 @@ export const GUIDES = [
     "h1": "38 true facts about phones, IMEIs, locks, batteries and e-waste (with sources)",
     "description": "38 sourced phone facts: how an IMEI is built, when Activation Lock began, what the Hello screen means, battery cycles, gold in phones and e-waste.",
     "author": "Iniyan Kannappan",
-    "source": "pages/business/B09-used-phone-industry-trivia.md"
+    "source": "pages/business/B09-used-phone-industry-trivia.md",
+    "was": "/blog/used-phone-industry-trivia"
   },
   {
     "slug": "do-you-need-robotics-to-grade-phones",
@@ -219,7 +235,8 @@ export const GUIDES = [
     "h1": "Do you need robotics to grade phones? Robots vs photo AI vs grading by hand",
     "description": "When a phone grading robot pays off and when photo AI or manual grading fits better. Vendor throughput numbers, volume math and a decision guide.",
     "author": "Iniyan Kannappan",
-    "source": "pages/comparisons/X06-do-you-need-robotics-to-grade-phones.md"
+    "source": "pages/comparisons/X06-do-you-need-robotics-to-grade-phones.md",
+    "was": "/blog/do-you-need-robotics-to-grade-phones"
   },
   {
     "slug": "phonecheck-alternative",
@@ -232,7 +249,8 @@ export const GUIDES = [
     "h1": "Phonecheck alternative: when to pick Phonecheck and when to pick inphox",
     "description": "An honest Phonecheck alternative page. What Phonecheck does well, who should pick it, and where inphox fits as one system from intake to sale.",
     "author": "Christopher Luk",
-    "source": "pages/comparisons/X01-phonecheck-alternative.md"
+    "source": "pages/comparisons/X01-phonecheck-alternative.md",
+    "was": "/alternatives/phonecheck"
   },
   {
     "slug": "nsys-alternative",
@@ -245,7 +263,8 @@ export const GUIDES = [
     "h1": "NSYS alternative: how NSYS and inphox compare on grading, testing and price",
     "description": "A fair NSYS alternative page. What NSYS does well, who should pick it, and how inphox differs on public pricing, open API and per-photo grading cost.",
     "author": "Iniyan Kannappan",
-    "source": "pages/comparisons/X02-nsys-alternative.md"
+    "source": "pages/comparisons/X02-nsys-alternative.md",
+    "was": "/alternatives/nsys"
   },
   {
     "slug": "blancco-alternative",
@@ -258,7 +277,8 @@ export const GUIDES = [
     "h1": "Blancco mobile alternative: phone erasure for shops that also test, grade and sell",
     "description": "A fair Blancco mobile alternative. Where Blancco leads on erasure and certifications, who should pick it, and how inphox differs for phone resellers.",
     "author": "Christopher Luk",
-    "source": "pages/comparisons/X03-blancco-alternative.md"
+    "source": "pages/comparisons/X03-blancco-alternative.md",
+    "was": "/alternatives/blancco"
   },
   {
     "slug": "phone-diagnostics-software-pricing",
@@ -271,7 +291,8 @@ export const GUIDES = [
     "h1": "Phone diagnostics, erasure and grading software prices compared (December 2026)",
     "description": "What 14 phone diagnostics, erasure and grading vendors list for prices on their own sites, including Phonecheck, NSYS and Blancco, with sources.",
     "author": "Iniyan Kannappan",
-    "source": "pages/comparisons/X04-pricing.md"
+    "source": "pages/comparisons/X04-pricing.md",
+    "was": "/compare/pricing"
   },
   {
     "slug": "best-phone-grading-software",
@@ -284,7 +305,8 @@ export const GUIDES = [
     "h1": "The best phone grading software in 2027, picked by use case",
     "description": "Phone grading software for 2027 sorted by use case: robotic lines, grading stations, photo AI with no hardware and grading in diagnostics, with sources.",
     "author": "Christopher Luk",
-    "source": "pages/comparisons/X05-best-phone-grading-software.md"
+    "source": "pages/comparisons/X05-best-phone-grading-software.md",
+    "was": "/blog/best-phone-grading-software"
   },
   {
     "slug": "phonecheck-vs-nsys",
@@ -297,7 +319,8 @@ export const GUIDES = [
     "h1": "Phonecheck vs NSYS: an honest comparison, with inphox as a third option",
     "description": "Phonecheck vs NSYS compared on tests, locks, erasure, AI grading, robotics and pricing, using each vendor's own pages. Plus inphox as a third column.",
     "author": "Christopher Luk",
-    "source": "pages/comparisons/X07-phonecheck-vs-nsys.md"
+    "source": "pages/comparisons/X07-phonecheck-vs-nsys.md",
+    "was": "/compare/phonecheck-vs-nsys"
   },
   {
     "slug": "phone-defect-library",
@@ -310,7 +333,8 @@ export const GUIDES = [
     "h1": "Phone defect library: how to spot, tell apart and grade 24 common defects on used devices",
     "description": "A guide to 24 cosmetic and functional defects on used phones, tablets and laptops: how to spot each one, usual grade impact and whether it can be fixed.",
     "author": "Christopher Luk",
-    "source": "pages/defects/D00-defects.md"
+    "source": "pages/defects/D00-defects.md",
+    "was": "/defects"
   },
   {
     "slug": "screen-scratches-micro-vs-deep",
@@ -323,7 +347,8 @@ export const GUIDES = [
     "h1": "Micro scratches vs deep scratches on phone glass: how to tell them apart and grade them",
     "description": "How to tell micro scratches from deep scratches on phone glass, the light and angle to check with, how each one moves the grade, and what photos to keep.",
     "author": "Christopher Luk",
-    "source": "pages/defects/D01-screen-scratches-micro-vs-deep.md"
+    "source": "pages/defects/D01-screen-scratches-micro-vs-deep.md",
+    "was": "/defects/screen-scratches-micro-vs-deep"
   },
   {
     "slug": "hairline-crack",
@@ -336,7 +361,8 @@ export const GUIDES = [
     "h1": "Hairline cracks on phone screens: how to find them, what they mean for grade, and what to disclose",
     "description": "How to find a hairline crack on a phone screen, tell it from a scratch or a cracked protector, how it affects grade and resale, and what photos to keep.",
     "author": "Iniyan Kannappan",
-    "source": "pages/defects/D02-hairline-crack.md"
+    "source": "pages/defects/D02-hairline-crack.md",
+    "was": "/defects/hairline-crack"
   },
   {
     "slug": "cracked-back-glass",
@@ -349,7 +375,8 @@ export const GUIDES = [
     "h1": "Cracked back glass: how it affects a used phone's grade, repair cost and resale",
     "description": "How to find and grade cracked back glass on used phones, which iPhones list back glass as a repair part, which have plastic backs, and what to photo.",
     "author": "Christopher Luk",
-    "source": "pages/defects/D03-cracked-back-glass.md"
+    "source": "pages/defects/D03-cracked-back-glass.md",
+    "was": "/defects/cracked-back-glass"
   },
   {
     "slug": "frame-dents-and-chips",
@@ -362,7 +389,8 @@ export const GUIDES = [
     "h1": "Frame dents and chips on used phones: how to find them, grade them and photograph them",
     "description": "How frame dents and paint chips show on aluminum, steel and titanium phones, how they move the grade, when they hide bigger damage, and what to photo.",
     "author": "Iniyan Kannappan",
-    "source": "pages/defects/D04-frame-dents-and-chips.md"
+    "source": "pages/defects/D04-frame-dents-and-chips.md",
+    "was": "/defects/frame-dents-and-chips"
   },
   {
     "slug": "bent-frame",
@@ -375,7 +403,8 @@ export const GUIDES = [
     "h1": "Bent phone frames: how to check for one, tell it from a swollen battery, and grade it",
     "description": "How to check a used phone for a bent frame on a flat surface, tell a bend from a swollen battery, what a bend does to the grade, and what to photo.",
     "author": "Christopher Luk",
-    "source": "pages/defects/D05-bent-frame.md"
+    "source": "pages/defects/D05-bent-frame.md",
+    "was": "/defects/bent-frame"
   },
   {
     "slug": "camera-lens-scratches-and-cracks",
@@ -388,7 +417,8 @@ export const GUIDES = [
     "h1": "Camera lens scratches and cracks: how to check every lens, tell the ring from the glass, and grade it",
     "description": "How to check a used phone's camera lens covers for scratches and cracks, test each lens with photos, tell ring wear from glass damage, and grade it.",
     "author": "Iniyan Kannappan",
-    "source": "pages/defects/D06-camera-lens-scratches-and-cracks.md"
+    "source": "pages/defects/D06-camera-lens-scratches-and-cracks.md",
+    "was": "/defects/camera-lens-scratches-and-cracks"
   },
   {
     "slug": "oled-burn-in",
@@ -401,7 +431,8 @@ export const GUIDES = [
     "h1": "OLED burn-in on used phones: how to test for it, tell it from image persistence, and grade it",
     "description": "How to test a used phone for OLED burn-in with gray and color screens, tell it from temporary image persistence, and how it affects grade and value.",
     "author": "Christopher Luk",
-    "source": "pages/defects/D07-oled-burn-in.md"
+    "source": "pages/defects/D07-oled-burn-in.md",
+    "was": "/defects/oled-burn-in"
   },
   {
     "slug": "lcd-backlight-bleed-and-clouding",
@@ -414,7 +445,8 @@ export const GUIDES = [
     "h1": "LCD backlight bleed and clouding: how to test phones, tablets and laptops and how it affects grade",
     "description": "How to test LCD phones, iPads and laptops for backlight bleed and clouding, tell bleed from IPS glow, and how it affects grade, resale and photos.",
     "author": "Iniyan Kannappan",
-    "source": "pages/defects/D08-lcd-backlight-bleed-and-clouding.md"
+    "source": "pages/defects/D08-lcd-backlight-bleed-and-clouding.md",
+    "was": "/defects/lcd-backlight-bleed-and-clouding"
   },
   {
     "slug": "dead-and-stuck-pixels",
@@ -427,7 +459,8 @@ export const GUIDES = [
     "h1": "Dead and stuck pixels: how to find them, which ones can be fixed, and how they affect grade",
     "description": "How to find dead, stuck and hot pixels on a used phone, tablet or laptop with solid color screens, which ones can be fixed, and how they affect grade.",
     "author": "Christopher Luk",
-    "source": "pages/defects/D09-dead-and-stuck-pixels.md"
+    "source": "pages/defects/D09-dead-and-stuck-pixels.md",
+    "was": "/defects/dead-and-stuck-pixels"
   },
   {
     "slug": "oled-green-pink-lines",
@@ -440,7 +473,8 @@ export const GUIDES = [
     "h1": "Green or pink lines on OLED screens: what they are, how to test for them, and how they affect resale",
     "description": "What green and pink lines on OLED phone screens mean, which Samsung models had reports, how to test used phones for them, and how they affect grade.",
     "author": "Iniyan Kannappan",
-    "source": "pages/defects/D10-oled-green-pink-lines.md"
+    "source": "pages/defects/D10-oled-green-pink-lines.md",
+    "was": "/defects/oled-green-pink-lines"
   },
   {
     "slug": "pressure-marks-white-spots",
@@ -453,7 +487,8 @@ export const GUIDES = [
     "h1": "Pressure marks and white spots on LCD screens: how to find them, what they mean, and how to grade them",
     "description": "How to spot pressure marks and white spots on LCD phones, tablets and laptops, what causes them, how they differ from bleed, and how they affect grade.",
     "author": "Christopher Luk",
-    "source": "pages/defects/D11-pressure-marks-white-spots.md"
+    "source": "pages/defects/D11-pressure-marks-white-spots.md",
+    "was": "/defects/pressure-marks-white-spots"
   },
   {
     "slug": "mura-uneven-tint",
@@ -466,7 +501,8 @@ export const GUIDES = [
     "h1": "MURA and uneven tint on phone screens: what is normal, what is a defect, and how to grade it",
     "description": "What MURA, clouding and uneven tint look like on LCD and OLED phone screens, how to test at low brightness, what Apple calls normal, and the grade.",
     "author": "Iniyan Kannappan",
-    "source": "pages/defects/D12-mura-uneven-tint.md"
+    "source": "pages/defects/D12-mura-uneven-tint.md",
+    "was": "/defects/mura-uneven-tint"
   },
   {
     "slug": "ghost-touch",
@@ -479,7 +515,8 @@ export const GUIDES = [
     "h1": "Ghost touch on used phones: what causes it, how to test for it, and how it affects grade",
     "description": "What ghost touch is, the usual causes on used phones such as replaced or cracked screens, a step by step touch test, and how it affects grade.",
     "author": "Christopher Luk",
-    "source": "pages/defects/D13-ghost-touch.md"
+    "source": "pages/defects/D13-ghost-touch.md",
+    "was": "/defects/ghost-touch"
   },
   {
     "slug": "screen-delamination-coating-wear",
@@ -492,7 +529,8 @@ export const GUIDES = [
     "h1": "Screen delamination and coating wear: how to spot it on phones, tablets and laptops and how it affects grade",
     "description": "How to spot screen delamination, lifting glass and worn display coatings on phones, tablets and laptops, what causes each, and how they affect grade.",
     "author": "Iniyan Kannappan",
-    "source": "pages/defects/D14-screen-delamination-coating-wear.md"
+    "source": "pages/defects/D14-screen-delamination-coating-wear.md",
+    "was": "/defects/screen-delamination-coating-wear"
   },
   {
     "slug": "swollen-battery",
@@ -505,7 +543,8 @@ export const GUIDES = [
     "h1": "Swollen phone battery: what to do first, how to spot it, and how it affects resale",
     "description": "What to do with a swollen phone battery at your counter: EPA and iFixit safety steps, signs to spot, how to store and ship it, and the resale impact.",
     "author": "Christopher Luk",
-    "source": "pages/defects/D15-swollen-battery.md"
+    "source": "pages/defects/D15-swollen-battery.md",
+    "was": "/defects/swollen-battery"
   },
   {
     "slug": "liquid-damage-lci",
@@ -518,7 +557,8 @@ export const GUIDES = [
     "h1": "Liquid damage and tripped liquid contact indicators: how to check a used phone and grade it",
     "description": "How to read a phone's liquid contact indicator (LCI), other signs of liquid damage, what Apple says about water resistance, and how it affects grade.",
     "author": "Iniyan Kannappan",
-    "source": "pages/defects/D16-liquid-damage-lci.md"
+    "source": "pages/defects/D16-liquid-damage-lci.md",
+    "was": "/defects/liquid-damage-lci"
   },
   {
     "slug": "charging-port-wear-lint-corrosion",
@@ -531,7 +571,8 @@ export const GUIDES = [
     "h1": "Charging port wear, lint and corrosion: how to check a used phone's port and grade it",
     "description": "How to check a used phone's Lightning or USB-C port for lint, wear and corrosion, how to clean it safely, how a port fault affects grade, and what to log.",
     "author": "Christopher Luk",
-    "source": "pages/defects/D17-charging-port-wear-lint-corrosion.md"
+    "source": "pages/defects/D17-charging-port-wear-lint-corrosion.md",
+    "was": "/defects/charging-port-wear-lint-corrosion"
   },
   {
     "slug": "face-id-touch-id-failure",
@@ -544,7 +585,8 @@ export const GUIDES = [
     "h1": "Face ID and Touch ID failures: how to test them on a used phone and how they affect grade",
     "description": "How to test Face ID and Touch ID on a used iPhone, what Apple says about calibration after repair, how to rule out cases, and how failures affect grade.",
     "author": "Iniyan Kannappan",
-    "source": "pages/defects/D18-face-id-touch-id-failure.md"
+    "source": "pages/defects/D18-face-id-touch-id-failure.md",
+    "was": "/defects/face-id-touch-id-failure"
   },
   {
     "slug": "true-tone-missing",
@@ -557,7 +599,8 @@ export const GUIDES = [
     "h1": "True Tone missing after a screen replacement: why it happens, how to check, and how it affects resale",
     "description": "Why True Tone disappears after an iPhone screen replacement, how to check for it on a used phone, what else it can signal, and how it affects resale.",
     "author": "Christopher Luk",
-    "source": "pages/defects/D19-true-tone-missing.md"
+    "source": "pages/defects/D19-true-tone-missing.md",
+    "was": "/defects/true-tone-missing"
   },
   {
     "slug": "non-genuine-part-message",
@@ -570,7 +613,8 @@ export const GUIDES = [
     "h1": "Non-genuine and unknown part messages: how they affect a used phone's grade and price",
     "description": "How an iPhone's Unknown, Used, Unverified or Finish Repair part message affects cosmetic grade, functional grade, disclosure and resale price.",
     "author": "Iniyan Kannappan",
-    "source": "pages/defects/D20-non-genuine-part-message.md"
+    "source": "pages/defects/D20-non-genuine-part-message.md",
+    "was": "/defects/non-genuine-part-message"
   },
   {
     "slug": "discoloration-yellowing-sticker-residue",
@@ -583,7 +627,8 @@ export const GUIDES = [
     "h1": "Discoloration, yellowing and sticker residue: what cleans off, what does not, and how each affects grade",
     "description": "How to tell sticker residue and grime from permanent discoloration and yellowing on used phones, how to clean safely, and how each affects grade.",
     "author": "Christopher Luk",
-    "source": "pages/defects/D21-discoloration-yellowing-sticker-residue.md"
+    "source": "pages/defects/D21-discoloration-yellowing-sticker-residue.md",
+    "was": "/defects/discoloration-yellowing-sticker-residue"
   },
   {
     "slug": "engraving-personalization",
@@ -596,7 +641,8 @@ export const GUIDES = [
     "h1": "Engraving and personalization: how engraved devices grade and sell, and what to do about names and asset marks",
     "description": "How engraved iPads, AirPods, phones and company asset marks affect cosmetic grade and resale, why engraving cannot be polished off, and what to do.",
     "author": "Iniyan Kannappan",
-    "source": "pages/defects/D22-engraving-personalization.md"
+    "source": "pages/defects/D22-engraving-personalization.md",
+    "was": "/defects/engraving-personalization"
   },
   {
     "slug": "prior-repair-signs",
@@ -609,7 +655,8 @@ export const GUIDES = [
     "h1": "Missing screws, tampered seals and pry marks: how to spot signs of prior repair on a used phone",
     "description": "How to spot signs a used phone was opened or repaired, such as missing screws, pry marks and broken seals, what the FTC says about seals, and grade.",
     "author": "Christopher Luk",
-    "source": "pages/defects/D23-prior-repair-signs.md"
+    "source": "pages/defects/D23-prior-repair-signs.md",
+    "was": "/defects/prior-repair-signs"
   },
   {
     "slug": "foldable-crease-hinge-wear",
@@ -622,7 +669,8 @@ export const GUIDES = [
     "h1": "Foldable phone crease and hinge wear: what is normal, what is damage, and how to grade a used foldable",
     "description": "How to inspect a used Galaxy Z Fold, Z Flip or Pixel Fold for crease damage, inner screen wear and hinge grit, what IP ratings mean, and how to grade.",
     "author": "Iniyan Kannappan",
-    "source": "pages/defects/D24-foldable-crease-hinge-wear.md"
+    "source": "pages/defects/D24-foldable-crease-hinge-wear.md",
+    "was": "/defects/foldable-crease-hinge-wear"
   },
   {
     "slug": "nist-800-88-rev-2-phones",
@@ -635,7 +683,8 @@ export const GUIDES = [
     "h1": "NIST SP 800-88 Rev 2 for phones: what changed from Rev 1 and what shops should do now",
     "description": "NIST 800-88 Rev 2 explained for phone shops and refurbishers: what changed from Rev 1, Clear vs Purge vs Destroy, cryptographic erase rules and assurance.",
     "author": "Christopher Luk",
-    "source": "pages/erasure-compliance/C01-nist-800-88-rev-2-phones.md"
+    "source": "pages/erasure-compliance/C01-nist-800-88-rev-2-phones.md",
+    "was": "/guides/nist-800-88-rev-2-phones"
   },
   {
     "slug": "certificate-of-erasure",
@@ -648,7 +697,8 @@ export const GUIDES = [
     "h1": "Certificate of erasure for phones: what it should contain, a sample, and how to store it",
     "description": "What a phone certificate of erasure should include: IMEI, method, standard, verification, operator and tool version. Sample fields and R2v3 record rules.",
     "author": "Iniyan Kannappan",
-    "source": "pages/erasure-compliance/C02-certificate-of-erasure.md"
+    "source": "pages/erasure-compliance/C02-certificate-of-erasure.md",
+    "was": "/guides/certificate-of-erasure"
   },
   {
     "slug": "r2-e-stewards-naid-adisa",
@@ -661,7 +711,8 @@ export const GUIDES = [
     "h1": "R2v3, e-Stewards, NAID AAA and ADISA explained for small phone refurbishers",
     "description": "R2v3, e-Stewards, NAID AAA and ADISA compared for small phone refurbishers: who needs which, what each requires, sourced costs and how audits work.",
     "author": "Iniyan Kannappan",
-    "source": "pages/erasure-compliance/C04-r2-e-stewards-naid-adisa.md"
+    "source": "pages/erasure-compliance/C04-r2-e-stewards-naid-adisa.md",
+    "was": "/guides/r2-e-stewards-naid-adisa"
   },
   {
     "slug": "right-to-repair-parts-pairing-laws",
@@ -674,7 +725,8 @@ export const GUIDES = [
     "h1": "Right to repair and parts pairing laws: California, New York, Minnesota, Colorado, Oregon and the EU, and what changes for repair shops and refurbishers",
     "description": "Right to repair and parts pairing laws for phones in CA, NY, MN, CO, OR and the EU: what each requires and what changes for repair shops and refurbishers.",
     "author": "Iniyan Kannappan",
-    "source": "pages/erasure-compliance/C06-right-to-repair-parts-pairing-laws.md"
+    "source": "pages/erasure-compliance/C06-right-to-repair-parts-pairing-laws.md",
+    "was": "/guides/right-to-repair-parts-pairing-laws"
   },
   {
     "slug": "eu-battery-and-ecodesign-rules-2027",
@@ -687,7 +739,8 @@ export const GUIDES = [
     "h1": "EU battery and ecodesign rules for phones: what applies since June 2025, what changes in February 2027, and what US refurbishers should know",
     "description": "EU ecodesign rules for phones (June 2025) and the Battery Regulation replaceable battery rule (Feb 2027), explained for US refurbishers buying EU stock.",
     "author": "Christopher Luk",
-    "source": "pages/erasure-compliance/C07-eu-battery-and-ecodesign-rules-2027.md"
+    "source": "pages/erasure-compliance/C07-eu-battery-and-ecodesign-rules-2027.md",
+    "was": "/blog/eu-battery-and-ecodesign-rules-2027"
   },
   {
     "slug": "grading-scales-compared",
@@ -700,7 +753,8 @@ export const GUIDES = [
     "h1": "Phone grading scales compared: Back Market, Swappa, eBay, Amazon, Apple and CTIA side by side",
     "description": "A side-by-side crosswalk of phone grading scales from Back Market, Swappa, eBay, Amazon Renewed, Apple and CTIA, with battery, scratch and crack rules.",
     "author": "Iniyan Kannappan",
-    "source": "pages/grading/G02-grading-scales-compared.md"
+    "source": "pages/grading/G02-grading-scales-compared.md",
+    "was": "/guides/grading-scales-compared"
   },
   {
     "slug": "why-shops-grade-the-same-phone-differently",
@@ -713,7 +767,8 @@ export const GUIDES = [
     "h1": "Why two shops grade the same used phone differently",
     "description": "Why the same used phone gets an A at one shop and a C at another: missing definitions, lighting, distance, grader drift, incentives and how to fix each.",
     "author": "Christopher Luk",
-    "source": "pages/grading/G03-why-shops-grade-the-same-phone-differently.md"
+    "source": "pages/grading/G03-why-shops-grade-the-same-phone-differently.md",
+    "was": "/blog/why-shops-grade-the-same-phone-differently"
   },
   {
     "slug": "grade-normalization",
@@ -726,7 +781,8 @@ export const GUIDES = [
     "h1": "Grade normalization: how to convert another seller's phone grades to your own standard",
     "description": "How wholesale phone buyers convert a supplier's A, B and C grades into their own standard, price lots on the real grade mix and back up RMA claims.",
     "author": "Iniyan Kannappan",
-    "source": "pages/grading/G04-grade-normalization.md"
+    "source": "pages/grading/G04-grade-normalization.md",
+    "was": "/guides/grade-normalization"
   },
   {
     "slug": "how-to-take-grading-photos",
@@ -739,7 +795,8 @@ export const GUIDES = [
     "h1": "How to take grading photos of a used phone: lighting, angles, six sides and glare",
     "description": "How to photograph a used phone for grading or a listing: six sides, soft side lighting, plain background, no glare and the phone camera settings that help.",
     "author": "Christopher Luk",
-    "source": "pages/grading/G07-how-to-take-grading-photos.md"
+    "source": "pages/grading/G07-how-to-take-grading-photos.md",
+    "was": "/guides/how-to-take-grading-photos"
   },
   {
     "slug": "condition-score-vs-letter-grade",
@@ -752,7 +809,8 @@ export const GUIDES = [
     "h1": "Condition score vs letter grade: what a 0 to 100 score tells you that Grade B does not",
     "description": "Why a 0 to 100 condition score beats a letter grade for used phones: ranking inside a grade, movable cutoffs, channel mapping and fewer disputes.",
     "author": "Iniyan Kannappan",
-    "source": "pages/grading/G08-condition-score-vs-letter-grade.md"
+    "source": "pages/grading/G08-condition-score-vs-letter-grade.md",
+    "was": "/blog/condition-score-vs-letter-grade"
   },
   {
     "slug": "grade-d-phones",
@@ -765,7 +823,8 @@ export const GUIDES = [
     "h1": "Grade D phones: what they are, what they are worth and who buys them",
     "description": "What a Grade D used phone is, how to sort D stock into Good LCD, Bad LCD and parts phones, and who buys it, from repair shops to e-waste recyclers.",
     "author": "Christopher Luk",
-    "source": "pages/grading/G09-grade-d-phones.md"
+    "source": "pages/grading/G09-grade-d-phones.md",
+    "was": "/blog/grade-d-phones"
   },
   {
     "slug": "resolve-grade-disputes-with-photos",
@@ -778,7 +837,8 @@ export const GUIDES = [
     "h1": "How to settle \\\"you graded it wrong\\\" disputes with photos: a guide for buyback teams and wholesalers",
     "description": "A step-by-step way for buyback teams and wholesalers to settle used phone grade disputes with dated photos, IMEI matching and written definitions.",
     "author": "Iniyan Kannappan",
-    "source": "pages/grading/G10-resolve-grade-disputes-with-photos.md"
+    "source": "pages/grading/G10-resolve-grade-disputes-with-photos.md",
+    "was": "/guides/resolve-grade-disputes-with-photos"
   },
   {
     "slug": "grading-guides-by-model",
@@ -791,7 +851,8 @@ export const GUIDES = [
     "h1": "Model-by-model grading guides for used iPhone, Galaxy, Pixel, iPad, Apple Watch and MacBook",
     "description": "Grading guides for each used iPhone, Galaxy, Pixel, iPad, Apple Watch and MacBook: how to identify the model, check locks and parts, test it and grade it.",
     "author": "Christopher Luk",
-    "source": "pages/model-guides/M00-grade.md"
+    "source": "pages/model-guides/M00-grade.md",
+    "was": "/guides/grade"
   },
   {
     "slug": "grade-iphone-11",
@@ -804,7 +865,8 @@ export const GUIDES = [
     "h1": "How to inspect and grade a used iPhone 11, iPhone 11 Pro and iPhone 11 Pro Max",
     "description": "Inspect and grade a used iPhone 11, 11 Pro or 11 Pro Max: model numbers, frame and glass, Parts and Service History, battery rating and tests.",
     "author": "Christopher Luk",
-    "source": "pages/model-guides/M01-iphone-11.md"
+    "source": "pages/model-guides/M01-iphone-11.md",
+    "was": "/guides/grade/iphone-11"
   },
   {
     "slug": "grade-iphone-se",
@@ -817,7 +879,8 @@ export const GUIDES = [
     "h1": "How to inspect and grade a used iPhone SE 2nd generation (2020) and 3rd generation (2022)",
     "description": "Inspect and grade a used iPhone SE 2020 or 2022: A2275 vs A2595, Touch ID checks, the battery-only parts history and grading notes for each side.",
     "author": "Iniyan Kannappan",
-    "source": "pages/model-guides/M02-iphone-se.md"
+    "source": "pages/model-guides/M02-iphone-se.md",
+    "was": "/guides/grade/iphone-se"
   },
   {
     "slug": "grade-iphone-12",
@@ -830,7 +893,8 @@ export const GUIDES = [
     "h1": "How to inspect and grade a used iPhone 12, 12 mini, 12 Pro and 12 Pro Max",
     "description": "Inspect and grade a used iPhone 12, 12 mini, 12 Pro or 12 Pro Max: model numbers, the five tracked parts, the earpiece program and grading notes.",
     "author": "Christopher Luk",
-    "source": "pages/model-guides/M03-iphone-12.md"
+    "source": "pages/model-guides/M03-iphone-12.md",
+    "was": "/guides/grade/iphone-12"
   },
   {
     "slug": "grade-iphone-13",
@@ -843,7 +907,8 @@ export const GUIDES = [
     "h1": "How to inspect and grade a used iPhone 13, 13 mini, 13 Pro and 13 Pro Max",
     "description": "Inspect and grade a used iPhone 13, 13 mini, 13 Pro or 13 Pro Max: A-numbers, SIM tray and IMEI, ProMotion checks, tracked parts and 13 vs 14 tells.",
     "author": "Iniyan Kannappan",
-    "source": "pages/model-guides/M04-iphone-13.md"
+    "source": "pages/model-guides/M04-iphone-13.md",
+    "was": "/guides/grade/iphone-13"
   },
   {
     "slug": "grade-iphone-14",
@@ -856,7 +921,8 @@ export const GUIDES = [
     "h1": "How to inspect and grade a used iPhone 14, 14 Plus, 14 Pro and 14 Pro Max",
     "description": "Inspect and grade a used iPhone 14, 14 Plus, 14 Pro or 14 Pro Max: eSIM-only model checks, the 14 Plus camera program, tests and grading notes.",
     "author": "Christopher Luk",
-    "source": "pages/model-guides/M05-iphone-14.md"
+    "source": "pages/model-guides/M05-iphone-14.md",
+    "was": "/guides/grade/iphone-14"
   },
   {
     "slug": "grade-iphone-15",
@@ -869,7 +935,8 @@ export const GUIDES = [
     "h1": "How to inspect and grade a used iPhone 15, 15 Plus, 15 Pro and 15 Pro Max",
     "description": "Inspect and grade a used iPhone 15, 15 Plus, 15 Pro or 15 Pro Max: cycle count in Settings, the Used parts label, titanium band notes and USB-C checks.",
     "author": "Iniyan Kannappan",
-    "source": "pages/model-guides/M06-iphone-15.md"
+    "source": "pages/model-guides/M06-iphone-15.md",
+    "was": "/guides/grade/iphone-15"
   },
   {
     "slug": "grade-iphone-16",
@@ -882,7 +949,8 @@ export const GUIDES = [
     "h1": "How to inspect and grade a used iPhone 16, 16 Plus, 16 Pro, 16 Pro Max and iPhone 16e",
     "description": "Inspect and grade a used iPhone 16, 16 Plus, 16 Pro, 16 Pro Max or 16e: A-numbers, Camera Control, the 16e's differences, battery checks and grading notes.",
     "author": "Christopher Luk",
-    "source": "pages/model-guides/M07-iphone-16.md"
+    "source": "pages/model-guides/M07-iphone-16.md",
+    "was": "/guides/grade/iphone-16"
   },
   {
     "slug": "grade-iphone-17",
@@ -895,7 +963,8 @@ export const GUIDES = [
     "h1": "How to inspect and grade a used iPhone 17, iPhone Air, 17 Pro and 17 Pro Max",
     "description": "Inspect and grade a used iPhone 17, iPhone Air, 17 Pro or 17 Pro Max: regional A-numbers, the aluminum unibody, Air mirror titanium and battery checks.",
     "author": "Iniyan Kannappan",
-    "source": "pages/model-guides/M08-iphone-17.md"
+    "source": "pages/model-guides/M08-iphone-17.md",
+    "was": "/guides/grade/iphone-17"
   },
   {
     "slug": "grade-galaxy-s21",
@@ -908,7 +977,8 @@ export const GUIDES = [
     "h1": "How to inspect and grade a used Samsung Galaxy S21, S21+ and S21 Ultra",
     "description": "Inspect and grade a used Galaxy S21, S21+ or S21 Ultra: SM-G99x model numbers, the plastic back on the base S21, FRP checks, tests and grading notes.",
     "author": "Christopher Luk",
-    "source": "pages/model-guides/M09-galaxy-s21.md"
+    "source": "pages/model-guides/M09-galaxy-s21.md",
+    "was": "/guides/grade/galaxy-s21"
   },
   {
     "slug": "grade-galaxy-s22",
@@ -921,7 +991,8 @@ export const GUIDES = [
     "h1": "How to inspect and grade a used Samsung Galaxy S22, S22+ and S22 Ultra",
     "description": "Inspect and grade a used Galaxy S22, S22+ or S22 Ultra: SM-S90x model numbers, the Ultra's built-in stylus, FRP checks, tests and grading notes.",
     "author": "Iniyan Kannappan",
-    "source": "pages/model-guides/M10-galaxy-s22.md"
+    "source": "pages/model-guides/M10-galaxy-s22.md",
+    "was": "/guides/grade/galaxy-s22"
   },
   {
     "slug": "grade-galaxy-s23",
@@ -934,7 +1005,8 @@ export const GUIDES = [
     "h1": "How to inspect and grade a used Samsung Galaxy S23, S23+ and S23 Ultra",
     "description": "Inspect and grade a used Galaxy S23, S23+ or S23 Ultra: SM-S91x model numbers, what changed from the S22, stylus and fingerprint tests, grading notes.",
     "author": "Christopher Luk",
-    "source": "pages/model-guides/M11-galaxy-s23.md"
+    "source": "pages/model-guides/M11-galaxy-s23.md",
+    "was": "/guides/grade/galaxy-s23"
   },
   {
     "slug": "grade-galaxy-s24",
@@ -947,7 +1019,8 @@ export const GUIDES = [
     "h1": "How to inspect and grade a used Samsung Galaxy S24, S24+ and S24 Ultra",
     "description": "Inspect and grade a used Galaxy S24, S24+ or S24 Ultra: model numbers, the Ultra's titanium frame and Gorilla Armor glass, dual eSIM, tests and grading.",
     "author": "Iniyan Kannappan",
-    "source": "pages/model-guides/M12-galaxy-s24.md"
+    "source": "pages/model-guides/M12-galaxy-s24.md",
+    "was": "/guides/grade/galaxy-s24"
   },
   {
     "slug": "grade-galaxy-s25",
@@ -960,7 +1033,8 @@ export const GUIDES = [
     "h1": "How to inspect and grade a used Samsung Galaxy S25 and Galaxy S25 Ultra",
     "description": "Inspect and grade a used Galaxy S25 or S25 Ultra: SM-S931 and SM-S938 model numbers, grade 5 titanium, mixed front and back glass, tests and grading notes.",
     "author": "Christopher Luk",
-    "source": "pages/model-guides/M13-galaxy-s25.md"
+    "source": "pages/model-guides/M13-galaxy-s25.md",
+    "was": "/guides/grade/galaxy-s25"
   },
   {
     "slug": "grade-galaxy-z-fold",
@@ -973,7 +1047,8 @@ export const GUIDES = [
     "h1": "How to inspect and grade a used Samsung Galaxy Z Fold4, Z Fold5 and Z Fold6",
     "description": "Inspect and grade a used Galaxy Z Fold4, Fold5 or Fold6: model numbers, the plastic inner screen, IPX8 vs IP48, hinge checks, weights and grading notes.",
     "author": "Iniyan Kannappan",
-    "source": "pages/model-guides/M14-galaxy-z-fold.md"
+    "source": "pages/model-guides/M14-galaxy-z-fold.md",
+    "was": "/guides/grade/galaxy-z-fold"
   },
   {
     "slug": "grade-galaxy-z-flip",
@@ -986,7 +1061,8 @@ export const GUIDES = [
     "h1": "How to inspect and grade a used Samsung Galaxy Z Flip4, Z Flip5 and Z Flip6",
     "description": "Inspect and grade a used Galaxy Z Flip4, Flip5 or Flip6: model numbers, cover screen sizes, the plastic inner screen, IPX8 vs IP48 and hinge checks.",
     "author": "Christopher Luk",
-    "source": "pages/model-guides/M15-galaxy-z-flip.md"
+    "source": "pages/model-guides/M15-galaxy-z-flip.md",
+    "was": "/guides/grade/galaxy-z-flip"
   },
   {
     "slug": "grade-pixel-6",
@@ -999,7 +1075,8 @@ export const GUIDES = [
     "h1": "How to inspect and grade a used Google Pixel 6, Pixel 6 Pro and Pixel 6a",
     "description": "Inspect and grade a used Pixel 6, 6 Pro or 6a: model codes, the 6a battery program and 400-cycle limit, FRP checks, tests and grading notes per side.",
     "author": "Iniyan Kannappan",
-    "source": "pages/model-guides/M16-pixel-6.md"
+    "source": "pages/model-guides/M16-pixel-6.md",
+    "was": "/guides/grade/pixel-6"
   },
   {
     "slug": "grade-pixel-7",
@@ -1012,7 +1089,8 @@ export const GUIDES = [
     "h1": "How to inspect and grade a used Google Pixel 7, Pixel 7 Pro and Pixel 7a",
     "description": "Inspect and grade a used Pixel 7, 7 Pro or 7a: model codes, the 7a battery swelling repair program, safe handling, FRP checks and grading notes.",
     "author": "Christopher Luk",
-    "source": "pages/model-guides/M17-pixel-7.md"
+    "source": "pages/model-guides/M17-pixel-7.md",
+    "was": "/guides/grade/pixel-7"
   },
   {
     "slug": "grade-pixel-8",
@@ -1025,7 +1103,8 @@ export const GUIDES = [
     "h1": "How to inspect and grade a used Google Pixel 8, Pixel 8 Pro and Pixel 8a",
     "description": "Inspect and grade a used Pixel 8, 8 Pro or 8a: model codes, why the 8a has a different battery rating and health screen, and the 8 Pro thermometer test.",
     "author": "Iniyan Kannappan",
-    "source": "pages/model-guides/M18-pixel-8.md"
+    "source": "pages/model-guides/M18-pixel-8.md",
+    "was": "/guides/grade/pixel-8"
   },
   {
     "slug": "grade-pixel-9",
@@ -1038,7 +1117,8 @@ export const GUIDES = [
     "h1": "How to inspect and grade a used Google Pixel 9, 9 Pro, 9 Pro XL, 9 Pro Fold and 9a",
     "description": "Inspect and grade a used Pixel 9, 9 Pro, 9 Pro XL, 9 Pro Fold or 9a: model codes, three fingerprint types, battery health screens and grading notes.",
     "author": "Christopher Luk",
-    "source": "pages/model-guides/M19-pixel-9.md"
+    "source": "pages/model-guides/M19-pixel-9.md",
+    "was": "/guides/grade/pixel-9"
   },
   {
     "slug": "grade-pixel-10",
@@ -1051,7 +1131,8 @@ export const GUIDES = [
     "h1": "How to inspect and grade a used Google Pixel 10, 10 Pro, 10 Pro XL and 10 Pro Fold",
     "description": "Inspect and grade a used Pixel 10, 10 Pro, 10 Pro XL or 10 Pro Fold: model codes, US eSIM-only units, Qi2 magnets, the IP68 Fold and battery ratings.",
     "author": "Iniyan Kannappan",
-    "source": "pages/model-guides/M20-pixel-10.md"
+    "source": "pages/model-guides/M20-pixel-10.md",
+    "was": "/guides/grade/pixel-10"
   },
   {
     "slug": "grade-ipad",
@@ -1064,7 +1145,8 @@ export const GUIDES = [
     "h1": "How to inspect and grade a used iPad (9th gen, 10th gen, A16), iPad Air and iPad mini",
     "description": "Inspect and grade a used iPad 9th gen, 10th gen or A16, iPad Air M1 to M3 or iPad mini: model numbers, Touch ID location, eSIM-only units and locks.",
     "author": "Christopher Luk",
-    "source": "pages/model-guides/M21-ipad.md"
+    "source": "pages/model-guides/M21-ipad.md",
+    "was": "/guides/grade/ipad"
   },
   {
     "slug": "grade-ipad-pro",
@@ -1077,7 +1159,8 @@ export const GUIDES = [
     "h1": "How to inspect and grade a used iPad Pro with M1, M2, M4 or M5",
     "description": "Inspect and grade a used iPad Pro M1, M2, M4 or M5: model numbers for every size, Face ID, XDR displays, nano-texture glass checks and Activation Lock.",
     "author": "Iniyan Kannappan",
-    "source": "pages/model-guides/M22-ipad-pro.md"
+    "source": "pages/model-guides/M22-ipad-pro.md",
+    "was": "/guides/grade/ipad-pro"
   },
   {
     "slug": "grade-apple-watch",
@@ -1090,7 +1173,8 @@ export const GUIDES = [
     "h1": "How to inspect and grade a used Apple Watch (Series 6 to 11, SE and Ultra)",
     "description": "Inspect and grade a used Apple Watch Series 6 to 11, SE or Ultra: model numbers, case sizes, Ion-X vs sapphire crystal, Activation Lock and grading notes.",
     "author": "Christopher Luk",
-    "source": "pages/model-guides/M23-apple-watch.md"
+    "source": "pages/model-guides/M23-apple-watch.md",
+    "was": "/guides/grade/apple-watch"
   },
   {
     "slug": "grade-macbook",
@@ -1103,7 +1187,8 @@ export const GUIDES = [
     "h1": "How to inspect and grade a used Apple silicon MacBook Air or MacBook Pro",
     "description": "Inspect and grade a used Apple silicon MacBook Air or MacBook Pro: model identifiers M1 to M5, Mac Activation Lock, the macOS Tahoe parts lock and tests.",
     "author": "Iniyan Kannappan",
-    "source": "pages/model-guides/M24-macbook.md"
+    "source": "pages/model-guides/M24-macbook.md",
+    "was": "/guides/grade/macbook"
   },
   {
     "slug": "carrier-unlock-rules",
@@ -1116,7 +1201,8 @@ export const GUIDES = [
     "h1": "Carrier unlock rules for Verizon, AT&T and T-Mobile, and how to check a phone's lock status",
     "description": "Dated carrier unlock rules for Verizon, AT&T and T-Mobile, what the FCC's 2026 Verizon waiver changed, and how to check if a phone is carrier locked.",
     "author": "Iniyan Kannappan",
-    "source": "pages/testing-locks-imei/T04-carrier-unlock-rules.md"
+    "source": "pages/testing-locks-imei/T04-carrier-unlock-rules.md",
+    "was": "/guides/carrier-unlock-rules"
   },
   {
     "slug": "financed-phones-buyback-risk",
@@ -1129,7 +1215,8 @@ export const GUIDES = [
     "h1": "Financed phones and buyback risk: why unpaid phones cause trouble later and how counters protect themselves",
     "description": "Why phones that are not paid off stay locked or go bad after you buy them, what the carriers publish, and how buyback counters protect themselves.",
     "author": "Christopher Luk",
-    "source": "pages/testing-locks-imei/T05-financed-phones-buyback-risk.md"
+    "source": "pages/testing-locks-imei/T05-financed-phones-buyback-risk.md",
+    "was": "/blog/financed-phones-buyback-risk"
   },
   {
     "slug": "used-phone-test-checklist",
@@ -1142,7 +1229,8 @@ export const GUIDES = [
     "h1": "The used phone test checklist: every functional check a phone should pass before you resell it",
     "description": "A full used phone test checklist for resale: display, touch, buttons, audio, cameras, Face ID, sensors, radios, charging, battery and water indicators.",
     "author": "Iniyan Kannappan",
-    "source": "pages/testing-locks-imei/T06-used-phone-test-checklist.md"
+    "source": "pages/testing-locks-imei/T06-used-phone-test-checklist.md",
+    "was": "/guides/used-phone-test-checklist"
   },
   {
     "slug": "battery-health-resale",
@@ -1155,7 +1243,8 @@ export const GUIDES = [
     "h1": "Battery health for resale: what number is too low to sell, for iPhone, Pixel and Galaxy",
     "description": "What battery health is too low to resell a used phone: iPhone 500 vs 1000 cycle ratings, Pixel Reduced status, Samsung checks and swollen battery safety.",
     "author": "Christopher Luk",
-    "source": "pages/testing-locks-imei/T07-battery-health-resale.md"
+    "source": "pages/testing-locks-imei/T07-battery-health-resale.md",
+    "was": "/guides/battery-health-resale"
   },
   {
     "slug": "iphone-parts-and-service-history",
@@ -1168,7 +1257,8 @@ export const GUIDES = [
     "h1": "iPhone Parts and Service History: what Genuine, Unknown, Used and Unverified mean for resale",
     "description": "What iPhone Parts and Service History shows, what Genuine, Unknown, Used and Unverified mean, which models track which parts, and resale impact.",
     "author": "Iniyan Kannappan",
-    "source": "pages/testing-locks-imei/T08-iphone-parts-and-service-history.md"
+    "source": "pages/testing-locks-imei/T08-iphone-parts-and-service-history.md",
+    "was": "/guides/iphone-parts-and-service-history"
   },
   {
     "slug": "mdm-remote-management-lock",
@@ -1181,6 +1271,7 @@ export const GUIDES = [
     "h1": "MDM and Remote Management locks: why corporate iPhones, Macs and Galaxys arrive locked and how to spot them",
     "description": "What a Remote Management or MDM lock is on a used iPhone, Mac or Galaxy, how Apple Business Manager and Knox enrollment work, and how to spot it.",
     "author": "Christopher Luk",
-    "source": "pages/testing-locks-imei/T09-mdm-remote-management-lock.md"
+    "source": "pages/testing-locks-imei/T09-mdm-remote-management-lock.md",
+    "was": "/guides/mdm-remote-management-lock"
   }
 ];

@@ -39,13 +39,17 @@ export function pageViewed(page, lang) {
     utm_campaign: q.get('utm_campaign'), ref: q.get('ref') } }]);
 }
 
-/** A click on a link into the app, the API docs or the contact page: which page, which button (via), where to. */
+/** A click on a link into the app, the API docs or the contact page, or from an article to a product page: which page,
+ * which button (via), where to. */
 export function linkClicked(a, page) {
   let url;
   try { url = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
   const app = url.origin === AG_APP;
   const dest = app ? (url.pathname.startsWith('/api/docs') ? 'docs' : url.pathname.startsWith('/demo') ? 'demo' : url.pathname.startsWith('/developers') ? 'api_keys' : 'app')
     : /^\/(es\/)?contact$/.test(url.pathname) ? 'contact' : null;
-  if (!dest) return;
-  send([{ name: 'site_cta_clicked', props: { page, dest, via: url.searchParams.get('via') } }]);
+  // from an article (a guide or a blog post), a link to a product page counts too: the article's call to action
+  const article = /^(learn|blog|guides)\//.test(page);
+  const product = article && typeof location !== 'undefined' && url.origin === location.origin && (/^\/(es\/)?(autograding|diagnostics)$/.exec(url.pathname) || [])[2];
+  if (!dest && !product) return;
+  send([{ name: 'site_cta_clicked', props: { page, dest: dest || product, via: url.searchParams.get('via') || (article ? 'article' : null) } }]);
 }
