@@ -1,11 +1,11 @@
 {
  "/": {
-  "date": "2026-12-21",
-  "hash": "2c66b36a1687b46f"
+  "date": "2026-12-22",
+  "hash": "2fce80ec21b63d37"
  },
  "/autograding": {
-  "date": "2026-12-18",
-  "hash": "1dd6edca5e27ce77"
+  "date": "2026-12-22",
+  "hash": "72d765816c3b1afc"
  },
  "/about": {
   "date": "2026-12-18",
@@ -16,8 +16,8 @@
   "hash": "96faf3bc02eff84a"
  },
  "/pricing": {
-  "date": "2026-12-18",
-  "hash": "11ef4b6cacde45e4"
+  "date": "2026-12-22",
+  "hash": "00a5de49c2696221"
  },
  "/industries": {
   "date": "2026-12-21",
@@ -40,16 +40,16 @@
   "hash": "66df17675bed7e87"
  },
  "/start": {
-  "date": "2026-12-18",
-  "hash": "4583473d086f247d"
+  "date": "2026-12-22",
+  "hash": "e5b45e4cb9de7d5f"
  },
  "/terms": {
-  "date": "2026-12-21",
-  "hash": "fea5c18f34b82f35"
+  "date": "2026-12-22",
+  "hash": "5b0f18b7a7a410d0"
  },
  "/privacy": {
-  "date": "2026-12-21",
-  "hash": "7edfcb92742beed0"
+  "date": "2026-12-22",
+  "hash": "e33de01cbf95f7c8"
  },
  "/refunds": {
   "date": "2026-12-18",
@@ -64,8 +64,8 @@
   "hash": "9768b589ba4718f3"
  },
  "/subprocessors": {
-  "date": "2026-12-18",
-  "hash": "24ad2e79ec564d47"
+  "date": "2026-12-22",
+  "hash": "ab209a9cc658cb2d"
  },
  "/erasure": {
   "date": "2026-12-18",
@@ -80,16 +80,16 @@
   "hash": "a45d838a5cb46350"
  },
  "/autograding/buyback": {
-  "date": "2026-12-18",
-  "hash": "0c42b9988558d58d"
+  "date": "2026-12-22",
+  "hash": "e53ec320529a9d3e"
  },
  "/autograding/itad": {
   "date": "2026-12-18",
   "hash": "ddeac5511be826b3"
  },
  "/autograding/repair-shops": {
-  "date": "2026-12-18",
-  "hash": "62b20fae3806296b"
+  "date": "2026-12-22",
+  "hash": "785839cc631bac93"
  },
  "/autograding/api": {
   "date": "2026-12-18",
@@ -176,8 +176,8 @@
   "hash": "5f8ee75d200f86d4"
  },
  "/learn/glossary": {
-  "date": "2026-12-21",
-  "hash": "2c38ca993b4c47f6"
+  "date": "2026-12-22",
+  "hash": "f0ae0b547a4e5d93"
  },
  "/blog": {
   "date": "2026-12-21",
@@ -548,12 +548,12 @@
   "hash": "89a2a98166bb0e0c"
  },
  "/es": {
-  "date": "2026-12-21",
-  "hash": "0bc06cd17bcdffeb"
+  "date": "2026-12-22",
+  "hash": "bdd36492edceb82e"
  },
  "/es/autograding": {
-  "date": "2026-12-18",
-  "hash": "30e6db58e67153ea"
+  "date": "2026-12-22",
+  "hash": "51fc352ed0001d5e"
  },
  "/es/about": {
   "date": "2026-12-18",
@@ -564,8 +564,8 @@
   "hash": "f8f8de88c393d156"
  },
  "/es/pricing": {
-  "date": "2026-12-18",
-  "hash": "52166b38f41a8bfc"
+  "date": "2026-12-22",
+  "hash": "8d397b903fe7cc00"
  },
  "/es/industries": {
   "date": "2026-12-21",
@@ -588,16 +588,16 @@
   "hash": "65c9019cbf259ae1"
  },
  "/es/start": {
-  "date": "2026-12-18",
-  "hash": "8a2d3ec03f8ce0f9"
+  "date": "2026-12-22",
+  "hash": "6ca28fa3e91e7b69"
  },
  "/es/terms": {
-  "date": "2026-12-21",
-  "hash": "7d33bcfc3aa09e24"
+  "date": "2026-12-22",
+  "hash": "4485f59009dbf50a"
  },
  "/es/privacy": {
-  "date": "2026-12-21",
-  "hash": "ad562fe50d5f5a12"
+  "date": "2026-12-22",
+  "hash": "936da4845aa06ba9"
  },
  "/es/refunds": {
   "date": "2026-12-18",
@@ -612,8 +612,8 @@
   "hash": "2a56c218aa784873"
  },
  "/es/subprocessors": {
-  "date": "2026-12-18",
-  "hash": "8a53f4459106820c"
+  "date": "2026-12-22",
+  "hash": "919b95c02155c978"
  },
  "/es/erasure": {
   "date": "2026-12-18",
@@ -628,16 +628,16 @@
   "hash": "c8e902241f046b99"
  },
  "/es/autograding/buyback": {
-  "date": "2026-12-18",
-  "hash": "24373907e9705ffe"
+  "date": "2026-12-22",
+  "hash": "733e284aae587b42"
  },
  "/es/autograding/itad": {
   "date": "2026-12-18",
   "hash": "928ce4b7e364ea38"
  },
  "/es/autograding/repair-shops": {
-  "date": "2026-12-18",
-  "hash": "5ae7a5f5e439a31e"
+  "date": "2026-12-22",
+  "hash": "ab561193f02227be"
  },
  "/es/autograding/api": {
   "date": "2026-12-18",
