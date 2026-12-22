@@ -66,3 +66,14 @@ test('the Autograding page shows the free grade and the price on its first scree
     assert.ok(/\/try\?[^"]*via=hero-try/.test(quick) && quick.includes('$' + AG_PRICE.photo.toFixed(2)), lang + ': on a phone the strip above the card has the free grade and the price');
   }
 });
+
+// 2026-12-22 (content issue 199): an article for a reader who builds their own system ends with the API, not the free
+// grade. Every sentence of it, the link's own words too, is an approved claim of the content repository's registry
+// (AG-API, AG-US-ONLY), word for word; a test key returns simulated results, so it never promises a grade.
+test('the API call to action is made of approved sentences only, and its link says where it leads', () => {
+  const said = CTAS['ag-api'].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').match(/[^.]+\./g).map(s => s.trim());
+  assert.deepEqual(said, ['inphox Autograding has an API for uploads, grades, batches and webhooks.', 'Test API keys are free and return simulated results.',
+    'The API documentation is public.', 'inphox Autograding is available to customers in the United States only.']);
+  assert.deepEqual([...CTAS['ag-api'].matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)].map(m => [m[1], m[2]]), [['The API documentation is public.', 'https://autograding.inphox.net/api/docs']]);
+  assert.doesNotMatch(CTAS['ag-api'], /free without an account|grade one device|get the grade back/);
+});
