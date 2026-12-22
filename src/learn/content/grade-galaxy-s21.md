@@ -52,7 +52,7 @@ Our [used phone test checklist](/learn/used-phone-test-checklist) covers the res
 - **Camera housing.** Check each lens cover for cracks and the housing edges for chips.
 - **Port.** USB-C edges and the speaker grille.
 
-A plastic back and a glass back with the same marks should not get different grades just because one feels cheaper. Autograding measures each flaw across six sides, which keeps the S21 and S21+ on the same standard.
+A plastic back and a glass back with the same marks should not get different grades just because one feels cheaper. Autograding rates each flaw across six sides, which keeps the S21 and S21+ on the same standard.
 
 ## How to tell a Galaxy S21 from a Galaxy S22
 

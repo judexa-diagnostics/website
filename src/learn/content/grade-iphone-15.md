@@ -53,7 +53,7 @@ So on this family a part can show Genuine, Used, Unknown or Finish Repair, and t
 - **Camera area.** Check each lens cover and the bump edges.
 - **Port.** USB-C port edges for chips and debris.
 
-Matte glass and brushed finishes make light marks hard to see at a glance. Autograding measures each flaw from photos across six sides, so those marks still get counted.
+Matte glass and brushed finishes make light marks hard to see at a glance. Autograding rates each flaw from photos across six sides, so those marks still get counted.
 
 ## How to tell an iPhone 15 from an iPhone 16
 

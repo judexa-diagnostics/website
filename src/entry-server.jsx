@@ -44,3 +44,5 @@ export function render(page, lang = 'en') {
   return renderToString(<LogicHost logic={SiteLogic} view={Layout} initialPage={page} initialLang={lang} />);
 }
 export const glossaryTerms = () => glossary;
+export { AG_FAQ, AG_PRICE, AG_PAY, AG_SEPARATE, AG_PRICE_PAGE } from './autograding/faq.js';
+export { INDUSTRIES } from './autograding/industries.js';

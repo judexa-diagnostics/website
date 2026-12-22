@@ -123,7 +123,7 @@ export function renderHero(v) {
 <rect x="1080" y="200" width="290" height="190" fill="#1a1713" stroke="#5a5248" stroke-width="2"/><rect x="1215" y="390" width="20" height="72" fill="#2a251f"/>
 <text x="1100" y="232" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#8a8176">${e(t.grade)}</text>
 <text x="1100" y="310" font-size="72" font-weight="800" fill="#C67139">B</text>
-<g font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#cfc6b8"><text x="1196" y="268">84 / 100</text><text x="1196" y="292">7.0 s</text><text x="1196" y="316">${e(t.std)}</text></g>
+<g font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#cfc6b8"><text x="1196" y="268">84 / 100</text><text x="1196" y="292">${e(t.std)}</text></g>
 <path d="M1100 344 H1350 M1100 362 H1300" stroke="#3a342c" stroke-width="6"/>
 </g>
 
@@ -208,7 +208,7 @@ export function renderHero(v) {
 </g>
 <g class="hf-pop" style="--sd: -10.6s">
 <text x="842" y="320" font-size="62" font-weight="800" fill="#16130F">B</text>
-<g font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#16130F"><text x="912" y="292">84 / 100</text><text x="912" y="314" fill="#b05a26">7.0 s</text></g>
+<g font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#16130F"><text x="912" y="292">84 / 100</text></g>
 </g>
 </g>
 
@@ -431,7 +431,7 @@ ${(flaws || []).map((f) => `
 <div class="ag-mono" style="font-size: 16px; font-weight: 700; color: #e0a273">${e(f.pts)}</div>
 </div>
 `).join('')}
-<div style="display: flex; justify-content: space-between; padding: 16px 0 4px"><span style="font-size: 17px; font-weight: 700">${e(t.result)}</span><span class="ag-mono" style="font-size: 20px; font-weight: 800; color: #F6F2EA">B · 7.0 s</span></div>
+<div style="display: flex; justify-content: space-between; padding: 16px 0 4px"><span style="font-size: 17px; font-weight: 700">${e(t.result)}</span><span class="ag-mono" style="font-size: 20px; font-weight: 800; color: #F6F2EA">B · 84 / 100</span></div>
 </div>
 <p style="margin: 6px 0 0; font-size: 14px; color: #a39a8c">${e(t.example)}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px"><a href="${e(links.identify)}" style="display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 2px; text-decoration: none; font-weight: 700; font-size: 16px; background: #C67139; color: #16130F">${e(t.ctaGradeFirst)}</a><a href="${e(links.docs)}" style="display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 2px; text-decoration: none; font-weight: 700; font-size: 16px; border: 1px solid rgba(246,242,234,.35); color: #F6F2EA; font-weight: 600">${e(t.docsCta)}</a></div>
@@ -633,13 +633,13 @@ ${(c.cards || []).map((k) => `<div style="margin-top: 6px; padding: 6px; border:
 </div>
 `).join('')}
 <div aria-hidden="true" style="position: absolute; left: 8px; top: 108px; width: calc((100% - 16px - 24px) / 5)">
-<div class="ag-mv" style="margin: 0 6px; padding: 6px; border: 1.5px solid #C67139; border-radius: 3px; background: #ffffff; box-shadow: 0 6px 16px rgba(22,19,15,.12)"><div class="ag-mono" style="font-size: 12px; color: #9A4515; font-weight: 700">7.0 s · B</div><div style="margin-top: 3px; font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">iPhone 14 Pro</div></div>
+<div class="ag-mv" style="margin: 0 6px; padding: 6px; border: 1.5px solid #C67139; border-radius: 3px; background: #ffffff; box-shadow: 0 6px 16px rgba(22,19,15,.12)"><div class="ag-mono" style="font-size: 12px; color: #9A4515; font-weight: 700">${e(t.grade)} B</div><div style="margin-top: 3px; font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">iPhone 14 Pro</div></div>
 </div>
 </div>
 </div>
 
 <div class="ag-rise" style="min-width: 0; background: #16130F; color: #F6F2EA; border-radius: 2px; padding: 28px; display: flex; gap: 18px; align-items: center">
-<svg viewBox="0 0 64 64" width="88" height="88" aria-hidden="true" style="flex: none"><circle cx="32" cy="32" r="28" fill="none" stroke="rgba(246,242,234,.15)" stroke-width="5"/><circle class="ag-ring" cx="32" cy="32" r="28" fill="none" stroke="#C67139" stroke-width="5" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#F6F2EA">7 s</text></svg>
+<svg viewBox="0 0 64 64" width="88" height="88" aria-hidden="true" style="flex: none"><circle cx="32" cy="32" r="28" fill="none" stroke="rgba(246,242,234,.15)" stroke-width="5"/><circle class="ag-ring" cx="32" cy="32" r="28" fill="none" stroke="#C67139" stroke-width="5" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="#F6F2EA">B</text></svg>
 <div style="min-width: 0"><div class="ag-mono" style="font-size: 14px; color: #F2B98E; letter-spacing: .1em; font-weight: 700">${e(t.fScaleK)}</div><h3 style="margin: 8px 0 0; font-size: 22px">${e(t.fScaleH)}</h3><p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: #cfc6b8">${e(t.fScaleP)}</p></div>
 </div>
 
@@ -686,6 +686,14 @@ ${(lifeLoop || []).map((s) => `
 <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.55; color: #4a443c">${e(t.p2p)}</p>
 <a href="/pricing" style="display: inline-flex; align-items: center; margin-top: 18px; height: 48px; padding: 0 22px; border-radius: 2px; border: 1px solid rgba(22,19,15,.3); color: #16130F; text-decoration: none; font-weight: 700">${e(t.p2cta)}</a>
 </div>
+</div>
+</section>
+
+<section id="questions" style="max-width: 1240px; margin: 0 auto; padding: 0 20px 96px">
+<div class="ag-mono" style="font-size: 14px; color: #9A4515; letter-spacing: .1em; font-weight: 700">${e(t.faqK)}</div>
+<h2 style="margin: 10px 0 0; font-size: clamp(28px, 3.4vw, 44px); letter-spacing: -.03em; line-height: 1.05">${e(t.faqH)}</h2>
+<div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px">
+${t.faq.map(f => `<div style="background: #ffffff; border: 1px solid rgba(22,19,15,.12); border-radius: 2px; padding: 24px"><h3 style="margin: 0; font-size: 19px; letter-spacing: -.01em">${e(f.q)}</h3><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.55; color: #4a443c">${e(f.a)}</p></div>`).join('\n')}
 </div>
 </section>
 

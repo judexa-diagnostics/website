@@ -51,7 +51,7 @@ Factory Reset Protection works as on older Pixels, so the Google Account has to 
 - **Camera bar.** Each lens cover and the bar's edges.
 - **Port.** USB-C and speaker grille.
 
-On a recent phone, the gap between a clean A and a near-A can change the price. inphox Autograding measures each flaw on six sides and gives a 0 to 100 score, so those two phones end up on different numbers.
+On a recent phone, the gap between a clean A and a near-A can change the price. inphox Autograding rates each flaw on six sides and gives a 0 to 100 score, so those two phones end up on different numbers.
 
 ## How to tell a Pixel 10 Pro Fold from a Pixel 9 Pro Fold
 

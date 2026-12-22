@@ -8,8 +8,12 @@
 // goes to the inphox hub's sign-up with the plan's code (`signupUrl`); the hub checks
 // the code, takes the card and shows "You picked <Plan>".
 
+import { AG_FAQ, AG_PAY, AG_SEPARATE, AG_US_ONLY, AG_PRICE_PAGE } from './autograding/faq.js';
+
 /** Every device check past a plan's included amount costs this, on every plan. */
 export const OVERAGE_PER_CHECK = 0.5;
+/** The pricing page's note on Autograding: it is not on these plans. */
+export const AG_NOTE = { h: 'Looking for Autograding prices?', p: `${AG_SEPARATE.en} ${AG_PAY.en} ${AG_US_ONLY.en}`, href: AG_PRICE_PAGE, cta: 'See Autograding prices', about: 'About Autograding' };
 
 /** The inphox hub, where sign-up lives. VITE_HUB_URL (config.js) overrides it for previews. */
 export const DEFAULT_HUB_URL = 'https://home.inphox.net';
@@ -156,7 +160,10 @@ export const pricing = {
     {
       q: 'Where do I pay?',
       a: 'Not on this website. Pick a plan and you continue to inphox sign-up, where you add your card.'
-    }
+    },
+    { q: 'Do I need one of these plans to use Autograding?', a: AG_FAQ.en[0].a.replace(/^No\. /, 'No. These are inphox Device Operations plans. ') },
+    { q: AG_FAQ.en[1].q, a: AG_FAQ.en[1].a },
+    { q: AG_FAQ.en[4].q, a: AG_FAQ.en[4].a }
   ]
 };
 

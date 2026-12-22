@@ -56,7 +56,7 @@ Apple ran a service program for iPhone 12 and iPhone 12 Pro units made between O
 - **Camera area.** Check each lens cover and the bump edge for chips.
 - **Ports and buttons.** Lightning port, side button, volume and ring/silent switch.
 
-On flat-edge models the corners decide the grade, and inphox Autograding measures each of those flaws along with the rest of the six sides.
+On flat-edge models the corners decide the grade, and inphox Autograding rates each of those flaws along with the rest of the six sides.
 
 ## How to tell an iPhone 12 from an iPhone 13
 

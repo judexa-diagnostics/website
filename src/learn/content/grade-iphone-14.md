@@ -51,7 +51,7 @@ Apple tracks battery, display, logic board, front camera and rear cameras on iPh
 - **Camera area.** The 14 Pro camera bump is large and the lens covers sit high. Check each for chips.
 - **Port.** Lightning port wear and the model number printed inside it.
 
-Autograding measures each flaw on six sides from photos, which keeps a 14 Pro's band from being graded on mood or lighting.
+Autograding rates each flaw on six sides from photos, which keeps a 14 Pro's band from being graded on mood or lighting.
 
 ## How to tell an iPhone 14 Pro from an iPhone 15 Pro
 

@@ -50,7 +50,7 @@ Parts and Service History tracks battery, display, logic board, front camera and
 - **Camera area.** The vertical camera stack on the 16 and Plus has two lens covers to check. The Pro bump has three plus the LiDAR window.
 - **Port.** USB-C port edges for chips and lint.
 
-Scuffs around Camera Control are easy to grade inconsistently. Autograding measures them like any other flaw on the side they sit on, so they do not swing the grade on one person's view.
+Scuffs around Camera Control are easy to grade inconsistently. Autograding rates them like any other flaw on the side they sit on, so they do not swing the grade on one person's view.
 
 ## How to tell the iPhone 16e from the iPhone 16
 

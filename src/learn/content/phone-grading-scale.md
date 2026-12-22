@@ -145,7 +145,7 @@ If your shop or warehouse grades phones, write the scale down. A scale that live
 6. **Keep reference photos.** A small photo library of a real A, B, C and D for your top models trains new staff faster than any written rule. Our guide on [taking grading photos](/learn/how-to-take-grading-photos) covers how.
 7. **Decide how you treat other people's grades.** When you buy wholesale, you need a way to convert a supplier's grade to yours. That is what [grade normalization](/learn/grade-normalization) is for.
 
-Some teams now grade on a numeric condition score first and then band it into letters, so the cutoff between B and C is a number they can move. We explain the tradeoffs in [condition score vs letter grade](/blog/condition-score-vs-letter-grade). That is also how inphox Autograding works. It measures each flaw on six sides, returns a 0 to 100 score and bands it into A to D using cutoffs you set.
+Some teams now grade on a numeric condition score first and then band it into letters, so the cutoff between B and C is a number they can move. We explain the tradeoffs in [condition score vs letter grade](/blog/condition-score-vs-letter-grade). That is also how inphox Autograding works. It rates each flaw on six sides, returns a 0 to 100 score and bands it into A to D using cutoffs you set.
 
 
 You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.

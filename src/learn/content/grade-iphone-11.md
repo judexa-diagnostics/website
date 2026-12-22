@@ -49,7 +49,7 @@ More detail is in our [Parts and Service History guide](/learn/iphone-parts-and-
 - **Camera area.** Check each lens cover for cracks and the bump edges for chips.
 - **Ports and buttons.** Lightning port, side button, volume and the ring/silent switch.
 
-Polished steel looks worse under a bright lamp than under soft light, so use the same light and angles every time. inphox Autograding measures each flaw across six sides, so two people grading the same 11 Pro get the same answer.
+Polished steel looks worse under a bright lamp than under soft light, so use the same light and angles every time. inphox Autograding rates each flaw across six sides, so two people grading the same 11 Pro get the same answer.
 
 ## How to tell an iPhone 11 apart from an iPhone 12
 

@@ -51,7 +51,7 @@ The iPhone 12 and 13 were the first models in Apple's Self Service Repair progra
 - **Camera area.** The Pro camera bump is large. Check every lens cover and the bump corners.
 - **Ports and buttons.** Lightning port, ring/silent switch, volume and side button.
 
-inphox Autograding gives each of these sides a measured score and bands the result into your own A to D cutoffs, so a 13 Pro graded at one store matches the same phone graded at another.
+inphox Autograding gives each of these sides its own score and bands the result into your own A to D cutoffs, so a 13 Pro graded at one store matches the same phone graded at another.
 
 ## How to tell an iPhone 13 from an iPhone 14
 

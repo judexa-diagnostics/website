@@ -1,6 +1,6 @@
 import React from 'react';
 import { DCLogic } from './lib/dcLogic.jsx';
-import { pricing, findPlan, planCard, compareRows, signupUrl, overageLine, trustLine, teaserPlans, SALES_HREF, START_FREE, CARD_PROMISE, TAX_NOTE } from './pricing.js';
+import { pricing, findPlan, planCard, compareRows, signupUrl, overageLine, trustLine, teaserPlans, SALES_HREF, START_FREE, CARD_PROMISE, TAX_NOTE, AG_NOTE } from './pricing.js';
 import { openSignup } from './hub.js';
 import { sendLead, leadFailureNote, pageNotReadyNote } from './lead.js';
 import { LOGIN_HREF, shopDomain, leadAction, hubUrl, signupOpen, FOUNDER_EMAIL, COMPANY_PHONE } from './config.js';
@@ -346,7 +346,7 @@ export default class SiteLogic extends DCLogic {
 
     // Pricing: every plan card comes from planTile() (see there).
     const pr = {
-      intro: 'Start free. Every plan includes device checks. Prepaid and overage plans available.',
+      intro: 'Plans for inphox Device Operations: diagnostics, inventory, repairs and sales. Start free. Every plan includes device checks. Prepaid and overage plans available.', agNote: AG_NOTE,
       tiers: pricing.plans.map(p => this.planTile(p)),
       planNames: pricing.plans.map(p => p.name),
       compare: compareRows().map(([l, ...cells]) => ({ l, cells })),

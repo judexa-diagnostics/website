@@ -64,7 +64,7 @@ On laptops, visible coating wear usually costs a grade step, because it shows on
 - On laptops, a photo that shows the keyboard pattern clearly.
 - For phones, a table-level side photo showing any gap or lift.
 
-If you grade laptops and tablets alongside phones, see how inphox Autograding for ITAD applies one scale across device types.
+If you grade phones for an ITAD program, see how inphox Autograding for ITAD keeps every phone on one scale.
 
 You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
