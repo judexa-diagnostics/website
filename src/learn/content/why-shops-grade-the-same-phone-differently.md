@@ -94,8 +94,9 @@ You cannot make every shop in the market agree. You can make your own grades con
 6. Photograph every phone and every flaw you grade on.
 7. Convert supplier grades to yours with a written rule. Our [grade normalization guide](/learn/grade-normalization) shows how.
 
-Software can take a lot of the drift out of steps 2, 5 and 6. Photo-based grading tools such as inphox Autograding apply the same rules to every phone, rate each flaw and attach the photos to the grade, so the result does not depend on who was at the station that day. Whatever you use, the goal is for the same phone to get the same grade every time it is graded.
+inphox Autograding grades the cosmetic condition of a phone from photos. Each side of the device gets its own score, grade and findings. A result can be marked as needing review by a person.
 
+Light, distance and dirt change what a photo shows, so keep to steps 2 and 3 when you take the photos. Test any tool on your own stock before you rely on it for buying decisions. Take some reference phones your team already agrees on and have two people photograph and grade each one without seeing the other person's result. Check how often the two results match each other and how often they match your team's grade.
 
 You can grade one device free without an account. [Try inphox Autograding](/autograding). The free grade without an account can be paused when the daily trial budget is used up. inphox Autograding is available to customers in the United States only. New Autograding accounts get a one-time $2.00 credit.
 
