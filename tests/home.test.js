@@ -100,10 +100,10 @@ describe('home rendered', () => {
     for (const i of INDUSTRY_PAGES) assert.ok(html.includes(`href="/industries/${i.slug}"`), i.slug);
   });
 
-  test('pricing teaser: Always Free and Growth from pricing.js, the Autograding credit and Enterprise', () => {
+  test('pricing teaser: Always Free, Basics, Growth and Max from pricing.js, the Autograding credit and Enterprise', () => {
     const html = render({ page: 'home' });
     const plans = html.slice(html.indexOf('id="home-plans-h"'), html.indexOf('id="home-faq"'));
-    for (const s of ['Always Free', '$0 / month', '25 device checks a month', 'Growth', '$150 / month', '$2.00 credit', 'Enterprise', 'Compare all plans']) assert.ok(plans.includes(s), s);
+    for (const s of ['Always Free', '$0 / month', '25 device checks a month', 'Basics', '$30 / month', '125 device checks a month', 'Growth', '$150 / month', 'Max', '$500 / month', '5,000 device checks a month', '$2.00 credit', 'Enterprise', 'Compare all plans']) assert.ok(plans.includes(s), s);
   });
 
   test('testimonials stay hidden while there are no verified quotes', () => {
