@@ -87,7 +87,9 @@ export const COMPANY_SOCIALS = [
 ];
 export const FOUNDER_NAME = 'Christopher Luk';
 export const FOUNDER_TITLE = 'Founder & CEO';
-export const FOUNDER_EMAIL = 'christopher@inphox.net';
+// The one public contact address on the site (Chris 2026-12-19). The founder's own mailbox stays only where it is
+// filed: the registered copyright agent on the copyright page.
+export const SUPPORT_EMAIL = 'support@inphox.net';
 export const FOUNDER_LINKEDIN = 'https://www.linkedin.com/in/christopher-luk-22312331b/';
 
 /** Company facts shown on the About Us page. */
@@ -103,7 +105,7 @@ export const TEAM = [
     name: FOUNDER_NAME,
     title: FOUNDER_TITLE,
     group: 'Founder',
-    email: FOUNDER_EMAIL,
+    email: SUPPORT_EMAIL,
     linkedin: FOUNDER_LINKEDIN,
     image: '/assets/team/christopher-luk.jpg',
     bio: 'Founded inphox LLC and leads the company. Builds software for shops that buy, fix and resell used electronics.'

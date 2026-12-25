@@ -35,7 +35,7 @@ const ROLES = [
       'A few lines about yourself is plenty'
     ],
     note: 'Every message is read by a person.',
-    cta: 'Send your CV to christopher@inphox.net', subject: 'Open application'
+    cta: 'Send your CV to support@inphox.net', subject: 'Open application'
   }
 ];
 
