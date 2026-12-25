@@ -413,7 +413,7 @@ export default class SiteLogic extends DCLogic {
       loginUrl: LOGIN_HREF,
       headline: 'Create your inphox account.',
       sub: `Pick a plan to continue to sign-up. Always Free starts with ${FREE.checksIncluded} device checks a month.`,
-      card: CARD_PROMISE,
+      card: FREE.cardNote || CARD_PROMISE,   // the promise, then the $20 hold: the same line the Free card carries on /pricing
       tax: TAX_NOTE,
       plans: pricing.plans.map(p => { const c = planCard(p); return { name: p.name, d: c.checks, o: c.overage, price: c.priceStr + (c.per ? ' ' + c.per : ''), cta: c.cta, act: this.planTile(p).act }; })
     };
