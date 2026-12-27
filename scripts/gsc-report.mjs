@@ -1,7 +1,7 @@
 // Google Search Console, read-only: what Google says about each sitemap URL (indexed or not, and why) and the last 28 days
 // of clicks and impressions per page. It never asks Google to index anything: Google's Indexing API is only for job
 // postings and livestreams, so this site does not use it (the sitemap and IndexNow are how engines hear of changes).
-//   GSC_SERVICE_ACCOUNT_JSON='{...}' node scripts/gsc-report.mjs [--json FILE]
+//   GSC_SERVICE_ACCOUNT_JSON='{...}' node scripts/gsc-report.mjs [--json FILE] [--queries FILE]
 // The value is a Google Cloud service account key whose email is added in Search Console (Settings > Users and
 // permissions) as a Restricted user of the property below. It lives only in the repository secret of that name, never in
 // a file. Scope asked for: webmasters.readonly. URL Inspection allows 2,000 URLs a day per property; the sitemap is under 100.
@@ -31,6 +31,16 @@ try {
   const a = await api(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(PROPERTY)}/searchAnalytics/query`, { startDate: day(30), endDate: day(2), dimensions: ['page'], rowLimit: 1000 });
   perf = Object.fromEntries((a.rows || []).map(r => [r.keys[0], { clicks: r.clicks, impressions: r.impressions, position: Math.round(r.position * 10) / 10 }]));
 } catch (e) { console.error('gsc-report: search analytics: ' + e.message); process.exit(1); }
+// --queries FILE: the same 28 days by page and search (what people typed to be shown each page), for the weekly report
+// (scripts/search-opportunities.mjs). Google leaves out rare searches for privacy, so the rows add up to less than the page totals.
+const queriesOut = args.includes('--queries') ? args[args.indexOf('--queries') + 1] : '';
+if (queriesOut) {
+  try {
+    const a = await api(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(PROPERTY)}/searchAnalytics/query`, { startDate: day(30), endDate: day(2), dimensions: ['page', 'query'], rowLimit: 5000 });
+    fs.writeFileSync(queriesOut, JSON.stringify({ checked_at: new Date().toISOString(), property: PROPERTY, from: day(30), to: day(2),
+      rows: (a.rows || []).map(r => ({ page: r.keys[0], query: r.keys[1], clicks: r.clicks, impressions: r.impressions, position: Math.round(r.position * 10) / 10 })) }, null, 1) + '\n');
+  } catch (e) { console.error('gsc-report: searches by page: ' + e.message); process.exit(1); }
+}
 const rows = [];
 for (const u of urls) {
   try {

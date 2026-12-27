@@ -21,6 +21,8 @@ npm test           # tests (Node's built-in runner, no extra dependencies)
 - `node scripts/indexnow.mjs --changed <previous production commit> --send`: tells IndexNow the pages whose words changed (from `src/lastmod.json`, so run `node scripts/lastmod.mjs --write` after a build and commit it with the change). Each URL is checked live first. The key is public by design.
 - `node scripts/gsc-report.mjs` (daily and by hand, only when the repository secret `GSC_SERVICE_ACCOUNT_JSON` is set): reads Search Console, read-only, for each sitemap URL's index status and its clicks and impressions. Google's Indexing API is not used: it is only for job postings and livestreams.
 
+`.github/workflows/weekly-search-report.yml` runs every Monday and by hand, when the same secret is set: `node scripts/gsc-report.mjs --queries FILE` adds the searches each page was shown for, and `node scripts/search-opportunities.mjs FILE` turns them into a short report (pages shown but not clicked, searches just off page one, questions asked in full sentences), kept as the run's `seo-weekly` artifact. It changes nothing. An optional assistant step, off unless the repository variable `SEO_ASSISTANT` is `true` and the secret `ANTHROPIC_API_KEY` is set (billed per use), writes suggested titles and descriptions to a second file on the run; it can only read files and write that one file.
+
 ## Where things live
 
 - `src/SiteLogic.js`: page state, copy lists and the values every page renders.
