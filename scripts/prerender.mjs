@@ -14,7 +14,7 @@ const ssrEntry = ['entry-server.js', 'entry-server.mjs'].map(f => path.resolve('
 if (!ssrEntry) throw new Error('prerender: dist-ssr/entry-server.js missing; run vite build --ssr src/entry-server.jsx --outDir dist-ssr first');
 const ssr = await import(pathToFileURL(ssrEntry).href);
 const { ROUTES, SITE, SITE_NAME, canonicalFor, routeFor, parentOf, industryMeta, TEAM, personAlt, COMPANY_LEGAL_NAME, COMPANY_POSTAL_ADDRESS, COMPANY_PHONE, COMPANY_SOCIALS, pricing,
-  renderMarkdown, cachedGuide, GUIDES, HOME_FAQ, PRODUCTS, INDUSTRY_PAGES, TOOLS, OFFER, SOLUTION, POSITIONING, guideDates, AG_FAQ, AG_PRICE, AG_PAY, AG_SEPARATE, AG_PRICE_PAGE } = ssr;
+  renderMarkdown, cachedGuide, GUIDES, HOME_FAQ, PRODUCTS, INDUSTRY_PAGES, TOOLS, OFFER, SOLUTION, POSITIONING, guideDates, AG_FAQ, AG_PRICE, AG_PAY, AG_SEPARATE, AG_PRICE_PAGE, SHORTS, shortWords } = ssr;
 // Per-page last-modified dates (scripts/lastmod.mjs keeps them; a page with no entry gets no <lastmod>).
 // A guide's dates in its structured data: published is the day it was first recorded, modified the day its words last
 // changed. With neither on record the key is left out; a date is never made up.
@@ -120,6 +120,14 @@ const graphFor = r => {
       if (rendered.faq.length) g.push(faqPage(rendered.faq));
     }
     else if (page === 'learn/glossary') g.push(web('WebPage'), { '@type': 'DefinedTermSet', '@id': url + '#terms', name: 'Used device glossary', url, hasDefinedTerm: ssr.glossaryTerms().map(t => ({ '@type': 'DefinedTerm', name: t.name, description: t.short, url: url + '#' + t.id })) });
+    // /learn/videos: each video with its file, its picture, the day it was added and what it says, so the words in a
+    // video can be read without watching it.
+    else if (page === 'learn/videos') {
+      g.push({ ...web('CollectionPage'), mainEntity: { '@type': 'ItemList', numberOfItems: SHORTS.length, itemListElement: SHORTS.map((v, i) => ({ '@type': 'ListItem', position: i + 1, item: {
+        '@type': 'VideoObject', '@id': url + '#' + v.id.toLowerCase(), url: url + '#' + v.id.toLowerCase(), name: v.title, description: v.paragraphs[0],
+        thumbnailUrl: SITE + '/assets/social/' + v.poster, contentUrl: SITE + '/assets/social/' + v.video, uploadDate: v.date + 'T00:00:00Z',
+        ...(v.seconds ? { duration: 'PT' + v.seconds + 'S' } : {}), transcript: shortWords(v), inLanguage: 'en', publisher: orgRef } })) } });
+    }
     else g.push(web('CollectionPage'));
     g.push(organization, crumbs(r));
     return { '@context': 'https://schema.org', '@graph': g };
@@ -215,7 +223,7 @@ const legal = ['terms', 'privacy', 'refunds', 'copyright', 'law-enforcement', 's
 fs.writeFileSync(path.join(dist, 'llms.txt'), `# inphox\n\n> ${POSITIONING}\n\nTwo separate offers. 1) inphox Device Operations (Diagnostics, Inventory, Resale) has an Always Free plan: ${pricing.plans[0].checksIncluded} device checks a month, every month. 2) inphox Autograding is billed separately; new Autograding accounts get a one-time $2.00 credit. Prices: ${SITE}/pricing. Company: inphox LLC, San Jose, California.\n`
   + section('Products', en.filter(r => ['home', 'autograding', ...Object.keys(PRODUCTS), 'pricing', 'features', 'platform'].includes(r.page)))
   + section('Industries', en.filter(r => r.page === 'industries' || r.page.startsWith('industries/') || r.page.startsWith('ag-')))
-  + section('Guides and articles', en.filter(r => r.guide || ['learn', 'blog', 'learn/glossary'].includes(r.page)))
+  + section('Guides and articles', en.filter(r => r.guide || ['learn', 'blog', 'learn/glossary', 'learn/videos'].includes(r.page)))
   + section('Free tools', en.filter(r => r.page === 'tools' || r.page.startsWith('tools/')))
   + section('Company', en.filter(r => ['about', 'security', 'careers', 'contact'].includes(r.page)))
   + section('Optional', en.filter(r => legal.includes(r.page))));

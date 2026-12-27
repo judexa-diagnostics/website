@@ -84,6 +84,7 @@ export function LearnIndex() {
           <ul className="lx-cards">
             <li data-rv=""><a className="lx-card" href="/learn/glossary"><small>Reference</small><b>Used device glossary</b><span>Plain definitions of grading, lock, IMEI, erasure and trade-in terms, with sources.</span></a></li>
             {TOOLS.map(t => <li key={t.slug} data-rv=""><a className="lx-card" href={'/tools/' + t.slug}><small>Tool</small><b>{t.name}</b><span>{t.short}</span></a></li>)}
+            <li data-rv=""><a className="lx-card" href="/learn/videos"><small>Videos</small><b>Short videos</b><span>One point each on grading, listing and buying used devices, with the words written out and the source.</span></a></li>
             <li data-rv=""><a className="lx-card" href="/blog"><small>Blog</small><b>The inphox blog</b><span>Articles on requotes, erasure and the business of used devices.</span></a></li>
           </ul>
         </section>

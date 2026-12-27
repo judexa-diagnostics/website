@@ -13,6 +13,7 @@
 // 8 MB and MP4 files under 20 MB are copied,
 // nothing is ever removed (a published post keeps pointing at its picture), and a file that is already here with other
 // bytes stops the sync: a card's name holds its content version, so one name never means two pictures.
+// It also keeps the list of those videos with their words (src/learn/shorts.json, for /learn/videos): see importShorts.
 // With neither it stops with exit code 2 and changes nothing: a sync that guesses its source would publish old pages.
 import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -59,6 +60,53 @@ export function copyCards(contentDir, siteRoot) {
   return made;
 }
 
+const CARD_NAME = /^[A-Za-z0-9][A-Za-z0-9-]{0,80}\.jpg$/, VIDEO_NAME = /^[A-Za-z0-9][A-Za-z0-9-]{0,80}\.mp4$/;
+const isText = (v, max) => typeof v === 'string' && v.trim().length > 0 && v.length <= max && !/[<>]/.test(v);
+
+/** One record of the content repository's video list, checked field by field, or null. Nothing is passed through unread:
+ *  the page builds addresses and markup from these values. `have(name)` says whether public/assets/social has the file. */
+export function shortRecord(r, have) {
+  if (!r || typeof r !== 'object' || !/^[A-Za-z0-9][A-Za-z0-9-]{0,60}$/.test(r.id || '')) return null;
+  if (!isText(r.title, 120) || !Array.isArray(r.paragraphs) || r.paragraphs.length < 1 || r.paragraphs.length > 8 || !r.paragraphs.every(p => isText(p, 1200))) return null;
+  if (!VIDEO_NAME.test(r.video || '') || !r.video.startsWith(r.id + '-') || !have(r.video)) return null;
+  if (!Array.isArray(r.cards) || !r.cards.length || !r.cards.every(c => CARD_NAME.test(c) && c.startsWith(r.id + '-') && have(c))) return null;
+  const out = { id: r.id, title: r.title.trim(), paragraphs: r.paragraphs.map(p => p.trim()), video: r.video, poster: r.cards[0] };
+  if (Number.isInteger(r.seconds) && r.seconds > 0 && r.seconds < 600) out.seconds = r.seconds;
+  if (typeof r.source === 'string') { try { const u = new URL(r.source); if (u.protocol === 'https:' && !u.username && !/[<>"'\s]/.test(r.source)) out.source = r.source; } catch (e) { /* no source shown */ } }
+  if (/^[A-Z]\d{2}$/.test(r.article || '')) out.article = r.article;
+  if (typeof r.link === 'string' && /^\/[a-z0-9/-]*$/.test(r.link) && !r.link.includes('//')) out.link = r.link;
+  return out;
+}
+
+/**
+ * Keeps src/learn/shorts.json: the short videos with their words, for the /learn/videos page. The list comes from the
+ * content repository's own build/shorts.py (only videos drawn from a post's current, reviewed text). Each record is
+ * checked here again, must name files that are in public/assets/social/, and keeps the day it first appeared (`date`,
+ * which the page gives as the video's upload date). A content checkout without that script changes nothing.
+ * Returns the number of videos written, or null when nothing was read.
+ */
+export function importShorts(contentDir, siteRoot, today, run = spawnSync) {
+  const script = path.join(contentDir, 'build', 'shorts.py');
+  if (!fs.existsSync(script)) return null;
+  const r = run('python3', [script], { cwd: contentDir, encoding: 'utf8', maxBuffer: 20e6 });
+  if (r.status !== 0) throw new Error('content-sync: build/shorts.py failed, the video list was not changed. ' + String(r.stderr || '').slice(0, 300));
+  let list;
+  try { list = JSON.parse(r.stdout); } catch (e) { throw new Error('content-sync: build/shorts.py did not print a list, the video list was not changed.'); }
+  if (!Array.isArray(list)) throw new Error('content-sync: build/shorts.py did not print a list, the video list was not changed.');
+  const file = path.join(siteRoot, 'src', 'learn', 'shorts.json'), social = path.join(siteRoot, 'public', 'assets', 'social');
+  const before = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
+  const dates = new Map(before.map(x => [x.video, x.date]));
+  const seen = new Set(), out = [];
+  for (const raw of list) {
+    const rec = shortRecord(raw, name => fs.existsSync(path.join(social, name)));
+    if (!rec || seen.has(rec.id)) continue;
+    seen.add(rec.id);
+    out.push({ ...rec, date: dates.get(rec.video) || today });
+  }
+  fs.writeFileSync(file, JSON.stringify(out, null, 1) + '\n');
+  return out.length;
+}
+
 function main() {
   const here = path.dirname(fileURLToPath(import.meta.url));
   const source = chooseSource(process.env);
@@ -84,6 +132,8 @@ function main() {
     execFileSync(process.execPath, [path.join(here, 'import-content.mjs'), dir], { stdio: 'inherit' });
     const cards = copyCards(dir, path.resolve(process.env.IMPORT_ROOT || '.'));
     if (cards.length) console.log('content-sync: ' + cards.length + ' social card picture(s) copied to public/assets/social/');
+    const shorts = importShorts(dir, path.resolve(process.env.IMPORT_ROOT || '.'), new Date().toISOString().slice(0, 10));
+    if (shorts != null) console.log('content-sync: ' + shorts + ' short video(s) listed in src/learn/shorts.json');
   } finally {
     if (tmp) fs.rmSync(tmp, { recursive: true, force: true });
   }

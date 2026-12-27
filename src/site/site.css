@@ -216,6 +216,20 @@ html.nx-js [data-rv]:not(.nx-in) { opacity: 0; transform: translateY(18px); }
 .lx-card small { font-family: var(--pmm-font-mono); font-size: .75rem; color: var(--pmm-brand-fill); text-transform: uppercase; letter-spacing: .04em; }
 .lx-card b { font-size: 1.125rem; line-height: 1.35; }
 .lx-card span { color: var(--pmm-text-2); line-height: 1.55; font-size: .9375rem; }
+.lx-shorts { display: grid; gap: 2.5rem; }
+.lx-short { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: clamp(1rem, 4vw, 2.5rem); align-items: start; padding-bottom: 2.5rem; border-bottom: 1px solid var(--nx-line); scroll-margin-top: 5rem; }
+.lx-short:last-child { border-bottom: 0; }
+.lx-short-pic a, .lx-short-pic video { position: relative; display: block; width: 100%; border-radius: var(--pmm-radius-card); border: 1px solid var(--nx-line); overflow: hidden; background: var(--pmm-surface-2); }
+.lx-short-pic img, .lx-short-pic video { display: block; width: 100%; height: auto; aspect-ratio: 1080 / 1350; }
+.lx-short-pic a span { position: absolute; left: .75rem; bottom: .75rem; padding: .5rem .875rem; min-height: 2.75rem; box-sizing: border-box; display: inline-flex; align-items: center; border-radius: var(--pmm-radius-pill); background: var(--nx-ink); color: #fff; font-weight: 650; font-size: .9375rem; }
+.lx-short-pic a:focus-visible { outline: 2px solid var(--pmm-focus-outline); outline-offset: 2px; }
+.lx-short-words { max-width: 42rem; }
+.lx-short-words h2 { margin: 0 0 .75rem; }
+.lx-short-words p { margin: 0 0 .75rem; line-height: 1.65; color: var(--pmm-text); }
+.lx-short-words p small { font-size: .875rem; color: var(--pmm-text-2); }
+.lx-short-more { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-size: .9375rem; color: var(--pmm-text-2); }
+.lx-short-more a { color: var(--pmm-brand-fill); overflow-wrap: anywhere; }
+@media (max-width: 40rem) { .lx-short { grid-template-columns: 1fr; } .lx-short-pic { max-width: 17rem; } }
 .lx-gloss dt { font-weight: 700; font-size: 1.125rem; margin-top: 1.5rem; scroll-margin-top: 5rem; }
 .lx-gloss dt small { font-weight: 500; color: var(--pmm-text-3); font-size: .8125rem; margin-left: .5rem; }
 .lx-gloss dd { margin: .25rem 0 0; line-height: 1.65; color: var(--pmm-text-2); }

@@ -35,6 +35,7 @@ export { INDUSTRY_PAGES } from './site/industries.js';
 export { TOOLS } from './site/tools.js';
 export { OFFER, SOLUTION, POSITIONING } from './site/facts.js';
 export { guideDates } from './learn/Learn.jsx';
+export { SHORTS, guideOf as shortGuide, wordsOf as shortWords } from './learn/Shorts.jsx';
 export { industryMeta } from './autograding/industryMeta.js';
 export { pricing } from './pricing.js';
 export { translateHtml } from './i18n/translate.js';
