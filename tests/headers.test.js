@@ -76,6 +76,8 @@ test('the policy lets the page call exactly the hosts the code calls (statistics
 // https host in the source is either one the page may call (connect-src) or a link the browser only navigates to.
 const LINK_ONLY_ORIGINS = ['https://www.inphox.net', 'https://inphox.net', 'https://www.linkedin.com',
   'https://www.facebook.com', 'https://www.instagram.com', 'https://www.youtube.com', 'https://www.tiktok.com', 'https://x.com',
+  // the sources of the comparison pages (src/site/compare.js): links a reader opens, never called by the page
+  'https://www.phonecheck.com', 'https://nsysgroup.com', 'https://m360soft.com', 'https://www.blackbelt360.com',
   'https://bayareaphones.inphox.net' /* an example in a comment (shop.js) */];
 const sourceFiles = dir => readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
   const path = join(dir, entry.name);

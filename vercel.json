@@ -504,6 +504,10 @@
     {
       "source": "/blog",
       "destination": "/blog.html"
+    },
+    {
+      "source": "/compare",
+      "destination": "/compare.html"
     }
   ]
 }

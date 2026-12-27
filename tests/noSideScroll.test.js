@@ -25,8 +25,9 @@ test('every page is a real path: a route, a prerendered file, served with clean 
   const { ROUTES, pageFromPath, pageFromHash, pathFor } = await import('../src/routes.js');
   for (const r of ROUTES) {
     // One level more for Autograding by industry (/autograding/buyback, /es/autograding/buyback), 2026-11-27, and for
-    // the redesign's clusters (/industries/<slug>, /tools/<slug>, /learn/<slug>, /blog/<slug>, /preview/<slug>), 2026-12-18.
-    assert.match(r.path, /^(\/es)?(\/[a-z-]*|\/(autograding|industries|tools|learn|blog|preview)\/[a-z0-9-]+)?$/, r.page);
+    // the redesign's clusters (/industries/<slug>, /tools/<slug>, /learn/<slug>, /blog/<slug>, /preview/<slug>), 2026-12-18,
+    // and the comparison pages (/compare/<slug>), 2026-12-27.
+    assert.match(r.path, /^(\/es)?(\/[a-z-]*|\/(autograding|industries|tools|learn|blog|compare|preview)\/[a-z0-9-]+)?$/, r.page);
     assert.equal(pageFromPath(r.path), r.page, r.path);
     assert.equal(pathFor(r.page, r.lang || 'en'), r.path);
     assert.ok(r.title && r.title.length <= 70, `${r.page}: a title of at most 70 characters`);

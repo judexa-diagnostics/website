@@ -18,6 +18,7 @@ PAGES={'diagnostics':('inphox Diagnostics','Know what a used phone is before you
 'enterprise':('inphox for enterprise','Device operations across sites, on a contract.','analytics'),
 'industries':('inphox Device Operations','Built for every business that buys, fixes or resells devices.','add-inventory'),
 'tools':('Free tools from inphox','IMEI checker, cosmetic grade guide, data erasure checklist.','quote-checks'),
+'compare':('Used-phone software compared','Intake to resale, one job at a time, with sources.','analytics'),
 'learn':('inphox guides','Grading, locks, IMEI and erasure, for the counter and the bench.','stock-list')}
 def card(kicker, headline, img, size=58, width=640):
     W,H=1200,630
