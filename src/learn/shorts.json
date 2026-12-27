@@ -1,7 +1,7 @@
 [
  {
   "id": "AG-SOC-007",
-  "title": "Photograph the actual phone at intake.",
+  "title": "Photograph the actual phone at intake. Reuse the images for listing and grading only where they suit both purposes.",
   "paragraphs": [
    "A stock photo can get a used-phone listing removed from eBay. Its picture policy prohibits stock photos for used items.",
    "Photograph the actual phone at intake. Reuse the images for listing and grading only where they suit both purposes.",
@@ -17,7 +17,7 @@
  },
  {
   "id": "AG-SOC-015",
-  "title": "Three different descriptions of similar wear.",
+  "title": "Use consistent condition terms throughout the lot sheet, with the individual phone findings available to the person preparing it.",
   "paragraphs": [
    "One lot sheet. Three different descriptions of similar wear. What is the buyer actually agreeing to purchase?",
    "Use consistent condition terms throughout the lot sheet, with the individual phone findings available to the person preparing it.",
@@ -49,7 +49,7 @@
  },
  {
   "id": "AG-SOC-013",
-  "title": "A retired phone can be fully functional and still have a heavily worn housing.",
+  "title": "Keep the cosmetic grade in its own field alongside the other disposition checks, so the reason for a resale classification is clear.",
   "paragraphs": [
    "A retired phone can be fully functional and still have a heavily worn housing. For ITAD resale, that distinction matters.",
    "inphox Autograding is a photo grading service for used phones. Each side of the device gets its own score, grade and findings.",
@@ -65,7 +65,7 @@
  },
  {
   "id": "AG-SOC-012",
-  "title": "At repair intake, is that mark a scratch or a reflection?",
+  "title": "When the surface is hard to read, improve the lighting and ask a person to check the uncertain observation before recording it as damage.",
   "paragraphs": [
    "At repair intake, is that mark a scratch or a reflection? Writing down the wrong one can create a disagreement later.",
    "When the surface is hard to read, improve the lighting and ask a person to check the uncertain observation before recording it as damage.",
@@ -81,7 +81,7 @@
  },
  {
   "id": "AG-SOC-011",
-  "title": "Start with a phone your team has already graded.",
+  "title": "Start with a phone your team has already graded. Compare the findings against that reference before deciding whether to change the process.",
   "paragraphs": [
    "Don't make an entire wholesale lot the first experiment with a new grading tool.",
    "Start with a phone your team has already graded. Compare the findings against that reference before deciding whether to change the process.",
@@ -113,7 +113,7 @@
  },
  {
   "id": "AG-SOC-009",
-  "title": "Which condition grade goes on the resale label?",
+  "title": "Before sending a phone from refurbishment to resale, inspect the screen, back and edges rather than letting the cleanest surface set the grade.",
   "paragraphs": [
    "Clean screen. Chipped frame. Which condition grade goes on the resale label?",
    "inphox Autograding grades the cosmetic condition of a phone from photos. Each side of the device gets its own score, grade and findings. A device takes the grade of its worst side.",
@@ -129,7 +129,7 @@
  },
  {
   "id": "AG-SOC-008",
-  "title": "The case comes off after the trade-in quote.",
+  "title": "Make case removal and a clear view of every surface part of the intake checklist before quoting for condition.",
   "paragraphs": [
    "The case comes off after the trade-in quote. Now there's a dent you couldn't see. That's an awkward conversation at the counter.",
    "Make case removal and a clear view of every surface part of the intake checklist before quoting for condition.",
@@ -145,7 +145,7 @@
  },
  {
   "id": "AG-SOC-017",
-  "title": "inphox Autograding fits into a trade-in, buyback, repair, refurbishing or wholesale workflow.",
+  "title": "Agree on what each grade means before the rush, and have every intake point check the screen, back and edges the same way.",
   "paragraphs": [
    "Mazuma Mobile, a UK trade-in buyer, calls January one of the busiest times of the year for the second-hand market. For a refurbishing team, a rush spread across several benches can mean condition notes that depend on who did the intake.",
    "Agree on what each grade means before the rush, and have every intake point check the screen, back and edges the same way.",
@@ -284,7 +284,7 @@
  },
  {
   "id": "AG-SOC-037",
-  "title": "A supplier's Good may not be your Good.",
+  "title": "Pull a sample from each incoming lot and compare what the surfaces show with the label on the manifest.",
   "paragraphs": [
    "A supplier's Good may not be your Good. eBay Refurbished says phones in its Good condition will have noticeable cosmetic blemishes, and other sellers draw their own lines.",
    "Pull a sample from each incoming lot and compare what the surfaces show with the label on the manifest.",
@@ -300,7 +300,7 @@
  },
  {
   "id": "AG-SOC-036",
-  "title": "Apple's iPhone safety information advises against using a phone with cracked glass.",
+  "title": "Photograph every side with the customer present and note each crack before the phone leaves the counter.",
   "paragraphs": [
    "Apple's iPhone safety information advises against using a phone with cracked glass. At the repair counter, a second crack found later is a hard conversation.",
    "Photograph every side with the customer present and note each crack before the phone leaves the counter.",
@@ -316,7 +316,7 @@
  },
  {
   "id": "AG-SOC-035",
-  "title": "inphox Autograding grades the cosmetic condition of a phone from photos.",
+  "title": "Note the condition of each retired phone individually instead of describing the whole returned fleet in one line.",
   "paragraphs": [
    "Retired phones still have a market: Assurant's Q3 2026 report says the phones that do come back through trade-in programs remain in demand in the secondary market.",
    "Note the condition of each retired phone individually instead of describing the whole returned fleet in one line.",
@@ -362,7 +362,7 @@
  },
  {
   "id": "AG-SOC-032",
-  "title": "inphox Autograding grades the cosmetic condition of a phone from photos.",
+  "title": "Pick the model your bench sees most, agree on what each grade looks like on it, and use that as the reference for new staff.",
   "paragraphs": [
    "Assurant's Q3 2026 report says the iPhone 14 overtook the iPhone 13 as the phone most often turned in through trade-in and upgrade programs.",
    "Pick the model your bench sees most, agree on what each grade looks like on it, and use that as the reference for new staff.",
@@ -378,7 +378,7 @@
  },
  {
   "id": "AG-SOC-031",
-  "title": "inphox Autograding fits into a trade-in, buyback, repair, refurbishing or wholesale workflow.",
+  "title": "Make the condition check something every counter does the same way, so a phone that does come in is not held up by a second opinion.",
   "paragraphs": [
    "Assurant's Q3 2026 report says longer ownership means fewer phones come back through trade-in programs, while those that do remain in demand in the secondary market.",
    "Make the condition check something every counter does the same way, so a phone that does come in is not held up by a second opinion.",
@@ -410,7 +410,7 @@
  },
  {
   "id": "AG-SOC-029",
-  "title": "eBay Refurbished and Back Market do not use the same set of condition names.",
+  "title": "Keep one record of what each surface shows, then map that record to each channel's names instead of grading the phone again from memory.",
   "paragraphs": [
    "eBay Refurbished and Back Market do not use the same set of condition names. A phone listed on both can end up described two ways by two people.",
    "Keep one record of what each surface shows, then map that record to each channel's names instead of grading the phone again from memory.",
@@ -426,7 +426,7 @@
  },
  {
   "id": "AG-SOC-028",
-  "title": "One overall glance does not separate them.",
+  "title": "Judge the screen and the body as separate surfaces on the QC bench, and write down which one set the grade.",
   "paragraphs": [
    "Back Market's description of its Good grade treats the two differently: no scratches on the screen, but light micro-scratches allowed on the body. One overall glance does not separate them.",
    "Judge the screen and the body as separate surfaces on the QC bench, and write down which one set the grade.",
@@ -442,7 +442,7 @@
  },
  {
   "id": "AG-SOC-027",
-  "title": "For a retired phone, a condition report and an erasure record answer different questions.",
+  "title": "Give erasure its own step and its own record, and do not let a finished cosmetic grade stand in for it.",
   "paragraphs": [
    "For a retired phone, a condition report and an erasure record answer different questions. Apple's steps before a trade-in include Erase All Content and Settings, which also turns off Activation Lock.",
    "Give erasure its own step and its own record, and do not let a finished cosmetic grade stand in for it.",
@@ -458,7 +458,7 @@
  },
  {
   "id": "AG-SOC-026",
-  "title": "A refurbished phone can look excellent and still have a worn battery.",
+  "title": "Record battery health as its own line on the refurbishing sheet, next to the cosmetic grade and never folded into it.",
   "paragraphs": [
    "A refurbished phone can look excellent and still have a worn battery. On iPhone, maximum capacity is shown under Settings, Battery, Battery Health.",
    "Record battery health as its own line on the refurbishing sheet, next to the cosmetic grade and never folded into it.",
@@ -474,7 +474,7 @@
  },
  {
   "id": "AG-SOC-025",
-  "title": "A tidy housing can still come with a red indicator.",
+  "title": "Look for the indicator at intake, on models that have a visible one, and write down what it shows before any work starts.",
   "paragraphs": [
    "Apple describes the iPhone's liquid contact indicator as normally white or silver, turning red after contact with water or a liquid containing water. A tidy housing can still come with a red indicator.",
    "Look for the indicator at intake, on models that have a visible one, and write down what it shows before any work starts.",
@@ -730,7 +730,7 @@
  },
  {
   "id": "AG-SOC-053",
-  "title": "Quoting a trade-in with the screen protector still on?",
+  "title": "Take the screen protector off with the seller present, then record the glass underneath before quoting.",
   "paragraphs": [
    "Quoting a trade-in with the screen protector still on? Trade-In Tech's grading guide notes that a protector can hide the real condition of a screen, or make an undamaged one look worn.",
    "Take the screen protector off with the seller present, then record the glass underneath before quoting.",
@@ -746,7 +746,7 @@
  },
  {
   "id": "AG-SOC-055",
-  "title": "Done by hand, that is a queue of its own.",
+  "title": "Plan the upload and the return of results for the whole lot before it lands, not one phone at a time at the bench.",
   "paragraphs": [
    "A lot arrives and every phone needs its photos uploaded and its result brought back to the lot sheet. Done by hand, that is a queue of its own.",
    "Plan the upload and the return of results for the whole lot before it lands, not one phone at a time at the bench.",
@@ -793,7 +793,7 @@
  },
  {
   "id": "AG-SOC-058",
-  "title": "An engraving that turns up at listing time means another look at a phone you thought was finished.",
+  "title": "Note the engraving as its own line at intake, separate from the grade, and photograph it for the listing.",
   "paragraphs": [
    "An engraving that turns up at listing time means another look at a phone you thought was finished. One buyback company's guide says engraved iPhones can still be sold, and advises being upfront about the engraving.",
    "Note the engraving as its own line at intake, separate from the grade, and photograph it for the listing.",
@@ -825,7 +825,7 @@
  },
  {
   "id": "AG-SOC-061",
-  "title": "A batch of retired company phones can look identical on a bench.",
+  "title": "Write each phone's serial number or your own asset tag on the same record as its photos before it leaves the intake table.",
   "paragraphs": [
    "A batch of retired company phones can look identical on a bench. Apple's support page shows where to find an iPhone's serial number, including in Settings under General and About.",
    "Write each phone's serial number or your own asset tag on the same record as its photos before it leaves the intake table.",
@@ -841,7 +841,7 @@
  },
  {
   "id": "AG-SOC-060",
-  "title": "A small part can stop a listing.",
+  "title": "Check the SIM tray, where the model has one, and every button by hand after reassembly, and note the result beside the grade.",
   "paragraphs": [
    "A small part can stop a listing. Swappa's listing criteria rule out broken buttons and a missing or damaged SIM card tray.",
    "Check the SIM tray, where the model has one, and every button by hand after reassembly, and note the result beside the grade.",
@@ -856,7 +856,7 @@
  },
  {
   "id": "AG-SOC-059",
-  "title": "Used boards are drawing new demand.",
+  "title": "Record each phone's cosmetic condition before anyone decides whether it goes to resale or to parts, and keep the function test as its own step.",
   "paragraphs": [
    "Used boards are drawing new demand. Counterpoint Research expects more than 50 million phones to carry recycled memory in 2027, taken from used mainboards. A mixed intake bin is a poor place to decide which phone is worth more whole.",
    "Record each phone's cosmetic condition before anyone decides whether it goes to resale or to parts, and keep the function test as its own step.",

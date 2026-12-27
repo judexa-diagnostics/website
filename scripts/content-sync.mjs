@@ -16,6 +16,7 @@
 // It also keeps the list of those videos with their words (src/learn/shorts.json, for /learn/videos): see importShorts.
 // With neither it stops with exit code 2 and changes nothing: a sync that guesses its source would publish old pages.
 import { execFileSync, spawnSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -67,7 +68,7 @@ const isText = (v, max) => typeof v === 'string' && v.trim().length > 0 && v.len
  *  the page builds addresses and markup from these values. `have(name)` says whether public/assets/social has the file. */
 export function shortRecord(r, have) {
   if (!r || typeof r !== 'object' || !/^[A-Za-z0-9][A-Za-z0-9-]{0,60}$/.test(r.id || '')) return null;
-  if (!isText(r.title, 120) || !Array.isArray(r.paragraphs) || r.paragraphs.length < 1 || r.paragraphs.length > 8 || !r.paragraphs.every(p => isText(p, 1200))) return null;
+  if (!isText(r.title, 300) || !Array.isArray(r.paragraphs) || r.paragraphs.length < 1 || r.paragraphs.length > 10 || !r.paragraphs.every(p => isText(p, 1200))) return null;
   if (!VIDEO_NAME.test(r.video || '') || !r.video.startsWith(r.id + '-') || !have(r.video)) return null;
   if (!Array.isArray(r.cards) || !r.cards.length || !r.cards.every(c => CARD_NAME.test(c) && c.startsWith(r.id + '-') && have(c))) return null;
   const out = { id: r.id, title: r.title.trim(), paragraphs: r.paragraphs.map(p => p.trim()), video: r.video, poster: r.cards[0] };
@@ -78,33 +79,57 @@ export function shortRecord(r, have) {
   return out;
 }
 
+// The content version of a post, exactly as the content repository computes it (build/social_schedule.py version():
+// sha256 of Python's json.dumps of these six fields with sorted keys, first 12 hex digits). A card's and a video's file
+// name holds it, so a file whose name matches was drawn from the post's text as it is now.
+const pyJson = v => (v === null || v === undefined ? 'null' : Array.isArray(v) ? '[' + v.map(pyJson).join(', ') + ']'
+  : typeof v === 'object' ? '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ': ' + pyJson(v[k])).join(', ') + '}' : JSON.stringify(v));
+export const postVersion = q => crypto.createHash('sha256').update(pyJson({ text: q.text, article: q.article, link: q.link, platforms: q.platforms, voice: q.voice, action: q.action })).digest('hex').slice(0, 12);
+
+const oneLine = t => String(t || '').split(/\s+/).filter(Boolean).join(' ');
+/** A post of the content repository's queue as a video record, before the check (shortRecord): its paragraphs (one per
+ *  card), its heading (the post's own advice when the text says it, else its first sentence) and its file names. */
+export function shortFromPost(q) {
+  if (!q || typeof q !== 'object' || typeof q.text !== 'string' || typeof q.id !== 'string') return null;
+  const paragraphs = q.text.split(/\n\s*\n/).map(oneLine).filter(Boolean);
+  if (!paragraphs.length) return null;
+  const whole = paragraphs.join(' '), take = oneLine(q.take), version = postVersion(q), base = q.id + '-' + version;
+  // about 2.5 words a second on screen, three seconds at least and fourteen at most for a card (as the video was cut)
+  const seconds = paragraphs.reduce((n, p) => n + Math.max(3, Math.min(14, Math.round(p.split(' ').length / 2.5))), 0);
+  const evidence = q.evidence && typeof q.evidence === 'object' ? q.evidence : {};
+  return { id: q.id, title: take && whole.includes(take) ? take : paragraphs[0].split(/(?<=[.!?])\s/)[0], paragraphs, video: base + '.mp4',
+    cards: paragraphs.map((_, i) => base + '-' + (i + 1) + '.jpg'), seconds,
+    source: evidence.kind === 'source' ? evidence.ref : undefined, article: q.article, link: q.link };
+}
+
 /**
- * Keeps src/learn/shorts.json: the short videos with their words, for the /learn/videos page. The list comes from the
- * content repository's own build/shorts.py (only videos drawn from a post's current, reviewed text). Each record is
- * checked here again, must name files that are in public/assets/social/, and keeps the day it first appeared (`date`,
- * which the page gives as the video's upload date). A content checkout without that script changes nothing.
- * Returns the number of videos written, or null when nothing was read.
+ * Keeps src/learn/shorts.json: the short videos with their words, for the /learn/videos page. It reads the content
+ * repository's social/queue.json as data (it runs nothing from that repository). A post is listed only when the video
+ * and every card named after its current text are in public/assets/social/, and its record passes shortRecord. Each
+ * video keeps the day it first appeared (`date`, which the page gives as the upload date). No queue, a queue that is
+ * not a list, or no video at all: the list is left as it is (returns null), so a bad day never empties the page.
+ * Returns { kept, skipped } otherwise.
  */
-export function importShorts(contentDir, siteRoot, today, run = spawnSync) {
-  const script = path.join(contentDir, 'build', 'shorts.py');
-  if (!fs.existsSync(script)) return null;
-  const r = run('python3', [script], { cwd: contentDir, encoding: 'utf8', maxBuffer: 20e6 });
-  if (r.status !== 0) throw new Error('content-sync: build/shorts.py failed, the video list was not changed. ' + String(r.stderr || '').slice(0, 300));
-  let list;
-  try { list = JSON.parse(r.stdout); } catch (e) { throw new Error('content-sync: build/shorts.py did not print a list, the video list was not changed.'); }
-  if (!Array.isArray(list)) throw new Error('content-sync: build/shorts.py did not print a list, the video list was not changed.');
+export function importShorts(contentDir, siteRoot, today) {
+  const queue = path.join(contentDir, 'social', 'queue.json');
+  if (!fs.existsSync(queue)) return null;
+  let posts;
+  try { posts = JSON.parse(fs.readFileSync(queue, 'utf8')); } catch (e) { return null; }
+  if (!Array.isArray(posts)) return null;
   const file = path.join(siteRoot, 'src', 'learn', 'shorts.json'), social = path.join(siteRoot, 'public', 'assets', 'social');
-  const before = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
-  const dates = new Map(before.map(x => [x.video, x.date]));
-  const seen = new Set(), out = [];
-  for (const raw of list) {
-    const rec = shortRecord(raw, name => fs.existsSync(path.join(social, name)));
-    if (!rec || seen.has(rec.id)) continue;
+  let before = [];
+  try { before = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { /* first run */ }
+  const dates = new Map((Array.isArray(before) ? before : []).map(x => [x.video, x.date]));
+  const seen = new Set(), out = [], skipped = [];
+  for (const q of posts) {
+    const rec = shortRecord(shortFromPost(q), name => fs.existsSync(path.join(social, name)));
+    if (!rec || seen.has(rec.id)) { skipped.push(String((q && q.id) || '?').slice(0, 60)); continue; }
     seen.add(rec.id);
     out.push({ ...rec, date: dates.get(rec.video) || today });
   }
+  if (!out.length) return null;
   fs.writeFileSync(file, JSON.stringify(out, null, 1) + '\n');
-  return out.length;
+  return { kept: out.length, skipped };
 }
 
 function main() {
@@ -132,8 +157,12 @@ function main() {
     execFileSync(process.execPath, [path.join(here, 'import-content.mjs'), dir], { stdio: 'inherit' });
     const cards = copyCards(dir, path.resolve(process.env.IMPORT_ROOT || '.'));
     if (cards.length) console.log('content-sync: ' + cards.length + ' social card picture(s) copied to public/assets/social/');
-    const shorts = importShorts(dir, path.resolve(process.env.IMPORT_ROOT || '.'), new Date().toISOString().slice(0, 10));
-    if (shorts != null) console.log('content-sync: ' + shorts + ' short video(s) listed in src/learn/shorts.json');
+    // the video list never stops the pages from publishing: on any trouble the last good list stays
+    try {
+      const shorts = importShorts(dir, path.resolve(process.env.IMPORT_ROOT || '.'), new Date().toISOString().slice(0, 10));
+      if (shorts) console.log('content-sync: ' + shorts.kept + ' short video(s) listed in src/learn/shorts.json' + (shorts.skipped.length ? '; not listed (no video for the current text, or a field failed its check): ' + shorts.skipped.join(', ') : ''));
+      else console.log('content-sync: no video list read; src/learn/shorts.json left as it is');
+    } catch (e) { console.error('content-sync: the video list was left as it is: ' + e.message); }
   } finally {
     if (tmp) fs.rmSync(tmp, { recursive: true, force: true });
   }

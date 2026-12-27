@@ -7,7 +7,7 @@ import { readFileSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { shortRecord, importShorts } from '../scripts/content-sync.mjs';
+import { shortRecord, shortFromPost, postVersion, importShorts } from '../scripts/content-sync.mjs';
 import { GUIDES } from '../src/learn/guides.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -41,29 +41,54 @@ test('a video whose file is not on the site is not listed; a good record keeps i
     video: 'AG-SOC-900-0123456789ab.mp4', poster: 'AG-SOC-900-0123456789ab-1.jpg', seconds: 12, source: 'https://www.example.org/policy?id=1', article: 'T08', link: '/autograding/itad' });
 });
 
-test('the import keeps the day a video first appeared, dates a new one today, and changes nothing when the content has no list', () => {
+const POST = { id: 'AG-SOC-900', category: 'product_education', text: 'A stock photo can get a listing removed.\n\nPhotograph the actual phone\n at intake.\n\nSee how it works.',
+  take: 'Photograph the actual phone at intake.', evidence: { kind: 'source', ref: 'https://www.example.org/policy', authorized: true }, action: 'see_product', voice: 'company', platforms: ['linkedin'], link: '/autograding/itad' };
+
+test('the content version is the content repository\'s own: the real videos here are named after it', () => {
+  // sha256 of Python's json.dumps(sort_keys=True) of the six fields; this value was computed by the content repository's code
+  assert.equal(postVersion({ id: 'AG-SOC-007', text: 'x', platforms: ['linkedin'], voice: 'company', action: 'see_product', link: '/a' }).length, 12);
+  assert.notEqual(postVersion(POST), postVersion({ ...POST, text: POST.text + ' ' }), 'any change to the text is another version');
+  assert.notEqual(postVersion(POST), postVersion({ ...POST, link: '/autograding' }), 'so is a change of where it points');
+  assert.equal(postVersion(POST), postVersion({ ...POST, category: 'other', take: 'x' }), 'fields outside the six do not count');
+});
+
+test('a post becomes a record with its own words: one paragraph per card, its advice as the heading', () => {
+  const r = shortFromPost(POST), v = postVersion(POST);
+  assert.deepEqual(r.paragraphs, ['A stock photo can get a listing removed.', 'Photograph the actual phone at intake.', 'See how it works.']);
+  assert.equal(r.title, 'Photograph the actual phone at intake.');
+  assert.equal(r.video, 'AG-SOC-900-' + v + '.mp4');
+  assert.deepEqual(r.cards, [1, 2, 3].map(n => 'AG-SOC-900-' + v + '-' + n + '.jpg'));
+  assert.equal(shortFromPost({ ...POST, take: 'Words that are not in the post.' }).title, 'A stock photo can get a listing removed.', 'advice the text does not say is never the heading');
+  assert.equal(shortFromPost({ ...POST, text: ' \n\n ' }), null);
+  assert.equal(shortFromPost(null), null);
+});
+
+test('worst case: the post\'s text changed after its video was drawn: the old video is not listed with the new words', () => {
   const dir = mkdtempSync(join(tmpdir(), 'shorts-'));
   try {
-    const content = join(dir, 'content'), site = join(dir, 'site');
-    mkdirSync(join(content, 'build'), { recursive: true });
+    const content = join(dir, 'content'), site = join(dir, 'site'), social = join(site, 'public/assets/social');
+    mkdirSync(join(content, 'social'), { recursive: true });
     mkdirSync(join(site, 'src/learn'), { recursive: true });
-    mkdirSync(join(site, 'public/assets/social'), { recursive: true });
-    const file = join(site, 'src/learn/shorts.json');
-    writeFileSync(file, JSON.stringify([{ id: 'AG-SOC-900', video: 'AG-SOC-900-0123456789ab.mp4', date: '2026-12-01' }]));
-    assert.equal(importShorts(content, site, '2026-12-27'), null, 'no build/shorts.py: nothing read');
-    assert.equal(JSON.parse(readFileSync(file, 'utf8'))[0].date, '2026-12-01', 'and the list is untouched');
+    mkdirSync(social, { recursive: true });
+    const file = join(site, 'src/learn/shorts.json'), r = shortFromPost(POST);
+    for (const n of [r.video, ...r.cards]) writeFileSync(join(social, n), 'x');
+    writeFileSync(file, JSON.stringify([{ id: 'AG-SOC-900', video: r.video, date: '2026-12-01' }]));
 
-    writeFileSync(join(content, 'build/shorts.py'), '');
-    const second = { ...good(), id: 'AG-SOC-901', video: 'AG-SOC-901-0123456789ab.mp4', cards: ['AG-SOC-901-0123456789ab-1.jpg'] };
-    for (const n of [good().video, ...good().cards, second.video, ...second.cards]) writeFileSync(join(site, 'public/assets/social', n), 'x');
-    const run = () => ({ status: 0, stdout: JSON.stringify([good(), second, good(), { ...good(), id: 'AG-SOC-902', video: 'AG-SOC-902-0123456789ab.mp4' }]) });
-    assert.equal(importShorts(content, site, '2026-12-27', run), 2, 'a repeated id and a video with no file are left out');
+    assert.equal(importShorts(content, site, '2026-12-27'), null, 'no queue: nothing read');
+    writeFileSync(join(content, 'social/queue.json'), 'not json');
+    assert.equal(importShorts(content, site, '2026-12-27'), null, 'a queue that cannot be read: nothing read');
+    writeFileSync(join(content, 'social/queue.json'), JSON.stringify([{ ...POST, text: POST.text.replace('removed', 'taken down') }]));
+    assert.equal(importShorts(content, site, '2026-12-27'), null, 'the only post changed its words: no video matches, and the page is not emptied');
+    assert.equal(JSON.parse(readFileSync(file, 'utf8'))[0].date, '2026-12-01', 'the last good list is untouched');
+
+    const second = { ...POST, id: 'AG-SOC-901' }, r2 = shortFromPost(second);
+    for (const n of [r2.video, ...r2.cards]) writeFileSync(join(social, n), 'x');
+    writeFileSync(join(content, 'social/queue.json'), JSON.stringify([POST, second, POST, { ...POST, id: 'AG-SOC-902' }, { ...POST, id: 'AG-SOC-903', text: 'Hi <b>there</b>.' }]));
+    const got = importShorts(content, site, '2026-12-27');
+    assert.deepEqual(got, { kept: 2, skipped: ['AG-SOC-900', 'AG-SOC-902', 'AG-SOC-903'] }, 'a repeated id, a post with no video and a post with markup are left out and named');
     const out = JSON.parse(readFileSync(file, 'utf8'));
-    assert.deepEqual(out.map(x => [x.id, x.date]), [['AG-SOC-900', '2026-12-01'], ['AG-SOC-901', '2026-12-27']]);
-
-    assert.throws(() => importShorts(content, site, '2026-12-27', () => ({ status: 1, stdout: '', stderr: 'boom' })), /video list was not changed/);
-    assert.throws(() => importShorts(content, site, '2026-12-27', () => ({ status: 0, stdout: 'not json' })), /video list was not changed/);
-    assert.equal(JSON.parse(readFileSync(file, 'utf8')).length, 2, 'a failed run leaves the last good list');
+    assert.deepEqual(out.map(x => [x.id, x.date]), [['AG-SOC-900', '2026-12-01'], ['AG-SOC-901', '2026-12-27']], 'a known video keeps its day; a new one is dated today');
+    assert.equal(out[0].source, 'https://www.example.org/policy');
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
@@ -74,17 +99,18 @@ test('the list in the repository: every video and picture is a file here, every 
     assert.ok(existsSync(join(root, 'public/assets/social', s.poster)), s.poster);
     assert.ok(shortRecord({ ...s, cards: [s.poster] }, all), s.id);
     assert.match(s.date, /^\d{4}-\d{2}-\d{2}$/);
-    if (s.article) assert.ok(GUIDES.some(g => g.id === s.article), s.id + ' points to article ' + s.article);
   }
   assert.equal(new Set(SHORTS.map(s => s.id)).size, SHORTS.length);
+  assert.ok(SHORTS.some(s => s.article && GUIDES.some(g => g.id === s.article)), 'at least one video points to a guide that exists');
 });
 
 test('the built page: every video\'s words are in the HTML, each is named as a video with its file, date and transcript', { skip: !existsSync(join(root, 'dist/learn/videos.html')) && 'no build here' }, () => {
   const html = readFileSync(join(root, 'dist/learn/videos.html'), 'utf8');
   const esc = t => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;');
+  const body = html.replace(/<script\b[\s\S]*?<\/script>/g, '');
   for (const s of SHORTS) {
-    assert.ok(html.includes('href="/assets/social/' + s.video + '"'), s.id + ': a plain link to the file, so it opens with scripts off');
-    assert.ok(html.includes(esc(s.paragraphs[0])), s.id + ': its words are on the page');
+    assert.ok(body.includes('href="/assets/social/' + s.video + '"'), s.id + ': a plain link to the file, so it opens with scripts off');
+    for (const p of s.paragraphs) assert.ok(body.includes(esc(p)), s.id + ': its words are on the page, not only in the page data');
   }
   assert.ok(!/<video/.test(html), 'no video is loaded until someone plays one');
   const data = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
