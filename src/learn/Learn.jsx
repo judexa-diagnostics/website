@@ -10,6 +10,7 @@ import { renderMarkdown, wordCount } from './md.js';
 import { cachedGuide, loadGuide, cachedGlossary, loadGlossary } from './store.js';
 import { TEAM } from '../config.js';
 import DATES from './dates.json';
+import { SORTS, topicsOf, inOrder, find, isDefault, readQuery, writeQuery } from './find.js';
 import '../site/site.css';
 
 // When a guide was published and last changed: scripts/lastmod.mjs records both (src/lastmod.json) and writes them to
@@ -37,11 +38,62 @@ export const buttonOf = (g, spot) => g.path.slice(1) + '-' + spot;
  *  can stand between them. An article with no section heading is all opening. */
 export const openingOf = html => { const i = html.indexOf('<h2'); return i < 0 ? [html, ''] : [html.slice(0, i), html.slice(i)]; };
 
-// the topics of a list of guides, in the order they first appear
-const topicsOf = items => [...new Set(items.map(g => g.topic))];
-
 // what a guide links to at its end: its own topic first, then the rest, twelve at most
 export const related = g => [...GUIDES.filter(x => x.slug !== g.slug && x.topic === g.topic), ...GUIDES.filter(x => x.topic !== g.topic)].slice(0, 12);
+
+const topicId = t => 't-' + t.toLowerCase().replace(/[^a-z]+/g, '-');
+const Card = ({ g }) => (
+  <li><a className="lx-card" href={g.path}><img className="lx-card-pic" src={'/assets/og/guides/' + g.slug + '.jpg'} alt={g.title} width="1200" height="630" loading="lazy" decoding="async" /><small>{g.topic}</small><b>{g.title}</b><span>{g.description}</span></a></li>
+);
+
+// The list of a hub page with its finder: search words, one topic, an order (find.js). The page as built, and with
+// scripts off, is the whole list topic by topic; a search or a filter only narrows what is already there. The state
+// lives in the address (?q=, ?topic=, ?sort=), so a filtered list can be linked and Back returns to it.
+function Finder({ page, items }) {
+  const [state, setState] = useState({ q: '', topic: '', sort: 'topic' });
+  useEffect(() => { setState(readQuery(window.location.search, items)); }, [items]);
+  const change = patch => {
+    const next = { ...state, ...patch };
+    setState(next);
+    try { window.history.replaceState(window.history.state, '', window.location.pathname + writeQuery(next) + window.location.hash); } catch (e) { /* the list still narrows */ }
+  };
+  const topics = topicsOf(items), shown = find(items, state, DATES), plainList = isDefault(state);
+  const noun = page === 'blog' ? 'articles' : 'guides';
+  return (
+    <section className="nx-wrap nx-sec" aria-label="Articles">
+      <form className="lx-find" role="search" action={'/' + page} method="get" onSubmit={e => e.preventDefault()}>
+        <div className="lx-find-row">
+          <input className="lx-find-q" type="search" name="q" value={state.q} onChange={e => change({ q: e.target.value })} placeholder={'Search the ' + noun} aria-label={'Search the ' + noun} autoComplete="off" enterKeyHint="search" maxLength={80} />
+          <label className="lx-find-sort"><span>Sort</span>
+            <select name="sort" value={state.sort} onChange={e => change({ sort: e.target.value })}>
+              {SORTS.map(([k, name]) => <option key={k} value={k}>{name}</option>)}
+            </select>
+          </label>
+        </div>
+        {topics.length > 1 ? (
+          <div className="lx-find-topics" role="group" aria-label="Topic">
+            <button type="button" aria-pressed={!state.topic} onClick={() => change({ topic: '' })}>{'All'}<i>{items.length}</i></button>
+            {topics.map(t => <button key={t.topic} type="button" aria-pressed={state.topic === t.topic} onClick={() => change({ topic: state.topic === t.topic ? '' : t.topic })}>{t.topic}<i>{t.count}</i></button>)}
+          </div>
+        ) : null}
+        <p className="lx-find-n" role="status">{shown.length === items.length ? items.length + ' ' + noun : shown.length + ' of ' + items.length + ' ' + noun}</p>
+      </form>
+      {plainList ? topics.map(t => (
+        <div key={t.topic} style={{ marginBottom: '2.5rem' }}>
+          {topics.length > 1 ? <h2 className="nx-h3" id={topicId(t.topic)}>{t.topic}</h2> : null}
+          <ul className="lx-cards">{inOrder(items).filter(g => g.topic === t.topic).map(g => <Card key={g.path} g={g} />)}</ul>
+        </div>
+      )) : shown.length ? (
+        <ul className="lx-cards">{shown.map(g => <Card key={g.path} g={g} />)}</ul>
+      ) : (
+        <div className="lx-find-none">
+          <p><b>{'Nothing matches that.'}</b>{' Try fewer words or another topic, or look the word up in the '}<a href="/learn/glossary">glossary</a>{'.'}</p>
+          <button type="button" className="ix-btn" onClick={() => change({ q: '', topic: '', sort: 'topic' })}>{'Show all ' + noun}</button>
+        </div>
+      )}
+    </section>
+  );
+}
 
 function Hub({ page, kicker, h1, lead, items, extra }) {
   const ref = useReveal();
@@ -57,16 +109,7 @@ function Hub({ page, kicker, h1, lead, items, extra }) {
           </div>
         </div>
       </header>
-      <section className="nx-wrap nx-sec" aria-label="Articles">
-        {topicsOf(items).map(t => (
-          <div key={t} style={{ marginBottom: '2.5rem' }}>
-            {topicsOf(items).length > 1 ? <h2 className="nx-h3" id={'t-' + t.toLowerCase().replace(/[^a-z]+/g, '-')}>{t}</h2> : null}
-            <ul className="lx-cards">
-              {items.filter(g => g.topic === t).map(g => <li key={g.path} data-rv=""><a className="lx-card" href={g.path}><img className="lx-card-pic" src={'/assets/og/guides/' + g.slug + '.jpg'} alt={g.title} width="1200" height="630" loading="lazy" decoding="async" /><small>{g.topic}</small><b>{g.title}</b><span>{g.description}</span></a></li>)}
-            </ul>
-          </div>
-        ))}
-      </section>
+      <Finder page={page} items={items} />
       {extra}
       <CtaBand via={page + '-close'} />
     </div>

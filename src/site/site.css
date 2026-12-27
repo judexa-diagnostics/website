@@ -216,6 +216,21 @@ html.nx-js [data-rv]:not(.nx-in) { opacity: 0; transform: translateY(18px); }
 .lx-card small { font-family: var(--pmm-font-mono); font-size: .75rem; color: var(--pmm-brand-fill); text-transform: uppercase; letter-spacing: .04em; }
 .lx-card b { font-size: 1.125rem; line-height: 1.35; }
 .lx-card span { color: var(--pmm-text-2); line-height: 1.55; font-size: .9375rem; }
+.lx-find { display: grid; gap: .875rem; margin: 0 0 2rem; }
+.lx-find-row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.lx-find-q { flex: 1 1 16rem; min-width: 0; box-sizing: border-box; font: inherit; font-size: 1rem; padding: .75rem 1rem; min-height: 2.75rem; border: 1px solid var(--nx-line); border-radius: var(--pmm-radius-card); background: var(--pmm-surface); color: var(--pmm-text); }
+.lx-find-q:focus-visible, .lx-find-sort select:focus-visible { outline: 2px solid var(--pmm-focus-outline); outline-offset: 2px; }
+.lx-find-sort { display: inline-flex; align-items: center; gap: .5rem; font-size: .9375rem; color: var(--pmm-text-2); }
+.lx-find-sort select { font: inherit; min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--nx-line); border-radius: var(--pmm-radius-card); background: var(--pmm-surface); color: var(--pmm-text); }
+.lx-find-topics { display: flex; flex-wrap: wrap; gap: .5rem; }
+.lx-find-topics button { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .5rem .875rem; font: inherit; font-size: .9375rem; font-weight: 600; border: 1px solid var(--nx-line); border-radius: var(--pmm-radius-pill); background: var(--pmm-surface); color: var(--pmm-text); cursor: pointer; }
+.lx-find-topics button:hover { border-color: var(--pmm-brand); }
+.lx-find-topics button[aria-pressed="true"] { background: var(--nx-ink); border-color: var(--nx-ink); color: #fff; }
+.lx-find-topics i { font-style: normal; font-family: var(--pmm-font-mono); font-size: .75rem; font-weight: 500; opacity: .7; }
+@media (max-width: 40rem) { .lx-find-topics { flex-wrap: nowrap; overflow-x: auto; margin: 0 -1rem; padding: 0 1rem .25rem; scrollbar-width: none; } .lx-find-topics button { flex: none; } }
+.lx-find-n { margin: 0; font-size: .875rem; color: var(--pmm-text-3); }
+.lx-find-none { padding: 2rem 0 3rem; display: grid; gap: 1rem; justify-items: start; color: var(--pmm-text-2); }
+.lx-find-none p { margin: 0; } .lx-find-none a { color: var(--pmm-brand-fill); }
 .lx-gloss dt { font-weight: 700; font-size: 1.125rem; margin-top: 1.5rem; scroll-margin-top: 5rem; }
 .lx-gloss dt small { font-weight: 500; color: var(--pmm-text-3); font-size: .8125rem; margin-left: .5rem; }
 .lx-gloss dd { margin: .25rem 0 0; line-height: 1.65; color: var(--pmm-text-2); }

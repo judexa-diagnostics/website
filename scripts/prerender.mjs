@@ -14,7 +14,7 @@ const ssrEntry = ['entry-server.js', 'entry-server.mjs'].map(f => path.resolve('
 if (!ssrEntry) throw new Error('prerender: dist-ssr/entry-server.js missing; run vite build --ssr src/entry-server.jsx --outDir dist-ssr first');
 const ssr = await import(pathToFileURL(ssrEntry).href);
 const { ROUTES, SITE, SITE_NAME, canonicalFor, routeFor, parentOf, industryMeta, TEAM, personAlt, COMPANY_LEGAL_NAME, COMPANY_POSTAL_ADDRESS, COMPANY_PHONE, COMPANY_SOCIALS, pricing,
-  renderMarkdown, cachedGuide, GUIDES, HOME_FAQ, PRODUCTS, INDUSTRY_PAGES, TOOLS, OFFER, SOLUTION, POSITIONING, guideDates, AG_FAQ, AG_PRICE, AG_PAY, AG_SEPARATE, AG_PRICE_PAGE } = ssr;
+  renderMarkdown, cachedGuide, GUIDES, HOME_FAQ, PRODUCTS, INDUSTRY_PAGES, TOOLS, OFFER, SOLUTION, POSITIONING, guideDates, AG_FAQ, AG_PRICE, AG_PAY, AG_SEPARATE, AG_PRICE_PAGE, inOrder } = ssr;
 // Per-page last-modified dates (scripts/lastmod.mjs keeps them; a page with no entry gets no <lastmod>).
 // A guide's dates in its structured data: published is the day it was first recorded, modified the day its words last
 // changed. With neither on record the key is left out; a date is never made up.
@@ -120,6 +120,12 @@ const graphFor = r => {
       if (rendered.faq.length) g.push(faqPage(rendered.faq));
     }
     else if (page === 'learn/glossary') g.push(web('WebPage'), { '@type': 'DefinedTermSet', '@id': url + '#terms', name: 'Used device glossary', url, hasDefinedTerm: ssr.glossaryTerms().map(t => ({ '@type': 'DefinedTerm', name: t.name, description: t.short, url: url + '#' + t.id })) });
+    // /learn and /blog name every article they list, in the page's own reading order (src/learn/find.js), so a
+    // search or answer engine reads the list as a list and not as ninety loose links.
+    else if (page === 'learn' || page === 'blog') {
+      const list = inOrder(GUIDES.filter(x => x.section === page));
+      g.push({ ...web('CollectionPage'), mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.title, url: SITE + x.path })) } });
+    }
     else g.push(web('CollectionPage'));
     g.push(organization, crumbs(r));
     return { '@context': 'https://schema.org', '@graph': g };
