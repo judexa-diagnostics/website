@@ -34,10 +34,17 @@ try {
 // --queries FILE: the same 28 days by page and search (what people typed to be shown each page), for the weekly report
 // (scripts/search-opportunities.mjs). Google leaves out rare searches for privacy, so the rows add up to less than the page totals.
 const queriesOut = args.includes('--queries') ? args[args.indexOf('--queries') + 1] : '';
+if (args.includes('--queries') && (!queriesOut || queriesOut.startsWith('--'))) { console.error('gsc-report: --queries needs a file name'); process.exit(2); }
 if (queriesOut) {
   try {
-    const a = await api(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(PROPERTY)}/searchAnalytics/query`, { startDate: day(30), endDate: day(2), dimensions: ['page', 'query'], rowLimit: 5000 });
-    fs.writeFileSync(queriesOut, JSON.stringify({ checked_at: new Date().toISOString(), property: PROPERTY, from: day(30), to: day(2),
+    const LIMIT = 5000, from = day(29), to = day(2);   // 28 days, ending two days ago (Google's numbers for the last two days are not final)
+    const body = { startDate: from, endDate: to, rowLimit: LIMIT }, url = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(PROPERTY)}/searchAnalytics/query`;
+    const a = await api(url, { ...body, dimensions: ['page', 'query'] }), b = await api(url, { ...body, dimensions: ['page'] });
+    fs.writeFileSync(queriesOut, JSON.stringify({ checked_at: new Date().toISOString(), property: PROPERTY, from, to,
+      // the rows stop at the limit: when they reach it, the report says the week was cut short
+      cut_short: (a.rows || []).length >= LIMIT,
+      // each page's own totals: the rows below leave rare searches out, so clicks must be counted from here
+      pages: (b.rows || []).map(r => ({ page: r.keys[0], clicks: r.clicks, impressions: r.impressions, position: Math.round(r.position * 10) / 10 })),
       rows: (a.rows || []).map(r => ({ page: r.keys[0], query: r.keys[1], clicks: r.clicks, impressions: r.impressions, position: Math.round(r.position * 10) / 10 })) }, null, 1) + '\n');
   } catch (e) { console.error('gsc-report: searches by page: ' + e.message); process.exit(1); }
 }
