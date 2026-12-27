@@ -56,17 +56,32 @@ test('search: every word must be in the guide; a title match comes before a desc
   ];
   assert.deepEqual(find(items, { q: 'Cracked  SCREEN' }).map(x => x.id), ['D02', 'D01']);
   assert.deepEqual(find(items, { q: 'crack' }).map(x => x.id), ['D02', 'D01'], 'the start of a word is enough');
+  assert.deepEqual(find(items, { q: 'racked' }), [], 'the middle of a word is not');
   assert.deepEqual(find(items, { q: 'imei' }).map(x => x.id), ['T01']);
   assert.deepEqual(find(items, { q: 'imei', topic: 'Defects' }), [], 'the topic still narrows a search');
   assert.deepEqual(wordsOf('  *#06#  é '), ['*#06#', 'e']);
 });
 
 test('on the real guides: "imei" finds the IMEI guide first, "iphone 15" finds its model guide, a topic shows only itself', () => {
-  assert.equal(find(LEARN, { q: 'imei explained' }, DATES)[0].slug, 'imei-explained');
-  assert.ok(find(LEARN, { q: 'iphone 15' }, DATES).length > 0);
+  assert.equal(find(LEARN, { q: 'imei' }, DATES)[0].slug, 'imei-explained');
+  assert.equal(find(LEARN, { q: 'iphone 15' }, DATES)[0].slug, 'grade-iphone-15');
   const defects = find(LEARN, { topic: 'Defects' }, DATES);
   assert.ok(defects.length > 0 && defects.every(x => x.topic === 'Defects'));
   assert.equal(topicsOf(LEARN).reduce((n, t) => n + t.count, 0), LEARN.length);
+});
+
+test('worst case: typed text with no word in it ("!!!", another script) matches nothing, never everything', () => {
+  for (const q of ['!!!', '日本', ' — ']) {
+    assert.deepEqual(find(LEARN, { q }, DATES), [], q);
+    assert.ok(!isDefault({ q }), q);
+  }
+});
+
+test('a short word matches the start of a word only: "se" puts the iPhone SE guide first and never matches "resale" alone', () => {
+  const hits = find(LEARN, { q: 'se' }, DATES);
+  assert.equal(hits[0].slug, 'grade-iphone-se', 'the whole word in the title comes first');
+  for (const x of hits) assert.match((x.title + ' ' + x.h1 + ' ' + x.description + ' ' + x.topic).toLowerCase(), /(^|[^a-z0-9])se/, x.slug);
+  assert.ok(hits.length < LEARN.length / 2);
 });
 
 test('orders: newest first by the day a guide was published, A to Z by title', () => {
@@ -90,7 +105,7 @@ test('every guide card has its own picture file', () => {
 test('the built /learn lists every guide without a script, names them as a list, and has the finder', { skip: !existsSync(join(root, 'dist/learn.html')) && 'no build here' }, () => {
   const html = readFileSync(join(root, 'dist/learn.html'), 'utf8');
   for (const x of LEARN) assert.ok(html.includes('href="' + x.path + '"'), x.path);
-  assert.match(html, /"@type":"ItemList","numberOfItems":\d+/);
+  assert.ok(html.includes('"@type":"ItemList","numberOfItems":' + LEARN.length + ','), 'the list in the page data counts every guide');
   assert.match(html, /role="search"/);
   assert.match(html, /aria-pressed="true"[^>]*>All/);
 });

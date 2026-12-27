@@ -40,16 +40,15 @@ const plain = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0
 /** The words of a search, lower case, at most eight (a pasted paragraph is not a search). */
 export const wordsOf = q => plain(q).split(' ').filter(Boolean).slice(0, 8);
 
-// How well a guide answers the words: every word must be somewhere in it; a word in the title counts most.
+// How well a guide answers the words: every word must start a word somewhere in it ("crack" finds "cracked", "se" does
+// not find "resale"); a word in the title counts most.
 function score(g, words) {
   const title = ' ' + plain(g.title) + ' ' + plain(g.h1) + ' ', rest = ' ' + plain(g.description) + ' ' + plain(g.topic) + ' ';
   let s = 0;
   for (const w of words) {
     if (title.includes(' ' + w + ' ')) s += 8;
     else if (title.includes(' ' + w)) s += 6;
-    else if (title.includes(w)) s += 4;
     else if (rest.includes(' ' + w)) s += 2;
-    else if (rest.includes(w)) s += 1;
     else return 0;
   }
   return s;
@@ -63,6 +62,8 @@ function score(g, words) {
  */
 export function find(items, state = {}, dates = {}) {
   const words = wordsOf(state.q), sort = SORT_KEYS.includes(state.sort) ? state.sort : 'topic';
+  // something was typed but none of it is a word we can look for ("!!!", another script): that matches nothing
+  if (String(state.q || '').trim() && !words.length) return [];
   let list = inOrder(items);
   if (state.topic) list = list.filter(g => g.topic === state.topic);
   const pos = new Map(list.map((g, i) => [g, i]));
@@ -79,7 +80,7 @@ export function find(items, state = {}, dates = {}) {
 }
 
 /** True when the page shows the plain default: everything, topic by topic, under topic headings. */
-export const isDefault = state => !wordsOf(state.q).length && !state.topic && (!state.sort || state.sort === 'topic');
+export const isDefault = state => !String(state.q || '').trim() && !state.topic && (!state.sort || state.sort === 'topic');
 
 /** The state a link carries (?q=cracked+screen&topic=Defects&sort=new). Anything unknown is dropped, never shown. */
 export function readQuery(search, items) {

@@ -1,6 +1,6 @@
 // /learn (guides + glossary + tools), /blog, each guide or post, and /learn/glossary.
 // Guides are imported from the content repo (scripts/import-content.mjs) and rendered from Markdown (md.js).
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Crumbs, CtaBand, useReveal } from '../site/ui.jsx';
 import { GUIDES } from './guides.js';
 import { TRY_FREE, API_BOX } from './cta.js';
@@ -50,8 +50,9 @@ const Card = ({ g }) => (
 // scripts off, is the whole list topic by topic; a search or a filter only narrows what is already there. The state
 // lives in the address (?q=, ?topic=, ?sort=), so a filtered list can be linked and Back returns to it.
 function Finder({ page, items }) {
-  const [state, setState] = useState({ q: '', topic: '', sort: 'topic' });
-  useEffect(() => { setState(readQuery(window.location.search, items)); }, [items]);
+  // read once, when the page opens (the build has no window: it renders the plain list)
+  const [state, setState] = useState(() => (typeof window === 'undefined' ? { q: '', topic: '', sort: 'topic' } : readQuery(window.location.search, items)));
+  const box = useRef(null);
   const change = patch => {
     const next = { ...state, ...patch };
     setState(next);
@@ -63,7 +64,7 @@ function Finder({ page, items }) {
     <section className="nx-wrap nx-sec" aria-label="Articles">
       <form className="lx-find" role="search" action={'/' + page} method="get" onSubmit={e => e.preventDefault()}>
         <div className="lx-find-row">
-          <input className="lx-find-q" type="search" name="q" value={state.q} onChange={e => change({ q: e.target.value })} placeholder={'Search the ' + noun} aria-label={'Search the ' + noun} autoComplete="off" enterKeyHint="search" maxLength={80} />
+          <input ref={box} className="lx-find-q" type="search" name="q" value={state.q} onChange={e => change({ q: e.target.value })} placeholder={'Search the ' + noun} aria-label={'Search the ' + noun} autoComplete="off" enterKeyHint="search" maxLength={80} />
           <label className="lx-find-sort"><span>Sort</span>
             <select name="sort" value={state.sort} onChange={e => change({ sort: e.target.value })}>
               {SORTS.map(([k, name]) => <option key={k} value={k}>{name}</option>)}
@@ -88,7 +89,7 @@ function Finder({ page, items }) {
       ) : (
         <div className="lx-find-none">
           <p><b>{'Nothing matches that.'}</b>{' Try fewer words or another topic, or look the word up in the '}<a href="/learn/glossary">glossary</a>{'.'}</p>
-          <button type="button" className="ix-btn" onClick={() => change({ q: '', topic: '', sort: 'topic' })}>{'Show all ' + noun}</button>
+          <button type="button" className="ix-btn" onClick={() => { change({ q: '', topic: '', sort: 'topic' }); if (box.current) box.current.focus(); }}>{'Show all ' + noun}</button>
         </div>
       )}
     </section>
