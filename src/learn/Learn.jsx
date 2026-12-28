@@ -10,7 +10,7 @@ import { renderMarkdown, wordCount } from './md.js';
 import { cachedGuide, loadGuide, cachedGlossary, loadGlossary } from './store.js';
 import { TEAM } from '../config.js';
 import DATES from './dates.json';
-import { SORTS, topicsOf, inOrder, find, isDefault, readQuery, writeQuery } from './find.js';
+import { SORTS, CLEARED, topicsOf, inOrder, view, pickTopic, readQuery, writeQuery } from './find.js';
 import '../site/site.css';
 
 // When a guide was published and last changed: scripts/lastmod.mjs records both (src/lastmod.json) and writes them to
@@ -55,16 +55,31 @@ function Finder({ page, items }) {
   const box = useRef(null);
   // The articles' own words, so a search reads the text and not only the titles. Fetched the first time someone uses
   // the search box (or opens a link that already holds a search); until it arrives, titles and descriptions answer.
+  // `words` says where that fetch stands (find.js view): while it is on its way an empty result reads "Searching", not
+  // "Nothing matches"; if it fails (offline, or a file from before a new release) the page says titles only were
+  // searched and the next keystroke tries again.
   const [index, setIndex] = useState(null);
+  const [words, setWords] = useState('idle');
   const asked = useRef(false);
-  const loadIndex = () => { if (asked.current) return; asked.current = true; import('virtual:learn-words').then(m => setIndex(m.default), () => {}); };
+  const loadIndex = () => {
+    if (asked.current) return;
+    asked.current = true; setWords('loading');
+    import('virtual:learn-words').then(m => { setIndex(m.default); setWords('ready'); }, () => { asked.current = false; setWords('failed'); });
+  };
   useEffect(() => { if (state.q) loadIndex(); }, []);
+  // The Learn link in the menu, pressed while the list is filtered, and Back and Forward between two filtered addresses,
+  // leave this component in place: read the address again (SiteLogic.goto announces the first).
+  useEffect(() => {
+    const again = () => setState(readQuery(window.location.search, items));
+    window.addEventListener('popstate', again); window.addEventListener('inphox:nav', again);
+    return () => { window.removeEventListener('popstate', again); window.removeEventListener('inphox:nav', again); };
+  }, []);
   const change = patch => {
     const next = { ...state, ...patch };
     setState(next);
     try { window.history.replaceState(window.history.state, '', window.location.pathname + writeQuery(next) + window.location.hash); } catch (e) { /* the list still narrows */ }
   };
-  const topics = topicsOf(items), shown = find(items, state, DATES, index), plainList = isDefault(state);
+  const topics = topicsOf(items), { kind, shown, titlesOnly } = view(items, state, DATES, index, words), plainList = kind === 'plain';
   const noun = page === 'blog' ? 'articles' : 'guides';
   return (
     <section className="nx-wrap nx-sec" aria-label="Articles">
@@ -79,11 +94,11 @@ function Finder({ page, items }) {
         </div>
         {topics.length > 1 ? (
           <div className="lx-find-topics" role="group" aria-label="Topic">
-            <button type="button" aria-pressed={!state.topic} onClick={() => change({ topic: '' })}>{'All'}<i>{items.length}</i></button>
-            {topics.map(t => <button key={t.topic} type="button" aria-pressed={state.topic === t.topic} onClick={() => change({ topic: state.topic === t.topic ? '' : t.topic })}>{t.topic}<i>{t.count}</i></button>)}
+            <button type="button" aria-pressed={!state.topic} onClick={() => change(pickTopic(state, ''))}>{'All'}<i>{items.length}</i></button>
+            {topics.map(t => <button key={t.topic} type="button" aria-pressed={state.topic === t.topic} onClick={() => change(pickTopic(state, t.topic))}>{t.topic}<i>{t.count}</i></button>)}
           </div>
         ) : null}
-        <p className="lx-find-n" role="status">{shown.length === items.length ? items.length + ' ' + noun : shown.length + ' of ' + items.length + ' ' + noun}</p>
+        <p className="lx-find-n" role="status">{kind === 'searching' ? 'Searching the ' + noun + '…' : (shown.length === items.length ? items.length + ' ' + noun : shown.length + ' of ' + items.length + ' ' + noun) + (titlesOnly ? '. Only titles and descriptions were searched: the full text did not load.' : '')}</p>
       </form>
       {plainList ? topics.map(t => (
         <div key={t.topic} style={{ marginBottom: '2.5rem' }}>
@@ -92,10 +107,10 @@ function Finder({ page, items }) {
         </div>
       )) : shown.length ? (
         <ul className="lx-cards">{shown.map(g => <Card key={g.path} g={g} />)}</ul>
-      ) : (
+      ) : kind === 'searching' ? null : (
         <div className="lx-find-none">
           <p><b>{'Nothing matches that.'}</b>{' Try fewer words or another topic, or look the word up in the '}<a href="/learn/glossary">glossary</a>{'.'}</p>
-          <button type="button" className="ix-btn" onClick={() => { change({ q: '', topic: '', sort: 'topic' }); if (box.current) box.current.focus(); }}>{'Show all ' + noun}</button>
+          <button type="button" className="ix-btn" onClick={() => { change(CLEARED); if (box.current) box.current.focus(); }}>{'Show all ' + noun}</button>
         </div>
       )}
     </section>

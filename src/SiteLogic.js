@@ -164,6 +164,9 @@ export default class SiteLogic extends DCLogic {
     if (!PAGES.includes(p)) p = 'home';
     const to = pathFor(p, lang);
     if (location.pathname !== to) history.pushState(null, '', to);
+    // the same page, opened again from a link while its list is filtered (/learn?q=...): back to the plain address,
+    // and the list is told (src/learn/Learn.jsx Finder)
+    else if (/[?&](q|topic|sort)=/.test(location.search)) { history.pushState(null, '', to); window.dispatchEvent(new Event('inphox:nav')); }
     this.show(p, lang);
   }
   tenRes = [['PASS','#1E7A4A'],['PASS','#1E7A4A'],['PASS','#1E7A4A'],['LOCKED','#16130F'],['PASS','#1E7A4A'],['FAIL','#B3261E'],['PASS','#1E7A4A'],['PASS','#1E7A4A'],['PASS','#1E7A4A'],['PASS','#1E7A4A']];

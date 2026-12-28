@@ -5,10 +5,11 @@
 // start of a word. About a third of the size of the texts themselves, and fetched only when someone searches.
 import { plain } from './find.js';
 
-/** The distinct words of one guide's Markdown (web addresses and front matter dropped), as " word word word ". */
+/** The distinct words of one guide's Markdown, as " word word word ". Only what a reader sees: the front matter, web
+ * addresses and where a link points ("](/learn/some-guide)") are dropped. A single letter is not a word; a digit is. */
 export function bodyWords(md) {
-  const text = String(md || '').replace(/^---\n[\s\S]*?\n---\n/, ' ').replace(/https?:\/\/\S+/g, ' ');
-  const words = [...new Set(plain(text).split(' ').filter(w => w.length > 1))].sort();
+  const text = String(md || '').replace(/^---\n[\s\S]*?\n---\n/, ' ').replace(/\]\([^)\s]*\)/g, '] ').replace(/https?:\/\/\S+/g, ' ');
+  const words = [...new Set(plain(text).split(' ').filter(w => w.length > 1 || /\d/.test(w)))].sort();
   return words.length ? ' ' + words.join(' ') + ' ' : ' ';
 }
 

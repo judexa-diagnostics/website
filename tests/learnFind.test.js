@@ -7,12 +7,15 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { GUIDES } from '../src/learn/guides.js';
-import { TOPIC_ORDER, topicsOf, inOrder, find, isDefault, readQuery, writeQuery, wordsOf } from '../src/learn/find.js';
+import { TOPIC_ORDER, CLEARED, topicsOf, inOrder, find, view, pickTopic, isDefault, readQuery, writeQuery, wordsOf } from '../src/learn/find.js';
 import { bodyWords, wordsIndex } from '../src/learn/words.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LEARN = GUIDES.filter(g => g.section === 'learn');
 const DATES = JSON.parse(readFileSync(join(root, 'src/learn/dates.json'), 'utf8'));
+// The built-site tests need `npm run build:site` first. Plain `npm test` skips them when there is no build; the CI step
+// after the build sets BUILT_SITE=1, and then a missing build fails instead of skipping.
+const NO_BUILD = !process.env.BUILT_SITE && !existsSync(join(root, 'dist/learn.html')) && 'no build here';
 const g = (id, topic, title, description = '') => ({ id, topic, title, h1: title, description, path: '/learn/' + id.toLowerCase(), slug: id.toLowerCase() });
 
 test('worst case: a search nobody can answer shows nothing, and never the whole list as if it matched', () => {
@@ -39,9 +42,8 @@ test('the default is every guide, topic by topic in reading order, numbered guid
   assert.ok(!isDefault({ q: 'imei' }));
 });
 
-test('every topic the content repository uses has a place in the reading order', () => {
-  assert.deepEqual([...new Set(GUIDES.map(x => x.topic))].filter(t => !TOPIC_ORDER.includes(t)), []);
-});
+// No test here requires a topic to be in TOPIC_ORDER: the publishing run executes these tests, and an article with a new
+// topic must publish with nothing listed by hand. It shows after the known topics (next test).
 
 test('a topic not in the order yet still shows, after the known ones', () => {
   const items = [g('Z01', 'Brand new topic', 'New'), g('G01', 'Grading', 'Scale')];
@@ -132,11 +134,15 @@ test('fresh article discovery: every guide the content sync has brought in is in
 test('orders are the same every time: by topic, newest first and A to Z give one fixed order each', () => {
   const shuffled = [...LEARN].reverse();
   for (const sort of ['topic', 'new', 'az']) {
-    const a = find(LEARN, { sort }, DATES).map(x => x.slug), b = find(LEARN, { sort }, DATES).map(x => x.slug);
-    assert.deepEqual(a, b, sort);
+    const a = find(LEARN, { sort }, DATES).map(x => x.slug);
     assert.equal(new Set(a).size, LEARN.length, sort + ': every guide once');
-    if (sort !== 'topic') assert.deepEqual(find(shuffled, { sort }, DATES).map(x => x.slug).sort(), [...a].sort());
+    // the same order whatever order the guides arrive in (newest first breaks a same-day tie by reading order, which
+    // itself does not depend on arrival for numbered guides)
+    if (sort === 'az') assert.deepEqual(find(shuffled, { sort }, DATES).map(x => x.slug), a, sort);
+    else assert.deepEqual(find([...LEARN], { sort }, DATES).map(x => x.slug), a, sort);
   }
+  const titles = LEARN.map(x => x.title);
+  assert.equal(new Set(titles).size, titles.length, 'no two guides share a title, so A to Z has no tie to break');
   const az = find(LEARN, { sort: 'az' }, DATES).map(x => x.title);
   assert.deepEqual(az, [...az].sort((x, y) => x.localeCompare(y, 'en', { sensitivity: 'base', numeric: true })));
   const days = find(LEARN, { sort: 'new' }, DATES).map(x => (DATES[x.path] || [''])[0]);
@@ -148,11 +154,58 @@ test('clearing: an empty search, no topic and the default order are the plain pa
   assert.equal(writeQuery({ q: '', topic: '', sort: 'topic' }), '');
 });
 
+test('the no-results panel: shown only when nothing matches; never while the articles\' words are still loading', () => {
+  const none = { q: 'zzzqqq' }, body = { q: 'effaceable' };
+  assert.equal(view(LEARN, none, DATES, INDEX, 'ready').kind, 'none');
+  assert.equal(view(LEARN, body, DATES, null, 'loading').kind, 'searching', 'a word only in the text: wait, do not say nothing matches');
+  assert.equal(view(LEARN, body, DATES, INDEX, 'ready').kind, 'list');
+  assert.equal(view(LEARN, { q: 'imei' }, DATES, null, 'loading').kind, 'list', 'titles answer at once');
+  const failed = view(LEARN, body, DATES, null, 'failed');
+  assert.equal(failed.kind, 'none');
+  assert.ok(failed.titlesOnly, 'and the page says only titles were searched');
+  assert.equal(view(LEARN, { q: '!!!' }, DATES, null, 'loading').kind, 'none', 'nothing to look for is not a search in progress');
+  assert.equal(view(LEARN, {}, DATES, null, 'idle').kind, 'plain');
+});
+
+test('filters and clear: a topic narrows to that topic, pressing it again or All shows everything, Show all is the plain page', () => {
+  let s = pickTopic({ q: 'screen', topic: '', sort: 'new' }, 'Defects');
+  assert.deepEqual(s, { q: 'screen', topic: 'Defects', sort: 'new' }, 'search and order are kept');
+  const v = view(LEARN, s, DATES, INDEX, 'ready');
+  assert.ok(v.shown.length > 0 && v.shown.every(x => x.topic === 'Defects'));
+  assert.equal(pickTopic(s, 'Defects').topic, '', 'pressed again');
+  assert.equal(pickTopic(s, '').topic, '', 'All');
+  assert.equal(pickTopic(s, 'Grading').topic, 'Grading', 'one topic at a time');
+  assert.equal(view(LEARN, CLEARED, DATES, INDEX, 'ready').kind, 'plain');
+  assert.equal(writeQuery(CLEARED), '');
+  for (const { topic, count } of topicsOf(LEARN)) assert.equal(find(LEARN, { topic }, DATES).length, count, 'the number on the ' + topic + ' button is what it shows');
+});
+
+test('short words are whole words: "wi-fi" finds Wi-Fi guides, not every guide with "with" and "first" in it', () => {
+  const has = w => LEARN.filter(x => (' ' + [x.title, x.h1, x.description, x.topic].join(' ').toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ' + INDEX[x.slug]).includes(' ' + w + ' '));
+  const wifi = find(LEARN, { q: 'wi-fi' }, DATES, INDEX);
+  assert.ok(wifi.length > 0 && wifi.length < LEARN.length / 2, wifi.length + ' guides');
+  assert.deepEqual(wifi.map(x => x.slug).sort(), has('wi').filter(x => has('fi').includes(x)).map(x => x.slug).sort());
+  assert.ok(find(LEARN, { q: 'se' }, DATES, INDEX).length < LEARN.length / 2, '"se" is not the start of "serial"');
+  assert.ok(find(LEARN, { q: 'ser' }, DATES, INDEX).length > 0, 'three letters may start a word');
+});
+
+test('only words a reader sees are searched: where a link points is not', () => {
+  assert.equal(bodyWords('See [the grading scale](/learn/hidden-slug-words) and [this](https://example.com/zzz).'), ' and grading scale see the this ');
+  assert.equal(bodyWords('iPhone 8 and a b c'), ' 8 and iphone ', 'a digit is a word, a single letter is not');
+});
+
+test('phones: the finder is finger sized, the topic row scrolls instead of widening the page, and the box does not zoom the page', () => {
+  const css = readFileSync(join(root, 'src/site/site.css'), 'utf8');
+  assert.match(css, /\.lx-find-topics\s*\{[^}]*overflow-x:\s*auto/);
+  assert.match(css, /\.lx-find-topics button\s*\{[^}]*min-height:\s*2\.75rem/, "44 px at the usual text size");
+  assert.match(css, /\.lx-find-q[^{]*\{[^}]*font-size:\s*(16px|1rem)/);
+});
+
 test('every guide card has its own picture file', () => {
   assert.deepEqual(GUIDES.filter(x => !existsSync(join(root, 'public/assets/og/guides', x.slug + '.jpg'))).map(x => x.slug), []);
 });
 
-test('the built site: one address for /learn however it is filtered, no crawlable filter links, each article its own indexable page, the word index shipped', { skip: !existsSync(join(root, 'dist/learn.html')) && 'no build here' }, () => {
+test('the built site: one address for /learn however it is filtered, no crawlable filter links, each article its own indexable page, the word index shipped', { skip: NO_BUILD }, () => {
   const html = readFileSync(join(root, 'dist/learn.html'), 'utf8');
   // a filtered view is the same file with the same canonical: search engines see one /learn, never one page per filter
   assert.deepEqual([...html.matchAll(/<link rel="canonical" href="([^"]*)"/g)].map(m => m[1]), ['https://www.inphox.net/learn']);
@@ -171,7 +224,7 @@ test('the built site: one address for /learn however it is filtered, no crawlabl
   assert.ok(!readFileSync(join(root, 'dist/learn.html'), 'utf8').includes(chunk), 'and the page does not load it up front');
 });
 
-test('the built /learn lists every guide without a script, names them as a list, and has the finder', { skip: !existsSync(join(root, 'dist/learn.html')) && 'no build here' }, () => {
+test('the built /learn lists every guide without a script, names them as a list, and has the finder', { skip: NO_BUILD }, () => {
   const html = readFileSync(join(root, 'dist/learn.html'), 'utf8');
   for (const x of LEARN) assert.ok(html.includes('href="' + x.path + '"'), x.path);
   assert.ok(html.includes('"@type":"ItemList","numberOfItems":' + LEARN.length + ','), 'the list in the page data counts every guide');

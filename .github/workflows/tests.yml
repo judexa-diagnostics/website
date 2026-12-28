@@ -38,6 +38,10 @@ jobs:
         run: |
           npm run build:site
           if find dist -name '*.map' | grep -q .; then echo "a source map was built"; exit 1; fi
+      # The tests above ran before there was a build, so the ones that read the built pages were skipped. Run them now;
+      # with BUILT_SITE set a missing build fails instead of skipping.
+      - name: Tests that read the built site
+        run: BUILT_SITE=1 node --test tests/learnFind.test.js
 
   legal-texts-current:
     # inphox-id is private, so this needs the repository secret LEGAL_SOURCE_TOKEN (a fine-grained token with Contents:
