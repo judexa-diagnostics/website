@@ -107,6 +107,9 @@ const DAY = /^\d{4}-\d{2}-\d{2}/;
 // a day that exists (2026-02-31 does not), as YYYY-MM-DD
 const realDay = d => { try { return DAY.test(d) && new Date(d.slice(0, 10) + 'T00:00:00Z').toISOString().slice(0, 10) === d.slice(0, 10); } catch (e) { return false; } };
 // statuses of a schedule entry that take a post back: with one of these and no `published` entry left, a listed video goes
+// where a public post lives, per network: the readback must name an address there
+const PERMALINK_HOSTS = { instagram: ['www.instagram.com', 'instagram.com'], tiktok: ['www.tiktok.com', 'tiktok.com'], youtube: ['www.youtube.com', 'youtube.com', 'youtu.be'] };
+const permalinkOk = e => { try { const u = new URL(e.permalink); return u.protocol === 'https:' && !u.username && (PERMALINK_HOSTS[e.platform] || []).includes(u.hostname) && u.pathname.length > 1 && !/[<>"'\s]/.test(e.permalink); } catch (x) { return false; } };
 const WITHDRAWN = ['cancelled', 'withdrawn', 'removed', 'held', 'failed'];
 
 /**
@@ -115,15 +118,22 @@ const WITHDRAWN = ['cancelled', 'withdrawn', 'removed', 'held', 'failed'];
  * that is all of: this post (source "queue:<id>"), this exact content version, on a network that takes the video,
  * approved (`reviewed` names the pull request), recorded as `published` (never `scheduled`, `held` or `failed`), and
  * carrying `published_at`: a real moment, not after `now`. The planned time (`schedule_at`) is never taken for it: a
- * plan is not a publication. The day is the day written in `published_at`. The earliest such day wins.
- * @param now  a Date or an ISO moment
+ * plan is not a publication. It must also carry the readback's proof that this file is what went out: `permalink`, the
+ * post's own public address on that network, and `media_sha256`, the hash of the video that was published, equal to the
+ * hash of the file here (`mediaHash(name)`; without a way to hash, nothing is released). The day is the day written in
+ * `published_at`. The earliest such day wins.
+ * @param now        a Date or an ISO moment
+ * @param mediaHash  name of a file in public/assets/social -> its sha256 in hex, or null
  */
-export function releasedOn(q, schedule, now) {
+export function releasedOn(q, schedule, now, mediaHash) {
   if (!q || typeof q.id !== 'string' || !Array.isArray(schedule)) return null;
   const version = postVersion(q), at = new Date(now).getTime();
   if (!Number.isFinite(at)) return null;
+  const mine = typeof mediaHash === 'function' ? mediaHash(q.id + '-' + version + '.mp4') : null;
+  if (!mine) return null;
   const days = schedule.filter(e => e && e.source === 'queue:' + q.id && e.version === version && VIDEO_PLATFORMS.includes(e.platform)
-    && Number.isInteger(e.reviewed) && e.reviewed > 0 && e.status === 'published' && typeof e.published_at === 'string' && realDay(e.published_at))
+    && Number.isInteger(e.reviewed) && e.reviewed > 0 && e.status === 'published' && typeof e.published_at === 'string' && realDay(e.published_at)
+    && typeof e.permalink === 'string' && permalinkOk(e) && typeof e.media_sha256 === 'string' && e.media_sha256.toLowerCase() === mine)
     .filter(e => { const t = Date.parse(e.published_at); return Number.isFinite(t) && t <= at; })
     .map(e => e.published_at.slice(0, 10)).sort();
   return days[0] || null;
@@ -156,6 +166,7 @@ export function importShorts(contentDir, siteRoot, now) {
   if (!Array.isArray(posts) || !plan || !Array.isArray(plan.scheduled)) return null;
   const file = path.join(siteRoot, 'src', 'learn', 'shorts.json'), social = path.join(siteRoot, 'public', 'assets', 'social');
   const have = name => fs.existsSync(path.join(social, name));
+  const mediaHash = name => { try { return crypto.createHash('sha256').update(fs.readFileSync(path.join(social, name))).digest('hex'); } catch (e) { return null; } };
   const today = new Date(now).toISOString().slice(0, 10);
   let before = [];
   if (fs.existsSync(file)) {                       // only a missing file is a first run
@@ -172,7 +183,7 @@ export function importShorts(contentDir, siteRoot, now) {
   const listed = new Set(out.map(x => x.video)), ids = new Set(out.map(x => x.id)), waiting = [];
   let added = 0;
   for (const q of posts) {
-    const day = releasedOn(q, plan.scheduled, now), rec = day ? shortRecord(shortFromPost(q), have) : null;
+    const day = releasedOn(q, plan.scheduled, now, mediaHash), rec = day ? shortRecord(shortFromPost(q), have) : null;
     if (rec && listed.has(rec.video)) continue;
     if (!rec || ids.has(rec.id)) { if (!(q && ids.has(q.id))) waiting.push(String((q && q.id) || '?').slice(0, 60)); continue; }
     listed.add(rec.video); ids.add(rec.id); added++;

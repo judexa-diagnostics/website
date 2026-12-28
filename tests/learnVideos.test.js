@@ -4,6 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -65,31 +66,42 @@ test('a post becomes a record with its own words: one paragraph per card, its ad
 });
 
 // one entry of the content repository's schedule for a post, as its pipeline writes it; `over` changes fields
-const entry = (q, over = {}) => ({ key: 'k', source: 'queue:' + q.id, platform: 'instagram', post_id: 'p1', schedule_at: '2026-12-20T09:00:00-08:00', published_at: '2026-12-20T09:03:10-08:00', status: 'published', version: postVersion(q), reviewed: 164, ...over });
+const entry = (q, over = {}) => ({ key: 'k', source: 'queue:' + q.id, platform: 'instagram', post_id: 'p1', schedule_at: '2026-12-20T09:00:00-08:00', published_at: '2026-12-20T09:03:10-08:00', status: 'published', version: postVersion(q), reviewed: 164,
+  permalink: 'https://www.instagram.com/reel/Cabc123/', media_sha256: HASH_X, ...over });
+// the test videos hold the one letter x; this is its hash, as the readback would report for the published file
+const HASH_X = createHash('sha256').update('x').digest('hex'), hashX = () => HASH_X;
 const NOW = '2026-12-27T20:00:00Z';
 
 test('worst case: default deny. Having the video file is not being released: queued for later, only scheduled, held, failed, unapproved or another version is never public', () => {
   const today = NOW;
-  assert.equal(releasedOn(POST, [], today), null, 'no schedule entry at all');
-  assert.equal(releasedOn(POST, [entry(POST, { status: 'scheduled' })], today), null, 'scheduled is not published, even after its date');
-  assert.equal(releasedOn(POST, [entry(POST, { status: 'scheduled', schedule_at: '2027-01-05T09:00:00-08:00', published_at: undefined })], today), null, 'the January queue');
-  assert.equal(releasedOn(POST, [entry(POST, { published_at: undefined })], today), null, 'marked published with no moment of publication: the planned time is not taken for it');
-  assert.equal(releasedOn(POST, [entry(POST, { published_at: '2026-12-27T13:00:00-08:00' })], today), null, 'an hour from now, though the same day in UTC');
-  assert.equal(releasedOn(POST, [entry(POST, { published_at: '2026-02-31T09:00:00Z' })], today), null, 'a day that does not exist');
-  assert.equal(releasedOn(POST, [entry(POST, { published_at: 20261220 })], today), null, 'a number is not a moment');
-  for (const status of ['held', 'failed', 'draft', 'PUBLISHED', undefined]) assert.equal(releasedOn(POST, [entry(POST, { status })], today), null, String(status));
-  assert.equal(releasedOn(POST, [entry(POST, { published_at: '2027-01-05T09:00:00-08:00' })], today), null, 'marked published but dated in the future');
-  assert.equal(releasedOn(POST, [entry(POST, { version: '0123456789ab' })], today), null, 'approval and publication of another version of the text');
-  assert.equal(releasedOn(POST, [entry(POST, { reviewed: null })], today), null, 'no approval on record');
-  assert.equal(releasedOn(POST, [entry(POST, { platform: 'linkedin' })], today), null, 'published as text on a network that does not carry the video');
-  assert.equal(releasedOn(POST, [entry({ ...POST, id: 'AG-SOC-999' })], today), null, 'another post\'s publication');
-  assert.equal(releasedOn(POST, [entry(POST, { published_at: 'soon' })], today), null, 'no date that can be read');
-  assert.equal(releasedOn(POST, 'not a list', today), null);
+  assert.equal(releasedOn(POST, [], today, hashX), null, 'no schedule entry at all');
+  assert.equal(releasedOn(POST, [entry(POST, { status: 'scheduled' })], today, hashX), null, 'scheduled is not published, even after its date');
+  assert.equal(releasedOn(POST, [entry(POST, { status: 'scheduled', schedule_at: '2027-01-05T09:00:00-08:00', published_at: undefined })], today, hashX), null, 'the January queue');
+  assert.equal(releasedOn(POST, [entry(POST, { published_at: undefined })], today, hashX), null, 'marked published with no moment of publication: the planned time is not taken for it');
+  assert.equal(releasedOn(POST, [entry(POST, { published_at: '2026-12-27T13:00:00-08:00' })], today, hashX), null, 'an hour from now, though the same day in UTC');
+  assert.equal(releasedOn(POST, [entry(POST, { published_at: '2026-02-31T09:00:00Z' })], today, hashX), null, 'a day that does not exist');
+  assert.equal(releasedOn(POST, [entry(POST, { published_at: 20261220 })], today, hashX), null, 'a number is not a moment');
+  for (const status of ['held', 'failed', 'draft', 'PUBLISHED', undefined]) assert.equal(releasedOn(POST, [entry(POST, { status })], today, hashX), null, String(status));
+  assert.equal(releasedOn(POST, [entry(POST, { published_at: '2027-01-05T09:00:00-08:00' })], today, hashX), null, 'marked published but dated in the future');
+  assert.equal(releasedOn(POST, [entry(POST, { version: '0123456789ab' })], today, hashX), null, 'approval and publication of another version of the text');
+  assert.equal(releasedOn(POST, [entry(POST, { reviewed: null })], today, hashX), null, 'no approval on record');
+  assert.equal(releasedOn(POST, [entry(POST, { platform: 'linkedin' })], today, hashX), null, 'published as text on a network that does not carry the video');
+  assert.equal(releasedOn(POST, [entry({ ...POST, id: 'AG-SOC-999' })], today, hashX), null, 'another post\'s publication');
+  assert.equal(releasedOn(POST, [entry(POST, { published_at: 'soon' })], today, hashX), null, 'no date that can be read');
+  assert.equal(releasedOn(POST, 'not a list', today, hashX), null);
+  // the readback's proof: the post's own address on that network, and the hash of the file that went out
+  assert.equal(releasedOn(POST, [entry(POST, { permalink: undefined })], today, hashX), null, 'published with no public address of the post');
+  for (const permalink of ['http://www.instagram.com/reel/x/', 'https://www.instagram.com/', 'https://instagram.com.evil.example/reel/x/', 'https://www.tiktok.com/@a/video/1', 'javascript:alert(1)', 'https://user:pw@www.instagram.com/reel/x/'])
+    assert.equal(releasedOn(POST, [entry(POST, { permalink })], today, hashX), null, 'not this network\'s address of a post: ' + permalink);
+  assert.equal(releasedOn(POST, [entry(POST, { media_sha256: undefined })], today, hashX), null, 'no hash of what was published');
+  assert.equal(releasedOn(POST, [entry(POST, { media_sha256: '0'.repeat(64) })], today, hashX), null, 'another file was published than the one here');
+  assert.equal(releasedOn(POST, [entry(POST)], today, () => null), null, 'the file here cannot be hashed: nothing is released');
+  assert.equal(releasedOn(POST, [entry(POST)], today), null, 'no way to hash at all');
 });
 
 test('a released post: published, approved, this exact version, on a video network, dated today or earlier. Its date is the day it went public', () => {
-  assert.equal(releasedOn(POST, [entry(POST)], NOW), '2026-12-20');
-  assert.equal(releasedOn(POST, [entry(POST, { platform: 'tiktok', published_at: '2026-12-22T09:00:00-08:00' }), entry(POST, { platform: 'youtube', published_at: '2026-12-21T17:02:11Z' })], NOW), '2026-12-21', 'the earliest public day; published_at is used when recorded');
+  assert.equal(releasedOn(POST, [entry(POST)], NOW, hashX), '2026-12-20');
+  assert.equal(releasedOn(POST, [entry(POST, { platform: 'tiktok', permalink: 'https://www.tiktok.com/@inphox/video/123', published_at: '2026-12-22T09:00:00-08:00' }), entry(POST, { platform: 'youtube', permalink: 'https://youtu.be/abc123', published_at: '2026-12-21T17:02:11Z' })], NOW, hashX), '2026-12-21', 'the earliest public day; published_at is used when recorded');
 });
 
 test('the import: only released posts are added; what was public stays with its date; trouble changes nothing', () => {
@@ -128,7 +140,7 @@ test('the import: only released posts are added; what was public stays with its 
     assert.equal(importShorts(content, site, '2026-12-30T20:00:00Z'), null);
     assert.equal(list().length, 2);
     // and a second run with nothing new adds nothing twice
-    put([B], [entry(B, { published_at: '2026-12-28T09:00:00-08:00' }), entry(B, { platform: 'tiktok', published_at: '2026-12-28T09:00:00-08:00' })]);
+    put([B], [entry(B, { published_at: '2026-12-28T09:00:00-08:00' }), entry(B, { platform: 'tiktok', permalink: 'https://www.tiktok.com/@inphox/video/9', published_at: '2026-12-28T09:00:00-08:00' })]);
     assert.deepEqual(importShorts(content, site, '2026-12-30T20:00:00Z'), { kept: 2, added: 0, waiting: [], removed: [] });
 
     // the list file is there and cannot be read: an error, and the file is left exactly as it was (never an empty list)
