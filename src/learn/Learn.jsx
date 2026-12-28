@@ -10,6 +10,7 @@ import { renderMarkdown, wordCount } from './md.js';
 import { cachedGuide, loadGuide, cachedGlossary, loadGlossary } from './store.js';
 import { TEAM } from '../config.js';
 import DATES from './dates.json';
+import SHORTS_META from './shortsMeta.json';
 import '../site/site.css';
 
 // When a guide was published and last changed: scripts/lastmod.mjs records both (src/lastmod.json) and writes them to
@@ -84,7 +85,7 @@ export function LearnIndex() {
           <ul className="lx-cards">
             <li data-rv=""><a className="lx-card" href="/learn/glossary"><small>Reference</small><b>Used device glossary</b><span>Plain definitions of grading, lock, IMEI, erasure and trade-in terms, with sources.</span></a></li>
             {TOOLS.map(t => <li key={t.slug} data-rv=""><a className="lx-card" href={'/tools/' + t.slug}><small>Tool</small><b>{t.name}</b><span>{t.short}</span></a></li>)}
-            <li data-rv=""><a className="lx-card" href="/learn/videos"><small>Videos</small><b>Short videos</b><span>One point each on grading, listing and buying used devices, with the words written out and the source.</span></a></li>
+            {SHORTS_META.count > 0 ? <li data-rv=""><a className="lx-card" href="/learn/videos"><small>Videos</small><b>Short videos</b><span>One point each on grading, listing and buying used devices, with the words written out and the source.</span></a></li> : null}
             <li data-rv=""><a className="lx-card" href="/blog"><small>Blog</small><b>The inphox blog</b><span>Articles on requotes, erasure and the business of used devices.</span></a></li>
           </ul>
         </section>

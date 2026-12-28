@@ -122,7 +122,7 @@ const graphFor = r => {
     else if (page === 'learn/glossary') g.push(web('WebPage'), { '@type': 'DefinedTermSet', '@id': url + '#terms', name: 'Used device glossary', url, hasDefinedTerm: ssr.glossaryTerms().map(t => ({ '@type': 'DefinedTerm', name: t.name, description: t.short, url: url + '#' + t.id })) });
     // /learn/videos: each video with its file, its picture, the day it was added and what it says, so the words in a
     // video can be read without watching it.
-    else if (page === 'learn/videos') {
+    else if (page === 'learn/videos' && SHORTS.length) {
       g.push({ ...web('CollectionPage'), mainEntity: { '@type': 'ItemList', numberOfItems: SHORTS.length, itemListElement: SHORTS.map((v, i) => ({ '@type': 'ListItem', position: i + 1, item: {
         '@type': 'VideoObject', '@id': url + '#' + v.id.toLowerCase(), url: url + '#' + v.id.toLowerCase(), name: v.title, description: v.paragraphs[0],
         thumbnailUrl: SITE + '/assets/social/' + v.poster, contentUrl: SITE + '/assets/social/' + v.video, uploadDate: v.date + 'T00:00:00Z',

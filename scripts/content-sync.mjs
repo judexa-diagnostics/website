@@ -102,34 +102,57 @@ export function shortFromPost(q) {
     source: evidence.kind === 'source' ? evidence.ref : undefined, article: q.article, link: q.link };
 }
 
+const VIDEO_PLATFORMS = ['instagram', 'tiktok', 'youtube'];
+const DAY = /^\d{4}-\d{2}-\d{2}/;
+
 /**
- * Keeps src/learn/shorts.json: the short videos with their words, for the /learn/videos page. It reads the content
- * repository's social/queue.json as data (it runs nothing from that repository). A post is listed only when the video
- * and every card named after its current text are in public/assets/social/, and its record passes shortRecord. Each
- * video keeps the day it first appeared (`date`, which the page gives as the upload date). No queue, a queue that is
- * not a list, or no video at all: the list is left as it is (returns null), so a bad day never empties the page.
- * Returns { kept, skipped } otherwise.
+ * The day a post's video became public, or null. Default deny: having the file is not being released.
+ * A post counts as released only when the content repository's schedule (manifest/social-schedule.json) holds an entry
+ * that is all of: this post (source "queue:<id>"), this exact content version, on a network that takes the video,
+ * approved (`reviewed` names the pull request), recorded as `published` (never `scheduled`, `held` or `failed`), and
+ * dated today or earlier. The day is the entry's `published_at`, else its `schedule_at`. The earliest such day wins.
+ */
+export function releasedOn(q, schedule, today) {
+  if (!q || typeof q.id !== 'string' || !Array.isArray(schedule)) return null;
+  const version = postVersion(q);
+  const days = schedule.filter(e => e && e.source === 'queue:' + q.id && e.version === version && VIDEO_PLATFORMS.includes(e.platform)
+    && Number.isInteger(e.reviewed) && e.reviewed > 0 && e.status === 'published')
+    .map(e => String(e.published_at || e.schedule_at || '')).filter(d => DAY.test(d)).map(d => d.slice(0, 10)).filter(d => d <= today).sort();
+  return days[0] || null;
+}
+
+/**
+ * Keeps src/learn/shorts.json (the short videos with their words, for /learn/videos) and src/learn/shortsMeta.json
+ * (how many there are: the page exists only when there is at least one). It reads the content repository's
+ * social/queue.json and manifest/social-schedule.json as data and runs nothing from that repository.
+ * A post is added only when it is released (releasedOn), the video and every card named after its current text are in
+ * public/assets/social/, and its record passes shortRecord. Its date is the day it became public.
+ * A video already listed stays listed with its date while its files are here: what was public stays public, and a
+ * later edit of the post, a missing queue or a bad day never removes or empties anything. No queue or schedule that
+ * can be read: nothing is changed (returns null). Returns { kept, added, waiting } otherwise; `waiting` names posts
+ * not listed (not released, or a field failed its check).
  */
 export function importShorts(contentDir, siteRoot, today) {
-  const queue = path.join(contentDir, 'social', 'queue.json');
-  if (!fs.existsSync(queue)) return null;
-  let posts;
-  try { posts = JSON.parse(fs.readFileSync(queue, 'utf8')); } catch (e) { return null; }
-  if (!Array.isArray(posts)) return null;
+  const read = f => { try { return JSON.parse(fs.readFileSync(path.join(contentDir, f), 'utf8')); } catch (e) { return null; } };
+  const posts = read(path.join('social', 'queue.json')), plan = read(path.join('manifest', 'social-schedule.json'));
+  if (!Array.isArray(posts) || !plan || !Array.isArray(plan.scheduled)) return null;
   const file = path.join(siteRoot, 'src', 'learn', 'shorts.json'), social = path.join(siteRoot, 'public', 'assets', 'social');
+  const have = name => fs.existsSync(path.join(social, name));
   let before = [];
   try { before = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { /* first run */ }
-  const dates = new Map((Array.isArray(before) ? before : []).map(x => [x.video, x.date]));
-  const seen = new Set(), out = [], skipped = [];
+  const out = (Array.isArray(before) ? before : []).filter(x => x && typeof x.id === 'string' && have(String(x.video)) && have(String(x.poster)) && DAY.test(String(x.date)));
+  const listed = new Set(out.map(x => x.video)), ids = new Set(out.map(x => x.id)), waiting = [];
+  let added = 0;
   for (const q of posts) {
-    const rec = shortRecord(shortFromPost(q), name => fs.existsSync(path.join(social, name)));
-    if (!rec || seen.has(rec.id)) { skipped.push(String((q && q.id) || '?').slice(0, 60)); continue; }
-    seen.add(rec.id);
-    out.push({ ...rec, date: dates.get(rec.video) || today });
+    const day = releasedOn(q, plan.scheduled, today), rec = day ? shortRecord(shortFromPost(q), have) : null;
+    if (rec && listed.has(rec.video)) continue;
+    if (!rec || ids.has(rec.id)) { if (!(q && ids.has(q.id))) waiting.push(String((q && q.id) || '?').slice(0, 60)); continue; }
+    listed.add(rec.video); ids.add(rec.id); added++;
+    out.push({ ...rec, date: day });
   }
-  if (!out.length) return null;
   fs.writeFileSync(file, JSON.stringify(out, null, 1) + '\n');
-  return { kept: out.length, skipped };
+  fs.writeFileSync(path.join(siteRoot, 'src', 'learn', 'shortsMeta.json'), JSON.stringify({ count: out.length }) + '\n');
+  return { kept: out.length, added, waiting };
 }
 
 function main() {
@@ -160,8 +183,8 @@ function main() {
     // the video list never stops the pages from publishing: on any trouble the last good list stays
     try {
       const shorts = importShorts(dir, path.resolve(process.env.IMPORT_ROOT || '.'), new Date().toISOString().slice(0, 10));
-      if (shorts) console.log('content-sync: ' + shorts.kept + ' short video(s) listed in src/learn/shorts.json' + (shorts.skipped.length ? '; not listed (no video for the current text, or a field failed its check): ' + shorts.skipped.join(', ') : ''));
-      else console.log('content-sync: no video list read; src/learn/shorts.json left as it is');
+      if (shorts) console.log('content-sync: ' + shorts.kept + ' released short video(s) on /learn/videos (' + shorts.added + ' new); not released or not listable: ' + shorts.waiting.length);
+      else console.log('content-sync: the post queue or the schedule could not be read; the video list is left as it is');
     } catch (e) { console.error('content-sync: the video list was left as it is: ' + e.message); }
   } finally {
     if (tmp) fs.rmSync(tmp, { recursive: true, force: true });
