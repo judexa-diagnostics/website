@@ -1,5 +1,5 @@
 // /learn/videos shows the short videos posted to social networks with their words written out (src/learn/shorts.json,
-// kept by scripts/content-sync.mjs from the content repository's build/shorts.py). The list is checked field by field
+// kept by scripts/content-sync.mjs from the content repository's post queue and schedule, read as data). The list is checked field by field
 // before it is kept: the page builds file addresses and links from it.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -7,7 +7,7 @@ import { readFileSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { shortRecord, shortFromPost, postVersion, releasedOn, importShorts } from '../scripts/content-sync.mjs';
+import { shortRecord, shortFromPost, postVersion, releasedOn, withdrawn, importShorts } from '../scripts/content-sync.mjs';
 import { GUIDES } from '../src/learn/guides.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -45,8 +45,9 @@ const POST = { id: 'AG-SOC-900', category: 'product_education', text: 'A stock p
   take: 'Photograph the actual phone at intake.', evidence: { kind: 'source', ref: 'https://www.example.org/policy', authorized: true }, action: 'see_product', voice: 'company', platforms: ['linkedin'], link: '/autograding/itad' };
 
 test('the content version is the content repository\'s own: the real videos here are named after it', () => {
-  // sha256 of Python's json.dumps(sort_keys=True) of the six fields; this value was computed by the content repository's code
-  assert.equal(postVersion({ id: 'AG-SOC-007', text: 'x', platforms: ['linkedin'], voice: 'company', action: 'see_product', link: '/a' }).length, 12);
+  // sha256 of Python's json.dumps(sort_keys=True, ensure_ascii=False) of the six fields. The value below was computed
+  // that way, in Python, for this made-up post: accents, curly quotes, a dash, a no-break space, a line break, no article.
+  assert.equal(postVersion({ id: 'AG-SOC-900', text: 'Caf\u00e9 \u201cquotes\u201d \u2014 5\u00a0\u00b5m.\n\nSecond.', platforms: ['linkedin', 'instagram'], voice: 'company', action: 'see_product', link: '/a' }), 'f07bfe0dab92');
   assert.notEqual(postVersion(POST), postVersion({ ...POST, text: POST.text + ' ' }), 'any change to the text is another version');
   assert.notEqual(postVersion(POST), postVersion({ ...POST, link: '/autograding' }), 'so is a change of where it points');
   assert.equal(postVersion(POST), postVersion({ ...POST, category: 'other', take: 'x' }), 'fields outside the six do not count');
@@ -64,26 +65,31 @@ test('a post becomes a record with its own words: one paragraph per card, its ad
 });
 
 // one entry of the content repository's schedule for a post, as its pipeline writes it; `over` changes fields
-const entry = (q, over = {}) => ({ key: 'k', source: 'queue:' + q.id, platform: 'instagram', post_id: 'p1', schedule_at: '2026-12-20T09:00:00-08:00', status: 'published', version: postVersion(q), reviewed: 164, ...over });
+const entry = (q, over = {}) => ({ key: 'k', source: 'queue:' + q.id, platform: 'instagram', post_id: 'p1', schedule_at: '2026-12-20T09:00:00-08:00', published_at: '2026-12-20T09:03:10-08:00', status: 'published', version: postVersion(q), reviewed: 164, ...over });
+const NOW = '2026-12-27T20:00:00Z';
 
 test('worst case: default deny. Having the video file is not being released: queued for later, only scheduled, held, failed, unapproved or another version is never public', () => {
-  const today = '2026-12-27';
+  const today = NOW;
   assert.equal(releasedOn(POST, [], today), null, 'no schedule entry at all');
   assert.equal(releasedOn(POST, [entry(POST, { status: 'scheduled' })], today), null, 'scheduled is not published, even after its date');
-  assert.equal(releasedOn(POST, [entry(POST, { status: 'scheduled', schedule_at: '2027-01-05T09:00:00-08:00' })], today), null, 'the January queue');
+  assert.equal(releasedOn(POST, [entry(POST, { status: 'scheduled', schedule_at: '2027-01-05T09:00:00-08:00', published_at: undefined })], today), null, 'the January queue');
+  assert.equal(releasedOn(POST, [entry(POST, { published_at: undefined })], today), null, 'marked published with no moment of publication: the planned time is not taken for it');
+  assert.equal(releasedOn(POST, [entry(POST, { published_at: '2026-12-27T13:00:00-08:00' })], today), null, 'an hour from now, though the same day in UTC');
+  assert.equal(releasedOn(POST, [entry(POST, { published_at: '2026-02-31T09:00:00Z' })], today), null, 'a day that does not exist');
+  assert.equal(releasedOn(POST, [entry(POST, { published_at: 20261220 })], today), null, 'a number is not a moment');
   for (const status of ['held', 'failed', 'draft', 'PUBLISHED', undefined]) assert.equal(releasedOn(POST, [entry(POST, { status })], today), null, String(status));
-  assert.equal(releasedOn(POST, [entry(POST, { schedule_at: '2027-01-05T09:00:00-08:00' })], today), null, 'marked published but dated in the future');
+  assert.equal(releasedOn(POST, [entry(POST, { published_at: '2027-01-05T09:00:00-08:00' })], today), null, 'marked published but dated in the future');
   assert.equal(releasedOn(POST, [entry(POST, { version: '0123456789ab' })], today), null, 'approval and publication of another version of the text');
   assert.equal(releasedOn(POST, [entry(POST, { reviewed: null })], today), null, 'no approval on record');
   assert.equal(releasedOn(POST, [entry(POST, { platform: 'linkedin' })], today), null, 'published as text on a network that does not carry the video');
   assert.equal(releasedOn(POST, [entry({ ...POST, id: 'AG-SOC-999' })], today), null, 'another post\'s publication');
-  assert.equal(releasedOn(POST, [entry(POST, { schedule_at: 'soon' })], today), null, 'no date that can be read');
+  assert.equal(releasedOn(POST, [entry(POST, { published_at: 'soon' })], today), null, 'no date that can be read');
   assert.equal(releasedOn(POST, 'not a list', today), null);
 });
 
 test('a released post: published, approved, this exact version, on a video network, dated today or earlier. Its date is the day it went public', () => {
-  assert.equal(releasedOn(POST, [entry(POST)], '2026-12-27'), '2026-12-20');
-  assert.equal(releasedOn(POST, [entry(POST, { platform: 'tiktok', schedule_at: '2026-12-22T09:00:00-08:00' }), entry(POST, { platform: 'youtube', published_at: '2026-12-21T17:02:11Z' })], '2026-12-27'), '2026-12-21', 'the earliest public day; published_at is used when recorded');
+  assert.equal(releasedOn(POST, [entry(POST)], NOW), '2026-12-20');
+  assert.equal(releasedOn(POST, [entry(POST, { platform: 'tiktok', published_at: '2026-12-22T09:00:00-08:00' }), entry(POST, { platform: 'youtube', published_at: '2026-12-21T17:02:11Z' })], NOW), '2026-12-21', 'the earliest public day; published_at is used when recorded');
 });
 
 test('the import: only released posts are added; what was public stays with its date; trouble changes nothing', () => {
@@ -99,31 +105,55 @@ test('the import: only released posts are added; what was public stays with its 
     for (const q of [A, B, C, D]) draw(q);                        // E has no files
     writeFileSync(file, '[]\n');
 
-    assert.equal(importShorts(content, site, '2026-12-27'), null, 'no queue and no schedule: nothing read');
+    assert.equal(importShorts(content, site, NOW), null, 'no queue and no schedule: nothing read');
     writeFileSync(join(content, 'social/queue.json'), JSON.stringify([A]));
-    assert.equal(importShorts(content, site, '2026-12-27'), null, 'a queue but no schedule to say what is public: nothing is assumed');
+    assert.equal(importShorts(content, site, NOW), null, 'a queue but no schedule to say what is public: nothing is assumed');
     assert.deepEqual(list(), []);
 
     // A released; B only scheduled (already past its date); C queued for January; D published but its text was edited since; E released but its files are not here
     const Dedited = { ...D, text: D.text.replace('removed', 'taken down') };
-    put([A, B, C, Dedited, E], [entry(A), entry(B, { status: 'scheduled' }), entry(C, { status: 'scheduled', schedule_at: '2027-01-05T09:00:00-08:00' }), entry(D), entry(E)]);
-    assert.deepEqual(importShorts(content, site, '2026-12-27'), { kept: 1, added: 1, waiting: ['AG-SOC-901', 'AG-SOC-902', 'AG-SOC-903', 'AG-SOC-904'] });
+    put([A, B, C, Dedited, E], [entry(A), entry(B, { status: 'scheduled' }), entry(C, { status: 'scheduled', schedule_at: '2027-01-05T09:00:00-08:00', published_at: undefined }), entry(D), entry(E)]);
+    assert.deepEqual(importShorts(content, site, NOW), { kept: 1, added: 1, waiting: ['AG-SOC-901', 'AG-SOC-902', 'AG-SOC-903', 'AG-SOC-904'], removed: [] });
     assert.deepEqual(list().map(x => [x.id, x.date]), [['AG-SOC-900', '2026-12-20']]);
     assert.deepEqual(JSON.parse(readFileSync(meta, 'utf8')), { count: 1 });
 
     // later: A's text is edited in the queue (its old video is still what was published), B goes public
-    put([{ ...A, text: A.text + '\n\nMore.' }, B], [entry(A), entry(B, { schedule_at: '2026-12-28T09:00:00-08:00' })]);
-    assert.deepEqual(importShorts(content, site, '2026-12-29'), { kept: 2, added: 1, waiting: [] });
+    put([{ ...A, text: A.text + '\n\nMore.' }, B], [entry(A), entry(B, { published_at: '2026-12-28T09:00:00-08:00' })]);
+    assert.deepEqual(importShorts(content, site, '2026-12-29T20:00:00Z'), { kept: 2, added: 1, waiting: [], removed: [] });
     assert.deepEqual(list().map(x => [x.id, x.date]), [['AG-SOC-900', '2026-12-20'], ['AG-SOC-901', '2026-12-28']], 'A stays with its words and its day; B is added with its own');
     assert.equal(list()[0].paragraphs.length, 3, 'the public words are the published version, not the edit');
 
     // a bad day: an unreadable queue changes nothing
     writeFileSync(join(content, 'social/queue.json'), 'not json');
-    assert.equal(importShorts(content, site, '2026-12-30'), null);
+    assert.equal(importShorts(content, site, '2026-12-30T20:00:00Z'), null);
     assert.equal(list().length, 2);
     // and a second run with nothing new adds nothing twice
-    put([B], [entry(B, { schedule_at: '2026-12-28T09:00:00-08:00' }), entry(B, { platform: 'tiktok', schedule_at: '2026-12-28T09:00:00-08:00' })]);
-    assert.deepEqual(importShorts(content, site, '2026-12-30'), { kept: 2, added: 0, waiting: [] });
+    put([B], [entry(B, { published_at: '2026-12-28T09:00:00-08:00' }), entry(B, { platform: 'tiktok', published_at: '2026-12-28T09:00:00-08:00' })]);
+    assert.deepEqual(importShorts(content, site, '2026-12-30T20:00:00Z'), { kept: 2, added: 0, waiting: [], removed: [] });
+
+    // the list file is there and cannot be read: an error, and the file is left exactly as it was (never an empty list)
+    const good2 = readFileSync(file, 'utf8');
+    writeFileSync(file, good2.slice(0, 40));
+    assert.throws(() => importShorts(content, site, '2026-12-30T20:00:00Z'));
+    assert.equal(readFileSync(file, 'utf8'), good2.slice(0, 40), 'not overwritten');
+    writeFileSync(file, good2);
+
+    // an entry altered by hand is not kept on trust: markup in its words, a day that has not come, a file of another post
+    const [a0, b0] = list();
+    writeFileSync(file, JSON.stringify([{ ...a0, title: 'Hi <script>alert(1)</script>' }, { ...b0, date: '2027-06-01' }]));
+    assert.deepEqual(importShorts(content, site, '2026-12-30T20:00:00Z'), { kept: 1, added: 1, waiting: [], removed: ['AG-SOC-900', 'AG-SOC-901'] }, 'both dropped; B, still released, is added again from the schedule');
+    assert.deepEqual(list().map(x => [x.id, x.date]), [['AG-SOC-901', '2026-12-28']]);
+
+    // a takedown: the schedule cancels B on every network. It leaves the list, and the page with it
+    put([B], [entry(B, { status: 'cancelled' }), entry(B, { platform: 'tiktok', status: 'cancelled' })]);
+    assert.deepEqual(importShorts(content, site, '2026-12-31T20:00:00Z'), { kept: 0, added: 0, waiting: ['AG-SOC-901'], removed: ['AG-SOC-901'] });
+    assert.deepEqual(list(), []);
+    assert.deepEqual(JSON.parse(readFileSync(meta, 'utf8')), { count: 0 });
+    assert.ok(!existsSync(file + '.tmp'), 'no half-written file is left');
+    // cancelled on one network and still published on another is not a takedown
+    assert.equal(withdrawn('X', [{ source: 'queue:X', platform: 'tiktok', status: 'cancelled' }, { source: 'queue:X', platform: 'youtube', status: 'published' }]), false);
+    assert.equal(withdrawn('X', [{ source: 'queue:X', platform: 'linkedin', status: 'cancelled' }]), false, 'a text-only network says nothing about the video');
+    assert.equal(withdrawn('X', [{ source: 'queue:X', platform: 'tiktok', status: 'scheduled' }]), false, 'a new plan for an edited post is not a takedown');
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
