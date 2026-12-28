@@ -34,7 +34,11 @@ test('worst case: a link with a made-up topic or order opens the plain page, and
 test('the default is every guide, topic by topic in reading order, numbered guides in number order', () => {
   const list = find(LEARN, {}, DATES);
   assert.equal(list.length, LEARN.length);
-  assert.deepEqual([...new Set(list.map(x => x.topic))], TOPIC_ORDER.filter(t => LEARN.some(x => x.topic === t)));
+  // the known topics in their reading order, then any topic the order does not name yet (a new one from the content
+  // repository must not fail this test: the publishing run executes it)
+  const topics = [...new Set(list.map(x => x.topic))], known = topics.filter(t => TOPIC_ORDER.includes(t));
+  assert.deepEqual(known, TOPIC_ORDER.filter(t => LEARN.some(x => x.topic === t)));
+  assert.deepEqual(topics, [...known, ...topics.filter(t => !TOPIC_ORDER.includes(t))], 'unknown topics come after the known ones');
   const models = list.filter(x => x.topic === 'Grading by model').map(x => x.id);
   assert.deepEqual(models, [...models].sort(), 'M00, M01, ... M24');
   assert.equal(models[0], 'M00');

@@ -41,7 +41,8 @@ def card(kicker, headline, img, size=58, width=640):
     mask=Image.new('L',frame.size,0); ImageDraw.Draw(mask).rounded_rectangle([0,0,323,673],radius=40,fill=255)
     im.paste(frame,(810,60),mask)
     return im
-# the real app screen that goes with each topic
+# the real app screen that goes with each topic; a topic not named here yet (a new one from the content repository)
+# gets the device screen, so a new topic never stops the publishing run
 SCREEN={'Grading':'device-menu','Grading by model':'device-menu','Defects':'device-menu','Locks and IMEI':'quote-checks','Testing':'quote-checks',
 'Buying and selling':'buyer-offer','Erasure':'delivery-check','Compliance':'delivery-check','Comparisons':'analytics'}
 if 'guides' in sys.argv:
@@ -50,7 +51,7 @@ if 'guides' in sys.argv:
     for g in guides:
         # 'missing': draw only a guide that has no image yet (the publish workflow: another machine draws the same card with other bytes)
         if 'missing' in sys.argv and os.path.exists(f"{out}/guides/{g['slug']}.jpg"): continue
-        card(g['topic'], g['title'].split(':')[0] if len(g['title'])>52 else g['title'], SCREEN[g['topic']], size=50).save(f"{out}/guides/{g['slug']}.jpg",quality=82,optimize=True,progressive=True)
+        card(g['topic'], g['title'].split(':')[0] if len(g['title'])>52 else g['title'], SCREEN.get(g['topic'], 'device-menu'), size=50).save(f"{out}/guides/{g['slug']}.jpg",quality=82,optimize=True,progressive=True)
     keep={g['slug']+'.jpg' for g in guides}
     for f in os.listdir(out+'/guides'):
         if f not in keep: os.remove(out+'/guides/'+f)
