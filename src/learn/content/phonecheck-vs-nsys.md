@@ -21,7 +21,7 @@ Every Phonecheck and NSYS fact below comes from that vendor's own website, read 
 
 | | Phonecheck | NSYS | inphox |
 |---|---|---|---|
-| Price | Not listed on its site (demo request) | Autograding "$133/month". No price listed for other modules | Free plan, then $30, $150 or $500 a month |
+| Price | Not listed on its site (demo request) | Autograding "$133/month". No price listed for other modules | Free plan, then $30, $249 or $999 a month |
 | Free plan or trial | Not listed on its site | Free demonstration | Free plan, 25 device checks a month |
 | Functional tests | "80+ point diagnostics" | "60+ tests" for over 100 hardware defects | Functional test of each phone |
 | Devices tested | Phones, tablets, Macs, Windows PCs, Apple Watch, Galaxy Watch, AirPods | iOS and Android phones, tablets, Apple Watch, Mac | Phones |

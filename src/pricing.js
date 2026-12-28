@@ -120,12 +120,12 @@ export const pricing = {
     },
     {
       code: 'growth', name: 'Growth', hubCode: true, who: 'A busy shop or a few locations', highlight: true,
-      price: 150, checksIncluded: 1000, locations: 5, staff: 30,
+      price: 249, checksIncluded: 1000, locations: 5, staff: 30,
       adds: ADDS.growth, repairsAddon: 200
     },
     {
       code: 'max', name: 'Max', hubCode: true, who: 'Many locations, your own workflows',
-      price: 500, checksIncluded: 5000, locations: null, staff: null,
+      price: 999, checksIncluded: 4000, locations: null, staff: null,
       customOverage: true,
       // Chris 2026-11-06: Repairs is not included in any plan, Max too; one $200/month add-on on Basics, Growth and Max
       adds: ADDS.max, repairsAddon: 200

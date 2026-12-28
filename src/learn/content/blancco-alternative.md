@@ -51,7 +51,7 @@ So you will need a sales conversation to get a number. That is normal for enterp
 ## Who should pick inphox
 
 - **You buy and resell phones and erasure is one step.** In inphox the erasure certificate sits in the same record as the test results, lock checks, grade, bin location, price and invoice.
-- **You want a known price.** Free plan with 25 device checks a month, then $30, $150 or $500 a month.
+- **You want a known price.** Free plan with 25 device checks a month, then $30, $249 or $999 a month.
 - **You want cosmetic grading too.** inphox Autograding grades from photos and the grade lands in the same device record. Blancco's mobile page talks about battery-health scores for technical grading and says cosmetic grading can be paired with them. Blancco also offers an add-on called Blancco Circulate with AI-assisted cosmetic grading from photos taken on a phone or tablet.
 - **You run a US counter that reports purchases.** The Growth plan adds a driver's license scan and a compliance file for secondhand dealer reporting.
 
@@ -61,7 +61,7 @@ Our [security page](/security) explains how we handle device data.
 
 | | Blancco Mobile Diagnostics & Erasure | inphox Diagnostics |
 |---|---|---|
-| Price | Not published. Core, Pro and Pro-Scale say "Contact sales" | Free plan, then $30, $150 or $500 a month |
+| Price | Not published. Core, Pro and Pro-Scale say "Contact sales" | Free plan, then $30, $249 or $999 a month |
 | Pricing model | Events from a shared pool, tiers start at 1,000 events | Monthly plans, Autograding per photo |
 | Free trial or plan | 14-day free trial | Free plan, 25 device checks a month |
 | Erasure method | "Certified overwrites or certified resets" | Cryptographic erase |

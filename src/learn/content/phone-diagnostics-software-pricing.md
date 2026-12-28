@@ -8,7 +8,7 @@ We read each vendor's own website on December 21, 2026 and recorded only what th
 
 | Vendor and product | What it sells | Public price | Trial or free plan | Page checked |
 |---|---|---|---|---|
-| inphox Diagnostics | Testing, erasure, lock checks, inventory and selling | Free (25 device checks a month), $30, $150 or $500 a month | Free plan | inphox.net/pricing |
+| inphox Diagnostics | Testing, erasure, lock checks, inventory and selling | Free (25 device checks a month), $30, $249 or $999 a month | Free plan | inphox.net/pricing |
 | inphox Autograding | AI cosmetic grading from photos | 6 cents a photo, at most 10 cents a device on the starting tier, failed jobs not charged | $2.00 starting credit | inphox.net/autograding |
 | Phonecheck | Diagnostics, erasure, Device History Report, certification | Not published (demo request) | Not published | phonecheck.com |
 | NSYS Autograding | AI cosmetic grading from photos | "$133/month" | Free demonstration | nsysgroup.com/products/nsys-autograding |
@@ -44,7 +44,7 @@ You will see four main models in this market, and knowing which one a vendor use
 
 ### Monthly plan
 
-A fixed fee each month, sometimes per location. inphox Diagnostics ($30, $150 or $500 a month), NSYS Autograding ($133 a month) and RepairDesk ($99 or $149 a store per month) work this way. Ask what the plan includes, such as device checks, users and locations.
+A fixed fee each month, sometimes per location. inphox Diagnostics ($30, $249 or $999 a month), NSYS Autograding ($133 a month) and RepairDesk ($99 or $149 a store per month) work this way. Ask what the plan includes, such as device checks, users and locations.
 
 ### Per device or per event
 

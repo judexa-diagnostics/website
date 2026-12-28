@@ -10,7 +10,7 @@ NSYS Group sells a full set of modules for companies that handle used phones. It
 
 NSYS shows a price on its Autograding page, which lists "$133/month". Its diagnostics, erasure and robotics pages ask you to get a quote or book a demo.
 
-inphox covers testing, erasure, inventory and selling in inphox Diagnostics, and cosmetic grading in inphox Autograding. Every price is public. Diagnostics starts free with 25 device checks a month, then $30, $150 or $500 a month. Autograding is 6 cents a photo and at most 10 cents a device on the starting tier.
+inphox covers testing, erasure, inventory and selling in inphox Diagnostics, and cosmetic grading in inphox Autograding. Every price is public. Diagnostics starts free with 25 device checks a month, then $30, $249 or $999 a month. Autograding is 6 cents a photo and at most 10 cents a device on the starting tier.
 
 ## What NSYS does well
 
@@ -65,7 +65,7 @@ NSYS cells come from NSYS's own pages, checked December 21, 2026. "Not listed on
 
 | | NSYS | inphox |
 |---|---|---|
-| Diagnostics price | Not listed on its site (quote) | Free plan, then $30, $150 or $500 a month |
+| Diagnostics price | Not listed on its site (quote) | Free plan, then $30, $249 or $999 a month |
 | Cosmetic grading price | "$133/month" listed on the Autograding page | 6 cents a photo, at most 10 cents a device on the starting tier |
 | Diagnostics tests | "60+ tests" for over 100 hardware defects | Functional test of each phone |
 | Devices in diagnostics | iOS and Android phones, tablets, Apple Watch, Mac | Phones |

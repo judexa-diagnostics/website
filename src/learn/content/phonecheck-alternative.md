@@ -8,7 +8,7 @@ We read Phonecheck's own product pages on December 21, 2026 for every Phonecheck
 
 Phonecheck is one of the best known names in phone diagnostics. Its home page says more than 1 billion checks have run through it, and it shows logos of large companies such as Best Buy, Assurant and Ingram Micro. It sells through a demo request and we found no prices on its site.
 
-inphox is a smaller, newer company, and we are not trying to match Phonecheck feature for feature. What we offer is one system that follows a phone from intake to sale. We publish every plan on our pricing page, and you can start free with 25 device checks a month. Our paid plans are $30, $150 and $500 a month. We also make inphox Autograding, which grades cosmetic condition from photos taken with any phone camera.
+inphox is a smaller, newer company, and we are not trying to match Phonecheck feature for feature. What we offer is one system that follows a phone from intake to sale. We publish every plan on our pricing page, and you can start free with 25 device checks a month. Our paid plans are $30, $249 and $999 a month. We also make inphox Autograding, which grades cosmetic condition from photos taken with any phone camera.
 
 So the choice usually comes down to this. If you need the Phonecheck name, its test depth and its certification with marketplaces, pick Phonecheck. If you want one system for the whole job at a known price, look at inphox.
 
@@ -50,7 +50,7 @@ Pick Phonecheck if one or more of these is true for you:
 Pick inphox if these sound more like your shop:
 
 - **You want the whole device record in one place.** inphox keeps one record per device from intake to sale, with bin-level inventory, live secondary market pricing, an offers queue, repair tickets with automatic retest, shipping labels and invoices.
-- **You want the price first.** Every inphox plan is on our [pricing page](/pricing). The free plan has 25 device checks a month and paid plans are $30, $150 and $500 a month.
+- **You want the price first.** Every inphox plan is on our [pricing page](/pricing). The free plan has 25 device checks a month and paid plans are $30, $249 and $999 a month.
 - **You want cosmetic grading now, without buying a machine.** Autograding returns a 0 to 100 condition score and an A to D grade from photos taken with any phone camera. Phonecheck's own AI grading product, Loupe, is a bench unit that its page says is running with a first group of customers, with new customers on a waitlist.
 - **You want your own grading standard.** You set where each Autograding grade starts and ends on the 0 to 100 score, and when another seller shares an Autograding result with you, grade normalization converts it to your standard.
 - **You run a counter that has to report purchases.** The Growth plan includes a driver's license scan and a compliance file for secondhand dealer reporting.
@@ -61,7 +61,7 @@ Each Phonecheck cell comes from Phonecheck's own pages, checked December 21, 202
 
 | | Phonecheck | inphox |
 |---|---|---|
-| Price | Not listed on its site (demo request) | Free plan, then $30, $150 or $500 a month, all on inphox.net/pricing |
+| Price | Not listed on its site (demo request) | Free plan, then $30, $249 or $999 a month, all on inphox.net/pricing |
 | Free plan | Not listed on its site | Yes, 25 device checks a month |
 | Phone diagnostics | "80+ point" tests per phone and tablet | Functional test, many phones at once on one station |
 | Other device types in diagnostics | Macs, Windows PCs, Apple Watch, Galaxy Watch, AirPods | Phones in diagnostics. Autograding grades phones, tablets, laptops and watches |
@@ -99,7 +99,7 @@ To see these checks run on your own devices, [ask for an inphox Diagnostics demo
 We found no prices on Phonecheck's site. It offers a "Request a demo" form. We checked its home, diagnostics, data eraser and certification pages on December 21, 2026 and found no price on any of them.
 
 ### Is there a Phonecheck alternative with a free plan?
-Yes. inphox has a free plan with 25 device checks a month and paid plans at $30, $150 and $500 a month, all listed on inphox.net/pricing. Some other vendors offer trials, such as Blancco's 14-day trial of its mobile diagnostics and erasure.
+Yes. inphox has a free plan with 25 device checks a month and paid plans at $30, $249 and $999 a month, all listed on inphox.net/pricing. Some other vendors offer trials, such as Blancco's 14-day trial of its mobile diagnostics and erasure.
 
 ### Does Phonecheck do AI cosmetic grading?
 Phonecheck has an AI vision grading product called Loupe. Its page describes a bench unit where the phone sits on a pedestal, and says Loupe is running with a first group of customers while new customers join a waitlist. We found no price or launch date on that page.
