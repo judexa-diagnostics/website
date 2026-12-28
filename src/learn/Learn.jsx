@@ -53,18 +53,24 @@ function Finder({ page, items }) {
   // read once, when the page opens (the build has no window: it renders the plain list)
   const [state, setState] = useState(() => (typeof window === 'undefined' ? { q: '', topic: '', sort: 'topic' } : readQuery(window.location.search, items)));
   const box = useRef(null);
+  // The articles' own words, so a search reads the text and not only the titles. Fetched the first time someone uses
+  // the search box (or opens a link that already holds a search); until it arrives, titles and descriptions answer.
+  const [index, setIndex] = useState(null);
+  const asked = useRef(false);
+  const loadIndex = () => { if (asked.current) return; asked.current = true; import('virtual:learn-words').then(m => setIndex(m.default), () => {}); };
+  useEffect(() => { if (state.q) loadIndex(); }, []);
   const change = patch => {
     const next = { ...state, ...patch };
     setState(next);
     try { window.history.replaceState(window.history.state, '', window.location.pathname + writeQuery(next) + window.location.hash); } catch (e) { /* the list still narrows */ }
   };
-  const topics = topicsOf(items), shown = find(items, state, DATES), plainList = isDefault(state);
+  const topics = topicsOf(items), shown = find(items, state, DATES, index), plainList = isDefault(state);
   const noun = page === 'blog' ? 'articles' : 'guides';
   return (
     <section className="nx-wrap nx-sec" aria-label="Articles">
       <form className="lx-find" role="search" action={'/' + page} method="get" onSubmit={e => e.preventDefault()}>
         <div className="lx-find-row">
-          <input ref={box} className="lx-find-q" type="search" name="q" value={state.q} onChange={e => change({ q: e.target.value })} placeholder={'Search the ' + noun} aria-label={'Search the ' + noun} autoComplete="off" enterKeyHint="search" maxLength={80} />
+          <input ref={box} className="lx-find-q" type="search" name="q" value={state.q} onFocus={loadIndex} onChange={e => { loadIndex(); change({ q: e.target.value }); }} placeholder={'Search the ' + noun} aria-label={'Search the ' + noun} autoComplete="off" enterKeyHint="search" maxLength={80} />
           <label className="lx-find-sort"><span>Sort</span>
             <select name="sort" value={state.sort} onChange={e => change({ sort: e.target.value })}>
               {SORTS.map(([k, name]) => <option key={k} value={k}>{name}</option>)}

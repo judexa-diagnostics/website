@@ -36,19 +36,21 @@ export function inOrder(items) {
   }).map(x => x.g);
 }
 
-const plain = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9+#*]+/g, ' ').trim();
+export const plain = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9+#*]+/g, ' ').trim();
 /** The words of a search, lower case, at most eight (a pasted paragraph is not a search). */
 export const wordsOf = q => plain(q).split(' ').filter(Boolean).slice(0, 8);
 
 // How well a guide answers the words: every word must start a word somewhere in it ("crack" finds "cracked", "se" does
-// not find "resale"); a word in the title counts most.
-function score(g, words) {
+// not find "resale"). A word in the title counts most, then the description and topic, then the guide's own text
+// (`body`: its distinct words, from words.js; absent until the index has loaded, and then only the first two count).
+function score(g, words, body) {
   const title = ' ' + plain(g.title) + ' ' + plain(g.h1) + ' ', rest = ' ' + plain(g.description) + ' ' + plain(g.topic) + ' ';
   let s = 0;
   for (const w of words) {
     if (title.includes(' ' + w + ' ')) s += 8;
     else if (title.includes(' ' + w)) s += 6;
     else if (rest.includes(' ' + w)) s += 2;
+    else if (body && body.includes(' ' + w)) s += 1;
     else return 0;
   }
   return s;
@@ -59,8 +61,9 @@ function score(g, words) {
  * @param items  the guides of this page (all of /learn, or all of /blog)
  * @param state  { q, topic, sort }: search text, one topic or '', and 'topic' | 'new' | 'az'
  * @param dates  path -> [published, updated] (src/learn/dates.json); a guide with no date sorts last under 'new'
+ * @param index  slug -> the guide's words (words.js), or nothing: then only titles, descriptions and topics are searched
  */
-export function find(items, state = {}, dates = {}) {
+export function find(items, state = {}, dates = {}, index = null) {
   const words = wordsOf(state.q), sort = SORT_KEYS.includes(state.sort) ? state.sort : 'topic';
   // something was typed but none of it is a word we can look for ("!!!", another script): that matches nothing
   if (String(state.q || '').trim() && !words.length) return [];
@@ -69,7 +72,7 @@ export function find(items, state = {}, dates = {}) {
   const pos = new Map(list.map((g, i) => [g, i]));
   let scores = null;
   if (words.length) {
-    scores = new Map(list.map(g => [g, score(g, words)]));
+    scores = new Map(list.map(g => [g, score(g, words, index && index[g.slug])]));
     list = list.filter(g => scores.get(g) > 0);
   }
   const day = g => (dates[g.path] && (dates[g.path][0] || dates[g.path][1])) || '';
