@@ -1,6 +1,6 @@
 // Checks the live site the way a search engine meets it: every URL in https://www.inphox.net/sitemap.xml must answer 200,
 // name itself as canonical, not say noindex, and have a title and a description. Then a small crawl from those pages:
-// robots.txt, one title / H1 / canonical per page, duplicate titles and descriptions, JSON-LD, hreflang, lastmod, internal
+// robots.txt (named search and answer engine crawlers too), llms.txt, one title / H1 / canonical per page, duplicate titles and descriptions, JSON-LD, hreflang, lastmod, internal
 // links, a made-up address (must be a 404) and the other addresses of the home page (must redirect in one hop).
 //   node scripts/url-monitor.mjs              check production
 //   node scripts/url-monitor.mjs --json FILE  also write the result (one row per URL) for the publishing manifest
@@ -111,6 +111,37 @@ export function judgeRobots(text, sitemapUrl) {
   const problems = [];
   if (whole('disallow') && !whole('allow')) problems.push('disallows the whole site for all crawlers');
   if (!sitemaps.includes(sitemapUrl)) problems.push('does not name the sitemap ' + sitemapUrl);
+  return problems;
+}
+
+// The crawlers of the search and answer engines the site wants to be read by (robots.txt names them on purpose).
+export const ANSWER_ENGINES = ['Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Google-Extended'];
+
+/** The crawlers of ANSWER_ENGINES that robots.txt keeps out of the whole site: by their own group, else by the one for all. */
+export function closedToAnswerEngines(text) {
+  const groups = new Map();
+  let agents = [], inRules = false;
+  for (const line of text.split(/\r?\n/)) {
+    const m = /^\s*([a-z-]+)\s*:\s*(.*?)\s*$/i.exec(line.replace(/#.*/, ''));
+    if (!m) continue;
+    const key = m[1].toLowerCase(), value = m[2];
+    if (key === 'user-agent') { if (inRules) { agents = []; inRules = false; } agents.push(value.toLowerCase()); }
+    else if (key === 'allow' || key === 'disallow') { inRules = true; for (const a of agents) groups.set(a, [...(groups.get(a) || []), [key, value]]); }
+  }
+  const shut = rules => { const whole = k => rules.some(([key, v]) => key === k && (v === '/' || v === '/*')); return whole('disallow') && !whole('allow'); };
+  return ANSWER_ENGINES.filter(name => { const own = groups.get(name.toLowerCase()); return shut(own || groups.get('*') || []); });
+}
+
+/** llms.txt, the plain list of pages for answer engines: it must start with a "# " title line, and every address it names
+ *  on this site must be a page of the sitemap (a page taken down must not stay recommended). Returns problems. */
+export function judgeLlms(text, site, listed) {
+  const problems = [];
+  if (!/^# \S/.test(text.trimStart())) problems.push('does not start with a "# " title line');
+  const named = [...new Set([...text.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map(m => m[1]))];
+  const ours = named.filter(u => URL.canParse(u) && new URL(u).origin === site);
+  if (!ours.length) problems.push('names no page of this site');
+  const gone = ours.filter(u => !listed.has(u.replace(/#.*$/, '')));
+  if (gone.length) problems.push(`names ${gone.length} address(es) that are not in the sitemap: ${gone.slice(0, 5).join(', ')}${gone.length > 5 ? ', ...' : ''}`);
   return problems;
 }
 
@@ -256,7 +287,13 @@ export async function crawl({ base, limits = {}, variants } = {}) {
     return finish(null, true);
   }
   if (robots.status !== 200) add('error', 'robots', site + '/robots.txt', 'answers ' + (robots.status || robots.error));
-  else for (const p of judgeRobots(robots.text, site + '/sitemap.xml')) add('error', 'robots', site + '/robots.txt', p);
+  else {
+    const said = judgeRobots(robots.text, site + '/sitemap.xml');
+    for (const p of said) add('error', 'robots', site + '/robots.txt', p);
+    // shut to everyone is said once, above; this names a search or answer engine shut out on its own
+    const shut = said.some(p => p.startsWith('disallows the whole site')) ? [] : closedToAnswerEngines(robots.text);
+    if (shut.length) add('error', 'answer-engines', site + '/robots.txt', 'keeps out ' + shut.join(', '));
+  }
   if (map.status !== 200) {
     add('error', 'sitemap', site + '/sitemap.xml', 'answers ' + (map.status || map.error));
     return finish(null);
@@ -288,6 +325,15 @@ export async function crawl({ base, limits = {}, variants } = {}) {
   }
   if (rows.length && !pages.length && rows.every(r => !r.status)) return finish(rows, true);
   findings.push(...findDuplicates(pages));
+
+  // The list of pages for answer engines, after the pages themselves (they come first in the budget). One request; a
+  // missing or stale list is a warning, not a failed run. Not asked when the sitemap lists nothing to compare it with.
+  if (entries.length) {
+    const llms = await get(site + '/llms.txt', true);
+    if (llms.skipped) { /* the limit was reached: said once, by cut-short */ }
+    else if (llms.status !== 200) add('warning', 'answer-engines', site + '/llms.txt', 'answers ' + (llms.status || llms.error));
+    else for (const p of judgeLlms(llms.text, site, listed)) add('warning', 'answer-engines', site + '/llms.txt', p);
+  }
 
   // Other addresses first: they are few, so the link check can not use up the budget before them.
   const others = [

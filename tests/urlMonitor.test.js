@@ -9,7 +9,7 @@ import { mkdtempSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, checkBase, crawl, judgeRobots, parsePage, summaryMarkdown } from '../scripts/url-monitor.mjs';
+import { SITE, checkBase, crawl, judgeRobots, closedToAnswerEngines, judgeLlms, parsePage, summaryMarkdown } from '../scripts/url-monitor.mjs';
 
 const script = join(dirname(fileURLToPath(import.meta.url)), '..', 'scripts', 'url-monitor.mjs');
 const PATHS = ['/', '/es', '/about'];
@@ -36,6 +36,7 @@ async function withSite(change, run) {
   await new Promise(done => server.listen(0, '127.0.0.1', done));
   const base = `http://127.0.0.1:${server.address().port}`;
   routes['/robots.txt'] = { body: `User-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n` };
+  routes['/llms.txt'] = { body: `# The site\n\n- [Home](${base}/): the home page\n` };
   routes['/sitemap.xml'] = { body: `<urlset>${PATHS.map(p => `<url><loc>${base + p}</loc><lastmod>2026-12-01</lastmod></url>`).join('')}</urlset>` };
   for (const p of PATHS) routes[p] = { body: pageHtml(base, p) };
   routes['/es/'] = { status: 308, headers: { location: '/es' } };
@@ -232,6 +233,27 @@ describe('the site as a whole', () => {
     assert.equal(broken.crawl.outcome, 'problems');
     assert.equal(broken.rows, null);
     assert.deepEqual((await crawlOf(routes => { routes['/sitemap.xml'].body = '<urlset></urlset>'; })).lines, ['error sitemap /sitemap.xml: lists no pages']);
+  });
+
+  test('search and answer engines: a named crawler shut out is an error; a missing or stale llms.txt is a warning', async () => {
+    const end = '\nSitemap: https://x.example/sitemap.xml';
+    assert.deepEqual(closedToAnswerEngines('User-agent: *\nAllow: /' + end), []);
+    assert.deepEqual(closedToAnswerEngines('User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /' + end), ['GPTBot']);
+    assert.deepEqual(closedToAnswerEngines('User-agent: gptbot\nUser-agent: ClaudeBot\nDisallow: /*' + end), ['GPTBot', 'ClaudeBot'], 'names are matched in any case, a shared group counts for each');
+    assert.deepEqual(closedToAnswerEngines('User-agent: *\nDisallow: /\n\nUser-agent: GPTBot\nAllow: /' + end).includes('GPTBot'), false, 'its own group wins over the one for all');
+    assert.deepEqual(closedToAnswerEngines('User-agent: GPTBot\nDisallow: /private' + end), [], 'a closed folder is not the whole site');
+    const shut = await crawlOf(routes => { routes['/robots.txt'].body += '\nUser-agent: PerplexityBot\nDisallow: /\n'; });
+    assert.deepEqual(shut.lines, ['error answer-engines /robots.txt: keeps out PerplexityBot']);
+    assert.equal(shut.crawl.outcome, 'problems');
+    const none = await crawlOf(routes => { delete routes['/llms.txt']; });
+    assert.deepEqual(none.lines, ['warning answer-engines /llms.txt: answers 404']);
+    assert.equal(none.crawl.errors, 0, 'a warning does not fail the run');
+    const stale = await crawlOf((routes, base) => { routes['/llms.txt'].body += '- [Gone](' + base + '/taken-down): old\n- [Elsewhere](https://elsewhere.example/x): not ours\n'; });
+    assert.deepEqual(stale.lines, ['warning answer-engines /llms.txt: names 1 address(es) that are not in the sitemap: /taken-down']);
+    const S = 'https://x.example', listed = new Set([S + '/', S + '/a']);
+    assert.deepEqual(judgeLlms('# T\n- [A](' + S + '/a)', S, listed), []);
+    assert.deepEqual(judgeLlms('no title\n- [A](' + S + '/a)', S, listed), ['does not start with a "# " title line']);
+    assert.deepEqual(judgeLlms('# T\nnothing here', S, listed), ['names no page of this site']);
   });
 
   test('a sitemap URL on another host is an error and is not fetched', async () => {
