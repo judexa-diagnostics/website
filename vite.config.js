@@ -1,6 +1,10 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { leadActionFor } from './src/config.js';
+import { wordsIndex } from './src/learn/words.js';
 
 // Stable code at the start of the refusal, for tests and for anyone searching a failed deploy's log.
 const LEAD_ENDPOINT_MISSING = 'LEAD_ENDPOINT_MISSING';
@@ -25,11 +29,26 @@ function refuseBuildWithoutLeadEndpoint() {
   };
 }
 
+/** The module "virtual:learn-words": every guide's distinct words (src/learn/words.js), read from src/learn/content/
+ *  when the site is built, so the Learn search covers the articles' text and a new article needs no list to join it. */
+function learnWords() {
+  const ID = 'virtual:learn-words', dir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'src', 'learn', 'content');
+  return {
+    name: 'inphox-learn-words',
+    resolveId(id) { return id === ID ? '\0' + ID : null; },
+    load(id) {
+      if (id !== '\0' + ID) return null;
+      const files = Object.fromEntries(fs.readdirSync(dir).filter(f => f.endsWith('.md')).sort().map(f => [f, fs.readFileSync(path.join(dir, f), 'utf8')]));
+      return 'export default ' + JSON.stringify(wordsIndex(files)) + ';';
+    },
+  };
+}
+
 // No <noscript> copy of the plans: scripts/prerender.mjs writes every page's real words (the plans on /pricing) into
 // its HTML, so a crawler or a browser with JavaScript off already reads them. The old <noscript> block put a second
 // <h1> and the whole plan list on every one of the 46 pages (2026-11-27).
 export default defineConfig({
-  plugins: [react(), refuseBuildWithoutLeadEndpoint()],
+  plugins: [react(), refuseBuildWithoutLeadEndpoint(), learnWords()],
   // Absolute asset paths: pages are real paths now (/about), so assets must not resolve relative to the page.
   base: '/',
 });

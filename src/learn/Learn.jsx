@@ -1,6 +1,6 @@
 // /learn (guides + glossary + tools), /blog, each guide or post, and /learn/glossary.
 // Guides are imported from the content repo (scripts/import-content.mjs) and rendered from Markdown (md.js).
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Crumbs, CtaBand, useReveal } from '../site/ui.jsx';
 import { GUIDES } from './guides.js';
 import { TRY_FREE, API_BOX } from './cta.js';
@@ -10,6 +10,7 @@ import { renderMarkdown, wordCount } from './md.js';
 import { cachedGuide, loadGuide, cachedGlossary, loadGlossary } from './store.js';
 import { TEAM } from '../config.js';
 import DATES from './dates.json';
+import { SORTS, CLEARED, topicsOf, inOrder, view, pickTopic, readQuery, writeQuery } from './find.js';
 import '../site/site.css';
 
 // When a guide was published and last changed: scripts/lastmod.mjs records both (src/lastmod.json) and writes them to
@@ -37,11 +38,84 @@ export const buttonOf = (g, spot) => g.path.slice(1) + '-' + spot;
  *  can stand between them. An article with no section heading is all opening. */
 export const openingOf = html => { const i = html.indexOf('<h2'); return i < 0 ? [html, ''] : [html.slice(0, i), html.slice(i)]; };
 
-// the topics of a list of guides, in the order they first appear
-const topicsOf = items => [...new Set(items.map(g => g.topic))];
-
 // what a guide links to at its end: its own topic first, then the rest, twelve at most
 export const related = g => [...GUIDES.filter(x => x.slug !== g.slug && x.topic === g.topic), ...GUIDES.filter(x => x.topic !== g.topic)].slice(0, 12);
+
+const topicId = t => 't-' + t.toLowerCase().replace(/[^a-z]+/g, '-');
+const Card = ({ g }) => (
+  <li><a className="lx-card" href={g.path}><img className="lx-card-pic" src={'/assets/og/guides/' + g.slug + '.jpg'} alt={g.title} width="1200" height="630" loading="lazy" decoding="async" /><small>{g.topic}</small><b>{g.title}</b><span>{g.description}</span></a></li>
+);
+
+// The list of a hub page with its finder: search words, one topic, an order (find.js). The page as built, and with
+// scripts off, is the whole list topic by topic; a search or a filter only narrows what is already there. The state
+// lives in the address (?q=, ?topic=, ?sort=), so a filtered list can be linked and Back returns to it.
+function Finder({ page, items }) {
+  // read once, when the page opens (the build has no window: it renders the plain list)
+  const [state, setState] = useState(() => (typeof window === 'undefined' ? { q: '', topic: '', sort: 'topic' } : readQuery(window.location.search, items)));
+  const box = useRef(null);
+  // The articles' own words, so a search reads the text and not only the titles. Fetched the first time someone uses
+  // the search box (or opens a link that already holds a search); until it arrives, titles and descriptions answer.
+  // `words` says where that fetch stands (find.js view): while it is on its way an empty result reads "Searching", not
+  // "Nothing matches"; if it fails (offline, or a file from before a new release) the page says titles only were
+  // searched and the next keystroke tries again.
+  const [index, setIndex] = useState(null);
+  const [words, setWords] = useState('idle');
+  const asked = useRef(false);
+  const loadIndex = () => {
+    if (asked.current) return;
+    asked.current = true; setWords('loading');
+    import('virtual:learn-words').then(m => { setIndex(m.default); setWords('ready'); }, () => { asked.current = false; setWords('failed'); });
+  };
+  useEffect(() => { if (state.q) loadIndex(); }, []);
+  // The Learn link in the menu, pressed while the list is filtered, and Back and Forward between two filtered addresses,
+  // leave this component in place: read the address again (SiteLogic.goto announces the first).
+  useEffect(() => {
+    const again = () => setState(readQuery(window.location.search, items));
+    window.addEventListener('popstate', again); window.addEventListener('inphox:nav', again);
+    return () => { window.removeEventListener('popstate', again); window.removeEventListener('inphox:nav', again); };
+  }, []);
+  const change = patch => {
+    const next = { ...state, ...patch };
+    setState(next);
+    try { window.history.replaceState(window.history.state, '', window.location.pathname + writeQuery(next) + window.location.hash); } catch (e) { /* the list still narrows */ }
+  };
+  const topics = topicsOf(items), { kind, shown, titlesOnly } = view(items, state, DATES, index, words), plainList = kind === 'plain';
+  const noun = page === 'blog' ? 'articles' : 'guides';
+  return (
+    <section className="nx-wrap nx-sec" aria-label="Articles">
+      <form className="lx-find" role="search" action={'/' + page} method="get" onSubmit={e => e.preventDefault()}>
+        <div className="lx-find-row">
+          <input ref={box} className="lx-find-q" type="search" name="q" value={state.q} onFocus={loadIndex} onChange={e => { loadIndex(); change({ q: e.target.value }); }} placeholder={'Search the ' + noun} aria-label={'Search the ' + noun} autoComplete="off" enterKeyHint="search" maxLength={80} />
+          <label className="lx-find-sort"><span>Sort</span>
+            <select name="sort" value={state.sort} onChange={e => change({ sort: e.target.value })}>
+              {SORTS.map(([k, name]) => <option key={k} value={k}>{name}</option>)}
+            </select>
+          </label>
+        </div>
+        {topics.length > 1 ? (
+          <div className="lx-find-topics" role="group" aria-label="Topic">
+            <button type="button" aria-pressed={!state.topic} onClick={() => change(pickTopic(state, ''))}>{'All'}<i>{items.length}</i></button>
+            {topics.map(t => <button key={t.topic} type="button" aria-pressed={state.topic === t.topic} onClick={() => change(pickTopic(state, t.topic))}>{t.topic}<i>{t.count}</i></button>)}
+          </div>
+        ) : null}
+        <p className="lx-find-n" role="status">{kind === 'searching' ? 'Searching the ' + noun + '…' : (shown.length === items.length ? items.length + ' ' + noun : shown.length + ' of ' + items.length + ' ' + noun) + (titlesOnly ? '. Only titles and descriptions were searched: the full text did not load.' : '')}</p>
+      </form>
+      {plainList ? topics.map(t => (
+        <div key={t.topic} style={{ marginBottom: '2.5rem' }}>
+          {topics.length > 1 ? <h2 className="nx-h3" id={topicId(t.topic)}>{t.topic}</h2> : null}
+          <ul className="lx-cards">{inOrder(items).filter(g => g.topic === t.topic).map(g => <Card key={g.path} g={g} />)}</ul>
+        </div>
+      )) : shown.length ? (
+        <ul className="lx-cards">{shown.map(g => <Card key={g.path} g={g} />)}</ul>
+      ) : kind === 'searching' ? null : (
+        <div className="lx-find-none">
+          <p><b>{'Nothing matches that.'}</b>{' Try fewer words or another topic, or look the word up in the '}<a href="/learn/glossary">glossary</a>{'.'}</p>
+          <button type="button" className="ix-btn" onClick={() => { change(CLEARED); if (box.current) box.current.focus(); }}>{'Show all ' + noun}</button>
+        </div>
+      )}
+    </section>
+  );
+}
 
 function Hub({ page, kicker, h1, lead, items, extra }) {
   const ref = useReveal();
@@ -57,16 +131,7 @@ function Hub({ page, kicker, h1, lead, items, extra }) {
           </div>
         </div>
       </header>
-      <section className="nx-wrap nx-sec" aria-label="Articles">
-        {topicsOf(items).map(t => (
-          <div key={t} style={{ marginBottom: '2.5rem' }}>
-            {topicsOf(items).length > 1 ? <h2 className="nx-h3" id={'t-' + t.toLowerCase().replace(/[^a-z]+/g, '-')}>{t}</h2> : null}
-            <ul className="lx-cards">
-              {items.filter(g => g.topic === t).map(g => <li key={g.path} data-rv=""><a className="lx-card" href={g.path}><img className="lx-card-pic" src={'/assets/og/guides/' + g.slug + '.jpg'} alt={g.title} width="1200" height="630" loading="lazy" decoding="async" /><small>{g.topic}</small><b>{g.title}</b><span>{g.description}</span></a></li>)}
-            </ul>
-          </div>
-        ))}
-      </section>
+      <Finder page={page} items={items} />
       {extra}
       <CtaBand via={page + '-close'} />
     </div>
