@@ -172,16 +172,16 @@
   "hash": "44ee483a1ccf076b"
  },
  "/learn": {
-  "date": "2026-12-22",
-  "hash": "af2ad0eb16972a1a"
+  "date": "2027-01-01",
+  "hash": "3c4f66180834b1ed"
  },
  "/learn/glossary": {
   "date": "2026-12-22",
   "hash": "a5c5f166986e2be2"
  },
  "/blog": {
-  "date": "2026-12-21",
-  "hash": "bb0d36cdc0dcb4db"
+  "date": "2027-01-01",
+  "hash": "c6e156c791584199"
  },
  "/learn/phone-grading-scale": {
   "date": "2026-12-22",
@@ -209,8 +209,8 @@
   "published": "2026-12-18"
  },
  "/blog/factory-reset-vs-data-erasure": {
-  "date": "2026-12-22",
-  "hash": "684fd5b9f79f4333",
+  "date": "2027-01-01",
+  "hash": "fbed64f9cd9c9883",
   "published": "2026-12-18"
  },
  "/blog/why-trade-in-requotes-happen": {
@@ -304,128 +304,128 @@
   "published": "2026-12-21"
  },
  "/learn/phone-defect-library": {
-  "date": "2026-12-22",
-  "hash": "7b05e3af1c651c93",
+  "date": "2027-01-01",
+  "hash": "1e36c80e4abbb3fb",
   "published": "2026-12-21"
  },
  "/learn/screen-scratches-micro-vs-deep": {
-  "date": "2026-12-22",
-  "hash": "297c6428ef8c2231",
+  "date": "2027-01-01",
+  "hash": "ab55d8743fcf4ca7",
   "published": "2026-12-21"
  },
  "/learn/hairline-crack": {
-  "date": "2026-12-22",
-  "hash": "3840fe1a2e0ca4dc",
+  "date": "2027-01-01",
+  "hash": "f99c444bed00ca2e",
   "published": "2026-12-21"
  },
  "/learn/cracked-back-glass": {
-  "date": "2026-12-22",
-  "hash": "4c6f31e494203028",
+  "date": "2027-01-01",
+  "hash": "19eb27d38e97df42",
   "published": "2026-12-21"
  },
  "/learn/frame-dents-and-chips": {
-  "date": "2026-12-22",
-  "hash": "5bbff8de0171a8be",
+  "date": "2027-01-01",
+  "hash": "be6d983eaf58f13b",
   "published": "2026-12-21"
  },
  "/learn/bent-frame": {
-  "date": "2026-12-22",
-  "hash": "b390de82ff9d805e",
+  "date": "2027-01-01",
+  "hash": "d31475f6f2104240",
   "published": "2026-12-21"
  },
  "/learn/camera-lens-scratches-and-cracks": {
-  "date": "2026-12-22",
-  "hash": "96a401797d0da0fd",
+  "date": "2027-01-01",
+  "hash": "61c14aeea2169860",
   "published": "2026-12-21"
  },
  "/learn/oled-burn-in": {
-  "date": "2026-12-22",
-  "hash": "354dde0b51d5ee01",
+  "date": "2027-01-01",
+  "hash": "4afb68e80ae5f516",
   "published": "2026-12-21"
  },
  "/learn/lcd-backlight-bleed-and-clouding": {
-  "date": "2026-12-22",
-  "hash": "3c665d37f5bb14b3",
+  "date": "2027-01-01",
+  "hash": "45485651d8cfc7b4",
   "published": "2026-12-21"
  },
  "/learn/dead-and-stuck-pixels": {
-  "date": "2026-12-22",
-  "hash": "ae85e7d3260ee5c0",
+  "date": "2027-01-01",
+  "hash": "edd2a0d9eacfe0e3",
   "published": "2026-12-21"
  },
  "/learn/oled-green-pink-lines": {
-  "date": "2026-12-22",
-  "hash": "a815a7c07fa41f91",
+  "date": "2027-01-01",
+  "hash": "ce2434ae14bd42fd",
   "published": "2026-12-21"
  },
  "/learn/pressure-marks-white-spots": {
-  "date": "2026-12-22",
-  "hash": "efc73588d32d4e54",
+  "date": "2027-01-01",
+  "hash": "55df1cb81cd9fa7f",
   "published": "2026-12-21"
  },
  "/learn/mura-uneven-tint": {
-  "date": "2026-12-22",
-  "hash": "452d6141823e3f22",
+  "date": "2027-01-01",
+  "hash": "36b2a3a19c68903c",
   "published": "2026-12-21"
  },
  "/learn/ghost-touch": {
-  "date": "2026-12-22",
-  "hash": "1087ffa6f108d7ef",
+  "date": "2027-01-01",
+  "hash": "da928317013e77cf",
   "published": "2026-12-21"
  },
  "/learn/screen-delamination-coating-wear": {
-  "date": "2026-12-22",
-  "hash": "a60ef92e1230e16a",
+  "date": "2027-01-01",
+  "hash": "5775bad50167067f",
   "published": "2026-12-21"
  },
  "/learn/swollen-battery": {
-  "date": "2026-12-22",
-  "hash": "68fb930eaae2f59e",
+  "date": "2027-01-01",
+  "hash": "dc8721ebe25f9658",
   "published": "2026-12-21"
  },
  "/learn/liquid-damage-lci": {
-  "date": "2026-12-22",
-  "hash": "51f4a04d8481c361",
+  "date": "2027-01-01",
+  "hash": "3e9fdb1faa74de22",
   "published": "2026-12-21"
  },
  "/learn/charging-port-wear-lint-corrosion": {
-  "date": "2026-12-22",
-  "hash": "a337ea8863cb619d",
+  "date": "2027-01-01",
+  "hash": "96044320aebf06d4",
   "published": "2026-12-21"
  },
  "/learn/face-id-touch-id-failure": {
-  "date": "2026-12-22",
-  "hash": "1bc7402ffddf37d7",
+  "date": "2027-01-01",
+  "hash": "c2cbb5be1851d387",
   "published": "2026-12-21"
  },
  "/learn/true-tone-missing": {
-  "date": "2026-12-22",
-  "hash": "6ef2bc506b098e46",
+  "date": "2027-01-01",
+  "hash": "668a48468f63ac3d",
   "published": "2026-12-21"
  },
  "/learn/non-genuine-part-message": {
-  "date": "2026-12-22",
-  "hash": "b8ac9b8aa71b84e1",
+  "date": "2027-01-01",
+  "hash": "981dac827653493b",
   "published": "2026-12-21"
  },
  "/learn/discoloration-yellowing-sticker-residue": {
-  "date": "2026-12-22",
-  "hash": "4ed9bf80245776ea",
+  "date": "2027-01-01",
+  "hash": "199659317d43ff7c",
   "published": "2026-12-21"
  },
  "/learn/engraving-personalization": {
-  "date": "2026-12-22",
-  "hash": "9b7c495aafd305ac",
+  "date": "2027-01-01",
+  "hash": "da35b396ec77f6f4",
   "published": "2026-12-21"
  },
  "/learn/prior-repair-signs": {
-  "date": "2026-12-22",
-  "hash": "109b2441dd0e9a4e",
+  "date": "2027-01-01",
+  "hash": "195d117d6fb20402",
   "published": "2026-12-21"
  },
  "/learn/foldable-crease-hinge-wear": {
-  "date": "2026-12-22",
-  "hash": "ef5fc878f3d1a96c",
+  "date": "2027-01-01",
+  "hash": "bec43508600945cf",
   "published": "2026-12-21"
  },
  "/learn/nist-800-88-rev-2-phones": {
@@ -634,8 +634,8 @@
   "published": "2026-12-21"
  },
  "/learn/iphone-parts-and-service-history": {
-  "date": "2026-12-22",
-  "hash": "96ed387d380acb7a",
+  "date": "2027-01-01",
+  "hash": "d3fa428feeec31a2",
   "published": "2026-12-21"
  },
  "/learn/mdm-remote-management-lock": {
