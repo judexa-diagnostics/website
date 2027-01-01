@@ -17,7 +17,7 @@ npm test           # tests (Node's built-in runner, no extra dependencies)
 
 `.github/workflows/after-deploy.yml` runs when Vercel reports a successful Production deploy, once a day, and by hand:
 
-- `node scripts/url-monitor.mjs`: every URL in the live sitemap answers 200, names itself as canonical, is indexable and has a title and description.
+- `node scripts/url-monitor.mjs`: every URL in the live sitemap answers 200, names itself as canonical, is indexable and has one title, one H1 and a description. It then crawls from those pages: robots.txt, duplicate titles and descriptions, JSON-LD, hreflang, `lastmod`, internal links, a made-up address (must be a 404) and the home page's other addresses (must redirect in one hop). GET only, same site only, with a cap on requests and time; a run that a cap cut short says so. Errors fail the run (exit 1; exit 2 when the site could not be reached at all), warnings do not. Each run writes its numbers and findings to the run's summary page and to `url-status.json` in the `seo-status` artifact.
 - `node scripts/indexnow.mjs --changed <previous production commit> --send`: tells IndexNow the pages whose words changed (from `src/lastmod.json`, so run `node scripts/lastmod.mjs --write` after a build and commit it with the change). Each URL is checked live first. The key is public by design.
 - `node scripts/gsc-report.mjs` (daily and by hand, only when the repository secret `GSC_SERVICE_ACCOUNT_JSON` is set): reads Search Console, read-only, for each sitemap URL's index status and its clicks and impressions. Google's Indexing API is not used: it is only for job postings and livestreams.
 

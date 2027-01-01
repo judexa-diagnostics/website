@@ -38,7 +38,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
-      - name: Every sitemap URL is live, canonical and indexable
+      # Bounded, read-only crawl of the live site; its result is on the run's summary page and in url-status.json below.
+      # Errors fail this step, warnings do not.
+      - name: Every sitemap URL is live, canonical and indexable, and the links between them work
         run: node scripts/url-monitor.mjs --json url-status.json
       - name: The production commit before this one
         id: before
