@@ -102,6 +102,9 @@ On a modern iPhone, Erase All Content and Settings destroys the keys in effaceab
 ### Can data be recovered after a factory reset on a Samsung Galaxy?
 Current Galaxy phones use Android's file-based encryption, which Android requires on devices launching with Android 10 and higher. The bigger practical risks are a memory card left in the phone, which is not protected the same way, and a Google account left on the phone, which triggers Factory Reset Protection after a Recovery-menu reset.
 
+### What is the difference between Reset All Settings and Erase All Content and Settings on an iPhone?
+Reset All Settings puts the settings back to their defaults; Apple says "No data or media are deleted." Erase All Content and Settings is the factory reset described above: Apple says it renders all user data cryptographically inaccessible. Before a phone changes hands, use the second one.
+
 ### Does a factory reset delete everything?
 It erases the phone's own storage, but it does not delete cloud data. Apple says iCloud content is not deleted when you erase the device. A portable SD card and a physical SIM card also stay as they are unless you remove or erase them separately.
 
@@ -115,6 +118,7 @@ On iPhone, Activation Lock stays on if Find My was not turned off before the era
 - Data Protection in Apple devices, Apple Platform Security, Apple, accessed December 2026. https://support.apple.com/guide/security/sece8608431d/web
 - Erase Apple devices, Apple Platform Deployment, Apple, accessed December 2026. https://support.apple.com/guide/deployment/dep0a819891e/web
 - What to do before you sell, give away, or trade in your iPhone or iPad, Apple Support, May 29, 2026. https://support.apple.com/en-us/109511
+- Reset iPhone settings to their defaults, iPhone User Guide, Apple Support, accessed December 2026. https://support.apple.com/guide/iphone/return-iphone-settings-to-their-defaults-iphea1c2fe48/ios
 - Activation Lock for iPhone and iPad, Apple Support, accessed December 2026. https://support.apple.com/en-us/108794
 - If you want to buy a preowned iPhone, Apple Support, March 16, 2026. https://support.apple.com/en-us/104999
 - File-based encryption, Android Open Source Project, accessed December 2026. https://source.android.com/docs/security/features/encryption/file-based
