@@ -117,18 +117,18 @@ export const PRODUCTS = {
   enterprise: {
     page: 'enterprise', path: '/enterprise', nav: 'Enterprise', name: 'inphox Device Operations for enterprise',
     title: 'inphox for enterprise device operations and ITAD',
-    description: 'inphox Device Operations on a contract for multi-site operators, wholesalers and ITAD: custom roles, API access, warehouse tools and your own check volume.',
+    description: 'inphox Device Operations on a contract for multi-site operators, wholesalers and ITAD: custom roles and your own check volume. API access is coming soon.',
     kicker: 'Enterprise',
     h1: 'Device operations across sites, on a contract that fits your volume.',
     answer: [
       'Enterprise is inphox Device Operations on a contract: the checks and price are set in your agreement, with no location or staff limit, for operators that run several sites, a warehouse or an IT asset disposition program.',
-      'It has everything in Max, including custom roles, API access, warehouse management, workflow automations, reverse logistics and compliance automation, and the Repairs add-on can be part of the contract.'
+      'It has everything in Max, including custom roles, and the Repairs add-on can be part of the contract. API access, warehouse management, workflow automations, reverse logistics and compliance automation are coming soon and are not in the product yet.'
     ],
     screen: 'analytics',
     sections: [
       { h: 'One standard across every site', p: 'Every site runs the same checks, the same grading standard and the same device record. inphox Autograding applies one versioned grading standard at every station, so a B in one building is a B in the next.' },
       { h: 'Roles, audit trail and access', p: 'Custom roles control who can grade, price, erase or ship. Every device keeps its history: who scanned it, where, and what changed. Staff access to your data on our side is logged.' },
-      { h: 'Your systems, connected', p: 'API access and the inphox Autograding API put grades and device data into the systems you already run. Exports come out as CSV or PDF for auditors and buyers.' },
+      { h: 'Your systems, connected', p: 'The inphox Autograding API puts grades into the systems you already run, and exports come out as CSV or PDF for auditors and buyers. API access to device data is coming soon.' },
       { h: 'Erasure your clients can audit', p: 'Phones are sanitized by cryptographic erase (purge) per NIST SP 800-88 Rev. 2, verified and logged, with a certificate per IMEI that you can hand to the client whose devices they were.' }
     ],
     steps: ['Scope your sites and volume', 'Agree checks and price', 'Set roles and grading standard', 'Connect your systems', 'Run every site on one record'],

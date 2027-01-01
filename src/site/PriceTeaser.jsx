@@ -49,7 +49,7 @@ export function PriceTeaser({ v, via }) {
           <ul>
             <li>Checks and price set in your contract</li>
             <li>No location or staff limit</li>
-            <li>Custom roles, API access, warehouse tools</li>
+            <li>Custom roles; API access and warehouse tools coming soon</li>
           </ul>
           <a className="ix-btn" href="/enterprise">Talk to sales</a>
         </div>

@@ -42,7 +42,15 @@ export function signupUrl(code, hub = DEFAULT_HUB_URL) {
  * adds over the previous one, in the words a shop owner uses. `flags` are the plan
  * flags each line stands for: the template's central_sync --website checks them against
  * the plan truth, so a feature can not be shown on the wrong plan.
+ * `soon: true` marks a feature the plan will include that is not in the product yet (2026-12-22: the six below are
+ * sold on the plan but not released). A card prints it with COMING_SOON after its name and the compare table says
+ * "Coming soon" instead of "Included". Take the mark off in the change that releases the feature.
  */
+export const COMING_SOON = 'coming soon';
+/** A feature line as a plan card prints it. */
+export const addLabel = a => (a.soon ? `${a.label} (${COMING_SOON})` : a.label);
+/** The features marked `soon`, by name: prose that mentions one says it is coming (tests/pricing.test.js). */
+export const soonLabels = () => Object.values(ADDS).flat().filter(a => a.soon).map(a => a.label);
 const ADDS = {
   free: [
     { label: 'Device scanning and lookups', flags: ['scanner', 'basic_lookup'] },
@@ -64,7 +72,7 @@ const ADDS = {
     { label: 'inphox AI (Experimental)', flags: ['ai'] },
     { label: 'CRM: leads and pipeline', flags: ['crm'] },
     { label: 'Driver’s licence scan', flags: ['id_scan'] },
-    { label: 'CAPSS compliance file', flags: ['capss'] },
+    { label: 'CAPSS compliance file', flags: ['capss'], soon: true },
     { label: 'Deep and OEM checks', flags: ['deep_checks'] },
     { label: 'Phone Intake', flags: ['intake'] },
     { label: 'Double Puff station app', flags: ['double_puff'] },
@@ -75,12 +83,12 @@ const ADDS = {
   ],
   max: [
     { label: 'Outside repairers (with the Repairs add-on)', flags: ['repairs_pro'] },
-    { label: 'Reverse logistics', flags: ['reverse_logistics'] },
-    { label: 'Workflow automations', flags: ['workflow_automations'] },
+    { label: 'Reverse logistics', flags: ['reverse_logistics'], soon: true },
+    { label: 'Workflow automations', flags: ['workflow_automations'], soon: true },
     { label: 'Custom roles', flags: ['rbac'] },
-    { label: 'API access', flags: ['api_access'] },
-    { label: 'Warehouse management', flags: ['warehouse'] },
-    { label: 'Compliance automation', flags: ['capss_automation'] }
+    { label: 'API access', flags: ['api_access'], soon: true },
+    { label: 'Warehouse management', flags: ['warehouse'], soon: true },
+    { label: 'Compliance automation', flags: ['capss_automation'], soon: true }
   ]
 };
 
@@ -186,7 +194,7 @@ export function planCard(plan) {
   const items = [];
   if (prev && !plan.talkToSales) items.push({ x: `Everything in ${prev.name}, plus`, strong: true });
   if (plan.talkToSales) items.push({ x: 'Everything in Max, plus', strong: true });
-  for (const a of plan.adds) items.push({ x: a.label });
+  for (const a of plan.adds) items.push({ x: addLabel(a) });
   const card = {
     code: plan.code, name: plan.name, who: plan.who,
     tag: plan.highlight ? 'Most shops start here' : '',
@@ -242,7 +250,7 @@ export function compareRows() {
   P.forEach((plan, i) => {
     if (plan.talkToSales) return;
     for (const a of plan.adds) {
-      rows.push([a.label, ...P.map((p, j) => (j >= i ? 'Included' : '—'))]);
+      rows.push([a.label, ...P.map((p, j) => (j >= i ? (a.soon ? 'Coming soon' : 'Included') : '—'))]);
     }
   });
   return rows;

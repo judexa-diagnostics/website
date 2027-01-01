@@ -296,6 +296,8 @@ describe('rendered', () => {
     const promise = html.indexOf(CARD_PROMISE);
     assert.ok(promise > 0, 'the promise is on the page');
     assert.ok(promise < html.indexOf('<b>Always Free</b>'), 'above the plans');
+    // 2026-12-22: /pricing told a new shop about the $20 hold and /start did not; a hold seen after sign-up reads as a charge
+    assert.ok(html.slice(promise + CARD_PROMISE.length, promise + CARD_PROMISE.length + 60).includes('$20 hold is placed and released'), 'the $20 hold follows the promise, as on the Free card');
     assert.match(html, /class="pl-card-promise" role="note" style="[^"]*font-size:1rem/);
   });
 
