@@ -100,3 +100,28 @@ test('clicks on the API offer are counted by placement: the box after the openin
     for (const via of [got[0][1], got[1][1]]) assert.equal(appPageOf(via), page, 'the app reads both back as the article\'s own page');
   });
 });
+
+// The app keeps an article's name on a graded free trial only in this shape (its CLEAN_PAGE, app pull request 23):
+// lower-case words and digits joined by hyphens, under learn/, blog/ or guides/ at most, 80 characters at most. A name
+// outside it is stored as "(other)" and that trial can never be credited to its article again. The button's name must
+// end with a hyphen and the spot, because the app reads the page as everything before the last hyphen.
+test('every article name and button name fits the shape the app keeps, so no graded trial is stored as "(other)"', async () => {
+  const { GUIDES } = await import('../src/learn/guides.js');
+  const learn = readFileSync(new URL('../src/learn/Learn.jsx', import.meta.url), 'utf8');
+  assert.match(learn, /export const buttonOf = \(g, spot\) => g\.path\.slice\(1\) \+ '-' \+ spot;/, 'a button is named page-spot');
+  const spots = [...new Set([...learn.matchAll(/buttonOf\(g, '([^']+)'\)/g)].map(m => m[1]))];
+  assert.ok(spots.length >= 3 && spots.every(s => /^[a-z]+$/.test(s)), 'a spot is one lower-case word, so the last hyphen is the one before it: ' + spots);
+  const KEPT = /^(?=.{1,80}$)(?:(?:learn|blog|guides)\/)?[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  assert.ok(GUIDES.length > 50);
+  for (const g of GUIDES) {
+    const page = g.path.slice(1);
+    assert.match(page, KEPT, `${page} would be stored as "(other)"`);
+    for (const s of spots) {
+      const via = page + '-' + s;
+      assert.ok(via.length <= 80, `${via} is longer than the 80 characters the app accepts`);
+      assert.equal(via.slice(0, via.lastIndexOf('-')), page, 'the app reads the page back from the button name');
+    }
+  }
+  assert.doesNotMatch('learn/Phone_Grading', KEPT);
+  assert.doesNotMatch('learn/glossary/imei', KEPT);
+});
