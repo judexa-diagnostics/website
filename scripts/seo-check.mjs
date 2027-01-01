@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROUTES, SITE, canonicalFor } from '../src/routes.js';
+import { pricing, planCard } from '../src/pricing.js';
 
 const dist = path.resolve(process.argv[2] || 'dist');
 const errors = [];
@@ -113,6 +114,8 @@ const robotsTxt = fs.existsSync(path.join(dist, 'robots.txt')) ? read('robots.tx
 // /llms.txt exists and repeats the positioning and the offer; robots.txt keeps search and AI crawlers allowed.
 const llms = fs.existsSync(path.join(dist, 'llms.txt')) ? read('llms.txt') : '';
 if (!llms.includes('inphox Device Operations') || !llms.includes('$2.00 credit')) fail('llms.txt', 'missing, or without the positioning line and the offer');
+// Every plan's own price stands in llms.txt: it is what an AI assistant quotes.
+for (const p of pricing.plans) if (!llms.includes(`- ${p.name}: ${planCard(p).priceStr}`)) fail('llms.txt', `does not say what ${p.name} costs`);
 for (const bot of ['GPTBot', 'OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended', 'Bingbot']) {
   const block = new RegExp(`User-agent:\\s*${bot}\\s*\\n(?:[^\\n]+\\n)*?Disallow:\\s*/\\s*$`, 'mi');
   if (block.test(robotsTxt)) fail('robots.txt', `blocks ${bot}`);

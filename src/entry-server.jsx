@@ -36,7 +36,8 @@ export { TOOLS } from './site/tools.js';
 export { OFFER, SOLUTION, POSITIONING } from './site/facts.js';
 export { guideDates } from './learn/Learn.jsx';
 export { industryMeta } from './autograding/industryMeta.js';
-export { pricing } from './pricing.js';
+export { pricing, planCard, TAX_NOTE } from './pricing.js';
+export { FEATURES } from './features.js';
 export { translateHtml } from './i18n/translate.js';
 export { TEAM, personAlt, COMPANY_LEGAL_NAME, COMPANY_POSTAL_ADDRESS, COMPANY_PHONE, COMPANY_LINKEDIN, COMPANY_SOCIALS } from './config.js';
 

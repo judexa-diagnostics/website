@@ -195,6 +195,8 @@ write('search.json', JSON.stringify([...pages.values()].map((p) => ({
   sections: p.sections.map((s) => ({ id: s.id, title: s.title })),
   text: text(p.body).slice(0, 6000),
 }))));
+// /llms.txt: the whole guide as plain text for AI assistants, so "how do I do this in inphox" is answered from these pages.
+write('llms.txt', `# inphox guide\n\n> How to use inphox, the shop software for businesses that buy, fix and sell used devices, step by step. Plans and prices: https://www.inphox.net/pricing\n\n${nav.groups.map((g) => `## ${g.title}\n\n${g.pages.map((x) => pages.get(x)).map((x) => `### ${x.title}\n${SITE}/${x.slug}/\n\n${x.summary}\n\n${text(x.body)}\n`).join('\n')}`).join('\n')}`);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${SITE}/</loc></url>\n${[...pages.keys()].map((s) => `<url><loc>${SITE}/${s}/</loc></url>`).join('\n')}\n</urlset>\n`);
 // assets: the guide's own, the screenshots, and the site's logo, share picture and font

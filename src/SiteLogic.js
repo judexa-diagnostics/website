@@ -1,3 +1,4 @@
+import { FEATURES } from './features.js';
 import React from 'react';
 import { DCLogic } from './lib/dcLogic.jsx';
 import { pricing, findPlan, planCard, compareRows, signupUrl, overageLine, trustLine, teaserPlans, SALES_HREF, START_FREE, CARD_PROMISE, TAX_NOTE, AG_NOTE } from './pricing.js';
@@ -275,41 +276,7 @@ export default class SiteLogic extends DCLogic {
     ['Individual operators & online sellers','List what\'s graded, ship what sold.','Graded stock is ready to list the moment it is graded, with marketplace connections set up with you on request. Orders print labels, and returns come back into testing.',['Source devices','Test and grade','List to marketplaces','Pick, pack and label','Handle returns'],['Listings','Shipping & labels','Returns','Exports'],GROWTH.name]
   ];
   ladder = [['One bench','A single technician testing and repairing.',`${FREE.name} · ${money(FREE.price)}/mo`],['One store','Counter trade-ins, repairs and retail stock.',`${BASICS.name} · ${money(BASICS.price)}/mo`],['A few locations','Transfers, staff roles and shared stock.',`${GROWTH.name} · ${money(GROWTH.price)}/mo`],['A network','Refurb hubs, many stores and insights.',`${MAX.name} · ${money(MAX.price)}/mo`]];
-  features = [
-    ['Diagnostics','Bulk port diagnostics','Test many devices on one station in parallel'],
-    ['Diagnostics','36-point functional test','Screen, touch, cameras, speakers, sensors, charging and more'],
-    ['Diagnostics','IMEI, carrier & blacklist check','Runs automatically as soon as a device is connected'],
-    ['Diagnostics','iCloud / FRP lock detection','Locked devices are flagged before anyone works on them'],
-    ['Diagnostics','Battery health','Capacity and cycle count recorded on the device'],
-    ['Erasure','Cryptographic erase (purge)','Sanitized by cryptographic erase (purge) per NIST SP 800-88 Rev. 2, verified and logged'],
-    ['Erasure','Erasure certificates','A PDF per IMEI, attachable to invoices'],
-    ['Grading','Cosmetic grading','Grades A–D with photo capture'],
-    ['Grading','Grade rules by model','Define what counts as A or B for each model'],
-    ['Inventory','Bin-level locations','Track devices to warehouse, aisle and bin'],
-    ['Inventory','Scan history','Every scan with time, user and location'],
-    ['Inventory','Transfers & move carts','Move stock between locations'],
-    ['Inventory','Dwell & aging','How long each device has been sitting'],
-    ['Repair','Repair tickets','Customer and internal repairs with status'],
-    ['Repair','Parts inventory','Parts stock with part serials linked to devices'],
-    ['Repair','Retest after repair','Automatic retest before a device returns to stock'],
-    ['Shipping','Carrier labels','Buy and print labels from the order'],
-    ['Shipping','Pick lists & packing slips','Generated from sales orders'],
-    ['Shipping','Outbound tracking','Shipment status shown on the order'],
-    ['Sales','Quotes, sales orders & invoices','Quote, convert, invoice'],
-    ['Sales','Offers queue','Customer and vendor offers in one place'],
-    ['Sales','Market data','Live secondary-market prices across major channels'],
-    ['Sales','Price recommendations','Recommended buy and resale prices by model, grade and specs'],
-    ['Sales','Auto-counter rules','Counter below-floor offers automatically'],
-    ['Sales','Auction & vendor marketplace','Sell lots or buy from vendors'],
-    ['Listings','Marketplace listings','Graded stock ready to list; connections on request'],
-    ['CRM','Customer & vendor accounts','History, terms and contacts'],
-    ['CRM','Price lists','Per-customer pricing by model and grade'],
-    ['Insights','Margin by model & grade','Cost, repair and sale rolled up'],
-    ['Insights','Technician throughput','Devices tested and repaired per tech'],
-    ['Platform','Roles & permissions','Control who can grade, price or ship'],
-    ['Platform','Exports','CSV and PDF from any list or report'],
-    ['Platform','Connections on request','Tell us what your shop needs connected']
-  ];
+  features = FEATURES;
   integrations = [['Diagnostics','Devices','BUILT IN'],['Erasure certificates','Devices','BUILT IN'],['Grading','Devices','BUILT IN'],['Repairs & parts','Devices','BUILT IN'],['Inventory & locations','Stock','BUILT IN'],['Transfers','Stock','BUILT IN'],['Offers','Sales','BUILT IN'],['Sales orders & invoices','Sales','BUILT IN'],['Customer portal','Sales','BUILT IN'],['Reports','Stock','BUILT IN'],['CSV & PDF export','Connections','BUILT IN'],['Payments','Connections','ON REQUEST'],['Shipping labels','Connections','ON REQUEST'],['Marketplaces','Connections','ON REQUEST'],['Accounting','Connections','ON REQUEST']];
   record = [['Oct 2 · 08:14','Received in lot L-0418','Manifest scan','D. Chen','WH-A · Dock 2'],['08:31','Connected · port 17','Station B-04','D. Chen','WH-A'],['08:33','Functional test 41/42 · rear camera','inphox Diagnostics','—','Station B-04'],['08:34','Sanitized by cryptographic erase (purge) per NIST SP 800-88 Rev. 2, verified and logged','inphox Diagnostics','—','Station B-04'],['09:02','Repair RT-2207 · rear camera replaced','Repair suite','M. Ortiz','Bench R-2'],['09:24','Retest 42/42 · graded A-','inphox Diagnostics','M. Ortiz','Bench R-2'],['09:30','Shelved','Handheld scan','Sam P.','C-14-03'],['Oct 3 · 10:02','Offer accepted at $869','Offers','—','—'],['14:47','Sold · label printed','Sales order SO-10422','Sam P.','Dock 1']];
 
