@@ -171,6 +171,7 @@ export const ES = {
 "Compare plan prices": "Compara los precios de los planes",
 "Compare plans": "Compara los planes",
 "Compare plans, scrolls sideways on a small screen": "Comparación de planes; se desplaza de lado en pantallas pequeñas",
+"Compare software": "Comparar software",
 "Compliance automation": "Automatización del cumplimiento",
 "Computer science and linguistics student at San José State University. Builds software across AI, embedded systems and backend, including for the Spartan Racing Formula SAE Electric team.": "Estudiante de ciencias de la computación y lingüística en San José State University. Desarrolla software de IA, sistemas embebidos y backend, incluso para el equipo Spartan Racing Formula SAE Electric.",
 "Computer science student at San José State University. Works on LLM agents and evals, and on controls for the Spartan Racing Formula SAE team.": "Estudiante de ciencias de la computación en San José State University. Trabaja en agentes y evaluaciones de LLM, y en controles para el equipo Spartan Racing Formula SAE.",

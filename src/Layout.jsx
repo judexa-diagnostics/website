@@ -7,6 +7,7 @@ import ProductPage from './site/ProductPage.jsx';
 import IndustryPage from './site/IndustryPage.jsx';
 import { ToolsIndex, ImeiTool, GradeTool, ErasureTool } from './site/Tools.jsx';
 import { LearnIndex, BlogIndex, GuidePage, GlossaryPage } from './learn/Learn.jsx';
+import { CompareIndex, ComparePage } from './site/Compare.jsx';
 import Konami from './site/Konami.jsx';
 import { PRODUCT_PAGES } from './site/products.js';
 import { routeFor } from './routes.js';
@@ -34,6 +35,8 @@ function sitePage(page, v) {
   if (page === 'tools/imei-checker') return <ImeiTool />;
   if (page === 'tools/cosmetic-grade-guide') return <GradeTool />;
   if (page === 'tools/data-erasure-checklist') return <ErasureTool />;
+  if (page === 'compare') return <CompareIndex />;
+  if (page.startsWith('compare/')) return <ComparePage page={page} />;
   if (page === 'learn') return <LearnIndex />;
   if (page === 'blog') return <BlogIndex />;
   if (page === 'learn/glossary') return <GlossaryPage />;

@@ -6,6 +6,7 @@ import { PRODUCTS } from './site/products.js';
 import { INDUSTRY_PAGES } from './site/industries.js';
 import { TOOLS } from './site/tools.js';
 import { GUIDES } from './learn/guides.js';
+import { COMPARE_INDEX, RIVALS } from './site/compare.js';
 
 export const SITE = 'https://www.inphox.net';
 export const SITE_NAME = 'inphox';
@@ -72,6 +73,8 @@ const SITE_EN = [
   ...INDUSTRY_PAGES.map(i => P('industries/' + i.slug, '/industries/' + i.slug, i.title, i.description, { parent: 'industries', crumb: i.nav, og: '/assets/og/industries.png' })),
   P('tools', '/tools', 'Free tools for used phone buyers and sellers | inphox', 'Free tools for shops that buy and sell used phones: check an IMEI’s format and check digit, find a cosmetic grade, and follow a data erasure checklist.', { crumb: 'Tools', og: '/assets/og/tools.png' }),
   ...TOOLS.map(t => P('tools/' + t.slug, '/tools/' + t.slug, t.title, t.description, { parent: 'tools', crumb: t.name, og: '/assets/og/tools.png' })),
+  P('compare', '/compare', COMPARE_INDEX.title, COMPARE_INDEX.description, { crumb: 'Compare', og: '/assets/og/compare.png' }),
+  ...RIVALS.map(r => P('compare/' + r.slug, '/compare/' + r.slug, r.title, r.description, { parent: 'compare', crumb: r.name + ' alternative', og: '/assets/og/compare.png' })),
   P('learn', '/learn', 'Guides to phone grading, locks, IMEI and erasure | inphox', 'Practical guides for used-electronics businesses: phone grading scales, lock and IMEI checks, trade-in counter steps, erasure and a glossary of terms.', { crumb: 'Learn', og: '/assets/og/learn.png' }),
   P('learn/glossary', '/learn/glossary', 'Used device glossary: grading, locks and erasure terms', 'Plain definitions of the terms used in the used phone trade: grades, locks, IMEI and ESN, erasure standards, trade-in and wholesale words, with sources.', { parent: 'learn', crumb: 'Glossary', og: '/assets/og/learn.png' }),
   P('blog', '/blog', 'The inphox blog: notes from the used device trade', 'Articles for people who buy, test, grade and resell used phones: why trade-in requotes happen, factory reset versus real data erasure, and more to come.', { crumb: 'Blog', og: '/assets/og/learn.png' }),

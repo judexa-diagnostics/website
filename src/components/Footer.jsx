@@ -47,6 +47,7 @@ export default function Footer({ v }) {
           <a className="fx-ul fx-ul-tight" href="/learn" style={L}>Guides</a>
           <a className="fx-ul fx-ul-tight" href="/blog" style={L}>Blog</a>
           <a className="fx-ul fx-ul-tight" href="/learn/glossary" style={L}>Glossary</a>
+          <a className="fx-ul fx-ul-tight" href="/compare" style={L}>Compare software</a>
           <a className="fx-ul fx-ul-tight" href="/tools" style={L}>Free tools</a>
           <a className="fx-ul fx-ul-tight" href="/tools/imei-checker" style={L}>IMEI checker</a>
         </div>

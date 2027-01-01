@@ -171,6 +171,31 @@
   "date": "2026-12-21",
   "hash": "44ee483a1ccf076b"
  },
+ "/compare": {
+  "date": "2026-12-27",
+  "hash": "cc0ed2cf45a78c61",
+  "published": "2026-12-27"
+ },
+ "/compare/phonecheck-alternative": {
+  "date": "2026-12-27",
+  "hash": "0df18161bc908ea1",
+  "published": "2026-12-27"
+ },
+ "/compare/nsys-alternative": {
+  "date": "2026-12-27",
+  "hash": "45c763fd68512a57",
+  "published": "2026-12-27"
+ },
+ "/compare/m360-alternative": {
+  "date": "2026-12-27",
+  "hash": "80b9fde6c93503ea",
+  "published": "2026-12-27"
+ },
+ "/compare/blackbelt360-alternative": {
+  "date": "2026-12-27",
+  "hash": "44c537e0f7bbf986",
+  "published": "2026-12-27"
+ },
  "/learn": {
   "date": "2027-01-01",
   "hash": "3c4f66180834b1ed"

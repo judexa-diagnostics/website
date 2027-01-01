@@ -113,6 +113,7 @@ const graphFor = r => {
     if (PRODUCTS[page]) g.push({ ...web('WebPage'), about: { '@id': SITE + '/#device-operations' } }, deviceOps, faqPage(PRODUCTS[page].faq));
     else if (page.startsWith('industries/')) { const ind = INDUSTRY_PAGES.find(i => 'industries/' + i.slug === page); g.push({ ...web('WebPage'), about: { '@id': SITE + '/#device-operations' }, audience: { '@type': 'BusinessAudience', name: ind.nav } }, faqPage(ind.faq)); }
     else if (page.startsWith('tools/')) { const t = TOOLS.find(x => 'tools/' + x.slug === page); g.push(web('WebPage'), { '@type': 'WebApplication', name: t.name, url, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (runs in the browser)', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: orgRef }); }
+    else if (page.startsWith('compare/')) g.push({ ...web('WebPage'), about: { '@id': SITE + '/#device-operations' } }, deviceOps);
     else if (r.guide) {
       const gd = GUIDES.find(x => x.slug === r.guide), md = cachedGuide(r.guide), rendered = md ? renderMarkdown(md) : { faq: [] };
       g.push({ '@type': r.parent === 'blog' ? 'BlogPosting' : 'Article', '@id': url + '#article', headline: gd.h1.slice(0, 110), description: r.description, url, mainEntityOfPage: url, inLanguage: 'en',
@@ -215,6 +216,7 @@ const legal = ['terms', 'privacy', 'refunds', 'copyright', 'law-enforcement', 's
 fs.writeFileSync(path.join(dist, 'llms.txt'), `# inphox\n\n> ${POSITIONING}\n\nTwo separate offers. 1) inphox Device Operations (Diagnostics, Inventory, Resale) has an Always Free plan: ${pricing.plans[0].checksIncluded} device checks a month, every month. 2) inphox Autograding is billed separately; new Autograding accounts get a one-time $2.00 credit. Prices: ${SITE}/pricing. Company: inphox LLC, San Jose, California.\n`
   + section('Products', en.filter(r => ['home', 'autograding', ...Object.keys(PRODUCTS), 'pricing', 'features', 'platform'].includes(r.page)))
   + section('Industries', en.filter(r => r.page === 'industries' || r.page.startsWith('industries/') || r.page.startsWith('ag-')))
+  + section('Comparisons', en.filter(r => r.page === 'compare' || r.page.startsWith('compare/')))
   + section('Guides and articles', en.filter(r => r.guide || ['learn', 'blog', 'learn/glossary'].includes(r.page)))
   + section('Free tools', en.filter(r => r.page === 'tools' || r.page.startsWith('tools/')))
   + section('Company', en.filter(r => ['about', 'security', 'careers', 'contact'].includes(r.page)))
