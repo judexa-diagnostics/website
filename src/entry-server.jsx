@@ -7,7 +7,7 @@ import Layout from './Layout.jsx';
 import Autograding from './pages/Autograding.jsx';
 import AgIndustry from './pages/AgIndustry.jsx';
 import { setEagerAutograding, setEagerIndustry } from './pages/autogradingSlot.js';
-import { putGuides, putGlossary } from './learn/store.js';
+import { putGuides, putGlossary, putShorts } from './learn/store.js';
 import Features from './pages/Features.jsx';
 import Platform from './pages/Platform.jsx';
 import Careers from './pages/Careers.jsx';
@@ -17,6 +17,7 @@ import { setEagerPage, setTranslator } from './pages/pageSlots.js';
 setEagerPage('features', Features); setEagerPage('platform', Platform); setEagerPage('careers', Careers); setEagerPage('legal', Legal);
 setTranslator(T);
 import glossary from './learn/content/glossary.json';
+import SHORTS from './learn/shorts.json';
 
 // The prerender writes the whole Autograding page into /autograding.html (crawlers get the words, not a loader).
 setEagerAutograding(Autograding);
@@ -24,6 +25,7 @@ setEagerIndustry(AgIndustry);
 // Every guide's words and the glossary are in the prerendered HTML (the browser fetches them per page).
 putGuides(import.meta.glob('./learn/content/*.md', { query: '?raw', import: 'default', eager: true }));
 putGlossary(glossary);
+putShorts(SHORTS);
 
 export { ROUTES, SITE, SITE_NAME, canonicalFor, routeFor, parentOf } from './routes.js';
 export { renderMarkdown } from './learn/md.js';
@@ -35,6 +37,8 @@ export { INDUSTRY_PAGES } from './site/industries.js';
 export { TOOLS } from './site/tools.js';
 export { OFFER, SOLUTION, POSITIONING } from './site/facts.js';
 export { guideDates } from './learn/Learn.jsx';
+export { wordsOf as shortWords } from './learn/Shorts.jsx';
+export { SHORTS };
 export { industryMeta } from './autograding/industryMeta.js';
 export { pricing } from './pricing.js';
 export { translateHtml } from './i18n/translate.js';

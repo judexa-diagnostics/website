@@ -6,6 +6,7 @@ import { PRODUCTS } from './site/products.js';
 import { INDUSTRY_PAGES } from './site/industries.js';
 import { TOOLS } from './site/tools.js';
 import { GUIDES } from './learn/guides.js';
+import SHORTS_META from './learn/shortsMeta.json' with { type: 'json' };
 
 export const SITE = 'https://www.inphox.net';
 export const SITE_NAME = 'inphox';
@@ -74,6 +75,8 @@ const SITE_EN = [
   ...TOOLS.map(t => P('tools/' + t.slug, '/tools/' + t.slug, t.title, t.description, { parent: 'tools', crumb: t.name, og: '/assets/og/tools.png' })),
   P('learn', '/learn', 'Guides to phone grading, locks, IMEI and erasure | inphox', 'Practical guides for used-electronics businesses: phone grading scales, lock and IMEI checks, trade-in counter steps, erasure and a glossary of terms.', { crumb: 'Learn', og: '/assets/og/learn.png' }),
   P('learn/glossary', '/learn/glossary', 'Used device glossary: grading, locks and erasure terms', 'Plain definitions of the terms used in the used phone trade: grades, locks, IMEI and ESN, erasure standards, trade-in and wholesale words, with sources.', { parent: 'learn', crumb: 'Glossary', og: '/assets/og/learn.png' }),
+  // /learn/videos exists only while at least one video is released (src/learn/shortsMeta.json, kept by the content sync)
+  ...(SHORTS_META.count > 0 ? [P('learn/videos', '/learn/videos', 'Short videos on grading and buying used phones | inphox', 'Short videos for people who buy, grade and resell used devices: each one with its words written out, the source it rests on and the guide that goes deeper.', { parent: 'learn', crumb: 'Short videos', og: '/assets/og/learn.png' })] : []),
   P('blog', '/blog', 'The inphox blog: notes from the used device trade', 'Articles for people who buy, test, grade and resell used phones: why trade-in requotes happen, factory reset versus real data erasure, and more to come.', { crumb: 'Blog', og: '/assets/og/learn.png' }),
   ...GUIDES.map(g => P(g.path.slice(1), g.path, g.title, g.description, { parent: g.section, guide: g.slug, crumb: g.title.split(':')[0], og: '/assets/og/guides/' + g.slug + '.jpg' })),
   P('preview/home-a', '/preview/home-a', 'Homepage direction A (preview) | inphox', 'Preview of homepage direction A. Not indexed.', { index: false }),

@@ -42,6 +42,8 @@ if (opened === 'autograding') {
   Promise.all([ready, import('./pages/Autograding.jsx').then(m => setEagerAutograding(m.default), () => {})]).then(mount);
 } else if (isIndustryPage(opened)) {
   Promise.all([ready, import('./pages/AgIndustry.jsx').then(m => setEagerIndustry(m.default), () => {})]).then(mount);
+} else if (opened === 'learn/videos') {
+  Promise.all([ready, import('./learn/store.js').then(m => m.loadShorts(), () => {})]).then(mount);
 } else if (opened === 'learn/glossary') {
   Promise.all([ready, import('./learn/store.js').then(m => m.loadGlossary(), () => {})]).then(mount);
 } else if (opened && routeFor(opened).guide) {

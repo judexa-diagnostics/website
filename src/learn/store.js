@@ -15,3 +15,9 @@ let glossary = null;
 export const cachedGlossary = () => glossary;
 export async function loadGlossary() { if (!glossary) glossary = (await import('./content/glossary.json')).default; return glossary; }
 export const putGlossary = g => { glossary = g; };
+
+// The short videos' words (/learn/videos): the same way, fetched only on that page.
+let shorts = null;
+export const cachedShorts = () => shorts;
+export async function loadShorts() { if (!shorts) shorts = (await import('./shorts.json')).default; return shorts; }
+export const putShorts = v => { shorts = v; };

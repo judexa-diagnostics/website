@@ -7,6 +7,7 @@ import ProductPage from './site/ProductPage.jsx';
 import IndustryPage from './site/IndustryPage.jsx';
 import { ToolsIndex, ImeiTool, GradeTool, ErasureTool } from './site/Tools.jsx';
 import { LearnIndex, BlogIndex, GuidePage, GlossaryPage } from './learn/Learn.jsx';
+import { ShortsPage } from './learn/Shorts.jsx';
 import Konami from './site/Konami.jsx';
 import { PRODUCT_PAGES } from './site/products.js';
 import { routeFor } from './routes.js';
@@ -37,6 +38,7 @@ function sitePage(page, v) {
   if (page === 'learn') return <LearnIndex />;
   if (page === 'blog') return <BlogIndex />;
   if (page === 'learn/glossary') return <GlossaryPage />;
+  if (page === 'learn/videos') return <ShortsPage />;
   if (page === 'preview/home-a') return <HomeA v={v} preview />;
   if (page === 'preview/home-b') return <HomeB v={v} />;
   if (routeFor(page).guide && routeFor(page).path === '/' + page) return <GuidePage page={page} />;
