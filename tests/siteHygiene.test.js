@@ -59,9 +59,9 @@ test('the footer shows the real address and phone, and no footer text is under 1
 test('the site shows founder contact info for startup compliance (Chris 2026-11-20)', () => {
   const c = readFileSync(join(root, 'src/config.js'), 'utf8');
   assert.match(c, /FOUNDER_NAME = 'Christopher Luk'/);
-  assert.match(c, /FOUNDER_EMAIL = 'christopher@inphox.net'/);
+  assert.match(c, /SUPPORT_EMAIL = 'support@inphox.net'/);
   const contact = readFileSync(join(root, 'src/pages/Contact.jsx'), 'utf8');
-  assert.ok(contact.includes('FOUNDER_NAME') && contact.includes('FOUNDER_EMAIL'), 'Contact page links founder info');
+  assert.ok(contact.includes('FOUNDER_NAME') && contact.includes('SUPPORT_EMAIL'), 'Contact page links founder info');
   const footer = readFileSync(join(root, 'src/components/Footer.jsx'), 'utf8');
   assert.match(footer, /Founded by Christopher Luk/);
 });
@@ -88,4 +88,11 @@ test('the footer and the Organization JSON-LD list every company profile from on
   for (const url of ['https://www.linkedin.com/company/inphox/', 'https://www.facebook.com/inphoxhq', 'https://www.instagram.com/inphoxhq/', 'https://www.youtube.com/@inphoxhq', 'https://www.tiktok.com/@inphoxhq', 'https://x.com/inphoxhq']) assert.ok(c.includes(url), url);
   assert.match(read('src/components/Footer.jsx'), /COMPANY_SOCIALS\.map/);
   assert.match(read('scripts/prerender.mjs'), /sameAs: COMPANY_SOCIALS\.map/);
+});
+
+test('the only public contact address is support@: the founder mailbox shows only as the filed copyright agent (Chris 2026-12-19)', () => {
+  assert.match(read('src/config.js'), /SUPPORT_EMAIL = 'support@inphox\.net'/);
+  const walk = dir => readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]);
+  const allowed = f => /src\/legal\//.test(f) || /i18n\/(strings-en\.json|keep-english\.txt)$/.test(f);
+  for (const f of walk(join(root, 'src')).filter(f => /\.(jsx?|json|tsv|txt|md)$/.test(f) && !allowed(f))) assert.ok(!readFileSync(f, 'utf8').includes('christopher@inphox.net'), f);
 });

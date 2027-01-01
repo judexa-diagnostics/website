@@ -121,7 +121,7 @@ describe('the Contact page', () => {
     const html = render({ live: false });
     const note = /<noscript[^>]*>(.*?)<\/noscript>/s.exec(html);
     assert.ok(note, 'a noscript note on the Contact page');
-    assert.ok(note[1].includes(`mailto:${config.FOUNDER_EMAIL}`) && note[1].includes(config.COMPANY_PHONE), note[1]);
+    assert.ok(note[1].includes(`mailto:${config.SUPPORT_EMAIL}`) && note[1].includes(config.COMPANY_PHONE), note[1]);
     assert.match(note[1], /needs JavaScript/i);
     assert.match(/<button[^>]*type="submit"[^>]*>/.exec(html)[0], /disabled/);
   });
@@ -137,7 +137,7 @@ describe('the Contact page', () => {
       logic.renderVals().ct.submit({ preventDefault() {} });
       await new Promise(resolve => setTimeout(resolve, 0));
     } finally { globalThis.fetch = savedFetch; globalThis.window = savedWindow; }
-    assert.equal(logic.state.cSendErr, leadFailureNote('refused', { email: config.FOUNDER_EMAIL, phone: config.COMPANY_PHONE }));
+    assert.equal(logic.state.cSendErr, leadFailureNote('refused', { email: config.SUPPORT_EMAIL, phone: config.COMPANY_PHONE }));
   });
   test('a failed check puts the cursor in the first box with a problem (and does nothing when there is no page)', () => {
     const logic = new SiteLogic({});

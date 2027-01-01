@@ -100,3 +100,4 @@ yourshop.com
 English
 Leave this box empty
 inphox Device Operations
+support@inphox.net

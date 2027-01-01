@@ -84,7 +84,7 @@ describe('the Contact page (lb2-1)', () => {
   test('(c) before the page code runs the note says why Send is off and gives the email and phone; once it runs the usual note shows', () => {
     const waiting = render({ live: false });
     assert.ok(waiting.includes('greyed out'), 'the not-yet-loaded note');
-    assert.ok(waiting.includes(config.FOUNDER_EMAIL) && waiting.includes(config.COMPANY_PHONE));
+    assert.ok(waiting.includes(config.SUPPORT_EMAIL) && waiting.includes(config.COMPANY_PHONE));
     const running = render({ live: true });
     assert.ok(!running.includes('greyed out'));
     assert.ok(running.includes('only use this to follow up'));

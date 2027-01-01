@@ -3,7 +3,7 @@ import { DCLogic } from './lib/dcLogic.jsx';
 import { pricing, findPlan, planCard, compareRows, signupUrl, overageLine, trustLine, teaserPlans, SALES_HREF, START_FREE, CARD_PROMISE, TAX_NOTE, AG_NOTE } from './pricing.js';
 import { openSignup } from './hub.js';
 import { sendLead, leadFailureNote, pageNotReadyNote } from './lead.js';
-import { LOGIN_HREF, shopDomain, leadAction, hubUrl, signupOpen, FOUNDER_EMAIL, COMPANY_PHONE } from './config.js';
+import { LOGIN_HREF, shopDomain, leadAction, hubUrl, signupOpen, SUPPORT_EMAIL, COMPANY_PHONE } from './config.js';
 import { shopFromInput, shopLoginUrl, createThrottle, savedShop } from './shop.js';
 import { textProblem, isEmail, isWebsite } from './formCheck.js';
 import { MUTED_TEXT } from './palette.js';
@@ -372,7 +372,7 @@ export default class SiteLogic extends DCLogic {
       // Not before the page's code runs (`live`): until then a press of Send, or Enter in a box, is the browser's own
       // GET to /contact?name=..&email=.. (the lead goes nowhere and the person's details land in the address).
       blocked: !s.live || s.cSending, submitLabel: s.cSending ? 'Sending…' : 'Request a walkthrough',
-      note: s.cSendErr || (s.live ? "We'll only use this to follow up on your request." : pageNotReadyNote({ email: FOUNDER_EMAIL, phone: COMPANY_PHONE })), noteFg: s.cSendErr ? '#B3261E' : '#6B6257',
+      note: s.cSendErr || (s.live ? "We'll only use this to follow up on your request." : pageNotReadyNote({ email: SUPPORT_EMAIL, phone: COMPANY_PHONE })), noteFg: s.cSendErr ? '#B3261E' : '#6B6257',
       reset: () => this.setState({ cSent:false, cSendErr:'', c:{name:'',email:'',company:'',site:'',locs:'',segment:'',volume:'',msg:'',trap:''}, cRep:{} }),
       submit: e => { e.preventDefault(); if (s.cSending) return; const c = s.c, er = {};
         const cn = textProblem(c.name, 'Your name', true, 'Enter your name.'), cc = textProblem(c.company, 'Company name', true, 'Enter your company name.');
@@ -397,7 +397,7 @@ export default class SiteLogic extends DCLogic {
         const usingToday = usingTodayValue(s.cRep);
         if (usingToday) body.set(LEAD_USING_TODAY_KEY, usingToday);
         sendLead(leadAction, body).then(r => r === 'sent' ? sent()
-          : this.setState({ cSending:false, cSendErr: leadFailureNote(r, { email: FOUNDER_EMAIL, phone: COMPANY_PHONE }) })); }
+          : this.setState({ cSending:false, cSendErr: leadFailureNote(r, { email: SUPPORT_EMAIL, phone: COMPANY_PHONE }) })); }
     };
 
     const cats = ['All', ...Array.from(new Set(this.integrations.map(i => i[1])))];
