@@ -14,7 +14,8 @@
       "scan-phones-in", "enter-details", "find-phones", "one-phone", "upload-inventory", "export-data",
       "export-location", "locations"
     ] },
-    { "title": "Sell", "pages": ["sell-at-the-counter", "sell-online", "customers", "card-payments", "shipping-labels"] },
+    { "title": "Sell", "pages": ["sell-at-the-counter", "refunds-and-exchanges", "gift-cards-and-store-credit", "cash-drawer", "sell-online", "customers", "card-payments", "shipping-labels"] },
+    { "title": "Your team and bookings", "pages": ["time-clock-and-booking"] },
     { "title": "Plans and billing", "pages": ["sign-up-and-pay", "checks", "repairs-add-on", "payments-and-cancel"] },
     { "title": "Help", "pages": ["try-these-first", "report-an-issue", "what-we-look-after"] }
   ]

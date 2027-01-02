@@ -40,7 +40,7 @@ test('terms and privacy are pages, linked from the footer, with clean URLs', () 
 });
 
 test('the company is inphox LLC everywhere (Chris 2026-10-24), never "Inc."', () => {
-  assert.ok(read('src/components/Footer.jsx').includes('© 2026 inphox LLC'));
+  assert.ok(read('src/components/Footer.jsx').includes('© 2027 inphox LLC'));
   for (const f of ['src/components/Footer.jsx', 'src/legal/terms.txt', 'src/legal/privacy.txt']) {
     assert.ok(!/inphox,? Inc\b/.test(read(f)), f);
   }

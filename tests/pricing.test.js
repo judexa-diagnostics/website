@@ -27,13 +27,13 @@ describe('plan data', async () => {
 
   test('the plans billing sells, with exactly its names and monthly prices', () => {
     assert.deepEqual(pricing.plans.map(p => [p.code, p.name, p.price]), [
-      ['free', 'Always Free', 0], ['basics', 'Basics', 30], ['growth', 'Growth', 150], ['max', 'Max', 500], ['enterprise', 'Enterprise', null]
+      ['free', 'Always Free', 0], ['basics', 'Basics', 30], ['growth', 'Growth', 249], ['max', 'Max', 999], ['enterprise', 'Enterprise', null]
     ]);
   });
 
   test('included checks, staff and locations match billing (entitlements migration 050)', () => {
     assert.deepEqual(pricing.plans.map(p => [p.code, p.checksIncluded, p.staff, p.locations]), [
-      ['free', 25, 0, 1], ['basics', 125, 3, 1], ['growth', 1000, 30, 5], ['max', 5000, null, null], ['enterprise', null, null, null]
+      ['free', 25, 0, 1], ['basics', 125, 3, 1], ['growth', 1000, 30, 5], ['max', 4000, null, null], ['enterprise', null, null, null]
     ]);
   });
 
@@ -98,8 +98,8 @@ describe('plan data', async () => {
     const rows = P.compareRows();
     for (const r of rows) assert.equal(r.length, pricing.plans.length + 1, r[0]);
     const by = Object.fromEntries(rows.map(r => [r[0], r.slice(1)]));
-    assert.deepEqual(by['Price a month'], ['$0', '$30', '$150', '$500', 'Custom contract']);
-    assert.deepEqual(by['Device checks included a month'], ['25', '125', '1,000', '5,000', 'By contract']);
+    assert.deepEqual(by['Price a month'], ['$0', '$30', '$249', '$999', 'Custom contract']);
+    assert.deepEqual(by['Device checks included a month'], ['25', '125', '1,000', '4,000', 'By contract']);
     assert.deepEqual(by['Employees'], ['\u2014', 'Included', 'Included', 'Included', 'Included']);
     assert.deepEqual(by['Phone Intake'].slice(0, 4), ['—', '—', 'Included', 'Included']);
     // Chris 2026-11-06: Repairs is in no plan (Max too); one $200/month add-on on Basics, Growth and Max, never Free
@@ -226,7 +226,7 @@ describe('rendered', () => {
 
   test('pricing: five plans, each price with the prepaid and overage line beside it, no rate anywhere', () => {
     const html = text(r.render({ page: 'pricing' }));
-    for (const s of ['>Always Free<', '>Basics<', '>Growth<', '>Max<', '>Enterprise<', '$0', '$30', '$150', '$500', 'Talk to sales']) assert.ok(html.includes(s), s);
+    for (const s of ['>Always Free<', '>Basics<', '>Growth<', '>Max<', '>Enterprise<', '$0', '$30', '$249', '$999', 'Talk to sales']) assert.ok(html.includes(s), s);
     const cards = html.match(/<article.*?<\/article>/gs);
     assert.equal(cards.length, 5);
     for (const card of cards) assert.match(card, /class="pl-over">Prepaid and overage plans available\.</);
@@ -291,7 +291,7 @@ describe('rendered', () => {
   test('Start: five plans in order with their prices, the card promise above them, word for word', async () => {
     const html = text(r.render({ page: 'start' }));
     const names = [...html.matchAll(/<b>([^<]+)<\/b> <span[^>]*>([^<]+)<\/span>/g)].map(m => [m[1], m[2]]);
-    assert.deepEqual(names, [['Always Free', '$0 / month'], ['Basics', '$30 / month'], ['Growth', '$150 / month'], ['Max', '$500 / month'], ['Enterprise', 'Custom contract']]);
+    assert.deepEqual(names, [['Always Free', '$0 / month'], ['Basics', '$30 / month'], ['Growth', '$249 / month'], ['Max', '$999 / month'], ['Enterprise', 'Custom contract']]);
     const { CARD_PROMISE } = await import('../src/pricing.js');
     const promise = html.indexOf(CARD_PROMISE);
     assert.ok(promise > 0, 'the promise is on the page');

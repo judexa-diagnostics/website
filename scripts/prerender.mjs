@@ -14,7 +14,7 @@ const ssrEntry = ['entry-server.js', 'entry-server.mjs'].map(f => path.resolve('
 if (!ssrEntry) throw new Error('prerender: dist-ssr/entry-server.js missing; run vite build --ssr src/entry-server.jsx --outDir dist-ssr first');
 const ssr = await import(pathToFileURL(ssrEntry).href);
 const { ROUTES, SITE, SITE_NAME, canonicalFor, routeFor, parentOf, industryMeta, TEAM, personAlt, COMPANY_LEGAL_NAME, COMPANY_POSTAL_ADDRESS, COMPANY_PHONE, COMPANY_SOCIALS, pricing,
-  renderMarkdown, cachedGuide, GUIDES, HOME_FAQ, PRODUCTS, INDUSTRY_PAGES, TOOLS, OFFER, SOLUTION, POSITIONING, guideDates, AG_FAQ, AG_PRICE, AG_PAY, AG_SEPARATE, AG_PRICE_PAGE } = ssr;
+  renderMarkdown, cachedGuide, GUIDES, HOME_FAQ, PRODUCTS, INDUSTRY_PAGES, TOOLS, OFFER, SOLUTION, POSITIONING, guideDates, AG_FAQ, AG_PRICE, AG_PAY, AG_SEPARATE, AG_PRICE_PAGE, FEATURES, planCard, TAX_NOTE } = ssr;
 // Per-page last-modified dates (scripts/lastmod.mjs keeps them; a page with no entry gets no <lastmod>).
 // A guide's dates in its structured data: published is the day it was first recorded, modified the day its words last
 // changed. With neither on record the key is left out; a date is never made up.
@@ -212,7 +212,13 @@ written.push('sitemap.xml');
 const en = ROUTES.filter(r => !r.lang && r.index !== false);
 const section = (h, rs) => rs.length ? `\n## ${h}\n\n` + rs.map(r => `- [${r.crumb || r.title.split(/ \| /)[0]}](${canonicalFor(r.page, 'en')}): ${r.description}`).join('\n') + '\n' : '';
 const legal = ['terms', 'privacy', 'refunds', 'copyright', 'law-enforcement', 'subprocessors', 'erasure', 'cookies', 'accessibility'];
+// The plans with their prices and what the shop software does, in words: an assistant asked "what does inphox cost" answers
+// from this and not from an old article. Both lists are the pages' own (pricing.js, features.js), so they never lag.
+const planLine = p => { const c = planCard(p); return `- ${c.name}: ${c.priceStr}${c.per ? ' a month' : ''}. ${c.checks}. ${c.limits.join(', ')}.${p.repairsAddon ? ` Repairs add-on: $${p.repairsAddon} a month.` : ''} Adds: ${p.adds.map(x => x.label).join(', ')}.`; };
+const plansText = `\n## Plans and prices (inphox Device Operations, US dollars)\n\nEach plan has everything in the plan before it. ${TAX_NOTE} These prices replace any older price quoted elsewhere.\n\n${pricing.plans.map(planLine).join('\n')}\n`;
+const featuresText = `\n## What the shop software does\n\n${FEATURES.map(([mod, name, does]) => `- ${mod}: ${name}. ${does}.`).join('\n')}\n`;
 fs.writeFileSync(path.join(dist, 'llms.txt'), `# inphox\n\n> ${POSITIONING}\n\nTwo separate offers. 1) inphox Device Operations (Diagnostics, Inventory, Resale) has an Always Free plan: ${pricing.plans[0].checksIncluded} device checks a month, every month. 2) inphox Autograding is billed separately; new Autograding accounts get a one-time $2.00 credit. Prices: ${SITE}/pricing. Company: inphox LLC, San Jose, California.\n`
+  + plansText + featuresText
   + section('Products', en.filter(r => ['home', 'autograding', ...Object.keys(PRODUCTS), 'pricing', 'features', 'platform'].includes(r.page)))
   + section('Industries', en.filter(r => r.page === 'industries' || r.page.startsWith('industries/') || r.page.startsWith('ag-')))
   + section('Guides and articles', en.filter(r => r.guide || ['learn', 'blog', 'learn/glossary'].includes(r.page)))

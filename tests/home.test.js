@@ -103,7 +103,7 @@ describe('home rendered', () => {
   test('pricing teaser: Always Free and Growth from pricing.js, the Autograding credit and Enterprise', () => {
     const html = render({ page: 'home' });
     const plans = html.slice(html.indexOf('id="home-plans-h"'), html.indexOf('id="home-faq"'));
-    for (const s of ['Always Free', '$0 / month', '25 device checks a month', 'Growth', '$150 / month', '$2.00 credit', 'Enterprise', 'Compare all plans']) assert.ok(plans.includes(s), s);
+    for (const s of ['Always Free', '$0 / month', '25 device checks a month', 'Growth', '$249 / month', '$2.00 credit', 'Enterprise', 'Compare all plans']) assert.ok(plans.includes(s), s);
   });
 
   test('testimonials stay hidden while there are no verified quotes', () => {

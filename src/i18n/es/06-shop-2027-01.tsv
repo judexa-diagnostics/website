@@ -1,0 +1,19 @@
+# The shop jobs of the January 2027 release (src/features.js)
+Stock counts	Conteos de inventario
+Scan a shelf and see what is missing or in the wrong place	Escanea un estante y ve qué falta o está en el lugar equivocado
+Receive with or without an order	Recibe con o sin orden de compra
+Scan a box in, type the cost, and mark it paid or owed	Escanea una caja, escribe el costo y márcala como pagada o por pagar
+Online repair booking	Citas de reparación en línea
+Customers pick a day and time on your page; you turn it on	Los clientes eligen día y hora en tu página; tú lo activas
+Counter sales	Ventas de mostrador
+Scan, take payment, see the change due and print or email the receipt	Escanea, cobra, ve el cambio que debes dar e imprime o envía el recibo
+Refunds & exchanges	Reembolsos y cambios
+Works out the difference, and holds the returned device until it is checked	Calcula la diferencia y aparta el dispositivo devuelto hasta que lo revises
+Gift cards & store credit	Tarjetas de regalo y crédito de tienda
+Sell a card for any amount, or give credit back on a sale	Vende una tarjeta por cualquier monto o da crédito en una venta
+Cash drawer	Caja de efectivo
+Cash in and out, and a count at closing that says what is over or short	Entradas y salidas de efectivo, y un conteo al cierre que dice si sobra o falta
+Staff time clock	Reloj de entrada y salida
+Clock in and out, with the hours of each person by week	Registra entrada y salida, con las horas de cada persona por semana
+Reports by email	Reportes por correo
+The day, week, month or year, sent to the people you choose	El día, la semana, el mes o el año, enviados a quienes tú elijas
