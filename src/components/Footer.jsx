@@ -74,7 +74,7 @@ export default function Footer({ v }) {
           <a className="fx-ul fx-ul-tight" href="/accessibility" style={{ color: "var(--pmm-text)", textDecoration: "none", alignSelf: "flex-start" }}>{f.accessibility}</a>
         </div>
       </div>
-      <div data-fx="fade" style={{ display: "flex", justifyContent: "space-between", gap: "0.75rem", flexWrap: "wrap", paddingTop: "1rem", borderTop: "1px solid var(--pmm-border-soft)", fontFamily: "var(--pmm-font-mono)", fontSize: "1rem", color: "var(--pmm-text-3)" }}><span>{"© 2026 inphox LLC · " + (chrome.lc === "es" ? "Fundada por Christopher Luk" : "Founded by Christopher Luk")}</span><span>{["inphox LLC", COMPANY_POSTAL_ADDRESS, COMPANY_PHONE].filter(Boolean).join(" · ")}</span><span>{f.language + ": "}<span>{langName}</span></span></div>
+      <div data-fx="fade" style={{ display: "flex", justifyContent: "space-between", gap: "0.75rem", flexWrap: "wrap", paddingTop: "1rem", borderTop: "1px solid var(--pmm-border-soft)", fontFamily: "var(--pmm-font-mono)", fontSize: "1rem", color: "var(--pmm-text-3)" }}><span>{"© 2027 inphox LLC · " + (chrome.lc === "es" ? "Fundada por Christopher Luk" : "Founded by Christopher Luk")}</span><span>{["inphox LLC", COMPANY_POSTAL_ADDRESS, COMPANY_PHONE].filter(Boolean).join(" · ")}</span><span>{f.language + ": "}<span>{langName}</span></span></div>
     </footer>
   );
 }

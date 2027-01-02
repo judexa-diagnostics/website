@@ -1016,7 +1016,7 @@ export const ES = {
 "yourshop": "tutienda",
 "~15 min": "~15 min",
 "~2 min": "~2 min",
-"© 2026 inphox LLC · Founded by Christopher Luk": "© 2026 inphox LLC · Fundada por Christopher Luk",
+"© 2027 inphox LLC · Founded by Christopher Luk": "© 2027 inphox LLC · Fundada por Christopher Luk",
 "· portfolio link": "· enlace al portafolio",
 "“Which shelf is it on?” Devices go missing, and slow stock sits for months without anyone noticing.": "“¿En qué estante está?” Los equipos se pierden y el inventario lento se queda meses sin que nadie lo note.",
 "← battery": "← batería",
